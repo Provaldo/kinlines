@@ -6,12 +6,16 @@ plugins {
 
 android {
     namespace = "app.circles.circles"
-    compileSdk = flutter.compileSdkVersion
+    // 37: flutter_local_notifications 23 + androidx.core 1.19 need it (ISSUE-006). Compile only;
+    // targetSdk (runtime behavior) stays at the Flutter default.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications needs java.time on older Android (ADR-0015).
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -66,4 +70,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

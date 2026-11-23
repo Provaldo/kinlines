@@ -10,3 +10,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-003](ISSUE-003-emulator-low-memory-and-vm-service.md) | App killed on emulator / VM service won't attach (low RAM) | android | Workaround |
 | [ISSUE-004](ISSUE-004-material-ui-type-split.md) | material_ui vs flutter/material types (theme + translations) | ui / l10n | Resolved |
 | [ISSUE-005](ISSUE-005-widgetbook-generator-telemetry.md) | widgetbook_generator sends telemetry at build time | tooling / privacy | Resolved |
+| [ISSUE-006](ISSUE-006-compile-sdk-37-for-notifications.md) | flutter_local_notifications needs compileSdk 37 | android | Resolved |

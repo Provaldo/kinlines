@@ -40,6 +40,12 @@ final rules = [
     'Log via AppLogger (and never log personal data).',
   ),
   Rule(
+    'no-timezone-browser',
+    RegExp('package:timezone/browser.dart'),
+    'Use package:timezone/data/latest.dart (bundled data). browser.dart '
+        'downloads time zone data over the network (ADR-0015).',
+  ),
+  Rule(
     'no-legacy-material',
     RegExp('package:flutter/material.dart'),
     'Import package:material_ui/material_ui.dart (flutter/material is '

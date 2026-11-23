@@ -19,6 +19,8 @@ class FakeCirclesRepository implements CirclesRepository {
   }
 
   final _circles = <Circle>[];
+
+  Circle? byId(String id) => _circles.where((c) => c.id == id).firstOrNull;
   final _deleted = <String>{};
 
   /// personId → circleId
