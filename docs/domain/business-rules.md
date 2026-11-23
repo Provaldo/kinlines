@@ -79,6 +79,17 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-INT-07** (Approved, F-005): The "Log interaction" person picker lists non-archived people, most recently contacted first,
   then never-contacted A–Z.
 
+## Follow-ups
+- **BR-FU-01** (Draft): A follow-up has a due **day** (local, today or later when created), optional topics (trimmed,
+  empty → null) and `notify` (default on).
+- **BR-FU-02** (Draft): An open follow-up whose day is before today is **overdue** by (today − day) days.
+- **BR-FU-03** (Draft): Upcoming shows open follow-ups of non-archived, non-deleted people: overdue ones first (oldest
+  first, section "Overdue"), then within the 60-day window together with dates (BR-DATE-05); on the same day,
+  follow-ups come before dates, then by display label.
+- **BR-FU-04** (Draft): Done and Dismiss set the status (open → done / dismissed); both can be undone right after.
+  Done via logging stores `completed_by_interaction_id` (BR-REM-04).
+- **BR-FU-05** (Draft): Follow-up topics are private: never in notifications, logs or search (BR-REM-03).
+
 ## Goals & status
 - **BR-GOAL-01** (Draft): A goal's cadence `n per period` gives a target interval `period_length / n`
   (week = 7 days, month = 30, quarter = 91, year = 365). Example: 2/week → every 3.5 days.
@@ -93,10 +104,17 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-REACH-01** (Draft): Ordering: today's important dates → follow-ups due today/overdue → Overdue (most overdue first, relative to interval) → Due → DueSoon.
 
 ## Reminders
-- **BR-REM-01** (Draft): Yearly important dates trigger a notification on each `reminder_offsets_days` before the date, at the user's chosen reminder time (default 09:00 local).
+- **BR-REM-01** (Draft): Important dates trigger a notification on each `reminder_offsets_days` before the date, at
+  the daily reminder time (default 09:00 local). Defaults when a date is created: birthday and anniversary `[7, 0]`;
+  name day and custom `[0]`. Follow-ups with `notify` remind on their day at the reminder time.
 - **BR-REM-02** (Draft): Feb 29 dates are celebrated on Feb 28 in non-leap years.
 - **BR-REM-03** (Draft): Notifications never include sensitive fact contents. They show only the name and the type of event.
-- **BR-REM-04** (Draft): Logging an interaction with a person completes their open follow-ups that are due on or before now, after the user confirms.
+- **BR-REM-04** (Draft): Logging an interaction with a person completes their open follow-ups that are due today or
+  earlier, after the user confirms.
+- **BR-REM-05** (Draft): Reminders are reconciled from the data: the scheduler computes every reminder in the next
+  60 days (at most 60, nearest first) and re-syncs on app start, after any change to dates, follow-ups, people or
+  reminder settings, and at local midnight. Nothing is scheduled for archived/deleted people, done/dismissed
+  follow-ups, reminders turned off per item, or when the master switch is off.
 
 ## Data
 - **BR-DATA-01** (Approved, F-001/F-002): Deletes are soft (`deleted_at`) and purged after 30 days, or immediately on "delete all data".

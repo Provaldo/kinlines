@@ -55,8 +55,11 @@ Exactly one of `related_person_id` / `name` is set (BR-LINK-01); the reverse rel
 Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 
 ### FollowUp
-`id`, `person_id`, `due_at`, `topics?` (what to talk about), `status` (open | done | dismissed),
-`completed_by_interaction_id?`, `notify`, timestamps.
+`id`, `person_id`, `due_date` (local day `YYYY-MM-DD`, F-006 decision), `topics?` (what to talk about),
+`status` (open | done | dismissed), `completed_by_interaction_id?`, `notify`, timestamps.
+
+### AppSetting (F-007, ADR-0015)
+`key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM).
 
 ### CommunicationGoal
 `id`, `owner_type` (circle | person), `owner_id`, `cadence_count` (e.g. 2), `cadence_period`
