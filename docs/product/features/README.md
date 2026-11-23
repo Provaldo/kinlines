@@ -9,5 +9,5 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 |---|---|---|
 | [F-001](F-001-people.md) | People: add, edit, list, search, archive, delete | Done |
 | [F-002](F-002-circles.md) | Circles: defaults, create, rename, recolor, reorder, delete | Done |
-| [F-003](F-003-facts-and-important-people.md) | Facts and important people | Draft |
-| [F-004](F-004-important-dates.md) | Important dates and the Upcoming tab | Draft |
+| [F-003](F-003-facts-and-important-people.md) | Facts and important people | Approved |
+| [F-004](F-004-important-dates.md) | Important dates and the Upcoming tab | Approved |

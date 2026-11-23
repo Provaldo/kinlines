@@ -1,6 +1,6 @@
 # F-003 — Facts and important people
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M2
 - **Personas:** P1 (rich memory of each person), P2 (occupation, company, meeting notes)
 - **Related:** ADR-0003, ADR-0009, ADR-0013, BR-FACT-*, BR-LINK-*, F-001, F-004
@@ -45,7 +45,7 @@ profile, so that the next conversation picks up where the last one left off.
   dislike, health, important_info, other.
 - `PersonLink`: `id`, `person_id`, `related_person_id?`, `name?`, `relation`, `notes?`, timestamps. Relations:
   partner, parent, child, sibling, friend, colleague, boss, **employee** (added: reverse of boss), pet, other.
-- Schema v3 (with F-004): tables `facts`, `person_links` (+ `important_dates`), migration + tests.
+- Schema v3: tables `facts`, `person_links`, migration + tests (F-004 adds v4).
 
 ## Business rules
 New (Draft): BR-FACT-01…04, BR-LINK-01…04 (see `business-rules.md`). Existing: BR-REM-03, BR-DATA-01.

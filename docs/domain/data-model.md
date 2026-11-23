@@ -27,7 +27,7 @@ Seeded defaults (F-002): close_friends, friends, family, romantic, flirts, busin
 
 ### Person
 `id`, `circle_id`, `first_name`, `last_name?`, `display_name?` (nickname shown in lists), `photo_path?`,
-`birthday?` (shortcut; also mirrored as an ImportantDate), `notes?` (free text), `phone_contact_id?`
+`notes?` (free text), `phone_contact_id?`
 (link to the device contact), `is_favorite`, `archived_at?`, timestamps.
 `search_key` (derived, stored): normalized first + last + display name for search and sorting (BR-PERSON-03/04),
 maintained by the repository.
@@ -38,11 +38,12 @@ maintained by the repository.
 
 ### Fact
 `id`, `person_id`, `type` (nickname | inside_joke | occupation | education | dream | fear | hope | habit |
-like | dislike | health | important_info | other), `title?`, `body`, `pinned`, timestamps.
+like | dislike | health | important_info | other), `title?`, `body`, `pinned`, `sensitive` (BR-FACT-03), timestamps.
 
 ### PersonLink (important people)
 `id`, `person_id`, `related_person_id?`, `name?` (when not a Person in the app), `relation`
-(partner | parent | child | sibling | friend | colleague | boss | pet | other), `notes?`, timestamps.
+(partner | parent | child | sibling | friend | colleague | boss | employee | pet | other), `notes?`, timestamps.
+Exactly one of `related_person_id` / `name` is set (BR-LINK-01); the reverse relation is derived (BR-LINK-02).
 
 ### ImportantDate
 `id`, `person_id`, `kind` (birthday | anniversary | name_day | custom), `label?`, `date`, `recurrence`

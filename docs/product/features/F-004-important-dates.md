@@ -1,6 +1,6 @@
 # F-004 — Important dates and the Upcoming tab
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M2
 - **Personas:** P3 (never forget a birthday), P1 (anniversaries, name days, exams)
 - **Related:** ADR-0003, ADR-0013, ADR-0014, BR-DATE-*, BR-REM-01/02, F-001, F-003, F-007 (reminders, M4)
@@ -41,7 +41,7 @@ miss one.
   is unknown), `recurrence` (none | yearly), `reminder_offsets_days` (unused until M4), timestamps.
 - **Change proposed:** the birthday lives **only** in `important_dates` (kind = birthday); the `people.birthday`
   column is dropped from the model (it was never used). One source of truth.
-- Schema v3 together with F-003.
+- Schema v4 (after F-003's v3): table `important_dates`; `people.birthday` dropped (table rebuild), migration + tests.
 
 ## Business rules
 New (Draft): BR-DATE-01…06 (see `business-rules.md`). Existing: BR-REM-02 (Feb 29), BR-GOAL-06 (archived excluded).
