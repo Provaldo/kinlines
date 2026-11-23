@@ -16,6 +16,6 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0009](0009-drift-encrypted-database.md) | drift (SQLite) with SQLCipher encryption | Flutter | Accepted |
 | [0010](0010-design-tokens-and-design-system.md) | Design tokens + in-app design system | Product + Flutter | Accepted |
 | [0011](0011-testing-tools.md) | Testing tools | Product + Flutter | Accepted |
-| [0012](0012-lints-and-static-analysis.md) | Lints and static analysis | Flutter | Proposed |
-| [0013](0013-accessibility.md) | Accessibility standard and enforcement | Product + Flutter | Proposed |
-| [0014](0014-localization.md) | Localization (i18n) and future translations | Product + Flutter | Proposed |
+| [0012](0012-lints-and-static-analysis.md) | Lints and static analysis | Flutter | Accepted |
+| [0013](0013-accessibility.md) | Accessibility standard and enforcement | Product + Flutter | Accepted |
+| [0014](0014-localization.md) | Localization (i18n) and future translations | Product + Flutter | Accepted |

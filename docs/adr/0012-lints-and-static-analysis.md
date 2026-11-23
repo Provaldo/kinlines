@@ -1,6 +1,6 @@
 # ADR-0012 — Lints and static analysis
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
 - **Deciders:** Owner
 - **Scope:** Flutter

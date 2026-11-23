@@ -1,6 +1,6 @@
 # ADR-0013 — Accessibility standard and how it is enforced
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
 - **Deciders:** Owner
 - **Scope:** Product (agnostic) + Flutter

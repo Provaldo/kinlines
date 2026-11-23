@@ -1,6 +1,6 @@
 # ADR-0014 — Localization (i18n) and future translations
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
 - **Deciders:** Owner
 - **Scope:** Product (agnostic) + Flutter
@@ -30,8 +30,9 @@ Option 1.
   repo; it only touches ARB files, and the app makes no network calls for translation.
 - **Store listing and privacy policy** are translated together with each new language.
 
-## Open question for the owner
-Which languages, and when? Proposal: **English at v1, Greek before the public release (M8)**.
+## Languages (decided by the owner, 2026-11-23)
+- **English** at v1.
+- **Greek** before the public release (M8).
 
 ## Consequences
 - Positive: adding a language means adding one file. Translations can be reused by a React Native port.

@@ -26,3 +26,6 @@ GoogleService-Info.plist
 # Test / coverage output
 coverage/
 e2e/maestro/.output/
+
+# Third-party reference screenshots (copyrighted, contain photos of people): keep local only
+docs/design/reference/
