@@ -1,6 +1,7 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
 import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:circles/features/interactions/domain/interaction_rules.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
@@ -96,7 +97,8 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
       case InteractionValid(:final draft):
         final controller = ref.read(interactionsControllerProvider.notifier);
         if (widget.interaction == null) {
-          await controller.create(widget.personId, draft);
+          final created = await controller.create(widget.personId, draft);
+          await _offerToCompleteFollowUps(created.id);
         } else {
           await controller.update(widget.interaction!.id, draft);
         }
@@ -111,6 +113,35 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
           },
         );
     }
+  }
+
+  /// BR-REM-04: after logging, offer to complete the person's follow-ups
+  /// that are due today or earlier.
+  Future<void> _offerToCompleteFollowUps(String interactionId) async {
+    final followUps = ref.read(followUpsControllerProvider.notifier);
+    final due = await followUps.dueOnContact(widget.personId);
+    if (due.isEmpty || !mounted) return;
+    final l10n = context.l10n;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.followUp_completeTitle(due.length)),
+        actions: [
+          AppButton(
+            testId: 'btn-complete-no',
+            label: l10n.followUp_completeNo,
+            variant: AppButtonVariant.text,
+            onPressed: () => Navigator.of(dialog).pop(false),
+          ),
+          AppButton(
+            testId: 'btn-complete-yes',
+            label: l10n.followUp_completeYes,
+            onPressed: () => Navigator.of(dialog).pop(true),
+          ),
+        ],
+      ),
+    );
+    if (yes ?? false) await followUps.completeOnContact(due, interactionId);
   }
 
   @override

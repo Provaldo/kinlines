@@ -7,6 +7,7 @@ import '../../../helpers/a11y.dart';
 import '../../../helpers/fake_interactions_repository.dart';
 import '../../../helpers/fake_people_repository.dart';
 import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
 
 /// F-005 acceptance tests; "now" is pinned with the injected clock.
 void main() {
@@ -70,6 +71,7 @@ void main() {
     await tapKey(tester, 'btn-log-interaction');
     await tapKey(tester, 'medium-call');
     await tapKey(tester, 'btn-save-interaction');
+    await settleAsync(tester);
 
     final logged = interactions.of(ann.id).single;
     expect(logged.medium, Medium.call);
@@ -94,6 +96,7 @@ void main() {
     await tester.tap(find.text('OK')); // time picker: keep 12:00
     await tester.pumpAndSettle();
     await tapKey(tester, 'btn-save-interaction');
+    await settleAsync(tester);
 
     expect(
       interactions.of(ann.id).single.occurredAt,
@@ -125,6 +128,7 @@ void main() {
     await tapKey(tester, 'picker-${ann.id}');
     await tapKey(tester, 'medium-inPerson');
     await tapKey(tester, 'btn-save-interaction');
+    await settleAsync(tester);
 
     expect(interactions.of(ann.id).single.medium, Medium.inPerson);
     expect(find.byKey(const Key('screen-people')), findsOneWidget);
@@ -226,6 +230,7 @@ void main() {
     await tapKey(tester, 'medium-email');
     await tester.enterText(field('field-interaction-notes'), 'Sent photos');
     await tapKey(tester, 'btn-save-interaction');
+    await settleAsync(tester);
     expect(find.text('Sent photos'), findsOneWidget);
     expect(interactions.of(ann.id).single.medium, Medium.email);
 
@@ -274,6 +279,7 @@ void main() {
     await tapKey(tester, 'btn-log-interaction');
     await tapKey(tester, 'medium-call');
     await tapKey(tester, 'btn-save-interaction');
+    await settleAsync(tester);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(listedNames(tester), ['Zoe', 'Bob', 'Ann', 'Cleo']);

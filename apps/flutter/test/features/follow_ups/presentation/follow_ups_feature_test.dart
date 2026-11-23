@@ -1,0 +1,273 @@
+import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/follow_ups/domain/follow_up.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/a11y.dart';
+import '../../../helpers/fake_dates_repository.dart';
+import '../../../helpers/fake_follow_ups_repository.dart';
+import '../../../helpers/fake_interactions_repository.dart';
+import '../../../helpers/fake_people_repository.dart';
+import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
+
+/// F-006 acceptance tests; "now" is pinned (10 March 2027, 12:00 local).
+void main() {
+  late FakePeopleRepository people;
+  late FakeFollowUpsRepository followUps;
+  late FakeInteractionsRepository interactions;
+  late FakeDatesRepository dates;
+  final now = DateTime(2027, 3, 10, 12);
+  DateTime day(int d) => DateTime.utc(2027, 3, d);
+
+  setUp(() {
+    people = FakePeopleRepository();
+    followUps = FakeFollowUpsRepository(people);
+    interactions = FakeInteractionsRepository();
+    dates = FakeDatesRepository(people);
+  });
+
+  Future<void> pump(WidgetTester tester) => pumpCirclesApp(
+    tester,
+    people: people,
+    followUps: followUps,
+    interactions: interactions,
+    dates: dates,
+    now: now,
+  );
+
+  Finder field(String id) => find.descendant(
+    of: find.byKey(Key(id)),
+    matching: find.byType(EditableText),
+  );
+
+  Future<void> tapKey(WidgetTester tester, String key) async {
+    await tester.ensureVisible(find.byKey(Key(key)).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(Key(key)).first);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> saveInteraction(WidgetTester tester) async {
+    await tapKey(tester, 'btn-save-interaction');
+    await settleAsync(tester);
+  }
+
+  Future<FollowUp> seed(String personId, DateTime due, {String? topics}) =>
+      followUps.create(personId, FollowUpDraft(dueDate: due, topics: topics));
+
+  testWidgets('AC1 a follow-up "in a week" with topics shows on the profile '
+      'and in Upcoming', (tester) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-add-follow-up');
+    await tapKey(tester, 'follow-up-day-inAWeek');
+    await tester.enterText(
+      field('field-follow-up-topics'),
+      'Ask about the exam',
+    );
+    await tapKey(tester, 'btn-save-follow-up');
+
+    final f = followUps.openOf(ann.id).single;
+    expect(f.dueDate, day(17));
+    expect(f.notify, isNull, reason: 'Circle default');
+    expect(find.text('Ask about the exam'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'tab-upcoming');
+    expect(find.byKey(Key('upcoming-follow-up-${f.id}')), findsOneWidget);
+    expect(find.textContaining('Ask about the exam'), findsOneWidget);
+  });
+
+  testWidgets('AC2 the date picker offers no past days; topics optional', (
+    tester,
+  ) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-add-follow-up');
+    await tapKey(tester, 'follow-up-day-pick');
+    await tester.tap(find.text('5'), warnIfMissed: false); // past: disabled
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'btn-save-follow-up');
+
+    final f = followUps.openOf(ann.id).single;
+    expect(f.dueDate.isBefore(day(10)), isFalse);
+    expect(f.topics, isNull);
+  });
+
+  testWidgets('AC3 overdue: icon + "Overdue · N days" on the profile and at '
+      'the top of Upcoming', (tester) async {
+    final ann = people.seed('Ann');
+    final bob = people.seed('Bob');
+    final overdue = await seed(ann.id, day(7));
+    final todayOne = await seed(bob.id, day(10));
+    await pump(tester);
+
+    await tapKey(tester, 'tab-upcoming');
+    double y(Finder f) => tester.getTopLeft(f).dy;
+    expect(y(find.text('Overdue')), lessThan(y(find.text('Today').first)));
+    expect(
+      y(find.byKey(Key('upcoming-follow-up-${overdue.id}'))),
+      lessThan(y(find.byKey(Key('upcoming-follow-up-${todayOne.id}')))),
+    );
+    expect(find.text('Overdue · 3 days'), findsOneWidget);
+
+    await tapKey(tester, 'tab-people');
+    await tapKey(tester, 'person-${ann.id}');
+    expect(find.text('Overdue · 3 days'), findsOneWidget);
+    expect(find.byIcon(Icons.running_with_errors_rounded), findsOneWidget);
+  });
+
+  testWidgets('AC4 Done and Dismiss remove it, with Undo', (tester) async {
+    final ann = people.seed('Ann');
+    final a = await seed(ann.id, day(12), topics: 'Gift');
+    final b = await seed(ann.id, day(14), topics: 'Trip');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+
+    await tapKey(tester, 'btn-follow-up-done-${a.id}');
+    expect(find.text('Gift'), findsNothing);
+    expect(followUps.byId(a.id).status, FollowUpStatus.done);
+    await tapKey(tester, 'btn-undo');
+    expect(find.text('Gift'), findsOneWidget);
+
+    await tapKey(tester, 'follow-up-menu-${b.id}');
+    await tester.tap(find.text('Dismiss'));
+    await tester.pumpAndSettle();
+    expect(followUps.byId(b.id).status, FollowUpStatus.dismissed);
+    expect(find.text('Trip'), findsNothing);
+  });
+
+  testWidgets('AC5 logging offers to complete due follow-ups (not later '
+      'ones) and links the interaction', (tester) async {
+    final ann = people.seed('Ann');
+    final overdue = await seed(ann.id, day(8));
+    final dueToday = await seed(ann.id, day(10));
+    final later = await seed(ann.id, day(20));
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+
+    await tapKey(tester, 'btn-log-interaction');
+    await tapKey(tester, 'medium-call');
+    await saveInteraction(tester);
+    expect(find.text('Mark 2 follow-ups as done?'), findsOneWidget);
+    await tapKey(tester, 'btn-complete-yes');
+
+    final logged = interactions.of(ann.id).single;
+    for (final f in [overdue, dueToday]) {
+      final now = followUps.byId(f.id);
+      expect(now.status, FollowUpStatus.done);
+      expect(now.completedByInteractionId, logged.id);
+    }
+    expect(followUps.byId(later.id).isOpen, isTrue);
+  });
+
+  testWidgets('AC5 "Not now" leaves them open', (tester) async {
+    final ann = people.seed('Ann');
+    final f = await seed(ann.id, day(9));
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-log-interaction');
+    await tapKey(tester, 'medium-message');
+    await saveInteraction(tester);
+    await tapKey(tester, 'btn-complete-no');
+    expect(followUps.byId(f.id).isOpen, isTrue);
+  });
+
+  testWidgets('AC6 after logging, one tap adds a follow-up', (tester) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-log-interaction');
+    await tapKey(tester, 'medium-call');
+    await saveInteraction(tester);
+
+    await tapKey(tester, 'btn-snack-add-follow-up');
+    await tapKey(tester, 'follow-up-day-tomorrow');
+    await tapKey(tester, 'btn-save-follow-up');
+    expect(followUps.openOf(ann.id).single.dueDate, day(11));
+  });
+
+  testWidgets('AC7 + menu → Add follow-up → pick a person', (tester) async {
+    final ann = people.seed('Ann');
+    people.seed('Bob');
+    await pump(tester);
+    await tapKey(tester, 'btn-add-person');
+    await tapKey(tester, 'menu-add-follow-up');
+    expect(find.text('Follow up with…'), findsOneWidget);
+    await tapKey(tester, 'picker-${ann.id}');
+    await tapKey(tester, 'follow-up-day-today');
+    await tapKey(tester, 'btn-save-follow-up');
+
+    expect(followUps.openOf(ann.id).single.dueDate, day(10));
+    expect(find.text('Follow-up added'), findsOneWidget);
+    expect(interactions.of(ann.id), isEmpty);
+  });
+
+  testWidgets('AC8 Upcoming order: same day follow-ups before dates; '
+      'archived people excluded', (tester) async {
+    final ann = people.seed('Ann');
+    final zoe = people.seed('Zoe');
+    final old = people.seed('Old', archived: true);
+    await dates.create(
+      ann.id,
+      const DateDraft(kind: DateKind.birthday, date: StoredDate(3, 12)),
+    );
+    final f = await seed(zoe.id, day(12));
+    await seed(old.id, day(11));
+    await pump(tester);
+    await tapKey(tester, 'tab-upcoming');
+
+    final birthday = dates.of(ann.id).single;
+    expect(
+      tester.getTopLeft(find.byKey(Key('upcoming-follow-up-${f.id}'))).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(Key('upcoming-${birthday.id}'))).dy,
+      ),
+    );
+    expect(find.text('Old'), findsNothing);
+  });
+
+  for (final dark in [false, true]) {
+    testWidgets('AC10 profile block, sheet and Upcoming meet a11y guidelines '
+        '(${dark ? 'dark' : 'light'})', (tester) async {
+      usePhoneViewport(tester);
+      tester.platformDispatcher.platformBrightnessTestValue = dark
+          ? Brightness.dark
+          : Brightness.light;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      final ann = people.seed('Ελένη');
+      await seed(ann.id, day(7), topics: 'Ρώτα για τις εξετάσεις');
+      await seed(ann.id, day(15));
+      await pump(tester);
+      await tapKey(tester, 'tab-upcoming');
+      await expectMeetsA11yGuidelines(tester);
+      await tapKey(tester, 'tab-people');
+      await tapKey(tester, 'person-${ann.id}');
+      await expectMeetsA11yGuidelines(tester);
+      await tapKey(tester, 'btn-add-follow-up');
+      await expectMeetsA11yGuidelines(tester);
+    });
+  }
+
+  testWidgets('AC10 200% text: block, sheet and Upcoming do not overflow', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final ann = people.seed('Αλεξάνδρα');
+    await seed(ann.id, day(7), topics: 'Μεγάλο θέμα συζήτησης ' * 6);
+    await pump(tester);
+    await tapKey(tester, 'tab-upcoming');
+    expect(tester.takeException(), isNull);
+    await tapKey(tester, 'tab-people');
+    await tapKey(tester, 'person-${ann.id}');
+    expect(tester.takeException(), isNull);
+    await tapKey(tester, 'btn-add-follow-up');
+    expect(tester.takeException(), isNull);
+  });
+}

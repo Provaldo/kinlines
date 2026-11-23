@@ -4,6 +4,7 @@ import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/facts/presentation/facts_controller.dart';
+import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
 import 'package:circles/features/important_people/presentation/links_controller.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fake_circles_repository.dart';
 import 'fake_dates_repository.dart';
 import 'fake_facts_repository.dart';
+import 'fake_follow_ups_repository.dart';
 import 'fake_interactions_repository.dart';
 import 'fake_links_repository.dart';
 import 'fake_people_repository.dart';
@@ -27,6 +29,7 @@ Future<void> pumpCirclesApp(
   FakeLinksRepository? links,
   FakeDatesRepository? dates,
   FakeInteractionsRepository? interactions,
+  FakeFollowUpsRepository? followUps,
 
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
@@ -52,6 +55,9 @@ Future<void> pumpCirclesApp(
         ),
         interactionsRepositoryProvider.overrideWithValue(
           interactions ?? FakeInteractionsRepository(),
+        ),
+        followUpsRepositoryProvider.overrideWithValue(
+          followUps ?? FakeFollowUpsRepository(peopleRepo),
         ),
         if (now != null) clockProvider.overrideWithValue(Clock.fixed(now)),
       ],

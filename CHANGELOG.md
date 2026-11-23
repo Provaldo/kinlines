@@ -33,6 +33,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   edit / delete with undo; "last contacted" on profiles and list rows; People sort A–Z / Longest since contact.
   Component InteractionItem. Database schema v5.
 
+- F-006 Follow-ups: plan a day (Today / Tomorrow / In a week / date) with optional topics from the profile, right
+  after logging an interaction, or the + menu; overdue follow-ups at the top of Upcoming and the profile; Done /
+  Dismiss with undo; logging offers to mark due follow-ups as done. Database schema v6.
+
 ### Fixed
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.

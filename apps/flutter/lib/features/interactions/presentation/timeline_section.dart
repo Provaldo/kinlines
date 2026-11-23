@@ -2,6 +2,7 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:circles/features/interactions/domain/interaction_rules.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
@@ -63,8 +64,22 @@ class TimelineSection extends ConsumerWidget {
             label: l10n.interactions_log,
             icon: Icons.add_comment_outlined,
             variant: AppButtonVariant.text,
-            onPressed: () =>
-                LogInteractionSheet.show(context, personId: personId),
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final l10n = context.l10n;
+              final result = await LogInteractionSheet.show(
+                context,
+                personId: personId,
+              );
+              if (result != LogSheetResult.saved) return;
+              showLoggedWithFollowUpAction(
+                messenger,
+                ref,
+                personId: personId,
+                message: l10n.log_saved,
+                actionLabel: l10n.followUps_add,
+              );
+            },
           ),
         ),
         if (items.isEmpty)

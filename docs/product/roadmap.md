@@ -8,7 +8,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | **M1 People & Circles** | Create/edit/delete people; circles (default + custom); list grouped/filtered by circle; search | F-001, F-002 | ✅ |
 | **M2 Person profile** | Facts (typed), important people (links), important dates | F-003, F-004 | ✅ |
 | **M3 Interactions** | Log interaction (medium, date, notes); "last contacted"; timeline | F-005 | ✅ |
-| **M4 Follow-ups & reminders** | Follow-ups with topics; local notifications for follow-ups and important dates | F-006, F-007 | ⬜ |
+| **M4 Follow-ups & reminders** | Follow-ups with topics; local notifications for follow-ups and important dates | F-006, F-007 | 🟨 (F-006 done) |
 | **M5 Goals & Reach-out** | Communication goals per circle + per-person override; preferred media; due/overdue; "Reach out" home dashboard | F-008, F-009 | ⬜ |
 | **M6 Phone integration** | Import/link phone contacts; quick actions: call, SMS, WhatsApp, email; log after action | F-010, F-011 | ⬜ |
 | **M7 Security & data** | App lock (biometric/PIN), encrypted backup export/import, delete all data | F-012, F-013 | ⬜ |

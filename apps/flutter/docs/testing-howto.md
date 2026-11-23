@@ -16,6 +16,8 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
   intentionally**, and review the PNG diff in the PR. `goldens/ci/` (text drawn as blocks, OS-independent) is committed
   and checked in CI; `goldens/windows|macos|linux/` (real fonts) are local-only previews and git-ignored.
   CI goldens allow a 0.05% pixel diff (`test/flutter_test_config.dart`) for Windows-vs-Linux anti-aliasing.
+- **Async after taps:** some actions do async work without scheduling frames (e.g. saving an interaction looks up
+  due follow-ups), which `pumpAndSettle` does not wait for. Use `settleAsync(tester)` (`test/helpers/settle.dart`).
 - **Accessibility:** call `usePhoneViewport(tester)` first (412×915 like a Pixel 8; the 800×600 default puts
   content under the bottom navigation and the pixel-based contrast check then measures the bar), then
   `expectMeetsA11yGuidelines(tester)` (`test/helpers/a11y.dart`) in every component and screen

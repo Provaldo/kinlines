@@ -1,0 +1,32 @@
+# F-006: add a follow-up, see it in Upcoming, log an interaction and mark it done.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: btn-empty-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Nikos"
+- tapOn:
+    id: btn-save-person
+- tapOn:
+    id: btn-add-follow-up
+- tapOn:
+    id: follow-up-day-today
+- tapOn:
+    id: field-follow-up-topics
+- inputText: "Ask about the exam"
+- tapOn:
+    id: btn-save-follow-up
+- assertVisible: "Ask about the exam"
+- tapOn:
+    id: btn-log-interaction
+- tapOn:
+    id: medium-call
+- tapOn:
+    id: btn-save-interaction
+- assertVisible: "Mark the follow-up as done?"
+- tapOn:
+    id: btn-complete-yes
+- assertNotVisible: "Ask about the exam"

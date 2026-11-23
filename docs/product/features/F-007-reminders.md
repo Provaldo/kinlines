@@ -54,7 +54,7 @@ showing on my lock screen.
 - `FollowUp.notify` becomes **nullable** like dates: `NULL` = circle rule (default), `true` / `false` explicit.
 - `FollowUp.notify` (F-006).
 - **New:** `app_settings` key-value table (ADR-0015): `reminders_enabled`, `reminder_time` (HH:MM).
-- Schema v6 together with F-006.
+- Schema v7 (after F-006's v6): `app_settings`, `circles.reminder_rules`, nullable offsets / notify.
 
 ## Business rules
 Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29), BR-REM-03 (content), BR-REM-05
