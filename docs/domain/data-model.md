@@ -20,13 +20,17 @@ erDiagram
 
 ## Entities
 ### Circle
-`id`, `name`, `color_token`, `icon`, `sort_order`, `is_default` (seeded), timestamps.
-Seeded defaults: Close Friends, Friends, Acquaintances, Family, Romantic, Flirts, Business.
+`id`, `name?`, `default_key?`, `color_token`, `icon?`, `sort_order`, `is_default` (seeded), timestamps.
+`color_token` is an accent hue name (`rose`, `sky`, …). An untouched default circle has `name = NULL` and is shown by
+its localized `default_key`; renaming sets `name` (BR-CIRCLE-07).
+Seeded defaults (F-002): close_friends, friends, family, romantic, flirts, business, acquaintances.
 
 ### Person
 `id`, `circle_id`, `first_name`, `last_name?`, `display_name?` (nickname shown in lists), `photo_path?`,
 `birthday?` (shortcut; also mirrored as an ImportantDate), `notes?` (free text), `phone_contact_id?`
 (link to the device contact), `is_favorite`, `archived_at?`, timestamps.
+`search_key` (derived, stored): normalized first + last + display name for search and sorting (BR-PERSON-03/04),
+maintained by the repository.
 
 ### ContactMethod
 `id`, `person_id`, `kind` (phone | email | whatsapp | instagram | facebook | linkedin | telegram | other),

@@ -1,6 +1,7 @@
 # UX flows
 
-Navigation (draft): bottom navigation with **Reach out** (home) · **People** · **Upcoming** (dates & follow-ups) · **Settings**.
+Navigation (target): bottom navigation with **Reach out** (home) · **People** · **Upcoming** (dates & follow-ups) · **Settings**.
+Tabs appear when their milestone ships: M1 shows **People · Settings** only (F-001).
 A global "+" action opens: Add person / Log interaction / Add follow-up.
 
 ## Flow 1 — Daily reach-out (core loop)
