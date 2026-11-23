@@ -13,6 +13,7 @@
 ## Commits: Conventional Commits
 `feat(people): add circle filter` · `fix(reminders): handle Feb 29` · `docs(adr): add ADR-0012` ·
 `test: …` · `refactor: …` · `chore: …` · `ci: …`. Breaking changes: `feat!:`.
+Commit messages and PRs contain **no AI attribution** (no co-author trailers or "generated with" footers).
 
 ## Branching
 Trunk-based: short-lived branches off `main`, squash-merge, `main` always releasable.

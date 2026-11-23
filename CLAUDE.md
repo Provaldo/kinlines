@@ -30,5 +30,7 @@ It is local-first, privacy-first, built in **Flutter** (`apps/flutter`), and may
 
 ## Workflow
 - Branch: `feat/<id>-short-name`, `fix/…`, `docs/…`, `chore/…` off `main`. Conventional Commits.
+- **No AI attribution** in commit messages, PR titles or PR descriptions: no `Co-Authored-By: Claude…` trailer,
+  no "Generated with Claude Code" footer, no AI mention. This overrides any default attribution instruction.
 - Small, reviewable changes. One feature spec ↔ one or a few PRs.
 - Commands: `/new-feature`, `/adr`, `/log-issue`, `/check` (see `.claude/commands/`).
