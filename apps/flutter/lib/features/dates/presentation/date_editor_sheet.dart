@@ -3,6 +3,7 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
+import 'package:circles/features/reminders/presentation/reminder_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 sealed class DateEditorResult {
@@ -61,6 +62,7 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
       (canAddBirthday(widget.existing)
           ? DateKind.birthday
           : DateKind.anniversary);
+  late List<int>? _remind = widget.date?.reminderOffsetsDays;
   late bool _repeats =
       (widget.date?.recurrence ?? Recurrence.yearly) == Recurrence.yearly;
   String? _error;
@@ -91,6 +93,7 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
       label: _kind == DateKind.custom ? _label.text : null,
       date: StoredDate(_month!, day, year: year),
       recurrence: _repeats ? Recurrence.yearly : Recurrence.none,
+      reminderOffsetsDays: _remind,
     );
     switch (validateDate(draft, _others)) {
       case DateValid(:final draft):
@@ -217,6 +220,14 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
                   }),
                 ),
               ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(l10n.remind_title, style: text.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            DateReminderChoice(
+              testIdPrefix: 'date-remind',
+              value: _remind,
+              onChanged: (v) => setState(() => _remind = v),
+            ),
             if (_error != null) ...[
               const SizedBox(height: AppSpacing.sm),
               Semantics(

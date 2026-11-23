@@ -6,6 +6,7 @@ import 'package:circles/features/interactions/presentation/timeline_section.dart
 import 'package:circles/features/people/presentation/people_screen.dart';
 import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
+import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -100,6 +101,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.circles,
                     path: RoutePaths.circles,
                     builder: (context, state) => const CirclesScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.reminderSettings,
+                    path: RoutePaths.reminderSettings,
+                    builder: (context, state) => const ReminderSettingsScreen(),
                   ),
                 ],
               ),

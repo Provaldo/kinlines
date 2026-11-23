@@ -1,0 +1,40 @@
+import 'package:circles/core/database/app_database.dart';
+import 'package:circles/features/reminders/domain/reminders.dart';
+import 'package:circles/features/reminders/domain/settings_repository.dart';
+
+/// [SettingsRepository] on the `app_settings` key-value table.
+class DriftSettingsRepository implements SettingsRepository {
+  new(this._db);
+
+  final AppDatabase _db;
+
+  static const _enabled = 'reminders_enabled';
+  static const _time = 'reminder_time';
+  static const _asked = 'reminder_permission_asked';
+
+  @override
+  Stream<ReminderSettings> watchReminderSettings() =>
+      _db.select(_db.appSettings).watch().map((rows) {
+        final map = {for (final r in rows) r.key: r.value};
+        final time = (map[_time] ?? '09:00').split(':');
+        return ReminderSettings(
+          enabled: map[_enabled] != 'false',
+          hour: int.tryParse(time.first) ?? 9,
+          minute: int.tryParse(time.last) ?? 0,
+          permissionAsked: map[_asked] == 'true',
+        );
+      });
+
+  @override
+  Future<void> saveReminderSettings(ReminderSettings s) => _db.batch((b) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    b.insertAllOnConflictUpdate(_db.appSettings, [
+      AppSettingsCompanion.insert(key: _enabled, value: '${s.enabled}'),
+      AppSettingsCompanion.insert(
+        key: _time,
+        value: '${two(s.hour)}:${two(s.minute)}',
+      ),
+      AppSettingsCompanion.insert(key: _asked, value: '${s.permissionAsked}'),
+    ]);
+  });
+}

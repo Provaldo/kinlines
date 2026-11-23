@@ -37,6 +37,13 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   after logging an interaction, or the + menu; overdue follow-ups at the top of Upcoming and the profile; Done /
   Dismiss with undo; logging offers to mark due follow-ups as done. Database schema v6.
 
+- F-007 Reminders: local notifications for birthdays and anniversaries (1 week before + on the day), name days and
+  custom dates (on the day) and follow-ups, at a daily reminder time (default 09:00). Per-circle rules per kind of
+  date and for follow-ups; per-date "Remind me" override (date → circle → default). Settings → Reminders (master
+  switch, time, permission state), in-context permission explainer, tap opens the person, lock-screen text hidden.
+  Next 60 days / at most 60 scheduled, re-synced on changes and at midnight. Database schema v7 (app settings, circle
+  rules, nullable date offsets). Android compileSdk 37 (ISSUE-006).
+
 ### Fixed
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.

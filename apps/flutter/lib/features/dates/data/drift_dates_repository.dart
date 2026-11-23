@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:circles/core/database/app_database.dart';
+
 import 'package:circles/features/dates/domain/dates_repository.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/people/domain/person.dart';
@@ -63,6 +66,7 @@ class DriftDatesRepository implements DatesRepository {
             label: Value(draft.label),
             date: draft.date.storage,
             recurrence: Value(draft.recurrence.name),
+            reminderOffsetsDays: Value(_offsets(draft.reminderOffsetsDays)),
             createdAt: now,
             updatedAt: now,
           ),
@@ -78,6 +82,7 @@ class DriftDatesRepository implements DatesRepository {
       label: Value(draft.label),
       date: Value(draft.date.storage),
       recurrence: Value(draft.recurrence.name),
+      reminderOffsetsDays: Value(_offsets(draft.reminderOffsetsDays)),
     ),
   );
 
@@ -94,12 +99,20 @@ class DriftDatesRepository implements DatesRepository {
         changes.copyWith(updatedAt: Value(_now)),
       );
 
+  static String? _offsets(List<int>? o) => o == null ? null : jsonEncode(o);
+
   ImportantDate _toDomain(ImportantDateRow r) => ImportantDate(
     id: r.id,
     personId: r.personId,
     kind: DateKind.fromKey(r.kind),
     label: r.label,
     date: StoredDate.parse(r.date),
+    reminderOffsetsDays: r.reminderOffsetsDays == null
+        ? null
+        : [
+            for (final v in jsonDecode(r.reminderOffsetsDays!) as List)
+              v as int,
+          ],
     recurrence:
         Recurrence.values.asNameMap()[r.recurrence] ?? Recurrence.yearly,
   );

@@ -62,7 +62,7 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 `status` (open | done | dismissed), `completed_by_interaction_id?`, `notify?` (NULL = circle rule), timestamps.
 
 ### AppSetting (F-007, ADR-0015)
-`key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM).
+`key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM), `reminder_permission_asked` (the explainer was shown, AC7).
 
 ### CommunicationGoal
 `id`, `owner_type` (circle | person), `owner_id`, `cadence_count` (e.g. 2), `cadence_period`

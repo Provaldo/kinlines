@@ -1,3 +1,4 @@
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'circle.freezed.dart';
@@ -45,6 +46,9 @@ abstract class Circle with _$Circle {
 
     /// Set for seeded circles (BR-CIRCLE-07).
     DefaultCircle? defaultKey,
+
+    /// Reminder rules for this circle's people (F-007, BR-REM-06).
+    @Default(ReminderRules()) ReminderRules reminderRules,
   }) = _Circle;
 
   const new _();
