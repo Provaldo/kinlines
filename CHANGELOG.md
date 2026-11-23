@@ -28,6 +28,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   highlighted on the profile, and the **Upcoming** tab (next 60 days: Today / This week / Later, countdown, age turning).
   Database schema v4 (`important_dates`; unused `people.birthday` removed).
 
+- F-005 Interactions: log a call / message / meeting (medium, time, who reached out, notes) from the person page or
+  the People tab's + menu with a person picker; chat-bubble timeline with month separators (latest 5 + See all);
+  edit / delete with undo; "last contacted" on profiles and list rows; People sort A–Z / Longest since contact.
+  Component InteractionItem. Database schema v5.
+
 ### Fixed
+- Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.
 - Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).

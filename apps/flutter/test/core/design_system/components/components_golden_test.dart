@@ -251,6 +251,27 @@ void main() {
       ),
   });
 
+  goldens('interaction_item', {
+    for (final (name, mine, notes, who) in [
+      ('mine with notes', true, 'Dinner plans for Friday.', 'You reached out'),
+      ('theirs, no notes', false, null, 'They reached out'),
+      ('unknown', false, 'Quick catch-up.', null),
+    ])
+      name: SizedBox(
+        width: 360,
+        child: InteractionItem(
+          testId: 'ii-$name',
+          icon: Icons.call_outlined,
+          title: 'Call · 6:40 PM',
+          notes: notes,
+          emptyNotesLabel: 'No notes',
+          initiatorLabel: who,
+          isMine: mine,
+          onTap: () {},
+        ),
+      ),
+  });
+
   goldens('section_header', {
     'with action': SizedBox(
       width: 320,

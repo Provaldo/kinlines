@@ -14,7 +14,10 @@ class HomeShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      body: shell,
+      // Own messenger for the tab pages: snackbars then belong to each page's
+      // Scaffold, so its + button moves above them instead of being covered
+      // (nested Scaffolds only show snackbars in the outermost one).
+      body: ScaffoldMessenger(child: shell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>

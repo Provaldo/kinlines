@@ -2,6 +2,8 @@ import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
 import 'package:circles/features/dates/presentation/upcoming_screen.dart';
+import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
+import 'package:circles/features/interactions/presentation/timeline_section.dart';
 import 'package:circles/features/people/presentation/people_screen.dart';
 import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
@@ -36,12 +38,24 @@ GoRouter appRouter(Ref ref) {
                     ),
                   ),
                   GoRoute(
+                    name: RouteNames.personLog,
+                    path: RoutePaths.personLog,
+                    builder: (context, state) => const PersonPickerScreen(),
+                  ),
+                  GoRoute(
                     name: RouteNames.person,
                     path: RoutePaths.person,
                     builder: (context, state) => PersonScreen(
                       personId: state.pathParameters['personId']!,
                     ),
                     routes: [
+                      GoRoute(
+                        name: RouteNames.personTimeline,
+                        path: RoutePaths.personTimeline,
+                        builder: (context, state) => TimelineScreen(
+                          personId: state.pathParameters['personId']!,
+                        ),
+                      ),
                       GoRoute(
                         name: RouteNames.personEdit,
                         path: RoutePaths.personEdit,

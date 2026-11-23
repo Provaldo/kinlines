@@ -1,9 +1,13 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
+import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/interactions/domain/interaction_rules.dart';
+import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
+import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -31,6 +35,45 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
     super.dispose();
   }
 
+  /// The + menu (F-005): Add person / Log interaction.
+  Future<void> _openAddMenu() async {
+    final l10n = context.l10n;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TestId(
+              'menu-add-person',
+              child: ListTile(
+                leading: const Icon(Icons.person_add_alt_1_rounded),
+                title: Text(l10n.people_add),
+                onTap: () => Navigator.of(sheet).pop('add'),
+              ),
+            ),
+            TestId(
+              'menu-log-interaction',
+              child: ListTile(
+                leading: const Icon(Icons.add_comment_outlined),
+                title: Text(l10n.interactions_log),
+                onTap: () => Navigator.of(sheet).pop('log'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) return;
+    switch (choice) {
+      case 'add':
+        _addPerson();
+      case 'log':
+        await context.pushNamed(RouteNames.personLog);
+    }
+  }
+
   void _addPerson() => context.pushNamed(
     RouteNames.personNew,
     queryParameters: {
@@ -46,17 +89,44 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
         c.circle,
     ];
     final people = ref.watch(peopleProvider(filter: _filter, search: _search));
+    final sort = ref.watch(peopleSortSettingProvider);
+    final last = ref.watch(lastContactedMapProvider).value ?? const {};
+    final today = ref.watch(todayProvider);
 
     return TestId(
       'screen-people',
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.people_title)),
+        appBar: AppBar(
+          title: Text(l10n.people_title),
+          actions: [
+            TestId(
+              'btn-sort',
+              child: PopupMenuButton<PeopleSort>(
+                tooltip: l10n.people_sort,
+                icon: const Icon(Icons.sort_rounded),
+                onSelected: ref.read(peopleSortSettingProvider.notifier).set,
+                itemBuilder: (_) => [
+                  CheckedPopupMenuItem(
+                    value: PeopleSort.az,
+                    checked: sort == PeopleSort.az,
+                    child: Text(l10n.people_sortAz),
+                  ),
+                  CheckedPopupMenuItem(
+                    value: PeopleSort.longestSinceContact,
+                    checked: sort == PeopleSort.longestSinceContact,
+                    child: Text(l10n.people_sortLongest),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
         floatingActionButton: TestId(
           'btn-add-person',
           child: FloatingActionButton(
-            tooltip: l10n.people_add,
-            onPressed: _addPerson,
-            child: const Icon(Icons.person_add_alt_1_rounded),
+            tooltip: l10n.people_addMenuTitle,
+            onPressed: _openAddMenu,
+            child: const Icon(Icons.add_rounded),
           ),
         ),
         body: Column(
@@ -85,7 +155,12 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
             Expanded(
               child: switch (people) {
                 AsyncData(:final value) => _PeopleList(
-                  people: value,
+                  // BR-INT-05: favorites stay on top in both sorts.
+                  people: sort == PeopleSort.longestSinceContact
+                      ? sortByLongestSinceContact(value, last)
+                      : value,
+                  lastContacted: last,
+                  today: today,
                   circles: {for (final c in circles) c.id: c},
                   showSections: _filter is AllPeople,
                   empty: _emptyState(context, circles),
@@ -205,9 +280,13 @@ class _PeopleList extends StatelessWidget {
     required this.circles,
     required this.showSections,
     required this.empty,
+    required this.lastContacted,
+    required this.today,
   });
 
   final List<Person> people;
+  final Map<String, DateTime> lastContacted;
+  final DateTime today;
   final Map<String, Circle> circles;
   final bool showSections;
   final Widget empty;
@@ -236,7 +315,12 @@ class _PeopleList extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           child: SectionHeader(header),
         ),
-        final Person p => _PersonRow(person: p, circle: circles[p.circleId]),
+        final Person p => _PersonRow(
+          person: p,
+          circle: circles[p.circleId],
+          lastContacted: lastContacted[p.id],
+          today: today,
+        ),
         _ => const SizedBox.shrink(),
       },
     );
@@ -244,16 +328,30 @@ class _PeopleList extends StatelessWidget {
 }
 
 class _PersonRow extends StatelessWidget {
-  const new({required this.person, required this.circle});
+  const new({
+    required this.person,
+    required this.circle,
+    required this.lastContacted,
+    required this.today,
+  });
 
   final Person person;
   final Circle? circle;
+  final DateTime? lastContacted;
+  final DateTime today;
 
   @override
   Widget build(BuildContext context) => PersonTile(
     testId: 'person-${person.id}',
     name: displayLabel(person),
-    subtitle: circle == null ? null : context.circleName(circle!),
+    // "Friends · 3 weeks ago" (F-005 AC8).
+    subtitle: [
+      if (circle != null) context.circleName(circle!),
+      if (lastContacted == null)
+        context.l10n.notContacted
+      else
+        context.sinceText(lastContacted!, today),
+    ].join(' · '),
     hue: circle == null ? null : accentOf(circle!.color),
     isFavorite: person.isFavorite,
     favoriteLabel: context.l10n.person_favorite,

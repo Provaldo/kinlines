@@ -4,6 +4,8 @@ abstract final class RouteNames {
   static const personNew = 'person-new';
   static const person = 'person';
   static const personEdit = 'person-edit';
+  static const personLog = 'person-log';
+  static const personTimeline = 'person-timeline';
   static const upcoming = 'upcoming';
   static const settings = 'settings';
   static const circles = 'circles';
@@ -16,6 +18,8 @@ abstract final class RoutePaths {
   static const personNew = 'new';
   static const person = ':personId';
   static const personEdit = 'edit';
+  static const personLog = 'log';
+  static const personTimeline = 'timeline';
   static const upcoming = '/upcoming';
   static const settings = '/settings';
 
