@@ -1,19 +1,51 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
-import 'package:circles/features/reach_out/presentation/reach_out_screen.dart';
+import 'package:circles/features/circles/data/circles_providers.dart';
+import 'package:circles/features/people/presentation/people_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/a11y.dart';
+import '../helpers/fake_circles_repository.dart';
 
 void main() {
-  testWidgets('App boots into the home screen', (tester) async {
+  Future<void> pumpApp(WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [flavorProvider.overrideWithValue(Flavor.dev)],
+        overrides: [
+          flavorProvider.overrideWithValue(Flavor.dev),
+          circlesRepositoryProvider.overrideWithValue(FakeCirclesRepository()),
+        ],
         child: const App(),
       ),
     );
     await tester.pumpAndSettle();
+  }
 
-    expect(find.byKey(ReachOutScreen.placeholderKey), findsOneWidget);
+  testWidgets('F-001 AC17 boots into People; tabs are People and Settings', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    expect(find.byKey(PeopleScreen.placeholderKey), findsOneWidget);
+    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(bar.destinations, hasLength(2));
+    expect(find.text('People'), findsWidgets);
+    expect(find.text('Settings'), findsOneWidget);
+    await expectMeetsA11yGuidelines(tester);
+  });
+
+  testWidgets('Settings → Circles opens the circle management screen', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await tester.tap(find.byKey(const Key('tab-settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings-circles')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('screen-circles')), findsOneWidget);
+    expect(find.text('Close Friends'), findsOneWidget);
   });
 }

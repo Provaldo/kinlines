@@ -47,15 +47,18 @@ class CircleChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (selected)
+              // A check only means something on a filter; a static
+              // label just shows the circle's fill.
+              if (selected && onTap != null)
                 Icon(
                   Icons.check_rounded,
                   size: AppSizes.iconSm,
                   color: foreground,
                 )
-              else
+              else if (!selected)
                 _Dot(color: accent.accent),
-              const SizedBox(width: AppSpacing.xs + AppSpacing.xxs),
+              if (!selected || onTap != null)
+                const SizedBox(width: AppSpacing.xs + AppSpacing.xxs),
               Flexible(
                 child: Text(
                   label,

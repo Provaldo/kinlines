@@ -8,4 +8,4 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | ID | Feature | Status |
 |---|---|---|
 | [F-001](F-001-people.md) | People: add, edit, list, search, archive, delete | Approved |
-| [F-002](F-002-circles.md) | Circles: defaults, create, rename, recolor, reorder, delete | Approved |
+| [F-002](F-002-circles.md) | Circles: defaults, create, rename, recolor, reorder, delete | Done |

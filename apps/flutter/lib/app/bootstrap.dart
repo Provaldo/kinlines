@@ -1,9 +1,11 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
 import 'package:circles/app/licenses.dart';
+import 'package:circles/core/database/database_key_store.dart';
 import 'package:circles/core/database/database_providers.dart';
 import 'package:circles/core/logging/app_logger.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shared entry point for every flavor.
@@ -14,13 +16,18 @@ Future<void> bootstrap(Flavor flavor) async {
   WidgetsFlutterBinding.ensureInitialized();
   registerAssetLicenses();
 
-  final container = ProviderContainer(
-    overrides: [flavorProvider.overrideWithValue(flavor)],
+  final db = await openAppDatabase(
+    DatabaseKeyStore(const FlutterSecureStorage()),
   );
-  final db = await container.read(appDatabaseProvider.future);
-  // drift opens lazily; run one query so the key is applied and verified now.
-  await db.customSelect('SELECT 1').get();
   AppLogger.info('bootstrap: database ready (flavor=${flavor.name})');
 
-  runApp(UncontrolledProviderScope(container: container, child: const App()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        flavorProvider.overrideWithValue(flavor),
+        appDatabaseProvider.overrideWithValue(db),
+      ],
+      child: const App(),
+    ),
+  );
 }

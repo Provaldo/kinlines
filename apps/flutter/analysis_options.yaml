@@ -8,6 +8,8 @@ analyzer:
     - ios/**
     - "**/*.g.dart"
     - lib/core/l10n/generated/**
+    - lib/core/database/app_database.steps.dart
+    - test/drift/app_database/generated/**
 
 linter:
   rules:

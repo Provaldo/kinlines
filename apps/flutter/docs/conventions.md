@@ -17,6 +17,7 @@
 
 ## Models
 - Entities: `@freezed` immutable classes in `domain/`. Use enums for closed sets (Medium, FactType).
+- Freezed models: `const factory({...}) = _X;` / `const factory valid(...) = X;` and `const new _();` (Dart 3.14 syntax, works with freezed 4).
 - IDs: `String` UUID v4 (`uuid` package) generated in the domain/repository layer.
 
 ## Constructors

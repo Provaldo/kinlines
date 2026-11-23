@@ -12,5 +12,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   CircleChip, StatusBadge, PersonAvatar, AppCard, SectionHeader; Widgetbook catalog; golden, a11y and contrast tests.
 - Tooling: riverpod_lint, project-rule checker, token freshness check in CI.
 
+- F-002 Circles: 7 localized default circles, custom circles with a chosen color, rename, recolor, reorder
+  (drag or menu / screen-reader actions), delete with moving people and undo. Settings screen, People · Settings
+  navigation. Database schema v2 (circles, people) with migration tests; `shared/db/schema.sql`.
+
 ### Fixed
 - Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).
