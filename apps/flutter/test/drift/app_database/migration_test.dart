@@ -8,6 +8,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -142,6 +143,32 @@ void main() {
     await verifier.migrateAndValidate(db, 5);
     expect((await db.select(db.importantDates).get()).single.date, '--03-14');
     expect(await db.select(db.interactions).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v5 -> v6 keeps interactions and adds follow_ups', () async {
+    final schema = await verifier.schemaAt(5);
+    final v5db = v5.DatabaseAtV5(schema.newConnection());
+    await v5db.customStatement(
+      'INSERT INTO circles '
+      '(id, created_at, updated_at, color_token, sort_order) '
+      "VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+    );
+    await v5db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+    );
+    await v5db.customStatement(
+      'INSERT INTO interactions '
+      '(id, created_at, updated_at, person_id, occurred_at, medium) '
+      "VALUES ('i1', '$_t', '$_t', 'p1', '$_t', 'call')",
+    );
+    await v5db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 6);
+    expect((await db.select(db.interactions).get()).single.medium, 'call');
+    expect(await db.select(db.followUps).get(), isEmpty);
     await db.close();
   });
 }
