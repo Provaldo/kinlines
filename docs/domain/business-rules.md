@@ -63,6 +63,22 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   people; sorted by date, then display label (BR-PERSON-03); grouped Today / This week (next 6 days) / Later.
 - **BR-DATE-06** (Approved, F-003/F-004): Deleting a date is a soft delete with Undo (BR-DATA-01).
 
+## Interactions
+- **BR-INT-01** (Approved, F-005): An interaction has a medium (call | video_call | message | social_media | email | in_person |
+  other) and a time (`occurred_at`, default now, never in the future). "Who reached out" is me | them | unknown
+  (default unknown). Notes are optional and trimmed (empty → null).
+- **BR-INT-02** (Approved, F-005): The timeline is newest first (`occurred_at` desc, then created desc), grouped by local month.
+- **BR-INT-03** (Approved, F-005): Last contacted = the latest `occurred_at` of the person's non-deleted interactions; none →
+  "Not contacted yet". It is derived, never stored.
+- **BR-INT-04** (Approved, F-005): Relative time from local calendar days (injected clock): 0 → today, 1 → yesterday, 2–6 → N days,
+  7–29 → N weeks (days ÷ 7, rounded down), 30–364 → N months (days ÷ 30, rounded down, max 11), ≥ 365 → over a year.
+- **BR-INT-05** (Approved, F-005): People sort "Longest since contact": never-contacted first (A–Z, BR-PERSON-03), then by last
+  contacted ascending, ties A–Z. Favorites stay on top in every sort (BR-PERSON-07), sorted the same way among
+  themselves. A–Z is the default sort.
+- **BR-INT-06** (Approved, F-005): Deleting an interaction is a soft delete with Undo (BR-DATA-01).
+- **BR-INT-07** (Approved, F-005): The "Log interaction" person picker lists non-archived people, most recently contacted first,
+  then never-contacted A–Z.
+
 ## Goals & status
 - **BR-GOAL-01** (Draft): A goal's cadence `n per period` gives a target interval `period_length / n`
   (week = 7 days, month = 30, quarter = 91, year = 365). Example: 2/week → every 3.5 days.
