@@ -24,6 +24,7 @@ Read the root `CLAUDE.md` first. This file adds the Flutter-specific rules.
 ## Commands
 ```
 flutter pub get
+flutter gen-l10n
 dart run build_runner build --delete-conflicting-outputs
 dart format .
 flutter analyze

@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "app_title": "Circles",
+  "@app_title": { "description": "App name shown in the title bar and task switcher." },
+  "reachOut_home_placeholder": "Your people will show up here.",
+  "@reachOut_home_placeholder": { "description": "Temporary text on the home screen until M1 lands." }
+}

@@ -19,10 +19,16 @@
 - Entities: `@freezed` immutable classes in `domain/`. Use enums for closed sets (Medium, FactType).
 - IDs: `String` UUID v4 (`uuid` package) generated in the domain/repository layer.
 
+## Constructors
+- Dart 3.14 style: `const new({super.key});` instead of repeating the class name (lint `unnecessary_type_name_in_constructor`).
+
+## Material
+- Import `package:material_ui/material_ui.dart`. `package:flutter/material.dart` is deprecated since Flutter 3.47.
+
 ## Strings & l10n
-- All user-facing text in `core/l10n/app_en.arb` (Greek `app_el.arb` later). Keys are `feature_context_meaning`.
+- All user-facing text in `/shared/i18n/app_en.arb`, accessed via `context.l10n` (Greek `app_el.arb` later). Keys are `feature_context_meaning`.
 
 ## Lints
-`very_good_analysis` + a few project rules in `analysis_options.yaml`. Zero warnings policy.
+`very_good_analysis` + project rules in `analysis_options.yaml` (`public_member_api_docs` off: app code, not a library). Zero warnings policy.
 
 _Add new conventions here when a pattern repeats twice. Don't let the third occurrence invent its own style._

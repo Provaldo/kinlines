@@ -1,0 +1,7 @@
+{
+  "files.eol": "\n",
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.rulers": [80]
+  }
+}

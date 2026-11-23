@@ -12,7 +12,7 @@ lib/
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
 │  ├─ platform/                     # contacts, url launching, biometrics (interfaces + impls)
-│  ├─ l10n/                         # ARB files + generated localizations
+│  ├─ l10n/                         # context.l10n extension + generated localizations (ARB source: /shared/i18n)
 │  ├─ logging/                      # AppLogger
 │  └─ utils/                        # Clock, Result, extensions
 └─ features/
@@ -38,6 +38,10 @@ widgetbook/   separate Flutter app cataloguing core/design_system
 ## Data flow
 UI widget → `ref.watch(controllerProvider)` → controller calls repository (interface) → drift DAO → SQLite.
 Reads are reactive: repositories expose `Stream`s from drift `watch()` queries, so the UI updates automatically.
+
+## Startup
+`main_<flavor>.dart` → `bootstrap(flavor)` creates the `ProviderContainer`, opens the encrypted database (fails fast if
+the key or SQLCipher is broken), then runs `App` (MaterialApp.router + theme + l10n).
 
 ## Errors
 Repositories throw typed `AppException`s; controllers expose `AsyncValue`; the UI renders `AsyncValue.when` with
