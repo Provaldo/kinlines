@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -7,3 +9,14 @@ part 'clock_provider.g.dart';
 /// `clockProvider.overrideWithValue(Clock.fixed(...))`.
 @Riverpod(keepAlive: true)
 Clock clock(Ref ref) => const Clock();
+
+/// Today's local calendar day as a UTC-midnight value, from [clockProvider].
+/// Recomputes at the next local midnight, so open screens don't go stale.
+@riverpod
+DateTime today(Ref ref) {
+  final now = ref.watch(clockProvider).now();
+  final midnight = DateTime(now.year, now.month, now.day + 1);
+  final timer = Timer(midnight.difference(now), ref.invalidateSelf);
+  ref.onDispose(timer.cancel);
+  return DateTime.utc(now.year, now.month, now.day);
+}
