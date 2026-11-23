@@ -44,7 +44,7 @@ New table `communication_goals` (data-model.md `CommunicationGoal`): `id`, `owne
 `owner_id`, `cadence_count`, `cadence_period` (week | month | quarter | year), `preferred_media` (JSON list),
 `enabled`, timestamps; unique (`owner_type`, `owner_id`). A person row with `enabled = 0` means "No goal" for that
 person; no person row means "follow the circle". The draft `remind_on_birthday` field is dropped (F-007 circle
-reminder rules cover it). Schema v8; the migration seeds the default goals for the seeded circles.
+reminder rules cover it). Schema v9 (v8 is F-007 change 1); the migration seeds the default goals for the seeded circles.
 
 ## Business rules
 BR-GOAL-01 … BR-GOAL-07 (updated in this milestone, see business-rules.md).
@@ -62,12 +62,12 @@ BR-GOAL-01 … BR-GOAL-07 (updated in this milestone, see business-rules.md).
   one; "Circle goal" follows the circle again. (BR-GOAL-02)
 - [ ] **AC7** — Moving a person to another circle applies that circle's goal.
 - [ ] **AC8** — People rows show "Overdue" / "Due today" badges; archived people show no status. (BR-GOAL-06)
-- [ ] **AC9** — Upgrading from v7 keeps all data and seeds the default goals.
+- [ ] **AC9** — Upgrading from v8 keeps all data and seeds the default goals.
 - [ ] **AC10** — New screens meet ADR-0013 (light/dark, 200% text, TalkBack, Greek).
 
 ## Test plan
 - Unit (clock pinned): `effectiveGoal`, `targetInterval`, `contactStatus` table tests (BR-GOAL-01…05, 07).
-- Drift: repository tests; v7 → v8 migration data test (defaults seeded, existing data intact).
+- Drift: repository tests; v8 → v9 migration data test (defaults seeded, existing data intact).
 - Widget: one acceptance test per AC with fakes; a11y light/dark; 200% text.
 - Manual QA: `docs/qa/F-008.md`.
 

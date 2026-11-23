@@ -50,7 +50,8 @@ Exactly one of `related_person_id` / `name` is set (BR-LINK-01); the reverse rel
 
 ### ImportantDate
 `id`, `person_id`, `kind` (birthday | anniversary | name_day | custom), `label?`, `date`, `recurrence`
-(none | yearly), `reminder_offsets_days?` (`NULL` = circle rule, `[]` = off, e.g. `[7, 0]`; BR-REM-06), timestamps.
+(none | yearly), `reminders?` (`NULL` = circle rule, `[]` = off, else a list of `{n, unit}`, e.g. 1 week + 0 days; BR-REM-06/08;
+`reminder_offsets_days` until schema v8), timestamps.
 
 ### Interaction
 `id`, `person_id`, `occurred_at`, `medium` (call | video_call | message | social_media | email | in_person | other),
@@ -69,7 +70,7 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 `id`, `owner_type` (circle | person), `owner_id` (unique with `owner_type`), `cadence_count` (1–10),
 `cadence_period` (week | month | quarter | year), `preferred_media` (JSON list of Medium), `enabled`, timestamps.
 A person-level goal overrides the circle goal; a disabled person-level goal means "No goal" (BR-GOAL-02). Birthday
-reminders moved to circle reminder rules (F-007). Schema v8 (F-008).
+reminders moved to circle reminder rules (F-007). Schema v9 (F-008).
 
 ## Derived (not stored)
 - `last_interaction_at(person)`, `contact_status(person)`: computed from goals and interactions (BR-GOAL-*).

@@ -12,7 +12,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | **M5 Goals & Reach-out** | Communication goals per circle + per-person override; preferred media; due/overdue; "Reach out" home dashboard | F-008, F-009 | 🟨 (specs) |
 | **M6 Phone integration** | Import/link phone contacts; quick actions: call, SMS, WhatsApp, email; log after action | F-010, F-011 | ⬜ |
 | **M7 Security & data** | App lock (biometric/PIN), encrypted backup export/import, delete all data | F-012, F-013 | ⬜ |
-| **M8 Release** | Onboarding (a tour of what the app does and how to configure it, incl. the Contact goals page — owner request 2026-11-23), a11y + l10n pass, store listing, privacy policy, internal → closed → public release | F-014 | ⬜ |
+| **M8 Release** | Onboarding tour (F-014: read-only spotlight tour over sample data, incl. the Contact goals page — owner request 2026-11-23), a11y + l10n pass, store listing, privacy policy, internal → closed → public release | F-014 | ⬜ |
 | **Later** | Cloud sync (E2E-encrypted), home-screen widgets, insights, React Native port | — | ⬜ |
 
 Feature IDs are reserved here and specified in `features/` when the milestone starts.

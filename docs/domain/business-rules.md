@@ -124,6 +124,10 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-REM-06** (Approved, F-007): Which reminder applies: the item's explicit setting (a date's `reminder_offsets_days`, a
   follow-up's `notify`) if set; otherwise its person's circle rule for that kind (`circles.reminder_rules`, incl.
   `follow_up`); otherwise the app default (BR-REM-01; follow-ups on). `[]` / false means no reminder.
+- **BR-REM-08** (Draft, F-007 change 1): A reminder is `n` (0–9) `unit` (hour | day | week | month) before a date.
+  Days, weeks and months fire at the daily reminder time on the date minus that many calendar days / weeks / months
+  (clamped to the month's last day). Hours fire at 00:00 local on the date minus `n` hours. At most 5 per date, no
+  duplicates; an empty set means Off.
 - **BR-REM-07** (Draft, F-009): Daily reach-out summary: on each of the next 7 days, at the reminder time, one
   notification "Circles · N people to reach out to" where N = people Overdue or Due today on that day assuming no new
   contact; none when N = 0. No names. On by default (`reach_out_summary`), off with its switch or the master switch.
