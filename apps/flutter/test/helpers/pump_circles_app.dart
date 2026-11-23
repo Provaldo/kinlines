@@ -8,6 +8,7 @@ import 'package:circles/features/follow_ups/presentation/follow_ups_controller.d
 import 'package:circles/features/important_people/presentation/links_controller.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
+import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,7 +19,9 @@ import 'fake_facts_repository.dart';
 import 'fake_follow_ups_repository.dart';
 import 'fake_interactions_repository.dart';
 import 'fake_links_repository.dart';
+import 'fake_notification_service.dart';
 import 'fake_people_repository.dart';
+import 'fake_settings_repository.dart';
 
 /// Pumps the whole app (router, theme, l10n) on fake repositories.
 Future<void> pumpCirclesApp(
@@ -30,6 +33,8 @@ Future<void> pumpCirclesApp(
   FakeDatesRepository? dates,
   FakeInteractionsRepository? interactions,
   FakeFollowUpsRepository? followUps,
+  FakeSettingsRepository? settings,
+  FakeNotificationService? notifications,
 
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
@@ -58,6 +63,12 @@ Future<void> pumpCirclesApp(
         ),
         followUpsRepositoryProvider.overrideWithValue(
           followUps ?? FakeFollowUpsRepository(peopleRepo),
+        ),
+        settingsRepositoryProvider.overrideWithValue(
+          settings ?? FakeSettingsRepository(),
+        ),
+        notificationServiceProvider.overrideWithValue(
+          notifications ?? FakeNotificationService(permitted: true),
         ),
         if (now != null) clockProvider.overrideWithValue(Clock.fixed(now)),
       ],

@@ -1,6 +1,6 @@
 # F-007 — Reminders (local notifications)
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** Done (2026-11-23)
 - **Milestone:** M4
 - **Personas:** P3 (never miss a birthday), P1 (follow through on follow-ups)
 - **Related:** ADR-0015, BR-REM-01…05, BR-DATE-03, F-004, F-006
@@ -71,7 +71,8 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
 - [ ] **AC4** — Only the next 60 days are scheduled, at most 60 notifications (nearest first); re-synced on app start,
   after changes and at midnight. (BR-REM-05)
 - [ ] **AC5** — Notification text contains only the display name and the event type; never notes, facts or topics; the
-  lock-screen version is "Circles · N reminder(s)". (BR-REM-03)
+  lock screen shows only "Circles" and hides the text (Android `visibility: private`: "Contents hidden"; iOS:
+  previews hidden when locked, the system default). (BR-REM-03)
 - [ ] **AC6** — Tapping a notification opens the person's page.
 - [ ] **AC7** — The permission explainer appears the first time a reminder-worthy item is saved; "Not now" doesn't ask
   again until the user enables reminders in Settings. Denied permission → the app works and Settings explains it.

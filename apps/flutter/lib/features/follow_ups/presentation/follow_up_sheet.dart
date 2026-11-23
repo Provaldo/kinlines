@@ -6,6 +6,7 @@ import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -89,6 +90,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
           await controller.update(widget.followUp!.id, draft);
         }
         if (mounted) Navigator.of(context).pop(true);
+        await maybeExplainReminderPermission(ref);
       case FollowUpInvalid(:final error):
         setState(
           () => _error = switch (error) {

@@ -1,0 +1,121 @@
+import 'package:circles/core/database/app_database.dart';
+import 'package:circles/features/circles/data/drift_circles_repository.dart';
+import 'package:circles/features/dates/data/drift_dates_repository.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/people/data/drift_people_repository.dart';
+import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/reminders/data/drift_settings_repository.dart';
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
+import 'package:circles/features/reminders/domain/reminders.dart';
+import 'package:clock/clock.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late AppDatabase db;
+  setUp(() => db = AppDatabase(NativeDatabase.memory()));
+  tearDown(() => db.close());
+
+  group('settings (app_settings table)', () {
+    test('defaults: on, 09:00, permission not asked', () async {
+      final repo = DriftSettingsRepository(db);
+      expect(
+        await repo.watchReminderSettings().first,
+        const ReminderSettings(),
+      );
+    });
+
+    test('saves and emits changes', () async {
+      final repo = DriftSettingsRepository(db);
+      final done = expectLater(
+        repo.watchReminderSettings(),
+        emitsInOrder([
+          const ReminderSettings(),
+          const ReminderSettings(
+            enabled: false,
+            hour: 18,
+            minute: 30,
+            permissionAsked: true,
+          ),
+        ]),
+      );
+      await Future<void>.delayed(Duration.zero);
+      await repo.saveReminderSettings(
+        const ReminderSettings(
+          enabled: false,
+          hour: 18,
+          minute: 30,
+          permissionAsked: true,
+        ),
+      );
+      await done;
+    });
+  });
+
+  group('circle rules (circles.reminder_rules)', () {
+    test('set, read back, reset to defaults', () async {
+      final repo = DriftCirclesRepository(db, const Clock());
+      final business = (await repo.watchCircles().first)
+          .firstWhere((c) => c.circle.defaultKey?.key == 'business')
+          .circle;
+      expect(business.reminderRules, const ReminderRules());
+
+      const rules = ReminderRules(
+        dateOffsets: {DateKind.birthday: [], DateKind.nameDay: []},
+        followUps: false,
+      );
+      await repo.setReminderRules(business.id, rules);
+      final read = (await repo.watchCircles().first).firstWhere(
+        (c) => c.circle.id == business.id,
+      );
+      expect(read.circle.reminderRules, rules);
+
+      await repo.setReminderRules(business.id, const ReminderRules());
+      final row = await (db.select(
+        db.circles,
+      )..where((c) => c.id.equals(business.id))).getSingle();
+      expect(row.reminderRules, isNull, reason: 'defaults stored as NULL');
+    });
+  });
+
+  group('date reminder override (important_dates.reminder_offsets_days)', () {
+    test('null = circle default, [] = off, [7, 0] explicit', () async {
+      final circle = (await db.select(db.circles).get()).first.id;
+      final ann = (await DriftPeopleRepository(
+        db,
+        const Clock(),
+      ).create(PersonDraft(firstName: 'Ann', circleId: circle))).id;
+      final repo = DriftDatesRepository(db, const Clock());
+
+      final a = await repo.create(
+        ann,
+        const DateDraft(kind: DateKind.birthday, date: StoredDate(3, 14)),
+      );
+      final b = await repo.create(
+        ann,
+        const DateDraft(
+          kind: DateKind.anniversary,
+          date: StoredDate(5, 1),
+          reminderOffsetsDays: [],
+        ),
+      );
+      await repo.update(
+        a.id,
+        const DateDraft(
+          kind: DateKind.birthday,
+          date: StoredDate(3, 14),
+          reminderOffsetsDays: [7, 0],
+        ),
+      );
+      final dates = {for (final d in await repo.watchDates(ann).first) d.id: d};
+      expect(dates[a.id]!.reminderOffsetsDays, [7, 0]);
+      expect(dates[b.id]!.reminderOffsetsDays, isEmpty);
+
+      final rows = {
+        for (final r in await db.select(db.importantDates).get())
+          r.id: r.reminderOffsetsDays,
+      };
+      expect(rows, {a.id: '[7,0]', b.id: '[]'});
+    });
+  });
+}

@@ -56,10 +56,14 @@ class AppFilterChip extends StatelessWidget {
                         Icon(leading, size: AppSizes.iconSm, color: foreground),
                         const SizedBox(width: AppSpacing.xs + AppSpacing.xxs),
                       ],
-                      Text(
-                        label,
-                        style: AppTypography.labelLarge.copyWith(
-                          color: foreground,
+                      // Long labels (e.g. at 200% text) wrap instead of
+                      // overflowing the sheet.
+                      Flexible(
+                        child: Text(
+                          label,
+                          style: AppTypography.labelLarge.copyWith(
+                            color: foreground,
+                          ),
                         ),
                       ),
                     ],

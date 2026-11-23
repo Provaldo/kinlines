@@ -6,6 +6,7 @@ import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/presentation/date_editor_sheet.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
+import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -126,8 +127,10 @@ class DatesSection extends ConsumerWidget {
     switch (result) {
       case DateSaved(:final draft) when date == null:
         await controller.create(personId, draft);
+        await maybeExplainReminderPermission(ref);
       case DateSaved(:final draft):
         await controller.update(date!.id, draft);
+        await maybeExplainReminderPermission(ref);
       case DateDeleted():
         await controller.delete(date!.id);
         messenger

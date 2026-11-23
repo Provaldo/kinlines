@@ -1,0 +1,25 @@
+import 'dart:async';
+
+import 'package:circles/features/reminders/domain/reminders.dart';
+import 'package:circles/features/reminders/domain/settings_repository.dart';
+
+class FakeSettingsRepository implements SettingsRepository {
+  new([this.settings = const ReminderSettings()]);
+
+  ReminderSettings settings;
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<ReminderSettings> watchReminderSettings() async* {
+    yield settings;
+    await for (final _ in _changes.stream) {
+      yield settings;
+    }
+  }
+
+  @override
+  Future<void> saveReminderSettings(ReminderSettings s) async {
+    settings = s;
+    _changes.add(null);
+  }
+}

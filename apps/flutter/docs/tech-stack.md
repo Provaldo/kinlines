@@ -14,7 +14,7 @@ Versions are pinned in `pubspec.yaml`; this table records *why*.
 | `uuid` | IDs | 0003 | planned |
 | `clock` | Testable time | — | in use |
 | `intl`, `flutter_localizations` | i18n, date formats. Material strings come from `material_ui`'s `GlobalMaterialLocalizations` (ISSUE-004). | 0014 | in use |
-| `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | 0015 | planned (M4, F-007) |
+| `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | 0015 | in use (F-007) |
 | `flutter_contacts` | Phone contacts import/link | — | planned (M6) |
 | `url_launcher` | Call/SMS/WhatsApp/email | — | planned (M6) |
 | `local_auth` | Biometric app lock | — | planned (M7) |

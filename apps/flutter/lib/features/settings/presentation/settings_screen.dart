@@ -33,6 +33,16 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.goNamed(RouteNames.circles),
               ),
             ),
+            TestId(
+              'settings-reminders',
+              child: ListTile(
+                leading: const Icon(Icons.notifications_outlined),
+                title: Text(l10n.settings_reminders),
+                subtitle: Text(l10n.settings_remindersSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.goNamed(RouteNames.reminderSettings),
+              ),
+            ),
             // Dev build only (environments.md): generated test data.
             if (isDev) ...[
               const Divider(),

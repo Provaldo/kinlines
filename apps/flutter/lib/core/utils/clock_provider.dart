@@ -11,8 +11,9 @@ part 'clock_provider.g.dart';
 Clock clock(Ref ref) => const Clock();
 
 /// Today's local calendar day as a UTC-midnight value, from [clockProvider].
-/// Recomputes at the next local midnight, so open screens don't go stale.
-@riverpod
+/// Recomputes at the next local midnight, so open screens (and the reminder
+/// sync) don't go stale.
+@Riverpod(keepAlive: true)
 DateTime today(Ref ref) {
   final now = ref.watch(clockProvider).now();
   final midnight = DateTime(now.year, now.month, now.day + 1);
