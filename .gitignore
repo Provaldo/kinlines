@@ -1,0 +1,28 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+
+# Claude local settings
+.claude/settings.local.json
+
+# Secrets — never commit
+*.jks
+*.keystore
+key.properties
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+
+# Test / coverage output
+coverage/
+e2e/maestro/.output/

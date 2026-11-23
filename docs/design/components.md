@@ -1,0 +1,20 @@
+# Component inventory
+
+Framework-agnostic spec of the design system. Each implementation builds exactly these components, with the same
+names and the same **test identifiers** (used by widget tests and Maestro). Add a component here before building it.
+
+| Component | Purpose | Variants / states | Test id pattern | Status |
+|---|---|---|---|---|
+| `AppButton` | Primary/secondary/text actions | primary, secondary, text, destructive; loading, disabled | `btn-<action>` | ⬜ |
+| `AppTextField` | Text input | single/multi-line, error, disabled | `field-<name>` | ⬜ |
+| `PersonAvatar` | Photo or initials with circle color ring | sizes S/M/L | `avatar-<personId>` | ⬜ |
+| `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ⬜ |
+| `CircleChip` | Circle label / filter | selected, unselected | `circle-<circleId>` | ⬜ |
+| `StatusBadge` | OnTrack / DueSoon / Due / Overdue | 4 states | `status-<state>` | ⬜ |
+| `FactCard` | A fact by type | pinned | `fact-<factId>` | ⬜ |
+| `InteractionItem` | Timeline entry | per medium | `interaction-<id>` | ⬜ |
+| `QuickActionBar` | Call / SMS / WhatsApp / Email | enabled per available method | `qa-<kind>` | ⬜ |
+| `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ⬜ |
+| `SectionHeader` | Grouping headers | with action | — | ⬜ |
+
+Screens use stable ids too: `screen-reach-out`, `screen-people`, `screen-person-<id>`, `screen-settings`.

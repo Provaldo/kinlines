@@ -1,0 +1,61 @@
+# Data model (canonical)
+
+Framework-agnostic. The physical schema in `shared/db/schema.sql` must match this document.
+All IDs are UUID v4 strings (sync-friendly, see ADR-0003). All timestamps are UTC ISO-8601; dates without time
+(birthdays) are stored as `YYYY-MM-DD` (year optional → `--MM-DD`). Every table has `created_at`, `updated_at`,
+and `deleted_at` (soft delete, needed for future sync).
+
+```mermaid
+erDiagram
+  CIRCLE ||--o{ PERSON : groups
+  CIRCLE ||--o| COMMUNICATION_GOAL : "default goal"
+  PERSON ||--o| COMMUNICATION_GOAL : "override"
+  PERSON ||--o{ FACT : has
+  PERSON ||--o{ IMPORTANT_DATE : has
+  PERSON ||--o{ PERSON_LINK : "important people"
+  PERSON ||--o{ INTERACTION : "logged with"
+  PERSON ||--o{ FOLLOW_UP : "planned with"
+  PERSON ||--o{ CONTACT_METHOD : "reachable via"
+```
+
+## Entities
+### Circle
+`id`, `name`, `color_token`, `icon`, `sort_order`, `is_default` (seeded), timestamps.
+Seeded defaults: Close Friends, Friends, Acquaintances, Family, Romantic, Flirts, Business.
+
+### Person
+`id`, `circle_id`, `first_name`, `last_name?`, `display_name?` (nickname shown in lists), `photo_path?`,
+`birthday?` (shortcut; also mirrored as an ImportantDate), `notes?` (free text), `phone_contact_id?`
+(link to the device contact), `is_favorite`, `archived_at?`, timestamps.
+
+### ContactMethod
+`id`, `person_id`, `kind` (phone | email | whatsapp | instagram | facebook | linkedin | telegram | other),
+`value`, `label?`, `is_primary`, timestamps.
+
+### Fact
+`id`, `person_id`, `type` (nickname | inside_joke | occupation | education | dream | fear | hope | habit |
+like | dislike | health | important_info | other), `title?`, `body`, `pinned`, timestamps.
+
+### PersonLink (important people)
+`id`, `person_id`, `related_person_id?`, `name?` (when not a Person in the app), `relation`
+(partner | parent | child | sibling | friend | colleague | boss | pet | other), `notes?`, timestamps.
+
+### ImportantDate
+`id`, `person_id`, `kind` (birthday | anniversary | name_day | custom), `label?`, `date`, `recurrence`
+(none | yearly), `reminder_offsets_days` (e.g. `[0, 7]`), timestamps.
+
+### Interaction
+`id`, `person_id`, `occurred_at`, `medium` (call | video_call | message | social_media | email | in_person | other),
+`initiated_by` (me | them | unknown), `quality?` (1–5, optional), `notes?`, timestamps.
+
+### FollowUp
+`id`, `person_id`, `due_at`, `topics?` (what to talk about), `status` (open | done | dismissed),
+`completed_by_interaction_id?`, `notify`, timestamps.
+
+### CommunicationGoal
+`id`, `owner_type` (circle | person), `owner_id`, `cadence_count` (e.g. 2), `cadence_period`
+(day | week | month | quarter | year), `preferred_media` (list of Medium), `remind_on_birthday` (bool),
+`enabled`, timestamps. A person-level goal overrides the circle goal (BR-GOAL-02).
+
+## Derived (not stored)
+- `last_interaction_at(person)`, `contact_status(person)`: computed from goals and interactions (BR-GOAL-*).
