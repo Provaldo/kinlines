@@ -1,6 +1,6 @@
 # F-008 — Communication goals
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** Done (2026-11-23)
 - **Milestone:** M5
 - **Personas:** P1 (keep in touch with close friends and family), P2 (quarterly check-ins with business contacts)
 - **Related:** BR-GOAL-*, F-002 (circles), F-005 (interactions), F-009 (Reach out), F-014 (onboarding)

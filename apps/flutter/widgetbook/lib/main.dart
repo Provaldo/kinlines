@@ -270,6 +270,11 @@ final _directories = <WidgetbookNode>[
                 ),
                 isFavorite: context.knobs.boolean(label: 'Favorite'),
                 favoriteLabel: 'Favorite',
+                status: context.knobs.objectOrNull.dropdown(
+                  label: 'Status',
+                  options: StatusBadgeKind.values,
+                  labelBuilder: (k) => k.name,
+                ),
                 onTap: () {},
               ),
             ),
