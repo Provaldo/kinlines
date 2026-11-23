@@ -74,10 +74,11 @@ class _State extends ConsumerState<CircleRemindersSheet> {
               const SizedBox(height: AppSpacing.lg),
               Text(label, style: text.titleSmall),
               const SizedBox(height: AppSpacing.sm),
-              DateReminderChoice(
+              ReminderSetPicker(
                 testIdPrefix: 'rule-${kind.key}',
                 allowCircleDefault: false,
                 value: _rules.offsetsFor(kind),
+                circleDefault: _rules.offsetsFor(kind),
                 onChanged: (v) => setState(
                   () => _rules = _rules.copyWith(
                     dateOffsets: {..._rules.dateOffsets, kind: v!},

@@ -74,7 +74,7 @@ class FakeDatesRepository implements DatesRepository {
       label: d.label,
       date: d.date,
       recurrence: d.recurrence,
-      reminderOffsetsDays: d.reminderOffsetsDays,
+      reminders: d.reminders,
     );
     _dates[date.id] = date;
     _changes.add(null);
@@ -88,7 +88,7 @@ class FakeDatesRepository implements DatesRepository {
       label: d.label,
       date: d.date,
       recurrence: d.recurrence,
-      reminderOffsetsDays: d.reminderOffsetsDays,
+      reminders: d.reminders,
     );
     _changes.add(null);
   }

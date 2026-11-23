@@ -4,6 +4,7 @@ import 'package:circles/core/notifications/notification_service.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
@@ -35,33 +36,20 @@ Stream<ReminderSettings> reminderSettings(Ref ref) =>
 ScheduledNotification toNotification(PlannedReminder r, AppLocalizations l10n) {
   final title = switch (r.subject) {
     FollowUpReminder() => l10n.notif_followUp(r.personLabel),
-    DateReminder(:final kind, :final daysBefore, :final label) => () {
-      final when = switch (daysBefore) {
-        0 => 'today',
-        1 => 'tomorrow',
-        7 => 'week',
-        _ => 'other',
-      };
-      return switch (kind) {
-        DateKind.birthday => l10n.notif_birthday(
-          r.personLabel,
-          when,
-          daysBefore,
-        ),
-        DateKind.anniversary => l10n.notif_anniversary(
-          r.personLabel,
-          when,
-          daysBefore,
-        ),
-        DateKind.nameDay => l10n.notif_nameDay(r.personLabel, when, daysBefore),
-        DateKind.custom => l10n.notif_custom(
-          r.personLabel,
-          label ?? l10n.dateKind_custom,
-          when,
-          daysBefore,
-        ),
-      };
-    }(),
+    DateReminder(:final kind, :final offset, :final daysUntil, :final label) =>
+      () {
+        final when = whenPhrase(offset, daysUntil, l10n);
+        return switch (kind) {
+          DateKind.birthday => l10n.notif_birthday(r.personLabel, when),
+          DateKind.anniversary => l10n.notif_anniversary(r.personLabel, when),
+          DateKind.nameDay => l10n.notif_nameDay(r.personLabel, when),
+          DateKind.custom => l10n.notif_custom(
+            r.personLabel,
+            label ?? l10n.dateKind_custom,
+            when,
+          ),
+        };
+      }(),
   };
   return ScheduledNotification(
     id: r.id,
@@ -69,6 +57,17 @@ ScheduledNotification toNotification(PlannedReminder r, AppLocalizations l10n) {
     title: title,
     payload: r.personId,
   );
+}
+
+/// "today", "tomorrow", "in 3 days", "in 1 week", "in 2 months".
+String whenPhrase(ReminderOffset offset, int daysUntil, AppLocalizations l10n) {
+  if (daysUntil <= 0) return l10n.when_today;
+  if (daysUntil == 1) return l10n.when_tomorrow;
+  if (offset.unit == ReminderUnit.month && offset.n > 0) {
+    return l10n.when_inMonths(offset.n);
+  }
+  if (daysUntil % 7 == 0) return l10n.when_inWeeks(daysUntil ~/ 7);
+  return l10n.when_inDays(daysUntil);
 }
 
 /// The app language for texts built outside the widget tree.
