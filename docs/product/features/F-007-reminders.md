@@ -102,3 +102,38 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
 - Per-circle reminder rules per kind of date **and for follow-ups**, with per-item overrides (precedence: item →
   circle → app default).
 - Follow-ups remind on their day at the daily reminder time.
+
+## Change 1 — Custom reminder times (owner request 2026-11-23; Approved)
+The first version offered only fixed choices (Off · On the day · 1 week before + on the day). The owner wants
+calendar-style reminders.
+
+**Scope**
+- Wherever a date's reminders are chosen (the date editor's "Remind me" and each circle's per-kind rows), the choice
+  becomes a set of reminders:
+  - two quick pills that toggle independently: **On the day** · **1 week before**;
+  - **+ Custom**: pick a number **0–9** and a unit **hours · days · weeks · months** "before"; it's added as another
+    removable pill ("2 days before ✕"). Up to 5 reminders per date.
+  - No pill selected = Off. The date editor keeps **Circle default** (selected until the user changes anything).
+- **Hours** (owner decision): dates have no time, so hours count back from **midnight at the start of the day**:
+  "2 hours before" = 22:00 the evening before; "0 hours" = 00:00 on the day. The picker explains this under the unit
+  chips whenever Hours is selected: "Dates have no time of day, so hours count back from midnight at the start of the
+  day. 2 hours before = 10 PM the evening before."
+- Days / weeks / months before fire at the daily reminder time on that day. Months go back by calendar month (31 May →
+  1 month before = 30 April).
+- Follow-ups keep On / Off (owner decision).
+- Notification text says when the event is relative to the notification: "today", "tomorrow", "in 3 days",
+  "in 1 week", "in 2 months" (BR-REM-03 still applies).
+
+**Data** — schema v8: reminder lists change from day numbers to `{"n": 2, "unit": "day"}` items (unit: hour | day
+| week | month), both in `important_dates.reminder_offsets_days` (renamed `reminders`) and in
+`circles.reminder_rules`. The migration converts `0` → 0 days, multiples of 7 → weeks, other numbers → days.
+
+**Acceptance criteria**
+- [ ] **AC15** — The pills On the day and 1 week before toggle independently; none selected = Off.
+- [ ] **AC16** — A custom "3 days before" on a birthday on 14 March fires 11 March at the reminder time; "2 months
+  before" fires 14 January; "2 hours before" fires 13 March 22:00.
+- [ ] **AC17** — Choosing Hours shows the midnight explanation.
+- [ ] **AC18** — Circle rules accept the same set of reminders; precedence is unchanged (BR-REM-06).
+- [ ] **AC19** — Upgrading keeps every existing choice (e.g. `[7, 0]` → 1 week before + on the day).
+- [ ] **AC20** — At most 5 reminders per date; duplicates aren't added.
+

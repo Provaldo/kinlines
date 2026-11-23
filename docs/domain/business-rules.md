@@ -91,17 +91,27 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-FU-05** (Approved, F-006): Follow-up topics are private: never in notifications, logs or search (BR-REM-03).
 
 ## Goals & status
-- **BR-GOAL-01** (Draft): A goal's cadence `n per period` gives a target interval `period_length / n`
-  (week = 7 days, month = 30, quarter = 91, year = 365). Example: 2/week → every 3.5 days.
-- **BR-GOAL-02** (Draft): Effective goal = the person's goal if present and enabled, otherwise the circle's goal, otherwise none.
-- **BR-GOAL-03** (Draft): `next_due = last_interaction_at + target_interval`. With no interaction, the person is **Due** from the moment they are added.
-- **BR-GOAL-04** (Draft): Status: `OnTrack` if now < next_due − 20% of the interval; `DueSoon` until next_due; `Due` on the day;
-  `Overdue` after next_due; `NoGoal` if no effective goal.
-- **BR-GOAL-05** (Draft): Any logged interaction counts toward the goal, whatever the medium. Preferred media only affect suggestions and quick actions.
-- **BR-GOAL-06** (Draft): Archived people are excluded from status and from the Reach-out view.
+- **BR-GOAL-01** (Approved, F-008): A goal is `n per period` (n = 1–10; week = 7 days, month = 30, quarter = 91,
+  year = 365). Target interval = `period_days / n`; the due offset in whole days is the interval rounded half up,
+  at least 1. Example: 2/month → 15 days; 2/week → 4 days.
+- **BR-GOAL-02** (Approved, F-008): Effective goal: a person-level goal that is enabled → that goal; a person-level goal
+  that is disabled → **no goal** ("No goal" override); no person-level goal → the circle's goal if enabled; else none.
+- **BR-GOAL-03** (Approved, F-008): `due_day = start_day + offset`, where `start_day` is the local day of the last
+  interaction, or the day the person was added if there is none (owner decision 2026-11-23: never due immediately).
+- **BR-GOAL-04** (Approved, F-008): Status on local day `today`: `Overdue` (by `today − due_day` days) if today > due_day;
+  `DueToday` if equal; `DueSoon` if `due_day − today ≤ max(1, round(20% of the interval))`; otherwise `OnTrack`;
+  `NoGoal` without an effective goal.
+- **BR-GOAL-05** (Approved): Any logged interaction counts toward the goal, whatever the medium. Preferred media only affect suggestions and quick actions.
+- **BR-GOAL-06** (Approved): Archived people are excluded from status and from the Reach-out view.
+- **BR-GOAL-07** (Approved, F-008): Default circle goals (owner decision 2026-11-23): Close Friends, Family, Romantic,
+  Flirts 1/week · Friends 2/month · Business 1/quarter · Acquaintances off. Custom circles start without a goal.
 
 ## Reach-out view
-- **BR-REACH-01** (Draft): Ordering: today's important dates → follow-ups due today/overdue → Overdue (most overdue first, relative to interval) → Due → DueSoon.
+- **BR-REACH-01** (Approved, F-009): Sections in order: **Today** (important dates today; follow-ups due today or
+  earlier) → **Overdue** (by `(today − due_day) / interval` descending, then name) → **Due today** (by name) →
+  **Coming up** (DueSoon, by due day, then name). Empty sections are hidden.
+- **BR-REACH-02** (Approved, F-009): A person appears once, in the first section that applies, listing every reason
+  (e.g. "Birthday today" and "Overdue · 5 days").
 
 ## Reminders
 - **BR-REM-01** (Approved, F-007): Important dates trigger a notification on each `reminder_offsets_days` before the date, at
@@ -114,6 +124,15 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-REM-06** (Approved, F-007): Which reminder applies: the item's explicit setting (a date's `reminder_offsets_days`, a
   follow-up's `notify`) if set; otherwise its person's circle rule for that kind (`circles.reminder_rules`, incl.
   `follow_up`); otherwise the app default (BR-REM-01; follow-ups on). `[]` / false means no reminder.
+- **BR-REM-08** (Approved, F-007 change 1): A reminder is `n` (0–9) `unit` (hour | day | week | month) before a date.
+  Days, weeks and months fire at the daily reminder time on the date minus that many calendar days / weeks / months
+  (clamped to the month's last day). Hours fire at 00:00 local on the date minus `n` hours. At most 5 per date, no
+  duplicates; an empty set means Off.
+- **BR-REM-07** (Approved, F-009): Daily reach-out summary: on each of the next 7 days, at the reminder time, one
+  notification "Circles · N people to reach out to" where N = people Overdue or Due today on that day assuming no new
+  contact; none when N = 0. No names. On by default (`reach_out_summary`), off with its switch or the master switch.
+  It counts toward the 60-notification cap (BR-REM-05) and is kept only after date and follow-up reminders of the same
+  day.
 - **BR-REM-05** (Approved, F-007): Reminders are reconciled from the data: the scheduler computes every reminder in the next
   60 days (at most 60, nearest first) and re-syncs on app start, after any change to dates, follow-ups, people or
   reminder settings, and at local midnight. Nothing is scheduled for archived/deleted people, done/dismissed
