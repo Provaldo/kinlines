@@ -1,7 +1,8 @@
 # ADR-0009 — drift (SQLite) with SQLCipher encryption
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
+- **Deciders:** Owner
 - **Scope:** Flutter
 
 ## Options considered
@@ -15,3 +16,9 @@ drift with SQLCipher. A random 256-bit DB key is generated on first launch and s
 
 ## Consequences
 Every schema change means a drift schema version bump, a migration, a migration test, and updates to `data-model.md` and `schema.sql`.
+
+## Implementation note (2026-11-23)
+`sqlcipher_flutter_libs` reached end of life. SQLCipher now comes from `package:sqlite3`'s build hook, selected with
+`hooks: user_defines: sqlite3: source: sqlcipher` in `pubspec.yaml`. The decision is unchanged. On open, the app checks
+`PRAGMA cipher_version` and refuses to run on plain SQLite. The SQLCipher build links OpenSSL on Android; its license
+goes into the app's open-source notices before release.

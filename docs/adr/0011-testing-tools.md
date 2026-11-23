@@ -1,7 +1,8 @@
 # ADR-0011 — Testing tools
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
+- **Deciders:** Owner
 - **Scope:** Product + Flutter
 
 ## Decision

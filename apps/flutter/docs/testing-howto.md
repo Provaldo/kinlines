@@ -12,4 +12,7 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
   `flutter test --update-goldens` **only intentionally**, and review the PNG diff in the PR.
 - **E2E:** Maestro flows in `/e2e/maestro`; build and install the dev flavor first.
 
-_(Helpers are created in M0. Update this page when they change.)_
+- **Encryption:** `test/core/database/encrypted_executor_test.dart` proves the bundled SQLite is SQLCipher and the file
+  on disk is unreadable without the key. The "hmac check failed" log lines in that test are expected.
+
+Helpers so far: `test/helpers/pump_app.dart`. (`factories.dart` arrives with the first entities in M1.)

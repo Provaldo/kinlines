@@ -1,7 +1,8 @@
 # ADR-0008 — Riverpod for state management and dependency injection
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
+- **Deciders:** Owner
 - **Scope:** Flutter
 
 ## Options considered

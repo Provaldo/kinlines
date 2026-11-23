@@ -1,7 +1,8 @@
 # ADR-0010 — Design tokens as source of truth + in-app design system
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
+- **Deciders:** Owner
 - **Scope:** Product + Flutter
 
 ## Decision

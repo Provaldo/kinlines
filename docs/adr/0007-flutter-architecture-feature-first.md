@@ -1,7 +1,8 @@
 # ADR-0007 — Feature-first layered architecture (Flutter)
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
+- **Deciders:** Owner
 - **Scope:** Flutter
 
 ## Context
