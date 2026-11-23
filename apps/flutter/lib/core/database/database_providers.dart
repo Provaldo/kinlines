@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:circles/core/database/app_database.dart';
 import 'package:circles/core/database/database_key_store.dart';
 import 'package:circles/core/database/encrypted_executor.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -12,19 +11,19 @@ part 'database_providers.g.dart';
 
 const _databaseFileName = 'circles.db';
 
-@Riverpod(keepAlive: true)
-DatabaseKeyStore databaseKeyStore(Ref ref) =>
-    DatabaseKeyStore(const FlutterSecureStorage());
-
-/// The app database. Tests override this with
-/// `AppDatabase(NativeDatabase.memory())`.
-@Riverpod(keepAlive: true)
-Future<AppDatabase> appDatabase(Ref ref) async {
-  final key = await ref.watch(databaseKeyStoreProvider).getOrCreateKey();
+/// Opens the encrypted app database and verifies the key with one query
+/// (drift opens lazily). Called once by `bootstrap()`.
+Future<AppDatabase> openAppDatabase(DatabaseKeyStore keyStore) async {
+  final key = await keyStore.getOrCreateKey();
   final dir = await getApplicationSupportDirectory();
   final file = File(p.join(dir.path, _databaseFileName));
-
   final db = AppDatabase(openEncryptedExecutor(file, key));
-  ref.onDispose(db.close);
+  await db.customSelect('SELECT 1').get();
   return db;
 }
+
+/// The open app database. Overridden in `bootstrap()` with the result of
+/// [openAppDatabase], and in tests with `AppDatabase(NativeDatabase.memory())`.
+@Riverpod(keepAlive: true)
+AppDatabase appDatabase(Ref ref) =>
+    throw UnimplementedError('appDatabaseProvider must be overridden');

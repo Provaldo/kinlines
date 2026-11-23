@@ -5,7 +5,10 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
 - **Unit (domain):** plain `test()`. Build entities with test factories in `test/helpers/factories.dart`.
   Control time with `withClock(Clock.fixed(...), () { … })`.
 - **Repository:** `AppDatabase(NativeDatabase.memory())`, exercise the real drift queries.
-- **Migrations:** drift `schema dump` + generated `SchemaVerifier` tests for every version step.
+- **Migrations:** `dart run drift_dev make-migrations` snapshots each version in `drift_schemas/` and generates
+  `test/drift/app_database/migration_test.dart` (every version pair) — add a data test per step there.
+- **Fakes:** in-memory repositories live in `test/helpers/fake_*_repository.dart` (e.g. `FakeCirclesRepository`);
+  override the repository provider with them in widget tests.
 - **Widget:** `pumpApp(widget, overrides: [...], themeMode:, settle:)` (use `settle: false` with spinners) helper in `test/helpers/pump_app.dart` wraps the widget in
   `ProviderScope` + theme + l10n. Find by `find.byKey(const Key('btn-save'))`.
 - **Golden (alchemist):** `test/core/design_system/components/components_golden_test.dart`, one file per component ×

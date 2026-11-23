@@ -1,0 +1,50 @@
+# F-002 Circles: create, rename, reorder (accessible menu), delete with undo.
+# Run: build + install the dev flavor, then `maestro test e2e/maestro/circles_manage.yaml`.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: tab-settings
+- tapOn:
+    id: settings-circles
+- assertVisible: "Close Friends"
+- assertVisible: "Acquaintances"
+
+# AC3: create a custom circle with a chosen color
+- tapOn:
+    id: btn-new-circle
+- tapOn:
+    id: field-circle-name
+- inputText: "Dance crew"
+- tapOn:
+    id: color-mint
+- tapOn:
+    id: btn-save-circle
+- assertVisible: "Dance crew"
+
+# AC4: duplicate names are rejected
+- tapOn:
+    id: btn-new-circle
+- tapOn:
+    id: field-circle-name
+- inputText: "friends"
+- assertVisible: "A circle with this name already exists"
+- back
+
+# AC7: reorder without dragging
+- tapOn:
+    id: circle-menu-.*
+    index: 0
+- tapOn: "Move down"
+
+# AC8: delete an empty circle and undo
+- scrollUntilVisible:
+    element: "Dance crew"
+- tapOn:
+    text: "More options for Dance crew"
+- tapOn: "Delete"
+- assertVisible: "“Dance crew” deleted"
+- tapOn:
+    id: btn-undo
+- assertVisible: "Dance crew"

@@ -17,6 +17,7 @@
 
 ## Models
 - Entities: `@freezed` immutable classes in `domain/`. Use enums for closed sets (Medium, FactType).
+- Freezed models: `const factory({...}) = _X;` / `const factory valid(...) = X;` and `const new _();` (Dart 3.14 syntax, works with freezed 4).
 - IDs: `String` UUID v4 (`uuid` package) generated in the domain/repository layer.
 
 ## Constructors
@@ -41,4 +42,3 @@
 `very_good_analysis` + project rules in `analysis_options.yaml` (`public_member_api_docs` off: app code, not a library). Zero warnings policy.
 
 _Add new conventions here when a pattern repeats twice. Don't let the third occurrence invent its own style._
-- Freezed models: `const factory({...}) = _X;` / `const factory valid(...) = X;` and `const new _();` (Dart 3.14 syntax, works with freezed 4).

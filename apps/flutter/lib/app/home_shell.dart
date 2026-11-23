@@ -1,0 +1,42 @@
+import 'package:circles/core/design_system/design_system.dart';
+import 'package:circles/core/l10n/l10n.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Bottom navigation (labels always shown, ADR-0013). M1: People · Settings.
+class HomeShell extends StatelessWidget {
+  const new({required this.shell, super.key});
+
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      body: shell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: shell.currentIndex,
+        onDestinationSelected: (i) =>
+            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        destinations: [
+          TestId(
+            'tab-people',
+            child: NavigationDestination(
+              icon: const Icon(Icons.people_outline_rounded),
+              selectedIcon: const Icon(Icons.people_rounded),
+              label: l10n.nav_people,
+            ),
+          ),
+          TestId(
+            'tab-settings',
+            child: NavigationDestination(
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings_rounded),
+              label: l10n.nav_settings,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

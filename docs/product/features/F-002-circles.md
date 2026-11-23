@@ -1,6 +1,6 @@
 # F-002 — Circles
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** Done (2026-11-23)
 - **Milestone:** M1 (built **before** F-001, which needs circles to exist)
 - **Personas:** P1 (many circles, custom ones like "Dance"), P3 (good defaults, zero setup)
 - **Related:** ADR-0003, ADR-0010 (accent hues), ADR-0014 (localized default names), BR-CIRCLE-*, F-001
@@ -60,27 +60,27 @@ Default circles (order, hue):
 Existing: BR-CIRCLE-01, BR-CIRCLE-02, BR-DATA-01. New (Draft): BR-CIRCLE-03 … BR-CIRCLE-07 (see `business-rules.md`).
 
 ## Acceptance criteria
-- [ ] **AC1** — Given a fresh install, when the app starts the first time, then the 7 default circles exist in the
+- [x] **AC1** — Given a fresh install, when the app starts the first time, then the 7 default circles exist in the
   order and colors above, with names in the app language. (BR-CIRCLE-05)
-- [ ] **AC2** — Given the defaults were seeded and the user deleted one, when the app restarts, then it is **not**
+- [x] **AC2** — Given the defaults were seeded and the user deleted one, when the app restarts, then it is **not**
   re-created. (BR-CIRCLE-05)
-- [ ] **AC3** — Given the Circles screen, when the user creates a circle with a name and a color, then it appears
+- [x] **AC3** — Given the Circles screen, when the user creates a circle with a name and a color, then it appears
   **last** in the list with that color. (BR-CIRCLE-06)
-- [ ] **AC4** — Given a circle named "Friends" exists, when the user creates or renames another circle to
+- [x] **AC4** — Given a circle named "Friends" exists, when the user creates or renames another circle to
   " friends " (any case, surrounding spaces), then Save is blocked with "A circle with this name already exists".
   Empty / whitespace-only names are blocked too. (BR-CIRCLE-03)
-- [ ] **AC5** — Given a default circle, when the user renames it, then the new name is shown everywhere and no longer
+- [x] **AC5** — Given a default circle, when the user renames it, then the new name is shown everywhere and no longer
   follows the app language. (BR-CIRCLE-07)
-- [ ] **AC6** — Given a circle, when the user changes its color, then every `CircleChip` for that circle updates.
-- [ ] **AC7** — Given circles A, B, C, when the user drags C above A, then the order C, A, B is saved and used by
+- [x] **AC6** — Given a circle, when the user changes its color, then every `CircleChip` for that circle updates.
+- [x] **AC7** — Given circles A, B, C, when the user drags C above A, then the order C, A, B is saved and used by
   every circle list, filter and picker, also after restart. (BR-CIRCLE-06)
-- [ ] **AC8** — Given a circle with no people, when the user deletes it, then it disappears and an Undo snackbar
+- [x] **AC8** — Given a circle with no people, when the user deletes it, then it disappears and an Undo snackbar
   restores it (same name, color, position).
-- [ ] **AC9** — Given a circle with N > 0 people, when the user deletes it, then they must pick a target circle;
+- [x] **AC9** — Given a circle with N > 0 people, when the user deletes it, then they must pick a target circle;
   after confirming, all N people are in the target circle and the circle is gone. Undo restores the circle and moves
   the same N people back. (BR-CIRCLE-02)
-- [ ] **AC10** — Given only one circle is left, then Delete is disabled and explains why. (BR-CIRCLE-04)
-- [ ] **AC11** — The Circles screen and sheets meet ADR-0013 (tap targets, labels, contrast; color swatches have
+- [x] **AC10** — Given only one circle is left, then Delete is disabled and explains why. (BR-CIRCLE-04)
+- [x] **AC11** — The Circles screen and sheets meet ADR-0013 (tap targets, labels, contrast; color swatches have
   names, not color alone) in light, dark and 200% text.
 
 ## Test plan
@@ -90,6 +90,12 @@ Existing: BR-CIRCLE-01, BR-CIRCLE-02, BR-DATA-01. New (Draft): BR-CIRCLE-03 … 
 - Widget: Circles screen and sheet, one test per AC, `expectMeetsA11yGuidelines`.
 - E2E: `e2e/maestro/circles_manage.yaml` (create, rename, reorder, delete with move).
 - Manual QA: `docs/qa/F-002.md`.
+
+## Implementation notes
+- Domain: `features/circles/domain` (`circle_rules.dart` = BR-CIRCLE-03…07). Data: `DriftCirclesRepository`
+  (schema v2, seeding in the migration's `onCreate`/`from1To2`). UI: Settings → Circles.
+- Reordering also works without dragging (menu "Move up/down" + screen-reader custom actions, WCAG 2.5.7).
+- Name uniqueness is checked against **display** names in the UI layer (defaults are localized), not in SQL.
 
 ## Decisions (owner, 2026-11-23)
 - Default circles, order and colors: approved as listed.

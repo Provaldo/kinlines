@@ -6,7 +6,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | Component | Purpose | Variants / states | Test id pattern | Status |
 |---|---|---|---|---|
 | `AppButton` | Primary/secondary/text actions | primary, secondary, text, destructive; loading, disabled | `btn-<action>` | ✅ |
-| `AppTextField` | Text input | single/multi-line, error, disabled | `field-<name>` | ⬜ |
+| `AppTextField` | Text input | single/multi-line, error, disabled | `field-<name>` | ✅ |
 | `PersonAvatar` | Photo or initials with circle color ring, optional status dot (always paired with text) | sizes S/M/L | `avatar-<personId>` | ✅ |
 | `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ⬜ |
 | `CircleChip` | Circle label / filter | selected, unselected | `circle-<circleId>` | ✅ |
