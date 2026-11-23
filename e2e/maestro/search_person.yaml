@@ -1,0 +1,20 @@
+# F-001 search: accent/case-insensitive, Greek. Uses the dev seed (200 fake people).
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: tab-settings
+- tapOn:
+    id: btn-seed-people
+- tapOn:
+    id: tab-people
+- tapOn:
+    id: field-people-search
+- inputText: "ελενη"
+- assertVisible:
+    text: "Ελένη.*"
+- eraseText
+- inputText: "zzzz"
+- assertVisible:
+    id: empty-search

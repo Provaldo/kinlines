@@ -1,0 +1,252 @@
+import 'dart:async';
+
+import 'package:circles/core/design_system/design_system.dart';
+import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/router/route_names.dart';
+import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/circles/presentation/circle_presentation.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Add / edit a person (F-001). Test id: `screen-person-form`.
+class PersonFormScreen extends ConsumerStatefulWidget {
+  const new({this.personId, this.initialCircleId, super.key});
+
+  /// `null` to add a new person.
+  final String? personId;
+
+  /// Preselected circle when adding (the list's current circle filter).
+  final String? initialCircleId;
+
+  @override
+  ConsumerState<PersonFormScreen> createState() => _PersonFormScreenState();
+}
+
+class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
+  final _first = TextEditingController();
+  final _last = TextEditingController();
+  final _nick = TextEditingController();
+  final _notes = TextEditingController();
+  String? _circleId;
+  PersonDraft? _initial;
+  var _touched = false;
+  var _leaving = false;
+
+  bool get _isNew => widget.personId == null;
+
+  @override
+  void dispose() {
+    for (final c in [_first, _last, _nick, _notes]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  PersonDraft get _draft => PersonDraft(
+    firstName: _first.text,
+    lastName: _last.text,
+    displayName: _nick.text,
+    notes: _notes.text,
+    circleId: _circleId ?? '',
+  );
+
+  /// Compares cleaned values so trailing spaces don't count as changes.
+  bool get _dirty {
+    PersonDraft? clean(PersonDraft? d) => switch (d) {
+      null => null,
+      final d => switch (validatePerson(d)) {
+        PersonValid(:final draft) => draft,
+        PersonInvalid() => d,
+      },
+    };
+    return clean(_draft) != clean(_initial);
+  }
+
+  void _initFrom(Person? person, List<Circle> circles) {
+    if (_initial != null) return;
+    if (person != null) {
+      _first.text = person.firstName;
+      _last.text = person.lastName ?? '';
+      _nick.text = person.displayName ?? '';
+      _notes.text = person.notes ?? '';
+      _circleId = person.circleId;
+    } else {
+      _circleId = widget.initialCircleId ?? circles.firstOrNull?.id;
+    }
+    _initial = _draft;
+  }
+
+  /// Reads the fields at tap time (not a draft captured at build time).
+  Future<void> _save() async {
+    final draft = switch (validatePerson(_draft)) {
+      PersonValid(:final draft) => draft,
+      PersonInvalid() => null,
+    };
+    if (draft == null) return;
+    final controller = ref.read(peopleControllerProvider.notifier);
+    _leaving = true;
+    if (_isNew) {
+      final person = await controller.create(draft);
+      if (!mounted) return;
+      context.pushReplacementNamed(
+        RouteNames.person,
+        pathParameters: {'personId': person.id},
+      );
+    } else {
+      await controller.update(widget.personId!, draft);
+      if (mounted) context.pop();
+    }
+  }
+
+  Future<void> _confirmDiscard() async {
+    final l10n = context.l10n;
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.form_discardTitle),
+        actions: [
+          AppButton(
+            testId: 'btn-keep-editing',
+            label: l10n.form_keepEditing,
+            variant: AppButtonVariant.text,
+            onPressed: () => Navigator.of(context).pop(false),
+          ),
+          AppButton(
+            testId: 'btn-discard',
+            label: l10n.form_discard,
+            variant: AppButtonVariant.destructive,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
+      ),
+    );
+    if ((discard ?? false) && mounted) {
+      setState(() => _leaving = true);
+      context.pop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final circles = [
+      for (final c in ref.watch(circlesProvider).value ?? <CircleWithCount>[])
+        c.circle,
+    ];
+    final person = _isNew
+        ? null
+        : ref.watch(personProvider(widget.personId!)).value;
+    final ready = circles.isNotEmpty && (_isNew || person != null);
+    if (ready) _initFrom(person, circles);
+
+    final validation = validatePerson(_draft);
+    final errors = switch (validation) {
+      PersonInvalid(:final errors) => errors,
+      PersonValid() => const <PersonField, PersonError>{},
+    };
+    String? errorFor(PersonField f) => switch (errors[f]) {
+      PersonError.required when _touched => l10n.form_errorFirstName,
+      PersonError.tooLong => l10n.form_errorTooLong(
+        f == PersonField.notes ? maxNotesLength : maxNameLength,
+      ),
+      _ => null,
+    };
+    void changed(String _) => setState(() => _touched = true);
+
+    return PopScope(
+      canPop: _leaving || !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_confirmDiscard());
+      },
+      child: TestId(
+        'screen-person-form',
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(_isNew ? l10n.form_newTitle : l10n.form_editTitle),
+          ),
+          body: !ready
+              ? const Center(child: CircularProgressIndicator())
+              : SingleChildScrollView(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppTextField(
+                        testId: 'field-first-name',
+                        label: l10n.form_firstName,
+                        controller: _first,
+                        autofocus: _isNew,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        errorText: errorFor(PersonField.firstName),
+                        onChanged: changed,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      AppTextField(
+                        testId: 'field-last-name',
+                        label: l10n.form_lastName,
+                        controller: _last,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        errorText: errorFor(PersonField.lastName),
+                        onChanged: changed,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      AppTextField(
+                        testId: 'field-nickname',
+                        label: l10n.form_nickname,
+                        helperText: l10n.form_nicknameHelper,
+                        controller: _nick,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        errorText: errorFor(PersonField.displayName),
+                        onChanged: changed,
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
+                      Text(
+                        l10n.form_circle,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        children: [
+                          for (final c in circles)
+                            CircleChip(
+                              testId: 'form-circle-${c.id}',
+                              label: context.circleName(c),
+                              hue: accentOf(c.color),
+                              selected: c.id == _circleId,
+                              onTap: () => setState(() => _circleId = c.id),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
+                      AppTextField(
+                        testId: 'field-notes',
+                        label: l10n.form_notes,
+                        controller: _notes,
+                        multiline: true,
+                        errorText: errorFor(PersonField.notes),
+                        onChanged: changed,
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
+                      AppButton(
+                        testId: 'btn-save-person',
+                        label: l10n.common_save,
+                        expand: true,
+                        onPressed: validation is PersonValid ? _save : null,
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+}

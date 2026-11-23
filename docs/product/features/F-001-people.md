@@ -1,6 +1,6 @@
 # F-001 — People: add, edit, list, search, archive, delete
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** Done (2026-11-23)
 - **Milestone:** M1 (after F-002)
 - **Personas:** P1 (hundreds of people, needs fast search), P3 (adds a few people quickly)
 - **Related:** ADR-0003, ADR-0009, ADR-0013, ADR-0014, BR-PERSON-*, BR-CIRCLE-01, BR-DATA-01, F-002
@@ -56,38 +56,38 @@ keeping track of my relationships.
 New (Draft): BR-PERSON-01 … BR-PERSON-07 (see `business-rules.md`). Existing: BR-CIRCLE-01, BR-DATA-01, BR-GOAL-06.
 
 ## Acceptance criteria
-- [ ] **AC1** — Given the Add person screen, when the user enters a first name and picks a circle and saves, then
+- [x] **AC1** — Given the Add person screen, when the user enters a first name and picks a circle and saves, then
   the person appears in the People list in that circle. (BR-PERSON-01, BR-CIRCLE-01)
-- [ ] **AC2** — Given the first name is empty or only spaces, then Save is disabled and the field explains why.
+- [x] **AC2** — Given the first name is empty or only spaces, then Save is disabled and the field explains why.
   Names are saved trimmed. (BR-PERSON-01)
-- [ ] **AC3** — Given a person with nickname "Lena" (first name "Eleni"), then lists and the Person screen show
+- [x] **AC3** — Given a person with nickname "Lena" (first name "Eleni"), then lists and the Person screen show
   "Lena"; without a nickname they show "Eleni Papa". (BR-PERSON-02)
-- [ ] **AC4** — Given people "Zoe", "ana", "Ádám", "Ελένη", when the People list loads, then they are sorted
+- [x] **AC4** — Given people "Zoe", "ana", "Ádám", "Ελένη", when the People list loads, then they are sorted
   alphabetically ignoring case and accents (Latin before Greek). (BR-PERSON-03)
-- [ ] **AC5** — Given "Ελένη Παππά" exists, when the user searches "ελενη", "ΕΛΕΝΗ", "pap" (no match), "παπ", then
+- [x] **AC5** — Given "Ελένη Παππά" exists, when the user searches "ελενη", "ΕΛΕΝΗ", "pap" (no match), "παπ", then
   results are: match, match, none, match. Search matches first, last and nickname, ignores case and accents, and
   updates as the user types. (BR-PERSON-04)
-- [ ] **AC6** — Given a circle filter is selected, then only that circle's people are listed; search applies within
+- [x] **AC6** — Given a circle filter is selected, then only that circle's people are listed; search applies within
   the filter.
-- [ ] **AC7** — Given an existing person, when the user edits any field and saves, then the change is shown
+- [x] **AC7** — Given an existing person, when the user edits any field and saves, then the change is shown
   everywhere immediately (reactive), and survives an app restart.
-- [ ] **AC8** — Given unsaved changes in the form, when the user goes back, then they are asked to discard or keep
+- [x] **AC8** — Given unsaved changes in the form, when the user goes back, then they are asked to discard or keep
   editing.
-- [ ] **AC9** — Given a person, when the user archives them, then they disappear from the default list and from
+- [x] **AC9** — Given a person, when the user archives them, then they disappear from the default list and from
   search, appear under "Archived", and Undo / Unarchive restores them. (BR-PERSON-05, BR-GOAL-06)
-- [ ] **AC10** — Given a person, when the user deletes them, then they disappear everywhere; Undo within the snackbar
+- [x] **AC10** — Given a person, when the user deletes them, then they disappear everywhere; Undo within the snackbar
   restores them completely. (BR-PERSON-06, BR-DATA-01)
-- [ ] **AC11** — Given no people, then the People tab shows the "Add your first person" empty state; the button opens
+- [x] **AC11** — Given no people, then the People tab shows the "Add your first person" empty state; the button opens
   Add person.
-- [ ] **AC12** — Two people may have the same name; both are kept and listed. (BR-PERSON-01)
-- [ ] **AC13** — Names, nicknames and notes never appear in logs. (CLAUDE.md rule 9)
-- [ ] **AC14** — All F-001 screens meet ADR-0013 (tap targets, labels, contrast, 200% text without clipping) in
+- [x] **AC12** — Two people may have the same name; both are kept and listed. (BR-PERSON-01)
+- [x] **AC13** — Names, nicknames and notes never appear in logs. (CLAUDE.md rule 9)
+- [x] **AC14** — All F-001 screens meet ADR-0013 (tap targets, labels, contrast, 200% text without clipping) in
   light and dark, and work with Greek text.
-- [ ] **AC15** — The dev flavor can seed ~200 fake people for testing; the prod flavor never seeds people.
-- [ ] **AC16** — Given a person, when the user stars them, then they move to the Favorites group at the top of
+- [x] **AC15** — The dev flavor can seed ~200 fake people for testing; the prod flavor never seeds people.
+- [x] **AC16** — Given a person, when the user stars them, then they move to the Favorites group at the top of
   the list (A–Z within it) and appear under the "★ Favorites" filter; unstarring moves them back. Archiving keeps
   the star but hides them like any archived person. (BR-PERSON-07)
-- [ ] **AC17** — The bottom navigation shows exactly People and Settings; People is the start tab, and Settings
+- [x] **AC17** — The bottom navigation shows exactly People and Settings; People is the start tab, and Settings
   contains "Circles" (F-002).
 
 ## Test plan
@@ -101,6 +101,15 @@ New (Draft): BR-PERSON-01 … BR-PERSON-07 (see `business-rules.md`). Existing: 
 - Performance smoke: list with 1,000 people builds and scrolls without jank (widget test frame timing).
 - E2E: `e2e/maestro/add_person.yaml`, `e2e/maestro/search_person.yaml`.
 - Manual QA: `docs/qa/F-001.md`.
+
+## Implementation notes
+- Domain: `features/people/domain/person_rules.dart` (BR-PERSON-01…07). Data: `DriftPeopleRepository` filters and
+  searches in SQL on `search_key` (word-start `LIKE`, wildcards escaped) and sorts with the domain comparator.
+- UI: People tab (search, filter chips, favorites section, empty states), person page, add/edit form with discard
+  prompt. Routes `/people/new`, `/people/:id`, `/people/:id/edit`.
+- AC13: no code path logs people data; `AppLogger` is only used in `bootstrap()` (flavor name). Reviewed in PR.
+- AC15: Settings → Developer → "Add 200 fake people" (dev flavor only), names generated from `fake_people_seed.dart`.
+- Forms validate the fields **when Save is tapped**, not values captured at build time (found by AC7's test).
 
 ## Decisions (owner, 2026-11-23)
 - Layout: one A–Z list with circle filter chips (not sections per circle).

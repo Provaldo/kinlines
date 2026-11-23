@@ -1,0 +1,90 @@
+import 'package:circles/core/utils/text_normalize.dart';
+import 'package:circles/features/people/domain/person.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'person_rules.freezed.dart';
+
+/// Longest first / last name or nickname.
+const maxNameLength = 80;
+
+/// Longest notes text.
+const maxNotesLength = 10000;
+
+enum PersonField { firstName, lastName, displayName, notes, circle }
+
+enum PersonError { required, tooLong }
+
+@freezed
+sealed class PersonValidation with _$PersonValidation {
+  /// [draft] is cleaned: trimmed, empty optionals as null.
+  const factory valid(PersonDraft draft) = PersonValid;
+
+  const factory invalid(Map<PersonField, PersonError> errors) = PersonInvalid;
+}
+
+/// BR-PERSON-01: first name and circle required; everything trimmed; empty
+/// optional fields stored as null; duplicates allowed.
+PersonValidation validatePerson(PersonDraft input) {
+  String? clean(String? s) {
+    final t = s?.trim();
+    return (t == null || t.isEmpty) ? null : t;
+  }
+
+  final draft = PersonDraft(
+    firstName: input.firstName.trim(),
+    lastName: clean(input.lastName),
+    displayName: clean(input.displayName),
+    notes: clean(input.notes),
+    circleId: input.circleId,
+  );
+
+  final errors = <PersonField, PersonError>{
+    if (draft.firstName.isEmpty) PersonField.firstName: PersonError.required,
+    if (draft.circleId.isEmpty) PersonField.circle: PersonError.required,
+    if (draft.firstName.length > maxNameLength)
+      PersonField.firstName: PersonError.tooLong,
+    if ((draft.lastName?.length ?? 0) > maxNameLength)
+      PersonField.lastName: PersonError.tooLong,
+    if ((draft.displayName?.length ?? 0) > maxNameLength)
+      PersonField.displayName: PersonError.tooLong,
+    if ((draft.notes?.length ?? 0) > maxNotesLength)
+      PersonField.notes: PersonError.tooLong,
+  };
+  return errors.isEmpty
+      ? PersonValidation.valid(draft)
+      : PersonValidation.invalid(errors);
+}
+
+/// BR-PERSON-02: nickname if set, otherwise "first last" (or first only).
+String displayLabel(Person p) =>
+    p.displayName ?? [p.firstName, ?p.lastName].join(' ');
+
+/// BR-PERSON-04: normalized words of first name, last name and nickname,
+/// stored as `search_key`.
+String searchKeyOf(Person p) =>
+    normalizeText([p.firstName, ?p.lastName, ?p.displayName].join(' '));
+
+/// BR-PERSON-04: every query word must match the start of a name word,
+/// ignoring case and accents. An empty query matches everyone.
+bool matchesSearch(Person p, String query) {
+  final words = normalizeText(query).split(' ').where((w) => w.isNotEmpty);
+  if (words.isEmpty) return true;
+  final nameWords = searchKeyOf(p).split(' ');
+  return words.every((q) => nameWords.any((w) => w.startsWith(q)));
+}
+
+/// BR-PERSON-03 + BR-PERSON-07: favorites first; then by normalized display
+/// label (Latin before Greek by code point), last name, creation time.
+List<Person> sortPeople(Iterable<Person> people) =>
+    [...people]..sort(comparePeople);
+
+int comparePeople(Person a, Person b) {
+  if (a.isFavorite != b.isFavorite) return a.isFavorite ? -1 : 1;
+  final byLabel = normalizeText(displayLabel(a))
+      .compareTo(normalizeText(displayLabel(b)));
+  if (byLabel != 0) return byLabel;
+  final byLast = normalizeText(a.lastName ?? '')
+      .compareTo(normalizeText(b.lastName ?? ''));
+  if (byLast != 0) return byLast;
+  return a.createdAt.compareTo(b.createdAt);
+}

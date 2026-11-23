@@ -5,7 +5,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | Milestone | Scope | Features | Status |
 |---|---|---|---|
 | **M0 Foundation** | Repo, docs, ADRs, ✅ Flutter skeleton (flavors, lints, routing, DI, DB), ✅ CI, ✅ design-system skeleton + Widgetbook, ✅ reference-app analysis | — | ✅ |
-| **M1 People & Circles** | Create/edit/delete people; circles (default + custom); list grouped/filtered by circle; search | F-001, F-002 | 🟨 (F-002 done) |
+| **M1 People & Circles** | Create/edit/delete people; circles (default + custom); list grouped/filtered by circle; search | F-001, F-002 | ✅ |
 | **M2 Person profile** | Facts (typed), important people (links), important dates | F-003, F-004 | ⬜ |
 | **M3 Interactions** | Log interaction (medium, date, notes); "last contacted"; timeline | F-005 | ⬜ |
 | **M4 Follow-ups & reminders** | Follow-ups with topics; local notifications for follow-ups and important dates | F-006, F-007 | ⬜ |

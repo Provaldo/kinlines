@@ -100,7 +100,13 @@ class _CircleEditorSheetState extends State<CircleEditorSheet> {
     };
   }
 
-  void _save(String validName) {
+  /// Validates the field at tap time (not a value captured at build time).
+  void _save() {
+    final validName = switch (_validation) {
+      CircleNameValid(:final name) => name,
+      CircleNameInvalid() => null,
+    };
+    if (validName == null) return;
     final circle = widget.circle;
     // Keep an untouched default circle localized (BR-CIRCLE-07).
     final keepDefault =
@@ -154,7 +160,7 @@ class _CircleEditorSheetState extends State<CircleEditorSheet> {
               errorText: _errorText(validation),
               onChanged: (_) => setState(() => _dirty = true),
               onSubmitted: (_) {
-                if (validName != null) _save(validName);
+                _save();
               },
             ),
             const SizedBox(height: AppSpacing.xl),
@@ -177,7 +183,7 @@ class _CircleEditorSheetState extends State<CircleEditorSheet> {
               testId: 'btn-save-circle',
               label: l10n.common_save,
               expand: true,
-              onPressed: validName == null ? null : () => _save(validName),
+              onPressed: validName == null ? null : _save,
             ),
           ],
         ),

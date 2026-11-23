@@ -1,16 +1,22 @@
+import 'package:circles/app/flavor.dart';
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/people/data/fake_people_seed.dart';
+import 'package:circles/features/people/data/people_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings tab. Test id: `screen-settings`.
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final isDev = ref.watch(flavorProvider) == Flavor.dev;
     return TestId(
       'screen-settings',
       child: Scaffold(
@@ -27,9 +33,38 @@ class SettingsScreen extends StatelessWidget {
                 onTap: () => context.goNamed(RouteNames.circles),
               ),
             ),
+            // Dev build only (environments.md): generated test data.
+            if (isDev) ...[
+              const Divider(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                child: SectionHeader(l10n.settings_developer),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                child: AppButton(
+                  testId: 'btn-seed-people',
+                  label: l10n.dev_seedPeople,
+                  icon: Icons.science_outlined,
+                  variant: AppButtonVariant.secondary,
+                  onPressed: () => _seed(context, ref),
+                ),
+              ),
+            ],
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _seed(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final circles = await ref.read(circlesProvider.future);
+    final count = await seedFakePeople(
+      ref.read(peopleRepositoryProvider),
+      circleIds: [for (final c in circles) c.circle.id],
+    );
+    messenger.showSnackBar(SnackBar(content: Text(l10n.dev_seeded(count))));
   }
 }

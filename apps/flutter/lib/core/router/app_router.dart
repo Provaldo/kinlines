@@ -2,6 +2,8 @@ import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
 import 'package:circles/features/people/presentation/people_screen.dart';
+import 'package:circles/features/people/presentation/person_form_screen.dart';
+import 'package:circles/features/people/presentation/person_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -24,6 +26,31 @@ GoRouter appRouter(Ref ref) {
                 name: RouteNames.people,
                 path: RoutePaths.people,
                 builder: (context, state) => const PeopleScreen(),
+                routes: [
+                  GoRoute(
+                    name: RouteNames.personNew,
+                    path: RoutePaths.personNew,
+                    builder: (context, state) => PersonFormScreen(
+                      initialCircleId: state.uri.queryParameters['circleId'],
+                    ),
+                  ),
+                  GoRoute(
+                    name: RouteNames.person,
+                    path: RoutePaths.person,
+                    builder: (context, state) => PersonScreen(
+                      personId: state.pathParameters['personId']!,
+                    ),
+                    routes: [
+                      GoRoute(
+                        name: RouteNames.personEdit,
+                        path: RoutePaths.personEdit,
+                        builder: (context, state) => PersonFormScreen(
+                          personId: state.pathParameters['personId'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

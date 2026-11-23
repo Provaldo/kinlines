@@ -1,0 +1,49 @@
+# F-001 People: add a person, see them in the list, edit, favorite, archive and undo.
+# Run: build + install the dev flavor, then `maestro test e2e/maestro/add_person.yaml`.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: empty-people
+- tapOn:
+    id: btn-empty-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Eleni"
+- tapOn:
+    id: field-last-name
+- inputText: "Papa"
+- tapOn:
+    id: form-circle-.*
+    index: 2
+- tapOn:
+    id: btn-save-person
+- assertVisible: "Eleni Papa"
+
+# Favorite
+- tapOn:
+    id: btn-favorite
+- back
+- assertVisible: "Favorites"
+
+# Edit nickname
+- tapOn: "Eleni Papa"
+- tapOn:
+    id: btn-person-menu
+- tapOn: "Edit"
+- tapOn:
+    id: field-nickname
+- inputText: "Lena"
+- tapOn:
+    id: btn-save-person
+- assertVisible: "Lena"
+
+# Archive + undo
+- tapOn:
+    id: btn-person-menu
+- tapOn: "Archive"
+- assertVisible: "Lena archived"
+- tapOn:
+    id: btn-undo
+- assertVisible: "Lena"

@@ -1,22 +1,265 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/router/route_names.dart';
+import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/circles/presentation/circle_presentation.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// People tab. Placeholder until F-001 builds the list.
+/// People tab (F-001): search, filters, A–Z list with favorites on top.
 /// Test id: `screen-people`.
-class PeopleScreen extends StatelessWidget {
+class PeopleScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
-  static const placeholderKey = Key('people-placeholder');
+  @override
+  ConsumerState<PeopleScreen> createState() => _PeopleScreenState();
+}
+
+class _PeopleScreenState extends ConsumerState<PeopleScreen> {
+  final _searchController = TextEditingController();
+  PeopleFilter _filter = const AllPeople();
+  var _search = '';
 
   @override
-  Widget build(BuildContext context) => TestId(
-    'screen-people',
-    child: Scaffold(
-      appBar: AppBar(title: Text(context.l10n.nav_people)),
-      body: Center(
-        child: Text(context.l10n.people_placeholder, key: placeholderKey),
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _addPerson() => context.pushNamed(
+    RouteNames.personNew,
+    queryParameters: {
+      if (_filter case PeopleInCircle(:final circleId)) 'circleId': circleId,
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final circles = [
+      for (final c in ref.watch(circlesProvider).value ?? <CircleWithCount>[])
+        c.circle,
+    ];
+    final people = ref.watch(peopleProvider(filter: _filter, search: _search));
+
+    return TestId(
+      'screen-people',
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.people_title)),
+        floatingActionButton: TestId(
+          'btn-add-person',
+          child: FloatingActionButton(
+            tooltip: l10n.people_add,
+            onPressed: _addPerson,
+            child: const Icon(Icons.person_add_alt_1_rounded),
+          ),
+        ),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                0,
+              ),
+              child: AppTextField(
+                testId: 'field-people-search',
+                label: l10n.people_search,
+                prefixIcon: Icons.search_rounded,
+                controller: _searchController,
+                textInputAction: TextInputAction.search,
+                onChanged: (v) => setState(() => _search = v),
+              ),
+            ),
+            _FilterRow(
+              filter: _filter,
+              circles: circles,
+              onChanged: (f) => setState(() => _filter = f),
+            ),
+            Expanded(
+              child: switch (people) {
+                AsyncData(:final value) => _PeopleList(
+                  people: value,
+                  circles: {for (final c in circles) c.id: c},
+                  showSections: _filter is AllPeople,
+                  empty: _emptyState(context, circles),
+                ),
+                AsyncError() => Center(child: Text(l10n.common_error)),
+                _ => const Center(child: CircularProgressIndicator()),
+              },
+            ),
+          ],
+        ),
       ),
+    );
+  }
+
+  Widget _emptyState(BuildContext context, List<Circle> circles) {
+    final l10n = context.l10n;
+    if (_search.trim().isNotEmpty) {
+      return EmptyState(
+        testId: 'empty-search',
+        icon: Icons.search_off_rounded,
+        title: l10n.people_noResults(_search.trim()),
+      );
+    }
+    return switch (_filter) {
+      AllPeople() => EmptyState(
+        testId: 'empty-people',
+        icon: Icons.diversity_1_rounded,
+        title: l10n.people_emptyTitle,
+        message: l10n.people_emptyMessage,
+        action: AppButton(
+          testId: 'btn-empty-add-person',
+          label: l10n.people_add,
+          icon: Icons.add_rounded,
+          onPressed: _addPerson,
+        ),
+      ),
+      FavoritePeople() => EmptyState(
+        testId: 'empty-favorites',
+        icon: Icons.star_outline_rounded,
+        title: l10n.people_emptyFavorites,
+        message: l10n.people_emptyFavoritesMessage,
+      ),
+      ArchivedPeople() => EmptyState(
+        testId: 'empty-archived',
+        icon: Icons.inventory_2_outlined,
+        title: l10n.people_emptyArchived,
+      ),
+      PeopleInCircle(:final circleId) => EmptyState(
+        testId: 'empty-circle',
+        icon: Icons.bubble_chart_outlined,
+        title: l10n.people_emptyCircle(
+          context.circleName(circles.firstWhere((c) => c.id == circleId)),
+        ),
+      ),
+    };
+  }
+}
+
+class _FilterRow extends StatelessWidget {
+  const new({
+    required this.filter,
+    required this.circles,
+    required this.onChanged,
+  });
+
+  final PeopleFilter filter;
+  final List<Circle> circles;
+  final ValueChanged<PeopleFilter> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      child: Row(
+        spacing: AppSpacing.sm,
+        children: [
+          AppFilterChip(
+            testId: 'filter-all',
+            label: l10n.people_filterAll,
+            selected: filter is AllPeople,
+            onTap: () => onChanged(const AllPeople()),
+          ),
+          AppFilterChip(
+            testId: 'filter-favorites',
+            label: l10n.people_filterFavorites,
+            icon: Icons.star_rounded,
+            selected: filter is FavoritePeople,
+            onTap: () => onChanged(const FavoritePeople()),
+          ),
+          for (final c in circles)
+            CircleChip(
+              testId: 'circle-filter-${c.id}',
+              label: context.circleName(c),
+              hue: accentOf(c.color),
+              selected: filter == PeopleFilter.circle(c.id),
+              onTap: () => onChanged(PeopleFilter.circle(c.id)),
+            ),
+          AppFilterChip(
+            testId: 'filter-archived',
+            label: l10n.people_filterArchived,
+            icon: Icons.inventory_2_outlined,
+            selected: filter is ArchivedPeople,
+            onTap: () => onChanged(const ArchivedPeople()),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Flat list with optional "Favorites" / "Everyone" headers (BR-PERSON-07).
+class _PeopleList extends StatelessWidget {
+  const new({
+    required this.people,
+    required this.circles,
+    required this.showSections,
+    required this.empty,
+  });
+
+  final List<Person> people;
+  final Map<String, Circle> circles;
+  final bool showSections;
+  final Widget empty;
+
+  @override
+  Widget build(BuildContext context) {
+    if (people.isEmpty) return empty;
+    final l10n = context.l10n;
+    final favorites = people.where((p) => p.isFavorite).length;
+    final sections = showSections && favorites > 0;
+    final items = <Object>[
+      if (sections) l10n.people_sectionFavorites,
+      ...people.take(favorites),
+      if (sections && favorites < people.length) l10n.people_sectionEveryone,
+      ...people.skip(favorites),
+    ];
+
+    return ListView.builder(
+      padding: const EdgeInsets.only(
+        top: AppSpacing.sm,
+        bottom: AppSizes.touchTarget * 2,
+      ),
+      itemCount: items.length,
+      itemBuilder: (context, i) => switch (items[i]) {
+        final String header => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          child: SectionHeader(header),
+        ),
+        final Person p => _PersonRow(person: p, circle: circles[p.circleId]),
+        _ => const SizedBox.shrink(),
+      },
+    );
+  }
+}
+
+class _PersonRow extends StatelessWidget {
+  const new({required this.person, required this.circle});
+
+  final Person person;
+  final Circle? circle;
+
+  @override
+  Widget build(BuildContext context) => PersonTile(
+    testId: 'person-${person.id}',
+    name: displayLabel(person),
+    subtitle: circle == null ? null : context.circleName(circle!),
+    hue: circle == null ? null : accentOf(circle!.color),
+    isFavorite: person.isFavorite,
+    favoriteLabel: context.l10n.person_favorite,
+    onTap: () => context.pushNamed(
+      RouteNames.person,
+      pathParameters: {'personId': person.id},
     ),
   );
 }

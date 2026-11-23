@@ -1,12 +1,20 @@
 /// Route names and paths. Navigate by name: `context.goNamed(RouteNames.x)`.
 abstract final class RouteNames {
   static const people = 'people';
+  static const personNew = 'person-new';
+  static const person = 'person';
+  static const personEdit = 'person-edit';
   static const settings = 'settings';
   static const circles = 'circles';
 }
 
 abstract final class RoutePaths {
   static const people = '/people';
+
+  /// Relative to [people].
+  static const personNew = 'new';
+  static const person = ':personId';
+  static const personEdit = 'edit';
   static const settings = '/settings';
 
   /// Relative to [settings].
