@@ -1,0 +1,47 @@
+import 'package:drift/drift.dart';
+
+/// Columns every table has (data-model.md): UUID id, UTC timestamps and a
+/// soft-delete marker (BR-DATA-01).
+mixin BaseColumns on Table {
+  TextColumn get id => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// `Circle` in data-model.md / schema.sql.
+@DataClassName('CircleRow')
+class Circles extends Table with BaseColumns {
+  /// User-given name; null for an untouched default circle (BR-CIRCLE-07).
+  TextColumn get name => text().nullable()();
+  TextColumn get defaultKey => text().nullable()();
+
+  /// Accent hue name (`rose`, `sky`, …).
+  TextColumn get colorToken => text()();
+  TextColumn get icon => text().nullable()();
+  IntColumn get sortOrder => integer()();
+  BoolColumn get isDefault => boolean().withDefault(const Constant(false))();
+}
+
+/// `Person` in data-model.md / schema.sql.
+@DataClassName('PersonRow')
+class People extends Table with BaseColumns {
+  TextColumn get circleId => text().references(Circles, #id)();
+  TextColumn get firstName => text()();
+  TextColumn get lastName => text().nullable()();
+  TextColumn get displayName => text().nullable()();
+  TextColumn get photoPath => text().nullable()();
+
+  /// `YYYY-MM-DD` or `--MM-DD` (data-model.md).
+  TextColumn get birthday => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get phoneContactId => text().nullable()();
+  BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get archivedAt => dateTime().nullable()();
+
+  /// Normalized names for search and sorting (BR-PERSON-03/04).
+  TextColumn get searchKey => text().withDefault(const Constant(''))();
+}
