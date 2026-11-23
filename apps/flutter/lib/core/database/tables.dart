@@ -45,3 +45,29 @@ class People extends Table with BaseColumns {
   /// Normalized names for search and sorting (BR-PERSON-03/04).
   TextColumn get searchKey => text().withDefault(const Constant(''))();
 }
+
+/// `Fact` in data-model.md / schema.sql (F-003).
+@DataClassName('FactRow')
+class Facts extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+
+  /// `FactType.key`.
+  TextColumn get type => text()();
+  TextColumn get title => text().nullable()();
+  TextColumn get body => text()();
+  BoolColumn get pinned => boolean().withDefault(const Constant(false))();
+  BoolColumn get sensitive => boolean().withDefault(const Constant(false))();
+}
+
+/// `PersonLink` in data-model.md / schema.sql (F-003). Exactly one of
+/// [relatedPersonId] / [name] is set (BR-LINK-01).
+@DataClassName('PersonLinkRow')
+class PersonLinks extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+  TextColumn get relatedPersonId => text().nullable().references(People, #id)();
+  TextColumn get name => text().nullable()();
+
+  /// `Relation.name`.
+  TextColumn get relation => text()();
+  TextColumn get notes => text().nullable()();
+}

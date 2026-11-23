@@ -16,7 +16,9 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
   intentionally**, and review the PNG diff in the PR. `goldens/ci/` (text drawn as blocks, OS-independent) is committed
   and checked in CI; `goldens/windows|macos|linux/` (real fonts) are local-only previews and git-ignored.
   CI goldens allow a 0.05% pixel diff (`test/flutter_test_config.dart`) for Windows-vs-Linux anti-aliasing.
-- **Accessibility:** call `expectMeetsA11yGuidelines(tester)` (`test/helpers/a11y.dart`) in every component and screen
+- **Accessibility:** call `usePhoneViewport(tester)` first (412×915 like a Pixel 8; the 800×600 default puts
+  content under the bottom navigation and the pixel-based contrast check then measures the bar), then
+  `expectMeetsA11yGuidelines(tester)` (`test/helpers/a11y.dart`) in every component and screen
   test: tap targets (Android + iOS), labeled tap targets, text contrast. Token contrast pairs are unit-tested in
   `test/core/design_system/tokens/contrast_test.dart`.
 - **E2E:** Maestro flows in `/e2e/maestro`; build and install the dev flavor first.

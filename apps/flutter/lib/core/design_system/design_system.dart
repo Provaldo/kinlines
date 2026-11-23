@@ -7,6 +7,7 @@ export 'components/app_filter_chip.dart';
 export 'components/app_text_field.dart';
 export 'components/circle_chip.dart';
 export 'components/empty_state.dart';
+export 'components/fact_card.dart';
 export 'components/person_avatar.dart';
 export 'components/person_tile.dart';
 export 'components/section_header.dart';

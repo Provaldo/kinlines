@@ -319,6 +319,32 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'FactCard',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Playground',
+            builder: (context) => SizedBox(
+              width: 360,
+              child: FactCard(
+                testId: 'fact-playground',
+                icon: Icons.auto_awesome_outlined,
+                typeLabel: 'Dream',
+                title: context.knobs.stringOrNull(label: 'Title'),
+                body: context.knobs.string(
+                  label: 'Text',
+                  initialValue: 'Sail around the Greek islands.',
+                ),
+                pinned: context.knobs.boolean(label: 'Pinned'),
+                sensitive: context.knobs.boolean(label: 'Sensitive'),
+                sensitiveLabel: 'Sensitive · tap to show',
+                pinnedLabel: 'Pinned',
+                onTap: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'SectionHeader',
         useCases: [
           WidgetbookUseCase(

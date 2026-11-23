@@ -255,6 +255,7 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue =
           mode == ThemeMode.dark ? Brightness.dark : Brightness.light;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      usePhoneViewport(tester);
       final ann = people.seed('Ελένη', lastName: 'Παππά', notes: 'Likes jazz');
       people.seed('Bob', favorite: true);
       await pumpCirclesApp(tester, people: people);
@@ -350,5 +351,21 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Person 0999'), findsOneWidget);
+  });
+
+  testWidgets('AC3 the person page shows the full name under a nickname, '
+      'but not when they are the same', (tester) async {
+    final lena = people.seed('Eleni', lastName: 'Papa', displayName: 'Lena');
+    final ada = people.seed('Ada', displayName: 'Ada');
+    await pumpCirclesApp(tester, people: people);
+
+    await tapKey(tester, 'person-${lena.id}');
+    expect(find.text('Lena'), findsOneWidget);
+    expect(find.text('Eleni Papa'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tapKey(tester, 'person-${ada.id}');
+    expect(find.text('Ada'), findsOneWidget);
   });
 }

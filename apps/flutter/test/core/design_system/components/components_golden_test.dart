@@ -228,6 +228,29 @@ void main() {
     ),
   });
 
+  goldens('fact_card', {
+    for (final (name, pinned, sensitive) in [
+      ('normal', false, false),
+      ('pinned', true, false),
+      ('sensitive (collapsed)', false, true),
+    ])
+      name: SizedBox(
+        width: 360,
+        child: FactCard(
+          testId: 'fc-$name',
+          icon: Icons.auto_awesome_outlined,
+          typeLabel: 'Dream',
+          title: 'Big plan',
+          body: 'Sail around the Greek islands.',
+          pinned: pinned,
+          sensitive: sensitive,
+          sensitiveLabel: 'Sensitive · tap to show',
+          pinnedLabel: 'Pinned',
+          onTap: () {},
+        ),
+      ),
+  });
+
   goldens('section_header', {
     'with action': SizedBox(
       width: 320,

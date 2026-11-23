@@ -11,7 +11,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ✅ |
 | `CircleChip` | Circle label / filter | selected, unselected | `circle-<circleId>` | ✅ |
 | `StatusBadge` | OnTrack / DueSoon / Due / Overdue: color + icon + text | 4 states | `status-<state>` (`on-track`, `due-soon`, `due`, `overdue`) | ✅ |
-| `FactCard` | A fact by type | pinned | `fact-<factId>` | ⬜ |
+| `FactCard` | A fact by type; sensitive ones collapsed until tapped | normal, pinned, sensitive | `fact-<factId>` | ✅ |
 | `InteractionItem` | Timeline entry | per medium | `interaction-<id>` | ⬜ |
 | `QuickActionBar` | Call / SMS / WhatsApp / Email | enabled per available method | `qa-<kind>` | ⬜ |
 | `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ✅ |

@@ -20,6 +20,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   ignores case and accents (Greek + Latin), circle / favorites / archived filters, person page, archive and delete with
   undo, empty states, dev-only fake people. Components PersonTile, EmptyState, AppFilterChip.
 
+- F-003 Facts and important people: typed facts (pinned, sensitive and collapsed until tapped; Health sensitive by
+  default), important people linked to someone in the app (shown on both profiles with the reverse relation) or a
+  free-text name, with edit / delete / undo. Component FactCard. Database schema v3.
+
 ### Fixed
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.
 - Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).

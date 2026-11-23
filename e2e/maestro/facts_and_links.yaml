@@ -1,0 +1,50 @@
+# F-003: add a fact (sensitive Health), link two people, see the reverse link.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+# Two people
+- tapOn:
+    id: btn-empty-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Eleni"
+- tapOn:
+    id: btn-save-person
+- back
+- tapOn:
+    id: btn-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Maria"
+- tapOn:
+    id: btn-save-person
+# Health fact is sensitive by default
+- tapOn:
+    id: btn-add-fact
+- tapOn:
+    id: fact-type-health
+- tapOn:
+    id: field-fact-body
+- inputText: "Asthma"
+- tapOn:
+    id: btn-save-fact
+- assertVisible: "Sensitive · tap to show"
+- assertNotVisible: "Asthma"
+# Link Maria -> Eleni as sibling
+- tapOn:
+    id: btn-add-link
+- tapOn:
+    id: relation-sibling
+- tapOn:
+    id: field-link-search
+- inputText: "Ele"
+- tapOn:
+    id: link-target-.*
+    index: 0
+- tapOn:
+    id: btn-save-link
+- assertVisible: "Sibling · Eleni"
+# Reverse side
+- tapOn: "Sibling · Eleni"
+- assertVisible: "Sibling · Maria"
