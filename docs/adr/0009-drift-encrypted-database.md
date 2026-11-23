@@ -1,7 +1,8 @@
 # ADR-0009 — drift (SQLite) with SQLCipher encryption
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
+- **Deciders:** Owner
 - **Scope:** Flutter
 
 ## Options considered

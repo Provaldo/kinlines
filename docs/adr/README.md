@@ -11,8 +11,11 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0004](0004-monorepo-framework-agnostic-docs.md) | Monorepo with framework-agnostic docs and shared assets | Process | Accepted |
 | [0005](0005-platforms-and-ios-cloud-builds.md) | Android + iOS from the start; iOS built in the cloud | Process | Accepted |
 | [0006](0006-github-and-ci.md) | Private GitHub repository + GitHub Actions CI | Process | Accepted |
-| [0007](0007-flutter-architecture-feature-first.md) | Feature-first layered architecture | Flutter | Proposed |
-| [0008](0008-riverpod-state-management.md) | Riverpod for state management and DI | Flutter | Proposed |
-| [0009](0009-drift-encrypted-database.md) | drift (SQLite) with SQLCipher encryption | Flutter | Proposed |
-| [0010](0010-design-tokens-and-design-system.md) | Design tokens + in-app design system | Product + Flutter | Proposed |
-| [0011](0011-testing-tools.md) | Testing tools | Product + Flutter | Proposed |
+| [0007](0007-flutter-architecture-feature-first.md) | Feature-first layered architecture | Flutter | Accepted |
+| [0008](0008-riverpod-state-management.md) | Riverpod for state management and DI | Flutter | Accepted |
+| [0009](0009-drift-encrypted-database.md) | drift (SQLite) with SQLCipher encryption | Flutter | Accepted |
+| [0010](0010-design-tokens-and-design-system.md) | Design tokens + in-app design system | Product + Flutter | Accepted |
+| [0011](0011-testing-tools.md) | Testing tools | Product + Flutter | Accepted |
+| [0012](0012-lints-and-static-analysis.md) | Lints and static analysis | Flutter | Proposed |
+| [0013](0013-accessibility.md) | Accessibility standard and enforcement | Product + Flutter | Proposed |
+| [0014](0014-localization.md) | Localization (i18n) and future translations | Product + Flutter | Proposed |
