@@ -1,0 +1,18 @@
+# Architecture Decision Records
+
+Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Number sequentially; never renumber.
+**Proposed** = drafted by Claude, awaiting owner approval. **Accepted** = binding.
+
+| ADR | Title | Scope | Status |
+|---|---|---|---|
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Process | Accepted |
+| [0002](0002-flutter-for-v1.md) | Flutter (Dart) for the first implementation | Product | Accepted |
+| [0003](0003-local-first-data.md) | Local-first, encrypted on-device data; sync later | Product | Accepted |
+| [0004](0004-monorepo-framework-agnostic-docs.md) | Monorepo with framework-agnostic docs and shared assets | Process | Accepted |
+| [0005](0005-platforms-and-ios-cloud-builds.md) | Android + iOS from the start; iOS built in the cloud | Process | Accepted |
+| [0006](0006-github-and-ci.md) | Private GitHub repository + GitHub Actions CI | Process | Accepted |
+| [0007](0007-flutter-architecture-feature-first.md) | Feature-first layered architecture | Flutter | Proposed |
+| [0008](0008-riverpod-state-management.md) | Riverpod for state management and DI | Flutter | Proposed |
+| [0009](0009-drift-encrypted-database.md) | drift (SQLite) with SQLCipher encryption | Flutter | Proposed |
+| [0010](0010-design-tokens-and-design-system.md) | Design tokens + in-app design system | Product + Flutter | Proposed |
+| [0011](0011-testing-tools.md) | Testing tools | Product + Flutter | Proposed |

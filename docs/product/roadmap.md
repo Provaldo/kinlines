@@ -1,0 +1,18 @@
+# Roadmap
+
+Status legend: ⬜ not started · 🟨 in progress · ✅ done
+
+| Milestone | Scope | Features | Status |
+|---|---|---|---|
+| **M0 Foundation** | Repo, docs, ADRs, Flutter skeleton (flavors, lints, routing, DI, DB), CI, design-system skeleton + Widgetbook, reference-app analysis | — | 🟨 |
+| **M1 People & Circles** | Create/edit/delete people; circles (default + custom); list grouped/filtered by circle; search | F-001, F-002 | ⬜ |
+| **M2 Person profile** | Facts (typed), important people (links), important dates | F-003, F-004 | ⬜ |
+| **M3 Interactions** | Log interaction (medium, date, notes); "last contacted"; timeline | F-005 | ⬜ |
+| **M4 Follow-ups & reminders** | Follow-ups with topics; local notifications for follow-ups and important dates | F-006, F-007 | ⬜ |
+| **M5 Goals & Reach-out** | Communication goals per circle + per-person override; preferred media; due/overdue; "Reach out" home dashboard | F-008, F-009 | ⬜ |
+| **M6 Phone integration** | Import/link phone contacts; quick actions: call, SMS, WhatsApp, email; log after action | F-010, F-011 | ⬜ |
+| **M7 Security & data** | App lock (biometric/PIN), encrypted backup export/import, delete all data | F-012, F-013 | ⬜ |
+| **M8 Release** | Onboarding, a11y + l10n pass, store listing, privacy policy, internal → closed → public release | F-014 | ⬜ |
+| **Later** | Cloud sync (E2E-encrypted), home-screen widgets, insights, React Native port | — | ⬜ |
+
+Feature IDs are reserved here and specified in `features/` when the milestone starts.
