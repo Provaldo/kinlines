@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Circles (dev)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/flutter",
+      "program": "lib/main_dev.dart",
+      "args": ["--flavor", "dev"]
+    },
+    {
+      "name": "Circles (prod)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/flutter",
+      "program": "lib/main_prod.dart",
+      "args": ["--flavor", "prod"]
+    }
+  ]
+}

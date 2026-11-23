@@ -1,0 +1,30 @@
+import 'package:circles/core/design_system/theme/app_theme.dart';
+import 'package:circles/core/l10n/l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+extension PumpApp on WidgetTester {
+  /// Pumps [widget] inside ProviderScope + theme + l10n.
+  Future<void> pumpApp(
+    Widget widget, {
+    List<Override> overrides = const [],
+    ThemeMode themeMode = ThemeMode.light,
+  }) async {
+    await pumpWidget(
+      ProviderScope(
+        overrides: overrides,
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: themeMode,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: widget,
+        ),
+      ),
+    );
+    await pumpAndSettle();
+  }
+}

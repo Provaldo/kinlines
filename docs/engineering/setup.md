@@ -25,6 +25,13 @@
 ```
 cd apps/flutter
 flutter pub get
+flutter gen-l10n
 dart run build_runner build --delete-conflicting-outputs
 flutter run --flavor dev -t lib/main_dev.dart
 ```
+Generated files (`*.g.dart`, `lib/core/l10n/generated/`) are git-ignored, so re-run the two generate steps after
+pulling changes that touch providers, drift tables or strings.
+
+The Android NDK version the build asks for is installed with the new Android CLI
+(`<sdk>/cmdline-tools/latest/bin/android sdk install "ndk;<version>"`), see ISSUE-002.
+Give the emulator at least 4 GB RAM (ISSUE-003).

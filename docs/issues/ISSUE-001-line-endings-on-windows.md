@@ -15,4 +15,4 @@ Mixed endings cause noisy diffs, `dart format --set-exit-if-changed` failures, a
 Added `.gitattributes` with `* text=auto eol=lf` (CRLF only for `.bat/.cmd/.ps1`) and explicit `binary` for images and fonts.
 
 ## Prevention
-`.gitattributes` is committed at the repo root. Editors should keep LF (VS Code: `"files.eol": "\n"`, to be added in `.vscode/settings.json` with the Flutter scaffold).
+`.gitattributes` is committed at the repo root. Editors should keep LF (VS Code: `"files.eol": "\n"`, added in `.vscode/settings.json` with the Flutter scaffold).
