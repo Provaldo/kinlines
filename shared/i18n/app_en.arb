@@ -456,5 +456,234 @@
         "type": "int"
       }
     }
+  },
+  "common_delete": "Delete",
+  "@common_delete": {
+    "description": "Button: delete the item being edited."
+  },
+  "factType_nickname": "Nickname",
+  "@factType_nickname": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_insideJoke": "Inside joke",
+  "@factType_insideJoke": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_occupation": "Work",
+  "@factType_occupation": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_education": "Education",
+  "@factType_education": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_dream": "Dream",
+  "@factType_dream": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_fear": "Fear",
+  "@factType_fear": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_hope": "Hope",
+  "@factType_hope": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_habit": "Habit",
+  "@factType_habit": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_like": "Likes",
+  "@factType_like": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_dislike": "Dislikes",
+  "@factType_dislike": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_health": "Health",
+  "@factType_health": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_importantInfo": "Important",
+  "@factType_importantInfo": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "factType_other": "Other",
+  "@factType_other": {
+    "description": "Fact type label (also read by screen readers)."
+  },
+  "relation_partner": "Partner",
+  "@relation_partner": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_parent": "Parent",
+  "@relation_parent": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_child": "Child",
+  "@relation_child": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_sibling": "Sibling",
+  "@relation_sibling": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_friend": "Friend",
+  "@relation_friend": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_colleague": "Colleague",
+  "@relation_colleague": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_boss": "Boss",
+  "@relation_boss": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_employee": "Employee",
+  "@relation_employee": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_pet": "Pet",
+  "@relation_pet": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "relation_other": "Other",
+  "@relation_other": {
+    "description": "Relation of an important person to the profile owner, e.g. \"Sibling · Maria\"."
+  },
+  "facts_title": "Facts",
+  "@facts_title": {
+    "description": "Section heading on a person page."
+  },
+  "facts_add": "Add fact",
+  "@facts_add": {
+    "description": "Button that opens the fact editor."
+  },
+  "facts_empty": "Add something they told you: a nickname, a dream, an inside joke…",
+  "@facts_empty": {
+    "description": "Hint shown when a person has no facts."
+  },
+  "fact_sensitiveHidden": "Sensitive · tap to show",
+  "@fact_sensitiveHidden": {
+    "description": "Placeholder for a hidden sensitive fact."
+  },
+  "fact_pinned": "Pinned",
+  "@fact_pinned": {
+    "description": "Label on a pinned fact (screen readers)."
+  },
+  "fact_editorNew": "New fact",
+  "@fact_editorNew": {
+    "description": "Title of the sheet that adds a fact."
+  },
+  "fact_editorEdit": "Edit fact",
+  "@fact_editorEdit": {
+    "description": "Title of the sheet that edits a fact."
+  },
+  "fact_type": "Type",
+  "@fact_type": {
+    "description": "Label above the fact type choices."
+  },
+  "fact_titleField": "Title (optional)",
+  "@fact_titleField": {
+    "description": "Fact title field label."
+  },
+  "fact_body": "What did they tell you?",
+  "@fact_body": {
+    "description": "Fact text field label."
+  },
+  "fact_pin": "Pin to top",
+  "@fact_pin": {
+    "description": "Switch: show this fact first."
+  },
+  "fact_sensitive": "Sensitive",
+  "@fact_sensitive": {
+    "description": "Switch: hide this fact until tapped."
+  },
+  "fact_sensitiveHelp": "Hidden until you tap it",
+  "@fact_sensitiveHelp": {
+    "description": "Explanation under the Sensitive switch."
+  },
+  "fact_errorBody": "Write something",
+  "@fact_errorBody": {
+    "description": "Validation: the fact text is empty."
+  },
+  "fact_deleted": "Fact deleted",
+  "@fact_deleted": {
+    "description": "Snackbar after deleting a fact."
+  },
+  "links_title": "Important people",
+  "@links_title": {
+    "description": "Section heading on a person page: partner, family, boss, pets…"
+  },
+  "links_add": "Add important person",
+  "@links_add": {
+    "description": "Button that opens the important-person editor."
+  },
+  "links_empty": "Partner, family, colleagues, pets…",
+  "@links_empty": {
+    "description": "Hint shown when a person has no important people."
+  },
+  "link_row": "{relation} · {name}",
+  "@link_row": {
+    "description": "Row label in the Important people section.",
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "link_editorNew": "New important person",
+  "@link_editorNew": {
+    "description": "Title of the sheet that adds an important person."
+  },
+  "link_editorEdit": "Edit important person",
+  "@link_editorEdit": {
+    "description": "Title of the sheet that edits an important person."
+  },
+  "link_relation": "Relation",
+  "@link_relation": {
+    "description": "Label above the relation choices."
+  },
+  "link_who": "Who?",
+  "@link_who": {
+    "description": "Search field: pick someone in the app or type a name."
+  },
+  "link_useName": "Use the name “{name}”",
+  "@link_useName": {
+    "description": "Option to save a free-text name instead of a person in the app.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "link_change": "Change",
+  "@link_change": {
+    "description": "Button to pick a different person / name."
+  },
+  "link_notes": "Notes (optional)",
+  "@link_notes": {
+    "description": "Notes field label on an important person."
+  },
+  "link_errorTarget": "Pick someone or type a name",
+  "@link_errorTarget": {
+    "description": "Validation: no person or name chosen."
+  },
+  "link_errorDuplicate": "Already added with this relation",
+  "@link_errorDuplicate": {
+    "description": "Validation: the same pair and relation exists."
+  },
+  "link_errorPet": "A pet needs a name, not a person from the app",
+  "@link_errorPet": {
+    "description": "Validation: pets are free-text only."
+  },
+  "link_deleted": "Removed from important people",
+  "@link_deleted": {
+    "description": "Snackbar after deleting an important-person link."
   }
 }

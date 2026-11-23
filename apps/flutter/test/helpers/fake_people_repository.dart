@@ -11,6 +11,9 @@ class FakePeopleRepository implements PeopleRepository {
   final _deleted = <String>{};
   final _changes = StreamController<void>.broadcast();
   var _seq = 0;
+
+  /// Emits after every change (lets other fakes react, like the real DB).
+  Stream<void> get changes => _changes.stream;
   DateTime now = DateTime.utc(2026, 11, 23);
 
   List<Person> get all => [
