@@ -345,6 +345,36 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'InteractionItem',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Playground',
+            builder: (context) => SizedBox(
+              width: 360,
+              child: InteractionItem(
+                testId: 'interaction-playground',
+                icon: Icons.call_outlined,
+                title: 'Call · 6:40 PM',
+                notes: context.knobs.stringOrNull(
+                  label: 'Notes',
+                  initialValue: 'Dinner plans for Friday.',
+                ),
+                emptyNotesLabel: 'No notes',
+                initiatorLabel: context.knobs.stringOrNull(
+                  label: 'Who',
+                  initialValue: 'You reached out',
+                ),
+                isMine: context.knobs.boolean(
+                  label: 'Mine',
+                  initialValue: true,
+                ),
+                onTap: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'SectionHeader',
         useCases: [
           WidgetbookUseCase(

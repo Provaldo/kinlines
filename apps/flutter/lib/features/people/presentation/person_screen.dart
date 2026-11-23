@@ -6,6 +6,7 @@ import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/facts/presentation/facts_section.dart';
 import 'package:circles/features/important_people/presentation/important_people_section.dart';
+import 'package:circles/features/interactions/presentation/timeline_section.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -85,73 +86,81 @@ class PersonScreen extends ConsumerWidget {
             ),
           ],
         ),
-        body: ListView(
+        // Not a lazy ListView: the page is bounded (timeline shows 5 items)
+        // and every section should exist for screen readers and tests.
+        body: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.xl),
-          children: [
-            Center(
-              child: PersonAvatar(
-                testId: 'avatar-${person.id}',
-                name: displayLabel(person),
-                hue: circle == null ? null : accentOf(circle.color),
-                size: PersonAvatarSize.large,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Semantics(
-              header: true,
-              child: Text(
-                displayLabel(person),
-                textAlign: TextAlign.center,
-                style: text.headlineSmall,
-              ),
-            ),
-            // Full name under the nickname, unless it's the same text.
-            if (person.displayName != null &&
-                person.displayName !=
-                    [person.firstName, ?person.lastName].join(' '))
-              Text(
-                [person.firstName, ?person.lastName].join(' '),
-                textAlign: TextAlign.center,
-                style: text.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: PersonAvatar(
+                  testId: 'avatar-${person.id}',
+                  name: displayLabel(person),
+                  hue: circle == null ? null : accentOf(circle.color),
+                  size: PersonAvatarSize.large,
                 ),
               ),
-            const SizedBox(height: AppSpacing.md),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                if (circle != null)
-                  CircleChip(
-                    testId: 'person-circle',
-                    label: context.circleName(circle),
-                    hue: accentOf(circle.color),
-                    selected: true,
-                  ),
-                if (person.isArchived)
-                  Chip(
-                    avatar: const Icon(Icons.inventory_2_outlined),
-                    label: Text(l10n.person_archivedBadge),
-                  ),
-              ],
-            ),
-            NextDateHighlight(personId: person.id),
-            const SizedBox(height: AppSpacing.xl),
-            DatesSection(personId: person.id),
-            const SizedBox(height: AppSpacing.lg),
-            FactsSection(personId: person.id),
-            const SizedBox(height: AppSpacing.lg),
-            ImportantPeopleSection(personId: person.id),
-            if (person.notes != null) ...[
-              const SizedBox(height: AppSpacing.xl),
-              SectionHeader(l10n.person_notes),
-              AppCard(
-                testId: 'card-notes',
-                child: SelectableText(person.notes!, style: text.bodyLarge),
+              const SizedBox(height: AppSpacing.lg),
+              Semantics(
+                header: true,
+                child: Text(
+                  displayLabel(person),
+                  textAlign: TextAlign.center,
+                  style: text.headlineSmall,
+                ),
               ),
+              // Full name under the nickname, unless it's the same text.
+              if (person.displayName != null &&
+                  person.displayName !=
+                      [person.firstName, ?person.lastName].join(' '))
+                Text(
+                  [person.firstName, ?person.lastName].join(' '),
+                  textAlign: TextAlign.center,
+                  style: text.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              const SizedBox(height: AppSpacing.md),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  if (circle != null)
+                    CircleChip(
+                      testId: 'person-circle',
+                      label: context.circleName(circle),
+                      hue: accentOf(circle.color),
+                      selected: true,
+                    ),
+                  if (person.isArchived)
+                    Chip(
+                      avatar: const Icon(Icons.inventory_2_outlined),
+                      label: Text(l10n.person_archivedBadge),
+                    ),
+                ],
+              ),
+              LastContactedLine(personId: person.id),
+              NextDateHighlight(personId: person.id),
+              const SizedBox(height: AppSpacing.xl),
+              TimelineSection(personId: person.id),
+              const SizedBox(height: AppSpacing.lg),
+              DatesSection(personId: person.id),
+              const SizedBox(height: AppSpacing.lg),
+              FactsSection(personId: person.id),
+              const SizedBox(height: AppSpacing.lg),
+              ImportantPeopleSection(personId: person.id),
+              if (person.notes != null) ...[
+                const SizedBox(height: AppSpacing.xl),
+                SectionHeader(l10n.person_notes),
+                AppCard(
+                  testId: 'card-notes',
+                  child: SelectableText(person.notes!, style: text.bodyLarge),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

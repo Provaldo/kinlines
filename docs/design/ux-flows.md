@@ -2,7 +2,7 @@
 
 Navigation (target): bottom navigation with **Reach out** (home) · **People** · **Upcoming** (dates & follow-ups) · **Settings**.
 Tabs appear when their milestone ships: M1 showed **People · Settings** (F-001); M2 adds **Upcoming** (F-004).
-A global "+" action opens: Add person / Log interaction / Add follow-up.
+A "+" action on the People tab opens: Add person / Log interaction (F-005); Add follow-up joins in M4.
 
 ## Flow 1 — Daily reach-out (core loop)
 Open app → Reach-out list (BR-REACH-01) → tap person → Quick action (call/WhatsApp) → return to app →

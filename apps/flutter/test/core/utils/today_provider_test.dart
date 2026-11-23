@@ -1,5 +1,4 @@
 import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -35,6 +35,10 @@
   (e.g. contact status → `StatusBadgeKind`, circle color → `AccentHue`).
 - User-entered text (names, circle names) is never uppercased (it breaks Greek accents).
 
+## Snackbars
+- Show them with the messenger of the page's own context (`ScaffoldMessenger.of(context)`, captured before `await`).
+  The shell wraps the tab pages in their own `ScaffoldMessenger`, so the page's Scaffold places them and moves its FAB.
+
 ## Forms
 - Validate and read field values **inside the Save handler**, never in a closure built from values captured at build
   time (`onPressed: isValid ? _save : null`).

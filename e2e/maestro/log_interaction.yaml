@@ -1,0 +1,42 @@
+# F-005: log "call, now" in 3 taps, then log via the + menu; sort by longest since contact.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: btn-empty-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Ann"
+- tapOn:
+    id: btn-save-person
+# 3 taps: open, Call, Save
+- tapOn:
+    id: btn-log-interaction
+- tapOn:
+    id: medium-call
+- tapOn:
+    id: btn-save-interaction
+- assertVisible: "Last contacted today"
+- back
+# + menu -> Log interaction -> picker
+- tapOn:
+    id: btn-add-person
+- tapOn:
+    id: menu-log-interaction
+- tapOn:
+    id: field-picker-search
+- inputText: "Ann"
+- tapOn:
+    id: picker-.*
+    index: 0
+- tapOn:
+    id: medium-message
+- tapOn:
+    id: btn-save-interaction
+- assertVisible: "Interaction logged"
+# Sort
+- tapOn:
+    id: btn-sort
+- tapOn: "Longest since contact"
+- assertVisible: "Ann"

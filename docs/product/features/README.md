@@ -11,4 +11,4 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-002](F-002-circles.md) | Circles: defaults, create, rename, recolor, reorder, delete | Done |
 | [F-003](F-003-facts-and-important-people.md) | Facts and important people | Done |
 | [F-004](F-004-important-dates.md) | Important dates and the Upcoming tab | Done |
-| [F-005](F-005-interactions.md) | Interactions: log, timeline, last contacted | Approved |
+| [F-005](F-005-interactions.md) | Interactions: log, timeline, last contacted | Done |

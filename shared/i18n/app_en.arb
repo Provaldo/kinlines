@@ -832,5 +832,194 @@
   "upcoming_emptyMessage": "Add birthdays and anniversaries on people's pages to see them here.",
   "@upcoming_emptyMessage": {
     "description": "Empty Upcoming tab: hint."
+  },
+  "medium_call": "Call",
+  "@medium_call": {
+    "description": "How an interaction happened."
+  },
+  "medium_videoCall": "Video call",
+  "@medium_videoCall": {
+    "description": "How an interaction happened."
+  },
+  "medium_message": "Message",
+  "@medium_message": {
+    "description": "How an interaction happened."
+  },
+  "medium_socialMedia": "Social media",
+  "@medium_socialMedia": {
+    "description": "How an interaction happened."
+  },
+  "medium_email": "Email",
+  "@medium_email": {
+    "description": "How an interaction happened."
+  },
+  "medium_inPerson": "In person",
+  "@medium_inPerson": {
+    "description": "How an interaction happened."
+  },
+  "medium_other": "Other",
+  "@medium_other": {
+    "description": "How an interaction happened."
+  },
+  "who_title": "Who reached out?",
+  "@who_title": {
+    "description": "Label above the choice of who started the conversation."
+  },
+  "who_me": "Me",
+  "@who_me": {
+    "description": "Choice: I reached out."
+  },
+  "who_them": "Them",
+  "@who_them": {
+    "description": "Choice: they reached out."
+  },
+  "who_unknown": "Not set",
+  "@who_unknown": {
+    "description": "Choice: who reached out is not recorded."
+  },
+  "who_meLabel": "You reached out",
+  "@who_meLabel": {
+    "description": "Label on a timeline bubble started by the user."
+  },
+  "who_themLabel": "They reached out",
+  "@who_themLabel": {
+    "description": "Label on a timeline bubble started by the other person."
+  },
+  "interactions_title": "Interactions",
+  "@interactions_title": {
+    "description": "Section heading on a person page."
+  },
+  "interactions_log": "Log interaction",
+  "@interactions_log": {
+    "description": "Button / menu item that opens the log sheet."
+  },
+  "interactions_empty": "No interactions yet",
+  "@interactions_empty": {
+    "description": "Shown when a person has no logged interactions."
+  },
+  "interactions_seeAll": "See all",
+  "@interactions_seeAll": {
+    "description": "Button that opens the full timeline."
+  },
+  "interactions_noNotes": "No notes",
+  "@interactions_noNotes": {
+    "description": "Shown on a timeline bubble without notes."
+  },
+  "interactions_deleted": "Interaction deleted",
+  "@interactions_deleted": {
+    "description": "Snackbar after deleting an interaction."
+  },
+  "interactions_timelineTitle": "Timeline with {name}",
+  "@interactions_timelineTitle": {
+    "description": "Title of the full timeline screen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_title": "Log interaction",
+  "@log_title": {
+    "description": "Title of the log sheet."
+  },
+  "log_editTitle": "Edit interaction",
+  "@log_editTitle": {
+    "description": "Title of the sheet that edits an interaction."
+  },
+  "log_how": "How?",
+  "@log_how": {
+    "description": "Label above the medium choices."
+  },
+  "log_when": "When",
+  "@log_when": {
+    "description": "Label of the date/time row."
+  },
+  "log_now": "Now",
+  "@log_now": {
+    "description": "Date/time row value when nothing else was picked."
+  },
+  "log_notes": "What did you talk about?",
+  "@log_notes": {
+    "description": "Notes field label (optional)."
+  },
+  "log_errorFuture": "That time hasn't happened yet",
+  "@log_errorFuture": {
+    "description": "Validation: interaction time in the future."
+  },
+  "log_saved": "Interaction logged",
+  "@log_saved": {
+    "description": "Snackbar after logging from the People tab."
+  },
+  "rel_today": "today",
+  "@rel_today": {
+    "description": "Relative time: same day. Used in \"Last contacted today\"."
+  },
+  "rel_yesterday": "yesterday",
+  "@rel_yesterday": {
+    "description": "Relative time."
+  },
+  "rel_days": "{count} days ago",
+  "@rel_days": {
+    "description": "Relative time, 2–6 days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rel_weeks": "{count, plural, =1{1 week ago} other{{count} weeks ago}}",
+  "@rel_weeks": {
+    "description": "Relative time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rel_months": "{count, plural, =1{1 month ago} other{{count} months ago}}",
+  "@rel_months": {
+    "description": "Relative time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rel_overYear": "over a year ago",
+  "@rel_overYear": {
+    "description": "Relative time."
+  },
+  "lastContacted": "Last contacted {when}",
+  "@lastContacted": {
+    "description": "Profile line, e.g. \"Last contacted 3 weeks ago\".",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notContacted": "Not contacted yet",
+  "@notContacted": {
+    "description": "Profile/list text when there are no interactions."
+  },
+  "people_sort": "Sort",
+  "@people_sort": {
+    "description": "Tooltip of the sort button on the People tab."
+  },
+  "people_sortAz": "A–Z",
+  "@people_sortAz": {
+    "description": "Sort option: alphabetical."
+  },
+  "people_sortLongest": "Longest since contact",
+  "@people_sortLongest": {
+    "description": "Sort option: people you have not contacted for the longest time first."
+  },
+  "people_addMenuTitle": "Add",
+  "@people_addMenuTitle": {
+    "description": "Title of the + menu on the People tab."
+  },
+  "picker_title": "Who did you talk to?",
+  "@picker_title": {
+    "description": "Title of the person picker before logging an interaction."
   }
 }
