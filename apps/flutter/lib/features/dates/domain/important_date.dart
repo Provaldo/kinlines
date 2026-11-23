@@ -60,6 +60,10 @@ abstract class ImportantDate with _$ImportantDate {
 
     /// Required for [DateKind.custom].
     String? label,
+
+    /// Explicit reminder days before the date ([] = off); null = follow the
+    /// circle rule (BR-REM-06).
+    List<int>? reminderOffsetsDays,
   }) = _ImportantDate;
 }
 
@@ -71,6 +75,9 @@ abstract class DateDraft with _$DateDraft {
     required StoredDate date,
     @Default(Recurrence.yearly) Recurrence recurrence,
     String? label,
+
+    /// null = circle default (BR-REM-06).
+    List<int>? reminderOffsetsDays,
   }) = _DateDraft;
 
   factory fromDate(ImportantDate d) => DateDraft(
@@ -78,5 +85,6 @@ abstract class DateDraft with _$DateDraft {
     date: d.date,
     recurrence: d.recurrence,
     label: d.label,
+    reminderOffsetsDays: d.reminderOffsetsDays,
   );
 }
