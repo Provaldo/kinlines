@@ -5,7 +5,8 @@
 2. **Domain**: add/confirm entities (`data-model.md`, `schema.sql`) and rules (`business-rules.md`).
 3. **Decide**: anything new (package, pattern) → ADR.
 4. **Branch**: `feat/F-xxx-short-name`.
-5. **Build bottom-up**: domain + unit tests → data + repository tests → presentation + widget tests → Maestro flow.
+5. **Build bottom-up, test-first** (see testing-strategy.md "Approach"): domain (TDD) → data (TDD) →
+   controllers → presentation (acceptance test per AC first) → Maestro flow.
 6. **QA**: run the manual checklist `docs/qa/F-xxx.md` on Android. On iOS at milestone end.
 7. **PR**: CI green, self-review with `/code-review`, merge (squash).
 8. **Close**: spec status → Done, roadmap updated, CHANGELOG via the release tooling.
