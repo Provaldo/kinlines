@@ -6,6 +6,7 @@ import 'package:circles/features/circles/presentation/circle_editor_sheet.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/circles/presentation/delete_circle_dialog.dart';
+import 'package:circles/features/reminders/presentation/circle_reminders_sheet.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -62,7 +63,7 @@ class CirclesScreen extends ConsumerWidget {
   }
 }
 
-enum _Action { rename, changeColor, moveUp, moveDown, delete }
+enum _Action { rename, changeColor, reminders, moveUp, moveDown, delete }
 
 class _CirclesList extends ConsumerWidget {
   const new({required this.items});
@@ -117,6 +118,8 @@ class _CirclesList extends ConsumerWidget {
           name: result.name,
           color: result.color,
         );
+      case _Action.reminders:
+        await CircleRemindersSheet.show(context, item.circle);
       case _Action.delete:
         await _delete(context, ref, item);
     }
@@ -245,6 +248,10 @@ class _CircleRow extends StatelessWidget {
                     PopupMenuItem(
                       value: _Action.changeColor,
                       child: Text(l10n.circles_changeColor),
+                    ),
+                    PopupMenuItem(
+                      value: _Action.reminders,
+                      child: Text(l10n.circles_reminders),
                     ),
                     PopupMenuItem(
                       value: _Action.moveUp,

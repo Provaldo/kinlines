@@ -1147,5 +1147,198 @@
   "followUp_added": "Follow-up added",
   "@followUp_added": {
     "description": "Snackbar after adding a follow-up from the People tab."
+  },
+  "notif_channelName": "Reminders",
+  "@notif_channelName": {
+    "description": "Android notification channel name (system settings)."
+  },
+  "notif_channelDescription": "Birthdays, important dates and follow-ups",
+  "@notif_channelDescription": {
+    "description": "Android notification channel description."
+  },
+  "notif_birthday": "{when, select, today{{name}'s birthday today} tomorrow{{name}'s birthday tomorrow} week{{name}'s birthday in 1 week} other{{name}'s birthday in {days} days}}",
+  "@notif_birthday": {
+    "description": "Notification text; \"when\" is today | tomorrow | week | other. Only the name and the event type, never notes (BR-REM-03).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notif_anniversary": "{when, select, today{{name}'s anniversary today} tomorrow{{name}'s anniversary tomorrow} week{{name}'s anniversary in 1 week} other{{name}'s anniversary in {days} days}}",
+  "@notif_anniversary": {
+    "description": "Notification text; \"when\" is today | tomorrow | week | other. Only the name and the event type, never notes (BR-REM-03).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notif_nameDay": "{when, select, today{{name}'s name day today} tomorrow{{name}'s name day tomorrow} week{{name}'s name day in 1 week} other{{name}'s name day in {days} days}}",
+  "@notif_nameDay": {
+    "description": "Notification text; \"when\" is today | tomorrow | week | other. Only the name and the event type, never notes (BR-REM-03).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notif_custom": "{when, select, today{{name}: {label} today} tomorrow{{name}: {label} tomorrow} week{{name}: {label} in 1 week} other{{name}: {label} in {days} days}}",
+  "@notif_custom": {
+    "description": "Notification text for a custom date with its user-given label; \"when\" is today | tomorrow | week | other.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notif_followUp": "Follow up with {name} today",
+  "@notif_followUp": {
+    "description": "Notification text for a follow-up. Never the topics (BR-FU-05).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settings_reminders": "Reminders",
+  "@settings_reminders": {
+    "description": "Settings entry."
+  },
+  "settings_remindersSubtitle": "Birthdays, dates and follow-ups",
+  "@settings_remindersSubtitle": {
+    "description": "Secondary text under the Reminders settings entry."
+  },
+  "reminders_title": "Reminders",
+  "@reminders_title": {
+    "description": "Title of Settings → Reminders."
+  },
+  "reminders_enabled": "Reminders",
+  "@reminders_enabled": {
+    "description": "Master switch label."
+  },
+  "reminders_enabledHelp": "Notifications at your daily reminder time",
+  "@reminders_enabledHelp": {
+    "description": "Master switch explanation."
+  },
+  "reminders_time": "Daily reminder time",
+  "@reminders_time": {
+    "description": "Row that opens a time picker."
+  },
+  "reminders_permissionOff": "Notifications are off for Circles",
+  "@reminders_permissionOff": {
+    "description": "Shown when the system permission is not granted."
+  },
+  "reminders_permissionHelp": "Allow them to get reminders. If nothing happens, turn them on in your phone's settings.",
+  "@reminders_permissionHelp": {
+    "description": "Explains how to enable notifications."
+  },
+  "reminders_allow": "Allow notifications",
+  "@reminders_allow": {
+    "description": "Button that asks the system for permission."
+  },
+  "permission_title": "Get reminders?",
+  "@permission_title": {
+    "description": "Title of the dialog shown before the system permission prompt."
+  },
+  "permission_body": "Circles can remind you of birthdays and follow-ups. Reminders stay on your phone.",
+  "@permission_body": {
+    "description": "Explains why notifications are needed."
+  },
+  "permission_allow": "Allow",
+  "@permission_allow": {
+    "description": "Dialog button that continues to the system prompt."
+  },
+  "permission_notNow": "Not now",
+  "@permission_notNow": {
+    "description": "Dialog button."
+  },
+  "remind_title": "Remind me",
+  "@remind_title": {
+    "description": "Label above the reminder choices of a date."
+  },
+  "remind_circleDefault": "Circle default",
+  "@remind_circleDefault": {
+    "description": "Reminder choice: use the circle setting."
+  },
+  "remind_off": "Off",
+  "@remind_off": {
+    "description": "Reminder choice."
+  },
+  "remind_onDay": "On the day",
+  "@remind_onDay": {
+    "description": "Reminder choice."
+  },
+  "remind_weekAndDay": "1 week before + on the day",
+  "@remind_weekAndDay": {
+    "description": "Reminder choice."
+  },
+  "remind_on": "On",
+  "@remind_on": {
+    "description": "Reminder choice (follow-ups)."
+  },
+  "circles_reminders": "Reminders",
+  "@circles_reminders": {
+    "description": "Circle menu item: reminder rules for this circle."
+  },
+  "circleReminders_title": "Reminders for {circle}",
+  "@circleReminders_title": {
+    "description": "Title of the circle reminder rules sheet.",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      }
+    }
+  },
+  "circleReminders_birthdays": "Birthdays",
+  "@circleReminders_birthdays": {
+    "description": "Row label."
+  },
+  "circleReminders_anniversaries": "Anniversaries",
+  "@circleReminders_anniversaries": {
+    "description": "Row label."
+  },
+  "circleReminders_nameDays": "Name days",
+  "@circleReminders_nameDays": {
+    "description": "Row label."
+  },
+  "circleReminders_other": "Other dates",
+  "@circleReminders_other": {
+    "description": "Row label."
+  },
+  "circleReminders_followUps": "Follow-ups",
+  "@circleReminders_followUps": {
+    "description": "Row label."
+  },
+  "circleReminders_reset": "Reset to defaults",
+  "@circleReminders_reset": {
+    "description": "Button."
   }
 }

@@ -9,6 +9,7 @@ abstract final class RouteNames {
   static const upcoming = 'upcoming';
   static const settings = 'settings';
   static const circles = 'circles';
+  static const reminderSettings = 'reminder-settings';
 }
 
 abstract final class RoutePaths {
@@ -25,4 +26,5 @@ abstract final class RoutePaths {
 
   /// Relative to [settings].
   static const circles = 'circles';
+  static const reminderSettings = 'reminders';
 }
