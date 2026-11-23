@@ -13,6 +13,10 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   await AlchemistConfig.runWithConfig(
     config: AlchemistConfig(
       platformGoldensConfig: PlatformGoldensConfig(enabled: !isCi),
+      // CI goldens are generated on Windows and checked on Linux; anti-aliasing
+      // differs by a few pixels (<= 0.01%). 0.05% tolerates that while any
+      // real visual change (thousands of pixels) still fails.
+      ciGoldensConfig: const CiGoldensConfig(diffThreshold: 0.0005),
     ),
     run: testMain,
   );
