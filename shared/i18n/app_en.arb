@@ -1,145 +1,460 @@
 {
   "@@locale": "en",
   "app_title": "Circles",
-  "@app_title": { "description": "App name shown in the title bar and task switcher." },
-
+  "@app_title": {
+    "description": "App name shown in the title bar and task switcher."
+  },
   "common_loading": "Loading",
-  "@common_loading": { "description": "Screen-reader label for a button or area that is busy." },
+  "@common_loading": {
+    "description": "Screen-reader label for a button or area that is busy."
+  },
   "common_cancel": "Cancel",
-  "@common_cancel": { "description": "Button that closes a dialog or sheet without changes." },
+  "@common_cancel": {
+    "description": "Button that closes a dialog or sheet without changes."
+  },
   "common_save": "Save",
-  "@common_save": { "description": "Button that saves a form." },
+  "@common_save": {
+    "description": "Button that saves a form."
+  },
   "common_error": "Something went wrong",
-  "@common_error": { "description": "Generic error shown when data could not be loaded." },
+  "@common_error": {
+    "description": "Generic error shown when data could not be loaded."
+  },
   "common_undo": "Undo",
-  "@common_undo": { "description": "Snackbar action that reverts the last action." },
+  "@common_undo": {
+    "description": "Snackbar action that reverts the last action."
+  },
   "common_moreOptions": "More options for {name}",
   "@common_moreOptions": {
     "description": "Tooltip / screen-reader label of an overflow (⋮) menu button for an item.",
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
-
   "nav_people": "People",
-  "@nav_people": { "description": "Bottom navigation tab: the list of people." },
+  "@nav_people": {
+    "description": "Bottom navigation tab: the list of people."
+  },
   "nav_settings": "Settings",
-  "@nav_settings": { "description": "Bottom navigation tab: settings." },
-
-  "people_placeholder": "Your people will show up here.",
-  "@people_placeholder": { "description": "Temporary text on the People tab until F-001 lands." },
-
+  "@nav_settings": {
+    "description": "Bottom navigation tab: settings."
+  },
   "settings_title": "Settings",
-  "@settings_title": { "description": "Title of the Settings screen." },
+  "@settings_title": {
+    "description": "Title of the Settings screen."
+  },
   "settings_circles": "Circles",
-  "@settings_circles": { "description": "Settings entry that opens circle management." },
+  "@settings_circles": {
+    "description": "Settings entry that opens circle management."
+  },
   "settings_circlesSubtitle": "Create, rename, reorder and color your circles",
-  "@settings_circlesSubtitle": { "description": "Secondary text under the Circles settings entry." },
-
+  "@settings_circlesSubtitle": {
+    "description": "Secondary text under the Circles settings entry."
+  },
   "circles_title": "Circles",
-  "@circles_title": { "description": "Title of the circle management screen." },
+  "@circles_title": {
+    "description": "Title of the circle management screen."
+  },
   "circles_new": "New circle",
-  "@circles_new": { "description": "Button that opens the form to create a circle." },
+  "@circles_new": {
+    "description": "Button that opens the form to create a circle."
+  },
   "circles_peopleCount": "{count, plural, =0{No people} =1{1 person} other{{count} people}}",
   "@circles_peopleCount": {
     "description": "Number of people in a circle, shown under its name.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "circles_rename": "Rename",
-  "@circles_rename": { "description": "Menu item: rename the circle." },
+  "@circles_rename": {
+    "description": "Menu item: rename the circle."
+  },
   "circles_changeColor": "Change color",
-  "@circles_changeColor": { "description": "Menu item: change the circle's color." },
+  "@circles_changeColor": {
+    "description": "Menu item: change the circle's color."
+  },
   "circles_moveUp": "Move up",
-  "@circles_moveUp": { "description": "Menu item / accessibility action: move the circle one place up in the order." },
+  "@circles_moveUp": {
+    "description": "Menu item / accessibility action: move the circle one place up in the order."
+  },
   "circles_moveDown": "Move down",
-  "@circles_moveDown": { "description": "Menu item / accessibility action: move the circle one place down in the order." },
+  "@circles_moveDown": {
+    "description": "Menu item / accessibility action: move the circle one place down in the order."
+  },
   "circles_delete": "Delete",
-  "@circles_delete": { "description": "Menu item: delete the circle." },
+  "@circles_delete": {
+    "description": "Menu item: delete the circle."
+  },
   "circles_lastCircleHint": "You need at least one circle",
-  "@circles_lastCircleHint": { "description": "Why Delete is disabled for the only remaining circle." },
+  "@circles_lastCircleHint": {
+    "description": "Why Delete is disabled for the only remaining circle."
+  },
   "circles_reorderHandle": "Drag to reorder {name}",
   "@circles_reorderHandle": {
     "description": "Screen-reader label of the drag handle of a circle row.",
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
-
   "circles_editorNewTitle": "New circle",
-  "@circles_editorNewTitle": { "description": "Title of the sheet that creates a circle." },
+  "@circles_editorNewTitle": {
+    "description": "Title of the sheet that creates a circle."
+  },
   "circles_editorEditTitle": "Edit circle",
-  "@circles_editorEditTitle": { "description": "Title of the sheet that renames / recolors a circle." },
+  "@circles_editorEditTitle": {
+    "description": "Title of the sheet that renames / recolors a circle."
+  },
   "circles_editorName": "Name",
-  "@circles_editorName": { "description": "Label of the circle name field." },
+  "@circles_editorName": {
+    "description": "Label of the circle name field."
+  },
   "circles_editorColor": "Color",
-  "@circles_editorColor": { "description": "Label above the circle color choices." },
+  "@circles_editorColor": {
+    "description": "Label above the circle color choices."
+  },
   "circles_errorEmpty": "Enter a name",
-  "@circles_errorEmpty": { "description": "Validation: the circle name is empty." },
+  "@circles_errorEmpty": {
+    "description": "Validation: the circle name is empty."
+  },
   "circles_errorDuplicate": "A circle with this name already exists",
-  "@circles_errorDuplicate": { "description": "Validation: another circle already has this name." },
+  "@circles_errorDuplicate": {
+    "description": "Validation: another circle already has this name."
+  },
   "circles_errorTooLong": "Use at most {max} characters",
   "@circles_errorTooLong": {
     "description": "Validation: the circle name is too long.",
-    "placeholders": { "max": { "type": "int" } }
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   },
-
   "circles_deleteTitle": "Delete “{name}”?",
   "@circles_deleteTitle": {
     "description": "Title of the dialog shown when deleting a circle that has people.",
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "circles_deleteMoveBody": "{count, plural, =1{Move its person to:} other{Move its {count} people to:}}",
   "@circles_deleteMoveBody": {
     "description": "Dialog text above the list of circles to move people to.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "circles_deleteConfirm": "Move and delete",
-  "@circles_deleteConfirm": { "description": "Dialog button: move the people and delete the circle." },
+  "@circles_deleteConfirm": {
+    "description": "Dialog button: move the people and delete the circle."
+  },
   "circles_deleted": "“{name}” deleted",
   "@circles_deleted": {
     "description": "Snackbar after a circle was deleted.",
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
-
   "circle_default_close_friends": "Close Friends",
-  "@circle_default_close_friends": { "description": "Default circle name." },
+  "@circle_default_close_friends": {
+    "description": "Default circle name."
+  },
   "circle_default_friends": "Friends",
-  "@circle_default_friends": { "description": "Default circle name." },
+  "@circle_default_friends": {
+    "description": "Default circle name."
+  },
   "circle_default_family": "Family",
-  "@circle_default_family": { "description": "Default circle name." },
+  "@circle_default_family": {
+    "description": "Default circle name."
+  },
   "circle_default_romantic": "Romantic",
-  "@circle_default_romantic": { "description": "Default circle name: partner(s) and romantic relationships." },
+  "@circle_default_romantic": {
+    "description": "Default circle name: partner(s) and romantic relationships."
+  },
   "circle_default_flirts": "Flirts",
-  "@circle_default_flirts": { "description": "Default circle name: people the user is flirting with or dating casually." },
+  "@circle_default_flirts": {
+    "description": "Default circle name: people the user is flirting with or dating casually."
+  },
   "circle_default_business": "Business",
-  "@circle_default_business": { "description": "Default circle name: work and professional contacts." },
+  "@circle_default_business": {
+    "description": "Default circle name: work and professional contacts."
+  },
   "circle_default_acquaintances": "Acquaintances",
-  "@circle_default_acquaintances": { "description": "Default circle name." },
-
+  "@circle_default_acquaintances": {
+    "description": "Default circle name."
+  },
   "color_rose": "Rose",
-  "@color_rose": { "description": "Circle color name (read by screen readers)." },
+  "@color_rose": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_orange": "Orange",
-  "@color_orange": { "description": "Circle color name (read by screen readers)." },
+  "@color_orange": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_amber": "Amber",
-  "@color_amber": { "description": "Circle color name (read by screen readers)." },
+  "@color_amber": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_mint": "Mint",
-  "@color_mint": { "description": "Circle color name (read by screen readers)." },
+  "@color_mint": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_teal": "Teal",
-  "@color_teal": { "description": "Circle color name (read by screen readers)." },
+  "@color_teal": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_sky": "Sky blue",
-  "@color_sky": { "description": "Circle color name (read by screen readers)." },
+  "@color_sky": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_violet": "Violet",
-  "@color_violet": { "description": "Circle color name (read by screen readers)." },
+  "@color_violet": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "color_magenta": "Magenta",
-  "@color_magenta": { "description": "Circle color name (read by screen readers)." },
-
+  "@color_magenta": {
+    "description": "Circle color name (read by screen readers)."
+  },
   "status_onTrack": "On track",
-  "@status_onTrack": { "description": "Contact status: the user is in touch with this person as often as their goal says." },
+  "@status_onTrack": {
+    "description": "Contact status: the user is in touch with this person as often as their goal says."
+  },
   "status_dueSoon": "Due soon",
-  "@status_dueSoon": { "description": "Contact status: it will soon be time to reach out to this person." },
+  "@status_dueSoon": {
+    "description": "Contact status: it will soon be time to reach out to this person."
+  },
   "status_due": "Due",
-  "@status_due": { "description": "Contact status: it is time to reach out to this person." },
+  "@status_due": {
+    "description": "Contact status: it is time to reach out to this person."
+  },
   "status_overdue": "Overdue",
-  "@status_overdue": { "description": "Contact status: the reach-out goal for this person has passed. Keep the tone calm, not alarming." },
+  "@status_overdue": {
+    "description": "Contact status: the reach-out goal for this person has passed. Keep the tone calm, not alarming."
+  },
   "avatar_semantics": "{name}, {status}",
   "@avatar_semantics": {
     "description": "Screen-reader label for a person's avatar that shows a status dot.",
-    "placeholders": { "name": { "type": "String" }, "status": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "people_title": "People",
+  "@people_title": {
+    "description": "Title of the People tab."
+  },
+  "people_search": "Search",
+  "@people_search": {
+    "description": "Label of the search field on the People tab."
+  },
+  "people_filterAll": "All",
+  "@people_filterAll": {
+    "description": "Filter chip: everyone (not archived)."
+  },
+  "people_filterFavorites": "Favorites",
+  "@people_filterFavorites": {
+    "description": "Filter chip: only starred people."
+  },
+  "people_filterArchived": "Archived",
+  "@people_filterArchived": {
+    "description": "Filter chip: only archived people."
+  },
+  "people_add": "Add person",
+  "@people_add": {
+    "description": "Button that opens the form to add a person."
+  },
+  "people_sectionFavorites": "Favorites",
+  "@people_sectionFavorites": {
+    "description": "List header above starred people."
+  },
+  "people_sectionEveryone": "Everyone",
+  "@people_sectionEveryone": {
+    "description": "List header above the other people, shown when there are favorites."
+  },
+  "people_emptyTitle": "Add your first person",
+  "@people_emptyTitle": {
+    "description": "Empty People tab: title."
+  },
+  "people_emptyMessage": "Keep track of the people who matter to you.",
+  "@people_emptyMessage": {
+    "description": "Empty People tab: explanation."
+  },
+  "people_noResults": "No one matches “{query}”",
+  "@people_noResults": {
+    "description": "Search returned nothing.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "people_emptyCircle": "No one in {circle} yet",
+  "@people_emptyCircle": {
+    "description": "A circle filter is selected and the circle is empty.",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      }
+    }
+  },
+  "people_emptyFavorites": "No favorites yet",
+  "@people_emptyFavorites": {
+    "description": "Favorites filter is empty: title."
+  },
+  "people_emptyFavoritesMessage": "Star someone on their page to pin them to the top.",
+  "@people_emptyFavoritesMessage": {
+    "description": "Favorites filter is empty: hint."
+  },
+  "people_emptyArchived": "No archived people",
+  "@people_emptyArchived": {
+    "description": "Archived filter is empty."
+  },
+  "person_favorite": "Favorite",
+  "@person_favorite": {
+    "description": "Screen-reader word for the star on a favorite person in lists."
+  },
+  "person_addFavorite": "Add to favorites",
+  "@person_addFavorite": {
+    "description": "Star button: mark the person as favorite."
+  },
+  "person_removeFavorite": "Remove from favorites",
+  "@person_removeFavorite": {
+    "description": "Star button: unmark the person as favorite."
+  },
+  "person_edit": "Edit",
+  "@person_edit": {
+    "description": "Menu item / button: edit the person."
+  },
+  "person_archive": "Archive",
+  "@person_archive": {
+    "description": "Menu item: archive (hide) the person, keeping their data."
+  },
+  "person_unarchive": "Unarchive",
+  "@person_unarchive": {
+    "description": "Menu item: bring an archived person back."
+  },
+  "person_delete": "Delete",
+  "@person_delete": {
+    "description": "Menu item: delete the person (can be undone right after)."
+  },
+  "person_archivedBadge": "Archived",
+  "@person_archivedBadge": {
+    "description": "Label on the page of an archived person."
+  },
+  "person_archivedSnack": "{name} archived",
+  "@person_archivedSnack": {
+    "description": "Snackbar after archiving a person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "person_deletedSnack": "{name} deleted",
+  "@person_deletedSnack": {
+    "description": "Snackbar after deleting a person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "person_notes": "Notes",
+  "@person_notes": {
+    "description": "Heading of the notes section on a person page."
+  },
+  "person_moreOptions": "More options",
+  "@person_moreOptions": {
+    "description": "Tooltip of the overflow menu on a person page."
+  },
+  "form_newTitle": "New person",
+  "@form_newTitle": {
+    "description": "Title of the add-person form."
+  },
+  "form_editTitle": "Edit person",
+  "@form_editTitle": {
+    "description": "Title of the edit-person form."
+  },
+  "form_firstName": "First name",
+  "@form_firstName": {
+    "description": "Form field label (required)."
+  },
+  "form_lastName": "Last name",
+  "@form_lastName": {
+    "description": "Form field label (optional)."
+  },
+  "form_nickname": "Nickname",
+  "@form_nickname": {
+    "description": "Form field label (optional)."
+  },
+  "form_nicknameHelper": "Shown instead of the full name",
+  "@form_nicknameHelper": {
+    "description": "Helper text under the nickname field."
+  },
+  "form_circle": "Circle",
+  "@form_circle": {
+    "description": "Label above the circle choices in the person form."
+  },
+  "form_notes": "Notes",
+  "@form_notes": {
+    "description": "Form field label for free-text notes (optional)."
+  },
+  "form_errorFirstName": "Enter a first name",
+  "@form_errorFirstName": {
+    "description": "Validation: first name is required."
+  },
+  "form_errorTooLong": "Too long (max {max} characters)",
+  "@form_errorTooLong": {
+    "description": "Validation: a field is too long.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "form_discardTitle": "Discard changes?",
+  "@form_discardTitle": {
+    "description": "Dialog when leaving the form with unsaved changes."
+  },
+  "form_discard": "Discard",
+  "@form_discard": {
+    "description": "Dialog button: leave without saving."
+  },
+  "form_keepEditing": "Keep editing",
+  "@form_keepEditing": {
+    "description": "Dialog button: stay in the form."
+  },
+  "settings_developer": "Developer",
+  "@settings_developer": {
+    "description": "Settings section only shown in the dev build."
+  },
+  "dev_seedPeople": "Add 200 fake people",
+  "@dev_seedPeople": {
+    "description": "Dev-only settings button that adds generated test people."
+  },
+  "dev_seeded": "{count} fake people added",
+  "@dev_seeded": {
+    "description": "Snackbar after seeding fake people.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

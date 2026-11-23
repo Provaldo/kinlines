@@ -247,6 +247,78 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'PersonTile',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Playground',
+            builder: (context) => SizedBox(
+              width: 360,
+              child: PersonTile(
+                testId: 'person-playground',
+                name: context.knobs.string(
+                  label: 'Name',
+                  initialValue: 'Ελένη Παππά',
+                ),
+                subtitle: context.knobs.stringOrNull(
+                  label: 'Subtitle',
+                  initialValue: 'Family',
+                ),
+                hue: context.knobs.objectOrNull.dropdown(
+                  label: 'Circle hue',
+                  options: AccentHue.values,
+                  labelBuilder: (h) => h.name,
+                ),
+                isFavorite: context.knobs.boolean(label: 'Favorite'),
+                favoriteLabel: 'Favorite',
+                onTap: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'AppFilterChip',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Playground',
+            builder: (context) => AppFilterChip(
+              testId: 'filter-playground',
+              label: context.knobs.string(label: 'Label', initialValue: 'All'),
+              selected: context.knobs.boolean(label: 'Selected'),
+              icon: context.knobs.boolean(label: 'Icon')
+                  ? Icons.star_rounded
+                  : null,
+              onTap: () {},
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
+        name: 'EmptyState',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'With action',
+            builder: (context) => EmptyState(
+              testId: 'empty-playground',
+              icon: Icons.diversity_1_rounded,
+              title: context.knobs.string(
+                label: 'Title',
+                initialValue: 'Add your first person',
+              ),
+              message: context.knobs.stringOrNull(
+                label: 'Message',
+                initialValue: 'Keep track of the people who matter to you.',
+              ),
+              action: AppButton(
+                testId: 'btn-empty-playground',
+                label: 'Add person',
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'SectionHeader',
         useCases: [
           WidgetbookUseCase(
