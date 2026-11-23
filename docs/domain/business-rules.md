@@ -111,6 +111,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-REM-03** (Draft): Notifications never include sensitive fact contents. They show only the name and the type of event.
 - **BR-REM-04** (Draft): Logging an interaction with a person completes their open follow-ups that are due today or
   earlier, after the user confirms.
+- **BR-REM-06** (Draft): Which offsets apply to a date: its own explicit `reminder_offsets_days` if set; otherwise
+  its person's circle rule for that kind (`circles.reminder_rules`); otherwise the app default (BR-REM-01). `[]`
+  means no reminder.
 - **BR-REM-05** (Draft): Reminders are reconciled from the data: the scheduler computes every reminder in the next
   60 days (at most 60, nearest first) and re-syncs on app start, after any change to dates, follow-ups, people or
   reminder settings, and at local midnight. Nothing is scheduled for archived/deleted people, done/dismissed

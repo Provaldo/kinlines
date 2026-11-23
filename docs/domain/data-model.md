@@ -24,6 +24,8 @@ erDiagram
 `color_token` is an accent hue name (`rose`, `sky`, …). An untouched default circle has `name = NULL` and is shown by
 its localized `default_key`; renaming sets `name` (BR-CIRCLE-07).
 Seeded defaults (F-002): close_friends, friends, family, romantic, flirts, business, acquaintances.
+`reminder_rules?` (F-007): JSON map date kind → offsets in days, e.g. `{"birthday": [], "custom": [0]}`;
+missing kinds / NULL = app defaults (BR-REM-06).
 
 ### Person
 `id`, `circle_id`, `first_name`, `last_name?`, `display_name?` (nickname shown in lists), `photo_path?`,
@@ -47,7 +49,7 @@ Exactly one of `related_person_id` / `name` is set (BR-LINK-01); the reverse rel
 
 ### ImportantDate
 `id`, `person_id`, `kind` (birthday | anniversary | name_day | custom), `label?`, `date`, `recurrence`
-(none | yearly), `reminder_offsets_days` (e.g. `[0, 7]`), timestamps.
+(none | yearly), `reminder_offsets_days?` (`NULL` = circle rule, `[]` = off, e.g. `[7, 0]`; BR-REM-06), timestamps.
 
 ### Interaction
 `id`, `person_id`, `occurred_at`, `medium` (call | video_call | message | social_media | email | in_person | other),

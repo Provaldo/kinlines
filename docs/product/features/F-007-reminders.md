@@ -14,8 +14,14 @@ showing on my lock screen.
 - Local notifications (ADR-0015) for **important dates** and **follow-ups**, at the **daily reminder time** (default
   09:00, set in Settings).
 - **Defaults** (decided): birthdays and anniversaries remind **1 week before and on the day**; name days and custom
-  dates **on the day**; follow-ups on their day (if "Remind me" is on). Per date, the user can change this in the date
-  editor: Off / On the day / 1 week before + on the day.
+  dates **on the day**; follow-ups on their day (if "Remind me" is on).
+- **Per-circle reminder rules** (owner request): each circle can set, per kind of date (Birthdays · Anniversaries ·
+  Name days · Other dates), **Off / On the day / 1 week before + on the day**. Example: Business → no birthdays or name
+  days, only other dates. Untouched circles use the app defaults.
+- **Per date**, the date editor's "Remind me" is **Circle default** (pre-selected, shows what the circle says) or an
+  explicit Off / On the day / 1 week before + on the day.
+- **Precedence** (BR-REM-06): the date's explicit choice → its person's circle rule for that kind → app default.
+  Moving a person to another circle changes which circle rule applies.
 - **Settings → Reminders:** master switch, reminder time, and the notification permission state ("Notifications are
   off in system settings" + button to open them).
 - **Permission** asked in context the first time something with a reminder is saved (not on first launch).
@@ -31,12 +37,19 @@ showing on my lock screen.
 ## UX
 - **Settings → Reminders** (`screen-reminder-settings`): "Reminders" switch, "Daily reminder time" (time picker),
   status row when the OS permission is denied.
-- **Date editor** (F-004): new "Remind me" choice (Off · On the day · 1 week before + on the day), default by kind.
+- **Settings → Circles → circle menu → Reminders** (`circle-reminders-<circleId>`): a sheet with four rows (Birthdays,
+  Anniversaries, Name days, Other dates), each a choice Off · On the day · 1 week before + on the day, pre-set to the app
+  defaults; "Reset to defaults".
+- **Date editor** (F-004): new "Remind me" choice: **Circle default (…)** · Off · On the day · 1 week before + on the
+  day.
 - **Permission explainer** (before the OS dialog): "Circles can remind you of birthdays and follow-ups. Reminders stay
   on your phone." Buttons Allow / Not now.
 
 ## Data
-- `ImportantDate.reminder_offsets_days` (exists since v4): `[7, 0]`, `[0]` or `[]`.
+- `ImportantDate.reminder_offsets_days` (exists since v4): becomes **nullable**: `NULL` = follow the circle rule
+  (default); `[]` = Off; `[0]`; `[7, 0]`. Existing rows (`[]`, never set by any UI) are migrated to `NULL`.
+- **New:** `circles.reminder_rules` (JSON, nullable = app defaults), e.g.
+  `{"birthday": [], "name_day": [], "anniversary": [7, 0], "custom": [0]}`.
 - `FollowUp.notify` (F-006).
 - **New:** `app_settings` key-value table (ADR-0015): `reminders_enabled`, `reminder_time` (HH:MM).
 - Schema v6 together with F-006.
@@ -63,10 +76,16 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
 - [ ] **AC8** — Turning the master switch off cancels all scheduled reminders; on re-schedules them.
 - [ ] **AC9** — 29 February dates remind on 28 February in non-leap years. (BR-REM-02)
 - [ ] **AC10** — New screens meet ADR-0013 (light/dark, 200% text, Greek). Notification texts are localized.
+- [ ] **AC11** — Given the Business circle set to Birthdays Off and Name days Off, then birthdays and name days of
+  Business people are not reminded, while their anniversaries and other dates follow the Business rule. (BR-REM-06)
+- [ ] **AC12** — Given a date with an explicit "Remind me" choice, then it wins over its circle's rule; "Circle default"
+  follows the circle. Moving the person to another circle re-schedules with the new circle's rule. (BR-REM-06)
+- [ ] **AC13** — "Reset to defaults" on a circle restores the app defaults for that circle.
 
 ## Test plan
-- Unit (pure, clock pinned): `remindersFor(dates, followUps, settings, now)` → exact list (times, texts, ids); window and
-  cap; defaults by kind; Feb 29; DST change days (scheduled in the local time zone).
+- Unit (pure, clock pinned): `remindersFor(dates, followUps, circleRules, settings, now)` → exact list (times, texts,
+  ids); window and cap; defaults by kind; precedence date → circle → default; Feb 29; DST change days (local time zone).
+- Repository: circle reminder rules read/write; v5→v6 migration turns `reminder_offsets_days = '[]'` into `NULL`.
 - Service: `ReminderSync` against a fake `NotificationService` (re-sync on changes, cancel when off).
 - Widget: Settings → Reminders, permission explainer, date editor "Remind me".
 - Device: real Android phone (permission flow, delivery at 09:00, tap opens profile, lock-screen privacy); iOS via
@@ -75,4 +94,5 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
 ## Decisions (owner, 2026-11-23)
 - Defaults: birthdays & anniversaries 1 week before + on the day; others on the day.
 - Lock screen: name + type only when unlocked; hidden when locked.
+- Per-circle reminder rules per kind of date, with per-date overrides (precedence: date → circle → app default).
 - Follow-ups remind on their day at the daily reminder time.
