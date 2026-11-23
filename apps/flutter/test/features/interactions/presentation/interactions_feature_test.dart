@@ -333,8 +333,8 @@ void main() {
 
   testWidgets('AC8 list rows say "contacted today / yesterday" (owner '
       'decision); the profile keeps "Last contacted today"', (tester) async {
-    final ann = people.seed('Ann', circleId: 'friends');
-    final bob = people.seed('Bob', circleId: 'friends');
+    final ann = people.seed('Ann');
+    final bob = people.seed('Bob');
     await log(ann.id, DateTime(2027, 3, 10, 9));
     await log(bob.id, DateTime(2027, 3, 9, 9));
     await pump(tester);
