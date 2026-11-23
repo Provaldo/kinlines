@@ -16,5 +16,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   (drag or menu / screen-reader actions), delete with moving people and undo. Settings screen, People · Settings
   navigation. Database schema v2 (circles, people) with migration tests; `shared/db/schema.sql`.
 
+- F-001 People: add / edit (first, last, nickname, circle, notes), A–Z list with favorites on top, search that
+  ignores case and accents (Greek + Latin), circle / favorites / archived filters, person page, archive and delete with
+  undo, empty states, dev-only fake people. Components PersonTile, EmptyState, AppFilterChip.
+
 ### Fixed
+- Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.
 - Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).

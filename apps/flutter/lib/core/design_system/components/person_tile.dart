@@ -1,0 +1,92 @@
+import 'package:circles/core/design_system/components/person_avatar.dart';
+import 'package:circles/core/design_system/components/test_id.dart';
+import 'package:circles/core/design_system/tokens/app_tokens.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A person row in lists. Test id: `person-<personId>`.
+class PersonTile extends StatelessWidget {
+  const new({
+    required this.testId,
+    required this.name,
+    required this.onTap,
+    this.subtitle,
+    this.hue,
+    this.isFavorite = false,
+    this.favoriteLabel,
+    super.key,
+  });
+
+  final String testId;
+  final String name;
+
+  /// Usually the circle name.
+  final String? subtitle;
+
+  /// Circle accent for the avatar ring.
+  final AccentHue? hue;
+  final bool isFavorite;
+
+  /// Localized word read by screen readers for the star ("Favorite").
+  final String? favoriteLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return TestId(
+      testId,
+      child: Semantics(
+        button: true,
+        label: [name, ?subtitle, if (isFavorite) ?favoriteLabel].join(', '),
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppSizes.touchTarget + AppSpacing.lg,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  PersonAvatar(testId: '$testId-avatar', name: name, hue: hue),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          name,
+                          style: theme.textTheme.titleMedium,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (subtitle != null)
+                          Text(
+                            subtitle!,
+                            style: theme.textTheme.bodySmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (isFavorite)
+                    Icon(
+                      Icons.star_rounded,
+                      size: AppSizes.iconMd,
+                      color: theme.colorScheme.primary,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

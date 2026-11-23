@@ -35,6 +35,11 @@
   (e.g. contact status → `StatusBadgeKind`, circle color → `AccentHue`).
 - User-entered text (names, circle names) is never uppercased (it breaks Greek accents).
 
+## Forms
+- Validate and read field values **inside the Save handler**, never in a closure built from values captured at build
+  time (`onPressed: isValid ? _save : null`).
+- Leaving a form with changes asks to discard (`PopScope` + dialog); saving sets a "leaving" flag first.
+
 ## Strings & l10n
 - All user-facing text in `/shared/i18n/app_en.arb`, accessed via `context.l10n` (Greek `app_el.arb` later). Keys are `feature_context_meaning`.
 

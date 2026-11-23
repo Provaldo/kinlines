@@ -175,6 +175,59 @@ void main() {
     ),
   });
 
+  goldens('person_tile', {
+    'plain': SizedBox(
+      width: 360,
+      child: PersonTile(
+        testId: 't1',
+        name: 'Maria Lopez',
+        subtitle: 'Friends',
+        hue: AccentHue.sky,
+        onTap: () {},
+      ),
+    ),
+    'favorite, Greek': SizedBox(
+      width: 360,
+      child: PersonTile(
+        testId: 't2',
+        name: 'Ελένη Παππά',
+        subtitle: 'Family',
+        hue: AccentHue.rose,
+        isFavorite: true,
+        onTap: () {},
+      ),
+    ),
+  });
+
+  goldens('app_filter_chip', {
+    'selected': AppFilterChip(
+      testId: 'fc1',
+      label: 'All',
+      selected: true,
+      onTap: () {},
+    ),
+    'unselected with icon': AppFilterChip(
+      testId: 'fc2',
+      label: 'Favorites',
+      icon: Icons.star_rounded,
+      selected: false,
+      onTap: () {},
+    ),
+  });
+
+  goldens('empty_state', {
+    'with action': SizedBox(
+      width: 360,
+      child: EmptyState(
+        testId: 'e1',
+        icon: Icons.diversity_1_rounded,
+        title: 'Add your first person',
+        message: 'Keep track of the people who matter to you.',
+        action: AppButton(testId: 'ea', label: 'Add person', onPressed: () {}),
+      ),
+    ),
+  });
+
   goldens('section_header', {
     'with action': SizedBox(
       width: 320,

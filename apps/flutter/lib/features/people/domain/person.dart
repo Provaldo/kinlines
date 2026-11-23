@@ -47,24 +47,15 @@ abstract class PersonDraft with _$PersonDraft {
 }
 
 /// Which people a list shows (F-001 filters).
-sealed class PeopleFilter {
-  const new();
-}
+@freezed
+sealed class PeopleFilter with _$PeopleFilter {
+  const factory all() = AllPeople;
 
-final class AllPeople extends PeopleFilter {
-  const new();
-}
+  /// BR-PERSON-07.
+  const factory favorites() = FavoritePeople;
 
-final class FavoritePeople extends PeopleFilter {
-  const new();
-}
+  /// BR-PERSON-05: the only filter that shows archived people.
+  const factory archived() = ArchivedPeople;
 
-final class ArchivedPeople extends PeopleFilter {
-  const new();
-}
-
-final class PeopleInCircle extends PeopleFilter {
-  const new(this.circleId);
-
-  final String circleId;
+  const factory circle(String circleId) = PeopleInCircle;
 }

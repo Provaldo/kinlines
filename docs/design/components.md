@@ -8,14 +8,15 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `AppButton` | Primary/secondary/text actions | primary, secondary, text, destructive; loading, disabled | `btn-<action>` | ✅ |
 | `AppTextField` | Text input | single/multi-line, error, disabled | `field-<name>` | ✅ |
 | `PersonAvatar` | Photo or initials with circle color ring, optional status dot (always paired with text) | sizes S/M/L | `avatar-<personId>` | ✅ |
-| `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ⬜ |
+| `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ✅ |
 | `CircleChip` | Circle label / filter | selected, unselected | `circle-<circleId>` | ✅ |
 | `StatusBadge` | OnTrack / DueSoon / Due / Overdue: color + icon + text | 4 states | `status-<state>` (`on-track`, `due-soon`, `due`, `overdue`) | ✅ |
 | `FactCard` | A fact by type | pinned | `fact-<factId>` | ⬜ |
 | `InteractionItem` | Timeline entry | per medium | `interaction-<id>` | ⬜ |
 | `QuickActionBar` | Call / SMS / WhatsApp / Email | enabled per available method | `qa-<kind>` | ⬜ |
-| `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ⬜ |
+| `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ✅ |
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
+| `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
 | `SectionHeader` | Grouping headers | with action | — | ✅ |
 
 Screens use stable ids too: `screen-reach-out`, `screen-people`, `screen-person-<id>`, `screen-settings`.

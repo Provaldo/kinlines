@@ -19,6 +19,7 @@ class AppTextField extends StatelessWidget {
     this.enabled = true,
     this.textInputAction,
     this.textCapitalization = TextCapitalization.sentences,
+    this.prefixIcon,
     super.key,
   });
 
@@ -40,6 +41,9 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
 
+  /// E.g. a search icon.
+  final IconData? prefixIcon;
+
   @override
   Widget build(BuildContext context) => TestId(
     testId,
@@ -59,6 +63,7 @@ class AppTextField extends StatelessWidget {
       ],
       decoration: InputDecoration(
         labelText: label,
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
         errorText: errorText,
         helperText: helperText,
       ),

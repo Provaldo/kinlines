@@ -1,13 +1,14 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/people/presentation/people_screen.dart';
+import 'package:circles/features/people/data/people_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/a11y.dart';
 import '../helpers/fake_circles_repository.dart';
+import '../helpers/fake_people_repository.dart';
 
 void main() {
   Future<void> pumpApp(WidgetTester tester) async {
@@ -16,6 +17,7 @@ void main() {
         overrides: [
           flavorProvider.overrideWithValue(Flavor.dev),
           circlesRepositoryProvider.overrideWithValue(FakeCirclesRepository()),
+          peopleRepositoryProvider.overrideWithValue(FakePeopleRepository()),
         ],
         child: const App(),
       ),
@@ -28,7 +30,7 @@ void main() {
   ) async {
     await pumpApp(tester);
 
-    expect(find.byKey(PeopleScreen.placeholderKey), findsOneWidget);
+    expect(find.byKey(const Key('screen-people')), findsOneWidget);
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.destinations, hasLength(2));
     expect(find.text('People'), findsWidgets);
