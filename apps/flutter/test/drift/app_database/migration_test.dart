@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -117,4 +118,30 @@ void main() {
       await db.close();
     },
   );
+
+  test('v4 -> v5 keeps data and adds interactions with its index', () async {
+    final schema = await verifier.schemaAt(4);
+    final v4db = v4.DatabaseAtV4(schema.newConnection());
+    await v4db.customStatement(
+      'INSERT INTO circles '
+      '(id, created_at, updated_at, color_token, sort_order) '
+      "VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+    );
+    await v4db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+    );
+    await v4db.customStatement(
+      'INSERT INTO important_dates '
+      '(id, created_at, updated_at, person_id, kind, date) '
+      "VALUES ('d1', '$_t', '$_t', 'p1', 'birthday', '--03-14')",
+    );
+    await v4db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 5);
+    expect((await db.select(db.importantDates).get()).single.date, '--03-14');
+    expect(await db.select(db.interactions).get(), isEmpty);
+    await db.close();
+  });
 }
