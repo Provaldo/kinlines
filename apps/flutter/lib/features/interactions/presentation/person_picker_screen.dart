@@ -73,7 +73,7 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
                     name: displayLabel(p),
                     subtitle: when == null
                         ? l10n.notContacted
-                        : context.sinceText(when, today),
+                        : context.rowSinceText(when, today),
                     onTap: () => _pick(p),
                   );
                 },

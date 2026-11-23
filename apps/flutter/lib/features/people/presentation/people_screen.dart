@@ -350,7 +350,7 @@ class _PersonRow extends StatelessWidget {
       if (lastContacted == null)
         context.l10n.notContacted
       else
-        context.sinceText(lastContacted!, today),
+        context.rowSinceText(lastContacted!, today),
     ].join(' · '),
     hue: circle == null ? null : accentOf(circle!.color),
     isFavorite: person.isFavorite,

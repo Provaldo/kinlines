@@ -108,3 +108,5 @@ New (Draft): BR-INT-01…07 (see `business-rules.md`). Existing: BR-PERSON-03/07
 - Log from the person page and from the People tab's + menu (with a person picker).
 - Record who reached out (optional); no conversation rating.
 - Show "last contacted" in list rows and on the profile, with a "Longest since contact" sort.
+- (2026-11-23, after review) List and picker rows say "contacted today" / "contacted yesterday" instead of a bare
+  "today" / "yesterday"; the profile line stays "Last contacted today".
