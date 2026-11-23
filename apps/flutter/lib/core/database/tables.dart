@@ -34,9 +34,6 @@ class People extends Table with BaseColumns {
   TextColumn get lastName => text().nullable()();
   TextColumn get displayName => text().nullable()();
   TextColumn get photoPath => text().nullable()();
-
-  /// `YYYY-MM-DD` or `--MM-DD` (data-model.md).
-  TextColumn get birthday => text().nullable()();
   TextColumn get notes => text().nullable()();
   TextColumn get phoneContactId => text().nullable()();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
@@ -70,4 +67,24 @@ class PersonLinks extends Table with BaseColumns {
   /// `Relation.name`.
   TextColumn get relation => text()();
   TextColumn get notes => text().nullable()();
+}
+
+/// `ImportantDate` in data-model.md / schema.sql (F-004).
+@DataClassName('ImportantDateRow')
+class ImportantDates extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+
+  /// `DateKind.key`.
+  TextColumn get kind => text()();
+  TextColumn get label => text().nullable()();
+
+  /// `YYYY-MM-DD` or `--MM-DD` (BR-DATE-01).
+  TextColumn get date => text()();
+
+  /// `Recurrence.name`.
+  TextColumn get recurrence => text().withDefault(const Constant('yearly'))();
+
+  /// JSON list of days before the date to remind (used from M4, F-007).
+  TextColumn get reminderOffsetsDays =>
+      text().withDefault(const Constant('[]'))();
 }
