@@ -1,6 +1,6 @@
 # ADR-0015 — Local notifications for reminders
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-23
 - **Deciders:** Owner
 - **Scope:** Product + Flutter

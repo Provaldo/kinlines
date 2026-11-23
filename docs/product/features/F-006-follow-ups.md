@@ -1,6 +1,6 @@
 # F-006 — Follow-ups
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M4
 - **Personas:** P1 ("next time ask about her exam"), P2 (check back after a meeting)
 - **Related:** ADR-0003, ADR-0015, BR-FU-*, BR-REM-04, F-004 (Upcoming), F-005 (interactions), F-007 (reminders)
@@ -12,7 +12,8 @@ through and the next conversation picks up the thread.
 ## Scope
 **In:**
 - A follow-up on a person: **day** (Today / Tomorrow / In a week / pick a date), optional **topics** ("ask about the
-  exam results"), and whether to be reminded (on by default; the reminder itself is F-007).
+  exam results"), and **Remind me**: Circle default (pre-selected) · On · Off (the reminder itself is F-007; circle
+  rules decide the default, BR-REM-06).
 - Add from the person page ("Add follow-up"), from the log sheet after saving an interaction ("Add follow-up?"), and
   from the People tab's + menu (Add person / Log interaction / **Add follow-up**, with the person picker).
 - Person page: an "Open follow-ups" block at the top (due first), with Done / Edit / Dismiss.
@@ -28,7 +29,7 @@ through and the next conversation picks up the thread.
 
 ## UX
 - **Follow-up sheet:** quick day chips (Today, Tomorrow, In a week, Pick a date… → date picker, no past days), topics
-  (multi-line, optional), switch "Remind me" (on). Save `btn-save-follow-up`.
+  (multi-line, optional), "Remind me" chips (Circle default · On · Off). Save `btn-save-follow-up`.
 - **On the profile:** a card per open follow-up: day ("Today", "Tomorrow", "Fri 14 Mar", "Overdue · 3 days"), topics,
   buttons Done (`btn-follow-up-done`) and a menu (Edit, Dismiss). Overdue shows an icon + the word "Overdue" (not
   color alone).
@@ -38,7 +39,7 @@ through and the next conversation picks up the thread.
 ## Data
 - `FollowUp` (data-model.md): `id`, `person_id`, **`due_date`** (local day `YYYY-MM-DD`; **change proposed:** a day,
   not a timestamp, decided), `topics?`, `status` (open | done | dismissed), `completed_by_interaction_id?`,
-  `notify` (bool, default true), timestamps.
+  `notify?` (NULL = circle rule, the default; true / false explicit), timestamps.
 - Schema v6 (with F-007's `app_settings`).
 
 ## Business rules

@@ -24,7 +24,8 @@ erDiagram
 `color_token` is an accent hue name (`rose`, `sky`, …). An untouched default circle has `name = NULL` and is shown by
 its localized `default_key`; renaming sets `name` (BR-CIRCLE-07).
 Seeded defaults (F-002): close_friends, friends, family, romantic, flirts, business, acquaintances.
-`reminder_rules?` (F-007): JSON map date kind → offsets in days, e.g. `{"birthday": [], "custom": [0]}`;
+`reminder_rules?` (F-007): JSON map date kind → offsets in days plus `follow_up` (bool), e.g.
+`{"birthday": [], "custom": [0], "follow_up": false}`;
 missing kinds / NULL = app defaults (BR-REM-06).
 
 ### Person
@@ -58,7 +59,7 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 
 ### FollowUp
 `id`, `person_id`, `due_date` (local day `YYYY-MM-DD`, F-006 decision), `topics?` (what to talk about),
-`status` (open | done | dismissed), `completed_by_interaction_id?`, `notify`, timestamps.
+`status` (open | done | dismissed), `completed_by_interaction_id?`, `notify?` (NULL = circle rule), timestamps.
 
 ### AppSetting (F-007, ADR-0015)
 `key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM).
