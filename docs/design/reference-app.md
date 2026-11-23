@@ -64,10 +64,12 @@ Not visible in screenshots. Assume: subtle, quick (150–250 ms), respects reduc
 - Monetization UI (coins, boost, premium).
 - Mid-grey-on-dark-grey small text where it fails 4.5:1 contrast.
 
-## Open choices (owner)
-See the conversation of 2026-11-23. Answers are recorded here once decided:
-- Theme default:
-- Brand hue:
-- Font:
+## Decisions (owner, 2026-11-23)
+- **Theme default:** follow the system setting. **Dark is designed first** (matches the reference), and light is derived from it.
+- **Brand hue:** same mood as the reference, but **lighter and closer to blue**, a blue-violet / periwinkle that suggests
+  connection, ease and friendliness (blue already reads as "friends/social"). The CTA gradient follows: violet → blue
+  instead of magenta → indigo. Exact values are set in `tokens.json` and contrast-checked (ADR-0013).
+- **Font:** **Manrope** (OFL, variable weight 200–800, covers Latin + **Greek** + Cyrillic). It is bundled as an asset,
+  never fetched at runtime (no network calls, CLAUDE.md rule 9).
 
 Results feed into `shared/design-tokens/tokens.json` and `components.md`.
