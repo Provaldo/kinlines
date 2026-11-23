@@ -13,13 +13,21 @@ part 'app_database.g.dart';
 /// run `dart run drift_dev make-migrations`, add the step below, keep the
 /// generated migration tests green, update schema.sql + data-model.md.
 @DriftDatabase(
-  tables: [Circles, People, Facts, PersonLinks, ImportantDates, Interactions],
+  tables: [
+    Circles,
+    People,
+    Facts,
+    PersonLinks,
+    ImportantDates,
+    Interactions,
+    FollowUps,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -49,6 +57,10 @@ class AppDatabase extends _$AppDatabase {
       from4To5: (m, schema) async {
         await m.createTable(schema.interactions);
         await m.createIndex(schema.interactionsPersonTime);
+      },
+      // v6: follow-ups (F-006).
+      from5To6: (m, schema) async {
+        await m.createTable(schema.followUps);
       },
     ),
     beforeOpen: (details) async {

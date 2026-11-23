@@ -5,6 +5,7 @@ import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/facts/presentation/facts_section.dart';
+import 'package:circles/features/follow_ups/presentation/follow_ups_block.dart';
 import 'package:circles/features/important_people/presentation/important_people_section.dart';
 import 'package:circles/features/interactions/presentation/timeline_section.dart';
 import 'package:circles/features/people/domain/person.dart';
@@ -144,6 +145,8 @@ class PersonScreen extends ConsumerWidget {
               LastContactedLine(personId: person.id),
               NextDateHighlight(personId: person.id),
               const SizedBox(height: AppSpacing.xl),
+              FollowUpsBlock(personId: person.id),
+              const SizedBox(height: AppSpacing.lg),
               TimelineSection(personId: person.id),
               const SizedBox(height: AppSpacing.lg),
               DatesSection(personId: person.id),

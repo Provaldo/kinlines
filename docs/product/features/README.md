@@ -12,5 +12,5 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-003](F-003-facts-and-important-people.md) | Facts and important people | Done |
 | [F-004](F-004-important-dates.md) | Important dates and the Upcoming tab | Done |
 | [F-005](F-005-interactions.md) | Interactions: log, timeline, last contacted | Done |
-| [F-006](F-006-follow-ups.md) | Follow-ups | Approved |
+| [F-006](F-006-follow-ups.md) | Follow-ups | Done |
 | [F-007](F-007-reminders.md) | Reminders (local notifications) | Approved |

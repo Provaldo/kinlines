@@ -105,3 +105,23 @@ class Interactions extends Table with BaseColumns {
   TextColumn get initiatedBy => text().withDefault(const Constant('unknown'))();
   TextColumn get notes => text().nullable()();
 }
+
+/// `FollowUp` in data-model.md / schema.sql (F-006).
+@DataClassName('FollowUpRow')
+class FollowUps extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+
+  /// Local day `YYYY-MM-DD`.
+  TextColumn get dueDate => text()();
+
+  /// Private (BR-FU-05).
+  TextColumn get topics => text().nullable()();
+
+  /// open | done | dismissed.
+  TextColumn get status => text().withDefault(const Constant('open'))();
+
+  /// Null = circle rule (BR-REM-06).
+  BoolColumn get notify => boolean().nullable()();
+  TextColumn get completedByInteractionId =>
+      text().nullable().references(Interactions, #id)();
+}

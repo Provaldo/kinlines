@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 5 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 6 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -101,3 +101,18 @@ CREATE TABLE interactions (
   notes        TEXT
 );
 CREATE INDEX interactions_person_time ON interactions (person_id, occurred_at);
+
+-- Version 6 (F-006) --------------------------------------------------------
+
+CREATE TABLE follow_ups (
+  id                          TEXT NOT NULL PRIMARY KEY,
+  created_at                  TEXT NOT NULL,
+  updated_at                  TEXT NOT NULL,
+  deleted_at                  TEXT,
+  person_id                   TEXT NOT NULL REFERENCES people (id),
+  due_date                    TEXT NOT NULL,                 -- local day YYYY-MM-DD (BR-FU-01)
+  topics                      TEXT,                          -- private (BR-FU-05)
+  status                      TEXT NOT NULL DEFAULT 'open',  -- open | done | dismissed
+  notify                      INTEGER CHECK (notify IN (0, 1)),  -- NULL = circle rule (BR-REM-06)
+  completed_by_interaction_id TEXT REFERENCES interactions (id)  -- BR-REM-04
+);

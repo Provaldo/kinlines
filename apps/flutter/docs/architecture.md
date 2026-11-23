@@ -22,7 +22,8 @@ lib/
    ├─ facts/                         # F-003 facts
    ├─ important_people/              # F-003 person links
    ├─ interactions/                  # F-005 log, timeline, last contacted
-   ├─ follow_ups/
+   ├─ follow_ups/                    # F-006
+   ├─ upcoming/                      # Upcoming tab: dates + follow-ups (F-004, F-006)
    ├─ goals/
    ├─ reach_out/                     # (M5)
    └─ settings/                      # Settings tab (M1: entry to Circles)
@@ -56,6 +57,11 @@ design-system error/empty widgets.
 `shared/design-tokens/tokens.json` → `dart run tool/generate_tokens.dart` → `lib/core/design_system/tokens/app_tokens.dart`
 (committed; CI fails if stale) → `AppTheme.light()/dark()` (Material 3 `ThemeData` + `AppThemeTokens` extension) →
 components in `components/` → features. Feature code imports `core/design_system/design_system.dart` only.
+
+## Cross-feature use
+A feature's presentation layer may watch another feature's **controller providers** (e.g. `personProvider`,
+`followUpsControllerProvider`), never its widgets or data classes. Screens that combine features (the Upcoming tab)
+live in their own feature (`features/upcoming/`).
 
 ## material_ui vs flutter/material
 Flutter 3.47 moved Material out of the SDK into `material_ui`. Its `ThemeData`, `MaterialApp` and
