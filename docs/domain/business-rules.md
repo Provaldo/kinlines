@@ -31,6 +31,38 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-PERSON-06** (Approved, F-001/F-002): Deleting a person is a soft delete (BR-DATA-01) and can be undone until the purge;
   in the UI, Undo is offered right after deleting.
 
+## Facts
+- **BR-FACT-01** (Draft): A fact has a type (fixed list) and a non-empty text (trimmed); the title is optional.
+- **BR-FACT-02** (Draft): Facts are listed pinned first, then grouped by type in the fixed type order, newest first
+  within a type.
+- **BR-FACT-03** (Draft): A sensitive fact's title and text are hidden until revealed; revealing lasts until the user
+  leaves the profile and is never stored. Health facts are sensitive by default. Sensitive content never appears in
+  notifications, logs or search (BR-REM-03).
+- **BR-FACT-04** (Draft): Deleting a fact is a soft delete with Undo (BR-DATA-01).
+
+## Important people
+- **BR-LINK-01** (Draft): An important person is either a person in the app (`related_person_id`) or a free-text name
+  (`name`), never both and never neither.
+- **BR-LINK-02** (Draft): A link between two people in the app is stored once and shown on both profiles; the other
+  side shows the reverse relation: partner↔partner, parent↔child, sibling↔sibling, friend↔friend,
+  colleague↔colleague, boss↔employee, other↔other. (`pet` is free-text only.)
+- **BR-LINK-03** (Draft): A person can't be linked to themselves, and the same pair + relation can't exist twice (in
+  either direction).
+- **BR-LINK-04** (Draft): Links to a deleted person are hidden (and come back on Undo); links to an archived person are
+  shown and marked "Archived".
+
+## Important dates
+- **BR-DATE-01** (Draft): A date is stored as `YYYY-MM-DD`, or `--MM-DD` when the year is unknown. It must be a valid
+  day of that month (29 February allowed without a year).
+- **BR-DATE-02** (Draft): A person has at most one birthday.
+- **BR-DATE-03** (Draft): Next occurrence (local date, injected clock): yearly → the next date on or after today
+  (Feb 29 → Feb 28 in non-leap years, BR-REM-02); one-off → the date itself, or none if it is in the past.
+- **BR-DATE-04** (Draft): Age / years together = occurrence year − stored year; shown only when the year is known and
+  the result is ≥ 0.
+- **BR-DATE-05** (Draft): Upcoming = next occurrences within 60 days (today included) of non-archived, non-deleted
+  people; sorted by date, then display label (BR-PERSON-03); grouped Today / This week (next 6 days) / Later.
+- **BR-DATE-06** (Draft): Deleting a date is a soft delete with Undo (BR-DATA-01).
+
 ## Goals & status
 - **BR-GOAL-01** (Draft): A goal's cadence `n per period` gives a target interval `period_length / n`
   (week = 7 days, month = 30, quarter = 91, year = 365). Example: 2/week → every 3.5 days.
