@@ -989,6 +989,14 @@
   "@rel_overYear": {
     "description": "Relative time."
   },
+  "row_contactedToday": "contacted today",
+  "@row_contactedToday": {
+    "description": "List row: last contact was today, e.g. \"Friends · contacted today\"."
+  },
+  "row_contactedYesterday": "contacted yesterday",
+  "@row_contactedYesterday": {
+    "description": "List row: last contact was yesterday."
+  },
   "lastContacted": "Last contacted {when}",
   "@lastContacted": {
     "description": "Profile line, e.g. \"Last contacted 3 weeks ago\".",

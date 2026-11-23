@@ -330,4 +330,18 @@ void main() {
     await tapKey(tester, 'btn-log-interaction');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AC8 list rows say "contacted today / yesterday" (owner '
+      'decision); the profile keeps "Last contacted today"', (tester) async {
+    final ann = people.seed('Ann');
+    final bob = people.seed('Bob');
+    await log(ann.id, DateTime(2027, 3, 10, 9));
+    await log(bob.id, DateTime(2027, 3, 9, 9));
+    await pump(tester);
+
+    expect(find.text('Friends · contacted today'), findsOneWidget);
+    expect(find.text('Friends · contacted yesterday'), findsOneWidget);
+    await tapKey(tester, 'person-${ann.id}');
+    expect(find.text('Last contacted today'), findsOneWidget);
+  });
 }
