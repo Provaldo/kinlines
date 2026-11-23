@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:circles/core/database/app_database.steps.dart';
 import 'package:circles/core/database/tables.dart';
 import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/goals/domain/goal_rules.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
@@ -24,19 +25,21 @@ part 'app_database.g.dart';
     Interactions,
     FollowUps,
     AppSettings,
+    CommunicationGoals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
       await _seedDefaultCircles();
+      await _seedDefaultGoals();
     },
     onUpgrade: stepByStep(
       // v1 had no tables (app skeleton). v2: circles + people (F-001/F-002).
@@ -112,11 +115,49 @@ class AppDatabase extends _$AppDatabase {
           );
         }
       },
+      // v9: communication goals (F-008); the seeded circles get the default
+      // goals on upgrade too (BR-GOAL-07).
+      from8To9: (m, schema) async {
+        await m.createTable(schema.communicationGoals);
+        await _seedDefaultGoals();
+      },
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  /// BR-GOAL-07: default goals for the seeded circles that still exist.
+  /// Uses raw SQL so it runs at any schema version during migration.
+  Future<void> _seedDefaultGoals() async {
+    final now = clock.now().toUtc().toIso8601String();
+    final rows = await customSelect(
+      'SELECT id, default_key FROM circles '
+      'WHERE default_key IS NOT NULL AND deleted_at IS NULL',
+    ).get();
+    for (final row in rows) {
+      final key = row.read<String>('default_key');
+      final goal =
+          defaultGoals[DefaultCircle.values
+              .where((d) => d.key == key)
+              .firstOrNull];
+      if (goal == null) continue;
+      await customInsert(
+        'INSERT OR IGNORE INTO communication_goals '
+        '(id, created_at, updated_at, owner_type, owner_id, cadence_count, '
+        "cadence_period, preferred_media, enabled) VALUES (?, ?, ?, 'circle', "
+        "?, ?, ?, '[]', 1)",
+        variables: [
+          Variable.withString(const Uuid().v4()),
+          Variable.withString(now),
+          Variable.withString(now),
+          Variable.withString(row.read<String>('id')),
+          Variable.withInt(goal.count),
+          Variable.withString(goal.period.key),
+        ],
+      );
+    }
+  }
 
   /// BR-CIRCLE-05: runs only when the database is created (first launch), so
   /// deleted defaults never come back.
