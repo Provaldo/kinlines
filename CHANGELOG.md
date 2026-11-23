@@ -45,6 +45,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   rules, nullable date offsets). Android compileSdk 37 (ISSUE-006).
 
 ### Fixed
+- Lists and chip rows can be scrolled by dragging with a mouse (emulator, desktop), not only by touch.
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.
 - Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).
