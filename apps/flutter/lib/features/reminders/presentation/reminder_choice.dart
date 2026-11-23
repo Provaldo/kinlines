@@ -176,7 +176,7 @@ class _CustomReminderDialogState extends State<_CustomReminderDialog> {
               decoration: InputDecoration(labelText: l10n.remind_amount),
               items: [
                 for (var n = 0; n <= maxReminderAmount; n++)
-                  DropdownMenuItem(value: n, child: Text('$n')),
+                  DropdownMenuItem(value: n, child: Text(n.toString())),
               ],
               onChanged: (n) => setState(() => _n = n ?? _n),
             ),

@@ -44,6 +44,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   Next 60 days / at most 60 scheduled, re-synced on changes and at midnight. Database schema v7 (app settings, circle
   rules, nullable date offsets). Android compileSdk 37 (ISSUE-006).
 
+- Custom reminder times (F-007 change 1): "On the day" and "1 week before" pills that toggle independently, plus custom
+  reminders "n hours / days / weeks / months before" (0–9, up to 5 per date), for each date and in circle rules. Hours
+  count back from midnight at the start of the day, explained in the picker. Database schema v8 (existing choices
+  converted).
+
 ### Fixed
 - Lists and chip rows can be scrolled by dragging with a mouse (emulator, desktop), not only by touch.
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.
