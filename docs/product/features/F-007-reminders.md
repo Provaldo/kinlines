@@ -103,7 +103,7 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
   circle → app default).
 - Follow-ups remind on their day at the daily reminder time.
 
-## Change 1 — Custom reminder times (owner request 2026-11-23; Draft)
+## Change 1 — Custom reminder times (owner request 2026-11-23; Approved)
 The first version offered only fixed choices (Off · On the day · 1 week before + on the day). The owner wants
 calendar-style reminders.
 

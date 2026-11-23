@@ -1,6 +1,6 @@
 # F-009 — Reach out (home)
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M5
 - **Personas:** P1, P2
 - **Related:** BR-REACH-*, BR-GOAL-*, BR-REM-*, ADR-0015, F-004 (Upcoming), F-006 (follow-ups), F-007 (reminders),
