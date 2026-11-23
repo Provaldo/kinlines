@@ -1,0 +1,29 @@
+name: circles_widgetbook
+description: "Circles design-system catalog (Widgetbook). Dev tool, never shipped."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  circles:
+    path: ..
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  widgetbook: ^3.25.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true
+  # Same bundled font as the app (path is relative to this package).
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: ../assets/fonts/manrope/Manrope-Variable.ttf

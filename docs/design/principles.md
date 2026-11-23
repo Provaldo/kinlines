@@ -14,4 +14,4 @@
 - **Optimistic UI**: local DB writes are instant; no spinners for local actions.
 - **Undo instead of confirm** for reversible actions (snackbar with Undo); confirm only destructive and irreversible ones.
 
-Visual direction: see `reference-app.md` (pending the owner's reference app).
+Visual direction: see `reference-app.md`. Tokens: `shared/design-tokens/tokens.json`. Catalog: `apps/flutter/widgetbook`.

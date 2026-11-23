@@ -11,6 +11,7 @@ extension PumpApp on WidgetTester {
     Widget widget, {
     List<Override> overrides = const [],
     ThemeMode themeMode = ThemeMode.light,
+    bool settle = true,
   }) async {
     await pumpWidget(
       ProviderScope(
@@ -19,12 +20,13 @@ extension PumpApp on WidgetTester {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: themeMode,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: widget,
         ),
       ),
     );
-    await pumpAndSettle();
+    // Pass settle: false for endless animations (spinners).
+    if (settle) await pumpAndSettle();
   }
 }

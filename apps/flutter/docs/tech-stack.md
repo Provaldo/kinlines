@@ -10,16 +10,20 @@ Versions are pinned in `pubspec.yaml`; this table records *why*.
 | `freezed`, `freezed_annotation`, `json_serializable` | Immutable models | 0007 | planned |
 | `drift`, `drift_dev`, `sqlite3` (hook `source: sqlcipher`), `path_provider`, `path` | Encrypted relational DB | 0009 | in use |
 | `flutter_secure_storage` | DB key storage | 0009 | in use |
-| `material_ui` | Material widgets (split out of the SDK in Flutter 3.47) | — | in use |
+| `material_ui` | Material widgets (split out of the SDK in Flutter 3.47). Never import `package:flutter/material.dart` (ISSUE-004). | — | in use |
 | `uuid` | IDs | 0003 | planned |
 | `clock` | Testable time | — | in use |
-| `intl`, `flutter_localizations` | i18n, date formats | — | in use |
+| `intl`, `flutter_localizations` | i18n, date formats. Material strings come from `material_ui`'s `GlobalMaterialLocalizations` (ISSUE-004). | 0014 | in use |
 | `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | — | planned (M4) |
 | `flutter_contacts` | Phone contacts import/link | — | planned (M6) |
 | `url_launcher` | Call/SMS/WhatsApp/email | — | planned (M6) |
 | `local_auth` | Biometric app lock | — | planned (M7) |
-| `widgetbook`, `widgetbook_annotation`, `widgetbook_generator` | Component catalog | 0010 | planned |
-| `very_good_analysis` | Lints | — | in use |
+| `widgetbook` (in `widgetbook/` app only) | Component catalog | 0010 | in use |
+| ~~`widgetbook_annotation`, `widgetbook_generator`~~ | Not used: the generator sends usage telemetry (git identity hash, repo URL, use-case names) to Mixpanel at build time (ISSUE-005). Use cases are registered by hand. | 0010 | rejected |
+| `very_good_analysis` | Lints | 0012 | in use |
+| `riverpod_lint` (analyzer plugin in `analysis_options.yaml`) | Riverpod lints | 0012 | in use |
 | `mocktail` | Mocks (platform services) | 0011 | in use |
-| `alchemist` | Golden tests | 0011 | planned |
+| `alchemist` | Golden tests | 0011 | in use |
 | `build_runner` | Code generation | — | in use |
+
+Bundled assets (not packages): **Manrope** font, OFL 1.1, `assets/fonts/manrope/` (license shown on the app's licenses page).

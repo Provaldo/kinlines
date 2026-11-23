@@ -3,5 +3,20 @@
   "app_title": "Circles",
   "@app_title": { "description": "App name shown in the title bar and task switcher." },
   "reachOut_home_placeholder": "Your people will show up here.",
-  "@reachOut_home_placeholder": { "description": "Temporary text on the home screen until M1 lands." }
+  "@reachOut_home_placeholder": { "description": "Temporary text on the home screen until M1 lands." },
+  "common_loading": "Loading",
+  "@common_loading": { "description": "Screen-reader label for a button or area that is busy." },
+  "status_onTrack": "On track",
+  "@status_onTrack": { "description": "Contact status: the user is in touch with this person as often as their goal says." },
+  "status_dueSoon": "Due soon",
+  "@status_dueSoon": { "description": "Contact status: it will soon be time to reach out to this person." },
+  "status_due": "Due",
+  "@status_due": { "description": "Contact status: it is time to reach out to this person." },
+  "status_overdue": "Overdue",
+  "@status_overdue": { "description": "Contact status: the reach-out goal for this person has passed. Keep the tone calm, not alarming." },
+  "avatar_semantics": "{name}, {status}",
+  "@avatar_semantics": {
+    "description": "Screen-reader label for a person's avatar that shows a status dot.",
+    "placeholders": { "name": { "type": "String" }, "status": { "type": "String" } }
+  }
 }

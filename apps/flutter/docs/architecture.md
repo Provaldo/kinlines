@@ -7,7 +7,7 @@ lib/
 ├─ main_dev.dart / main_prod.dart   # flavor entry points → bootstrap()
 ├─ app/                             # App widget, bootstrap, top-level providers
 ├─ core/
-│  ├─ design_system/                # tokens (generated), theme, components (AppButton, PersonTile…)
+│  ├─ design_system/                # design_system.dart barrel; tokens/ (GENERATED), theme/, components/
 │  ├─ router/                       # go_router config, route names
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
@@ -25,7 +25,9 @@ lib/
    ├─ reach_out/
    └─ settings/
 test/   mirrors lib/ (same paths, `_test.dart`)
-widgetbook/   separate Flutter app cataloguing core/design_system
+tool/         generate_tokens.dart (tokens.json → app_tokens.dart), check_rules.dart (ADR-0012)
+widgetbook/   separate Flutter app cataloguing core/design_system (dev tool, never shipped)
+assets/fonts/ bundled Manrope + OFL license
 ```
 
 ## Layer responsibilities
@@ -46,3 +48,16 @@ the key or SQLCipher is broken), then runs `App` (MaterialApp.router + theme + l
 ## Errors
 Repositories throw typed `AppException`s; controllers expose `AsyncValue`; the UI renders `AsyncValue.when` with
 design-system error/empty widgets.
+
+## Design system (ADR-0010)
+`shared/design-tokens/tokens.json` → `dart run tool/generate_tokens.dart` → `lib/core/design_system/tokens/app_tokens.dart`
+(committed; CI fails if stale) → `AppTheme.light()/dark()` (Material 3 `ThemeData` + `AppThemeTokens` extension) →
+components in `components/` → features. Feature code imports `core/design_system/design_system.dart` only.
+
+## material_ui vs flutter/material
+Flutter 3.47 moved Material out of the SDK into `material_ui`. Its `ThemeData`, `MaterialApp` and
+`MaterialLocalizations` are **different types** from the deprecated `package:flutter/material.dart` ones. So:
+- always import `material_ui`;
+- use `appLocalizationsDelegates` (core/l10n), never `AppLocalizations.localizationsDelegates`;
+- a dependency that still uses flutter/material (e.g. Widgetbook) needs its own app/theme builder, or
+  `MaterialUiCompatibilityBridge`. See ISSUE-004.
