@@ -1,3 +1,4 @@
+import 'package:circles/app/app_scroll_behavior.dart';
 import 'package:circles/app/flavor.dart';
 import 'package:circles/core/design_system/theme/app_theme.dart';
 import 'package:circles/core/l10n/l10n.dart';
@@ -34,6 +35,7 @@ class App extends ConsumerWidget {
 
     return MaterialApp.router(
       routerConfig: router,
+      scrollBehavior: const AppScrollBehavior(),
       onGenerateTitle: (context) => context.l10n.app_title,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
