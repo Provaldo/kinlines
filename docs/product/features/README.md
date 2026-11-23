@@ -7,4 +7,5 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 
 | ID | Feature | Status |
 |---|---|---|
-| — | (none yet; M1 specs are written at the start of M1) | — |
+| [F-001](F-001-people.md) | People: add, edit, list, search, archive, delete | Approved |
+| [F-002](F-002-circles.md) | Circles: defaults, create, rename, recolor, reorder, delete | Approved |
