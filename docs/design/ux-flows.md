@@ -1,7 +1,8 @@
 # UX flows
 
 Navigation (target): bottom navigation with **Reach out** (home) · **People** · **Upcoming** (dates & follow-ups) · **Settings**.
-Tabs appear when their milestone ships: M1 showed **People · Settings** (F-001); M2 adds **Upcoming** (F-004).
+Tabs appear when their milestone ships: M1 showed **People · Settings** (F-001); M2 adds **Upcoming** (F-004);
+M5 adds **Reach out** as the first tab and home (F-009).
 A "+" action on the People tab opens: Add person / Log interaction (F-005); Add follow-up joins in M4.
 
 ## Flow 1 — Daily reach-out (core loop)
@@ -17,6 +18,7 @@ optional "Add follow-up" (date + topics) → save.
 lands on the profile with prompts to add facts.
 
 ## Flow 4 — Set goals
-Settings → Circles → circle → goal (n per period, preferred media, birthday reminder). Person profile → "Custom goal" override.
+Settings → Contact goals → circle → goal (n per period, on/off, preferred media) (F-008). Person page → "Contact
+goal" row → Circle goal / Custom / No goal. Birthday reminders are per circle under Reminders (F-007).
 
 _Flows are refined in each feature spec; wireframes are added once the visual direction is set._
