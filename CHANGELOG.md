@@ -24,6 +24,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   default), important people linked to someone in the app (shown on both profiles with the reverse relation) or a
   free-text name, with edit / delete / undo. Component FactCard. Database schema v3.
 
+- F-004 Important dates: birthdays, anniversaries, name days and custom dates (optional year, yearly or once), next date
+  highlighted on the profile, and the **Upcoming** tab (next 60 days: Today / This week / Later, countdown, age turning).
+  Database schema v4 (`important_dates`; unused `people.birthday` removed).
+
 ### Fixed
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.
 - Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).

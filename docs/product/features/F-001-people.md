@@ -87,7 +87,7 @@ New (Draft): BR-PERSON-01 … BR-PERSON-07 (see `business-rules.md`). Existing: 
 - [x] **AC16** — Given a person, when the user stars them, then they move to the Favorites group at the top of
   the list (A–Z within it) and appear under the "★ Favorites" filter; unstarring moves them back. Archiving keeps
   the star but hides them like any archived person. (BR-PERSON-07)
-- [x] **AC17** — The bottom navigation shows exactly People and Settings; People is the start tab, and Settings
+- [x] **AC17** — (Updated by F-004 AC11: People · Upcoming · Settings.) The bottom navigation shows exactly People and Settings; People is the start tab, and Settings
   contains "Circles" (F-002).
 
 ## Test plan

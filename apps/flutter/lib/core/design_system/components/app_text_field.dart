@@ -20,6 +20,7 @@ class AppTextField extends StatelessWidget {
     this.textInputAction,
     this.textCapitalization = TextCapitalization.sentences,
     this.prefixIcon,
+    this.numeric = false,
     super.key,
   });
 
@@ -44,6 +45,9 @@ class AppTextField extends StatelessWidget {
   /// E.g. a search icon.
   final IconData? prefixIcon;
 
+  /// Digits only (number keyboard).
+  final bool numeric;
+
   @override
   Widget build(BuildContext context) => TestId(
     testId,
@@ -57,9 +61,14 @@ class AppTextField extends StatelessWidget {
       textCapitalization: textCapitalization,
       minLines: multiline ? 3 : 1,
       maxLines: multiline ? null : 1,
-      keyboardType: multiline ? TextInputType.multiline : TextInputType.text,
+      keyboardType: numeric
+          ? TextInputType.number
+          : multiline
+          ? TextInputType.multiline
+          : TextInputType.text,
       inputFormatters: [
         if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+        if (numeric) FilteringTextInputFormatter.digitsOnly,
       ],
       decoration: InputDecoration(
         labelText: label,

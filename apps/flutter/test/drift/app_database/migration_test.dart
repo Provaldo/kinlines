@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -82,6 +83,37 @@ void main() {
       expect((await db.select(db.circles).get()).single.id, 'c1');
       expect(await db.select(db.facts).get(), isEmpty);
       expect(await db.select(db.personLinks).get(), isEmpty);
+      await db.close();
+    },
+  );
+
+  test(
+    'v3 -> v4 keeps people (without birthday) and adds important_dates',
+    () async {
+      final schema = await verifier.schemaAt(3);
+      final v3db = v3.DatabaseAtV3(schema.newConnection());
+      await v3db.customStatement(
+        'INSERT INTO circles '
+        '(id, created_at, updated_at, color_token, sort_order) '
+        "VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+      );
+      await v3db.customStatement(
+        'INSERT INTO people '
+        '(id, created_at, updated_at, circle_id, first_name, is_favorite) '
+        "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann', 1)",
+      );
+      await v3db.customStatement(
+        'INSERT INTO facts (id, created_at, updated_at, person_id, type, body) '
+        "VALUES ('f1', '$_t', '$_t', 'p1', 'like', 'Tea')",
+      );
+      await v3db.close();
+
+      final db = AppDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 4);
+      final ann = (await db.select(db.people).get()).single;
+      expect((ann.firstName, ann.isFavorite), ('Ann', true));
+      expect((await db.select(db.facts).get()).single.body, 'Tea');
+      expect(await db.select(db.importantDates).get(), isEmpty);
       await db.close();
     },
   );
