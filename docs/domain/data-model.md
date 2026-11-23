@@ -51,7 +51,8 @@ Exactly one of `related_person_id` / `name` is set (BR-LINK-01); the reverse rel
 
 ### Interaction
 `id`, `person_id`, `occurred_at`, `medium` (call | video_call | message | social_media | email | in_person | other),
-`initiated_by` (me | them | unknown), `quality?` (1–5, optional), `notes?`, timestamps.
+`initiated_by` (me | them | unknown), `notes?`, timestamps. (No quality rating, F-005 decision.)
+Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 
 ### FollowUp
 `id`, `person_id`, `due_at`, `topics?` (what to talk about), `status` (open | done | dismissed),
