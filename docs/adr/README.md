@@ -19,3 +19,4 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0012](0012-lints-and-static-analysis.md) | Lints and static analysis | Flutter | Accepted |
 | [0013](0013-accessibility.md) | Accessibility standard and enforcement | Product + Flutter | Accepted |
 | [0014](0014-localization.md) | Localization (i18n) and future translations | Product + Flutter | Accepted |
+| [0015](0015-local-notifications.md) | Local notifications for reminders | Product + Flutter | Accepted |
