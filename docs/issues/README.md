@@ -5,4 +5,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 
 | ID | Title | Area | Status |
 |---|---|---|---|
-| — | — | — | — |
+| [ISSUE-001](ISSUE-001-line-endings-on-windows.md) | CRLF/LF line-ending warnings on Windows | tooling | Resolved |
