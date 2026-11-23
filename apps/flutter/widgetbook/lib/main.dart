@@ -222,6 +222,31 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'AppTextField',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Playground',
+            builder: (context) => SizedBox(
+              width: 340,
+              child: AppTextField(
+                testId: 'field-playground',
+                label: context.knobs.string(
+                  label: 'Label',
+                  initialValue: 'Name',
+                ),
+                errorText: context.knobs.stringOrNull(label: 'Error'),
+                helperText: context.knobs.stringOrNull(label: 'Helper'),
+                multiline: context.knobs.boolean(label: 'Multiline'),
+                enabled: context.knobs.boolean(
+                  label: 'Enabled',
+                  initialValue: true,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'SectionHeader',
         useCases: [
           WidgetbookUseCase(

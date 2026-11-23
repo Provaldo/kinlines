@@ -22,8 +22,8 @@ lib/
    ├─ interactions/
    ├─ follow_ups/
    ├─ goals/
-   ├─ reach_out/
-   └─ settings/
+   ├─ reach_out/                     # (M5)
+   └─ settings/                      # Settings tab (M1: entry to Circles)
 test/   mirrors lib/ (same paths, `_test.dart`)
 tool/         generate_tokens.dart (tokens.json → app_tokens.dart), check_rules.dart (ADR-0012)
 widgetbook/   separate Flutter app cataloguing core/design_system (dev tool, never shipped)
@@ -42,8 +42,9 @@ UI widget → `ref.watch(controllerProvider)` → controller calls repository (i
 Reads are reactive: repositories expose `Stream`s from drift `watch()` queries, so the UI updates automatically.
 
 ## Startup
-`main_<flavor>.dart` → `bootstrap(flavor)` creates the `ProviderContainer`, opens the encrypted database (fails fast if
-the key or SQLCipher is broken), then runs `App` (MaterialApp.router + theme + l10n).
+`main_<flavor>.dart` → `bootstrap(flavor)` opens the encrypted database with `openAppDatabase()` (fails fast if
+the key or SQLCipher is broken), overrides `appDatabaseProvider` with it, then runs `App` (MaterialApp.router +
+theme + l10n). Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`).
 
 ## Errors
 Repositories throw typed `AppException`s; controllers expose `AsyncValue`; the UI renders `AsyncValue.when` with

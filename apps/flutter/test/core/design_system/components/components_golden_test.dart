@@ -148,6 +148,33 @@ void main() {
     ),
   });
 
+  goldens('app_text_field', {
+    'empty': const SizedBox(
+      width: 320,
+      child: AppTextField(testId: 'f1', label: 'Name'),
+    ),
+    'with error': SizedBox(
+      width: 320,
+      child: AppTextField(
+        testId: 'f2',
+        label: 'Name',
+        controller: TextEditingController(text: 'Friends'),
+        errorText: 'A circle with this name already exists',
+      ),
+    ),
+    'multiline': SizedBox(
+      width: 320,
+      child: AppTextField(
+        testId: 'f3',
+        label: 'Notes',
+        multiline: true,
+        controller: TextEditingController(
+          text: 'Loves hiking. Allergic to cats.',
+        ),
+      ),
+    ),
+  });
+
   goldens('section_header', {
     'with action': SizedBox(
       width: 320,

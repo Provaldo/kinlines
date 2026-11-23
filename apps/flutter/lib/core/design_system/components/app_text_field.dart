@@ -1,0 +1,67 @@
+import 'package:circles/core/design_system/components/test_id.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The only text input in the app. Test id pattern: `field-<name>`.
+/// Styling comes from the theme's InputDecorationTheme (tokens).
+class AppTextField extends StatelessWidget {
+  const new({
+    required this.testId,
+    required this.label,
+    this.controller,
+    this.errorText,
+    this.helperText,
+    this.onChanged,
+    this.onSubmitted,
+    this.autofocus = false,
+    this.multiline = false,
+    this.maxLength,
+    this.enabled = true,
+    this.textInputAction,
+    this.textCapitalization = TextCapitalization.sentences,
+    super.key,
+  });
+
+  final String testId;
+  final String label;
+  final TextEditingController? controller;
+
+  /// Shown below the field and announced by screen readers.
+  final String? errorText;
+  final String? helperText;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final bool autofocus;
+  final bool multiline;
+
+  /// Hard limit (characters are blocked beyond it); no counter is shown.
+  final int? maxLength;
+  final bool enabled;
+  final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
+
+  @override
+  Widget build(BuildContext context) => TestId(
+    testId,
+    child: TextField(
+      controller: controller,
+      autofocus: autofocus,
+      enabled: enabled,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      textInputAction: textInputAction,
+      textCapitalization: textCapitalization,
+      minLines: multiline ? 3 : 1,
+      maxLines: multiline ? null : 1,
+      keyboardType: multiline ? TextInputType.multiline : TextInputType.text,
+      inputFormatters: [
+        if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+      ],
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: errorText,
+        helperText: helperText,
+      ),
+    ),
+  );
+}

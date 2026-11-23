@@ -1,0 +1,45 @@
+-- Circles canonical schema (SQLite). Framework-agnostic source of truth that
+-- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
+-- Flutter: drift schema version 2 (apps/flutter/lib/core/database/tables.dart);
+-- generated snapshots in apps/flutter/drift_schemas/.
+--
+-- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
+-- deleted_at = soft delete (BR-DATA-01); booleans are 0/1.
+
+-- Version 1: no tables (app skeleton).
+
+-- Version 2 (F-001, F-002) -------------------------------------------------
+
+CREATE TABLE circles (
+  id           TEXT    NOT NULL PRIMARY KEY,
+  created_at   TEXT    NOT NULL,
+  updated_at   TEXT    NOT NULL,
+  deleted_at   TEXT,
+  name         TEXT,                      -- NULL = untouched default (BR-CIRCLE-07)
+  default_key  TEXT,                      -- close_friends | friends | family | romantic | flirts | business | acquaintances
+  color_token  TEXT    NOT NULL,          -- accent hue: rose | orange | amber | mint | teal | sky | violet | magenta
+  icon         TEXT,                      -- reserved (unused in M1)
+  sort_order   INTEGER NOT NULL,          -- BR-CIRCLE-06
+  is_default   INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0, 1))
+);
+
+CREATE TABLE people (
+  id               TEXT    NOT NULL PRIMARY KEY,
+  created_at       TEXT    NOT NULL,
+  updated_at       TEXT    NOT NULL,
+  deleted_at       TEXT,
+  circle_id        TEXT    NOT NULL REFERENCES circles (id),   -- BR-CIRCLE-01
+  first_name       TEXT    NOT NULL,                           -- BR-PERSON-01
+  last_name        TEXT,
+  display_name     TEXT,                                       -- nickname (BR-PERSON-02)
+  photo_path       TEXT,                                       -- reserved
+  birthday         TEXT,                                       -- YYYY-MM-DD or --MM-DD (M2)
+  notes            TEXT,
+  phone_contact_id TEXT,                                       -- reserved (M6)
+  is_favorite      INTEGER NOT NULL DEFAULT 0 CHECK (is_favorite IN (0, 1)),
+  archived_at      TEXT,                                       -- BR-PERSON-05
+  search_key       TEXT    NOT NULL DEFAULT ''                 -- normalized names (BR-PERSON-03/04)
+);
+
+-- Seed on database creation only (BR-CIRCLE-05): 7 rows with default_key set,
+-- name NULL, is_default 1, sort_order 0..6 in the order listed above.

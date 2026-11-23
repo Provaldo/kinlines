@@ -18,8 +18,9 @@ Read the root `CLAUDE.md` first. This file adds the Flutter-specific rules.
 - Every interactive widget gets the test id from `docs/design/components.md` (`Key` + `Semantics(identifier:)`).
 - Generated files (`*.g.dart`, `*.freezed.dart`) are never edited by hand. Run
   `dart run build_runner build --delete-conflicting-outputs`.
-- DB schema change → bump drift `schemaVersion`, write the migration + migration test, update `shared/db/schema.sql`
-  and `docs/domain/data-model.md`.
+- DB schema change → bump drift `schemaVersion`, run `dart run drift_dev make-migrations`, write the step in
+  `app_database.dart`, keep `test/drift/` green (add a data test), update `shared/db/schema.sql` and
+  `docs/domain/data-model.md`.
 - Log via `AppLogger` only; never log personal data.
 
 ## Commands
