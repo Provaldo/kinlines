@@ -33,7 +33,7 @@ class InteractionsController extends _$InteractionsController {
 
   InteractionsRepository get _repo => ref.read(interactionsRepositoryProvider);
 
-  Future<void> create(String personId, InteractionDraft draft) =>
+  Future<Interaction> create(String personId, InteractionDraft draft) =>
       _repo.create(personId, draft);
 
   Future<void> update(String id, InteractionDraft draft) =>

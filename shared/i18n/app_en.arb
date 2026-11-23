@@ -1029,5 +1029,123 @@
   "picker_title": "Who did you talk to?",
   "@picker_title": {
     "description": "Title of the person picker before logging an interaction."
+  },
+  "followUps_title": "Follow-ups",
+  "@followUps_title": {
+    "description": "Section heading on a person page: planned next contacts."
+  },
+  "followUps_add": "Add follow-up",
+  "@followUps_add": {
+    "description": "Button / menu item that opens the follow-up sheet."
+  },
+  "followUp_sheetTitle": "Follow up",
+  "@followUp_sheetTitle": {
+    "description": "Title of the sheet that adds a follow-up."
+  },
+  "followUp_editTitle": "Edit follow-up",
+  "@followUp_editTitle": {
+    "description": "Title of the sheet that edits a follow-up."
+  },
+  "followUp_when": "When",
+  "@followUp_when": {
+    "description": "Label above the day choices."
+  },
+  "followUp_today": "Today",
+  "@followUp_today": {
+    "description": "Quick day choice."
+  },
+  "followUp_tomorrow": "Tomorrow",
+  "@followUp_tomorrow": {
+    "description": "Quick day choice."
+  },
+  "followUp_inAWeek": "In a week",
+  "@followUp_inAWeek": {
+    "description": "Quick day choice."
+  },
+  "followUp_pickDate": "Pick a date",
+  "@followUp_pickDate": {
+    "description": "Quick day choice that opens a date picker."
+  },
+  "followUp_topics": "What to talk about (optional)",
+  "@followUp_topics": {
+    "description": "Topics field label."
+  },
+  "followUp_remind": "Remind me",
+  "@followUp_remind": {
+    "description": "Label above the reminder choices."
+  },
+  "followUp_remindCircle": "Circle default",
+  "@followUp_remindCircle": {
+    "description": "Reminder choice: follow the circle setting."
+  },
+  "followUp_remindOn": "On",
+  "@followUp_remindOn": {
+    "description": "Reminder choice."
+  },
+  "followUp_remindOff": "Off",
+  "@followUp_remindOff": {
+    "description": "Reminder choice."
+  },
+  "followUp_errorPast": "Pick today or a later day",
+  "@followUp_errorPast": {
+    "description": "Validation: follow-up day in the past."
+  },
+  "followUp_done": "Done",
+  "@followUp_done": {
+    "description": "Button: the follow-up happened."
+  },
+  "followUp_dismiss": "Dismiss",
+  "@followUp_dismiss": {
+    "description": "Menu item: drop the follow-up without doing it."
+  },
+  "followUp_doneSnack": "Follow-up done",
+  "@followUp_doneSnack": {
+    "description": "Snackbar after marking a follow-up done."
+  },
+  "followUp_dismissedSnack": "Follow-up dismissed",
+  "@followUp_dismissedSnack": {
+    "description": "Snackbar after dismissing a follow-up."
+  },
+  "followUp_overdue": "{days, plural, =1{Overdue · 1 day} other{Overdue · {days} days}}",
+  "@followUp_overdue": {
+    "description": "Follow-up whose day has passed.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "followUp_label": "Follow up",
+  "@followUp_label": {
+    "description": "Label of a follow-up row in Upcoming, e.g. \"Follow up · ask about the exam\"."
+  },
+  "followUp_completeTitle": "{count, plural, =1{Mark the follow-up as done?} other{Mark {count} follow-ups as done?}}",
+  "@followUp_completeTitle": {
+    "description": "Dialog after logging an interaction with someone who has due follow-ups.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "followUp_completeYes": "Mark done",
+  "@followUp_completeYes": {
+    "description": "Dialog button."
+  },
+  "followUp_completeNo": "Not now",
+  "@followUp_completeNo": {
+    "description": "Dialog button."
+  },
+  "upcoming_overdue": "Overdue",
+  "@upcoming_overdue": {
+    "description": "Upcoming tab section for follow-ups whose day has passed."
+  },
+  "picker_titleFollowUp": "Follow up with…",
+  "@picker_titleFollowUp": {
+    "description": "Title of the person picker before adding a follow-up."
+  },
+  "followUp_added": "Follow-up added",
+  "@followUp_added": {
+    "description": "Snackbar after adding a follow-up from the People tab."
   }
 }

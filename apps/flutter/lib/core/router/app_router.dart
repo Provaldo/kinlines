@@ -1,23 +1,31 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
-import 'package:circles/features/dates/presentation/upcoming_screen.dart';
 import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
 import 'package:circles/features/interactions/presentation/timeline_section.dart';
 import 'package:circles/features/people/presentation/people_screen.dart';
 import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
+import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
+
+/// The app's root navigator, for UI that outlives the screen that started it
+/// (e.g. a snackbar action after its page was closed).
+@Riverpod(keepAlive: true)
+GlobalKey<NavigatorState> rootNavigatorKey(Ref ref) =>
+    GlobalKey<NavigatorState>(debugLabel: 'root');
 
 /// Tabs appear when their milestone ships (ux-flows.md): People ·
 /// Upcoming (M2) · Settings. Each tab keeps its own navigation stack.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final router = GoRouter(
+    navigatorKey: ref.watch(rootNavigatorKeyProvider),
     initialLocation: RoutePaths.people,
     routes: [
       StatefulShellRoute.indexedStack(
@@ -40,7 +48,10 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     name: RouteNames.personLog,
                     path: RoutePaths.personLog,
-                    builder: (context, state) => const PersonPickerScreen(),
+                    builder: (context, state) => PersonPickerScreen(
+                      forFollowUp:
+                          state.uri.queryParameters['for'] == 'follow-up',
+                    ),
                   ),
                   GoRoute(
                     name: RouteNames.person,

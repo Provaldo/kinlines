@@ -54,6 +54,14 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               ),
             ),
             TestId(
+              'menu-add-follow-up',
+              child: ListTile(
+                leading: const Icon(Icons.add_alarm_rounded),
+                title: Text(l10n.followUps_add),
+                onTap: () => Navigator.of(sheet).pop('follow-up'),
+              ),
+            ),
+            TestId(
               'menu-log-interaction',
               child: ListTile(
                 leading: const Icon(Icons.add_comment_outlined),
@@ -71,6 +79,11 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
         _addPerson();
       case 'log':
         await context.pushNamed(RouteNames.personLog);
+      case 'follow-up':
+        await context.pushNamed(
+          RouteNames.personLog,
+          queryParameters: {'for': 'follow-up'},
+        );
     }
   }
 
