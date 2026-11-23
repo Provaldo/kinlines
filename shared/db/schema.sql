@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 3 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 4 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -33,7 +33,6 @@ CREATE TABLE people (
   last_name        TEXT,
   display_name     TEXT,                                       -- nickname (BR-PERSON-02)
   photo_path       TEXT,                                       -- reserved
-  birthday         TEXT,                                       -- YYYY-MM-DD or --MM-DD (M2)
   notes            TEXT,
   phone_contact_id TEXT,                                       -- reserved (M6)
   is_favorite      INTEGER NOT NULL DEFAULT 0 CHECK (is_favorite IN (0, 1)),
@@ -70,4 +69,20 @@ CREATE TABLE person_links (
   name              TEXT,
   relation          TEXT NOT NULL,  -- partner | parent | child | sibling | friend | colleague | boss | employee | pet | other
   notes             TEXT
+);
+
+-- Version 4 (F-004) --------------------------------------------------------
+-- people.birthday removed (never used; birthdays live in important_dates).
+
+CREATE TABLE important_dates (
+  id                    TEXT NOT NULL PRIMARY KEY,
+  created_at            TEXT NOT NULL,
+  updated_at            TEXT NOT NULL,
+  deleted_at            TEXT,
+  person_id             TEXT NOT NULL REFERENCES people (id),
+  kind                  TEXT NOT NULL,                    -- birthday | anniversary | name_day | custom
+  label                 TEXT,                             -- required for custom
+  date                  TEXT NOT NULL,                    -- YYYY-MM-DD or --MM-DD (BR-DATE-01)
+  recurrence            TEXT NOT NULL DEFAULT 'yearly',   -- yearly | none (only custom may be none)
+  reminder_offsets_days TEXT NOT NULL DEFAULT '[]'        -- JSON, used from M4 (F-007)
 );

@@ -3,7 +3,8 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Bottom navigation (labels always shown, ADR-0013). M1: People · Settings.
+/// Bottom navigation (labels always shown, ADR-0013): People · Upcoming ·
+/// Settings.
 class HomeShell extends StatelessWidget {
   const new({required this.shell, super.key});
 
@@ -25,6 +26,14 @@ class HomeShell extends StatelessWidget {
               icon: const Icon(Icons.people_outline_rounded),
               selectedIcon: const Icon(Icons.people_rounded),
               label: l10n.nav_people,
+            ),
+          ),
+          TestId(
+            'tab-upcoming',
+            child: NavigationDestination(
+              icon: const Icon(Icons.event_outlined),
+              selectedIcon: const Icon(Icons.event_rounded),
+              label: l10n.nav_upcoming,
             ),
           ),
           TestId(

@@ -25,18 +25,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('F-001 AC17 boots into People; tabs are People and Settings', (
-    tester,
-  ) async {
-    await pumpApp(tester);
+  testWidgets(
+    'F-001 AC17 boots into People; tabs are People, Upcoming, Settings',
+    (tester) async {
+      await pumpApp(tester);
 
-    expect(find.byKey(const Key('screen-people')), findsOneWidget);
-    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(bar.destinations, hasLength(2));
-    expect(find.text('People'), findsWidgets);
-    expect(find.text('Settings'), findsOneWidget);
-    await expectMeetsA11yGuidelines(tester);
-  });
+      expect(find.byKey(const Key('screen-people')), findsOneWidget);
+      final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+      expect(bar.destinations, hasLength(3)); // F-004 AC11 added Upcoming
+      expect(find.text('People'), findsWidgets);
+      expect(find.text('Settings'), findsOneWidget);
+      await expectMeetsA11yGuidelines(tester);
+    },
+  );
 
   testWidgets('Settings → Circles opens the circle management screen', (
     tester,

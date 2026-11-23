@@ -3,6 +3,7 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/facts/presentation/facts_section.dart';
 import 'package:circles/features/important_people/presentation/important_people_section.dart';
 import 'package:circles/features/people/domain/person.dart';
@@ -135,7 +136,10 @@ class PersonScreen extends ConsumerWidget {
                   ),
               ],
             ),
+            NextDateHighlight(personId: person.id),
             const SizedBox(height: AppSpacing.xl),
+            DatesSection(personId: person.id),
+            const SizedBox(height: AppSpacing.lg),
             FactsSection(personId: person.id),
             const SizedBox(height: AppSpacing.lg),
             ImportantPeopleSection(personId: person.id),

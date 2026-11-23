@@ -1,0 +1,254 @@
+import 'package:circles/core/design_system/design_system.dart';
+import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/features/dates/domain/date_rules.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/presentation/date_presentation.dart';
+import 'package:material_ui/material_ui.dart';
+
+sealed class DateEditorResult {
+  const new();
+}
+
+final class DateSaved extends DateEditorResult {
+  const new(this.draft);
+
+  /// Validated (BR-DATE-01/02).
+  final DateDraft draft;
+}
+
+final class DateDeleted extends DateEditorResult {
+  const new();
+}
+
+/// Bottom sheet to add or edit an important date (F-004). Day / month / year
+/// are separate fields so the year can stay unknown.
+class DateEditorSheet extends StatefulWidget {
+  const new({required this.existing, this.date, super.key});
+
+  /// The person's dates (BR-DATE-02 one birthday).
+  final List<ImportantDate> existing;
+
+  /// `null` to add a date.
+  final ImportantDate? date;
+
+  static Future<DateEditorResult?> show(
+    BuildContext context, {
+    required List<ImportantDate> existing,
+    ImportantDate? date,
+  }) => showModalBottomSheet<DateEditorResult>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    useRootNavigator: true,
+    builder: (_) => DateEditorSheet(existing: existing, date: date),
+  );
+
+  @override
+  State<DateEditorSheet> createState() => _DateEditorSheetState();
+}
+
+class _DateEditorSheetState extends State<DateEditorSheet> {
+  late final _label = TextEditingController(text: widget.date?.label);
+  late final _day = TextEditingController(
+    text: widget.date?.date.day.toString(),
+  );
+  late final _year = TextEditingController(
+    text: widget.date?.date.year?.toString(),
+  );
+  late int? _month = widget.date?.date.month;
+  late DateKind _kind =
+      widget.date?.kind ??
+      (canAddBirthday(widget.existing)
+          ? DateKind.birthday
+          : DateKind.anniversary);
+  late bool _repeats =
+      (widget.date?.recurrence ?? Recurrence.yearly) == Recurrence.yearly;
+  String? _error;
+
+  @override
+  void dispose() {
+    _label.dispose();
+    _day.dispose();
+    _year.dispose();
+    super.dispose();
+  }
+
+  List<ImportantDate> get _others => [
+    for (final d in widget.existing)
+      if (d.id != widget.date?.id) d,
+  ];
+
+  void _save() {
+    final l10n = context.l10n;
+    final day = int.tryParse(_day.text);
+    final year = int.tryParse(_year.text);
+    if (_month == null || day == null) {
+      setState(() => _error = l10n.date_errorInvalidDay);
+      return;
+    }
+    final draft = DateDraft(
+      kind: _kind,
+      label: _kind == DateKind.custom ? _label.text : null,
+      date: StoredDate(_month!, day, year: year),
+      recurrence: _repeats ? Recurrence.yearly : Recurrence.none,
+    );
+    switch (validateDate(draft, _others)) {
+      case DateValid(:final draft):
+        Navigator.of(context).pop(DateSaved(draft));
+      case DateInvalid(:final error):
+        setState(
+          () => _error = switch (error) {
+            DateError.invalidDay => l10n.date_errorInvalidDay,
+            DateError.labelRequired => l10n.date_errorLabel,
+            DateError.yearRequired => l10n.date_errorYear,
+            DateError.secondBirthday => l10n.date_errorBirthday,
+            DateError.tooLong => l10n.form_errorTooLong(maxDateLabelLength),
+          },
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final birthdayAllowed = canAddBirthday(_others);
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          0,
+          AppSpacing.xl,
+          AppSpacing.xl,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                widget.date == null
+                    ? l10n.date_editorNew
+                    : l10n.date_editorEdit,
+                style: text.titleLarge,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(l10n.date_kind, style: text.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                for (final k in DateKind.values)
+                  if (k != DateKind.birthday || birthdayAllowed)
+                    AppFilterChip(
+                      testId: 'date-kind-${k.key}',
+                      label: context.dateKindLabel(k),
+                      icon: k.icon,
+                      selected: k == _kind,
+                      onTap: () => setState(() {
+                        _kind = k;
+                        _error = null;
+                        if (k != DateKind.custom) _repeats = true;
+                      }),
+                    ),
+              ],
+            ),
+            if (_kind == DateKind.custom) ...[
+              const SizedBox(height: AppSpacing.md),
+              AppTextField(
+                testId: 'field-date-label',
+                label: l10n.date_label,
+                controller: _label,
+                maxLength: maxDateLabelLength,
+              ),
+            ],
+            const SizedBox(height: AppSpacing.lg),
+            TestId(
+              'field-date-month',
+              child: DropdownButtonFormField<int>(
+                initialValue: _month,
+                decoration: InputDecoration(labelText: l10n.date_month),
+                items: [
+                  for (var m = 1; m <= 12; m++)
+                    DropdownMenuItem(
+                      value: m,
+                      child: Text(context.monthName(m)),
+                    ),
+                ],
+                onChanged: (m) => setState(() {
+                  _month = m;
+                  _error = null;
+                }),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppTextField(
+              testId: 'field-date-day',
+              label: l10n.date_day,
+              controller: _day,
+              numeric: true,
+              maxLength: 2,
+              onChanged: (_) => setState(() => _error = null),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppTextField(
+              testId: 'field-date-year',
+              label: l10n.date_year,
+              helperText: l10n.date_yearHelp,
+              controller: _year,
+              numeric: true,
+              maxLength: 4,
+              onChanged: (_) => setState(() => _error = null),
+            ),
+            if (_kind == DateKind.custom)
+              TestId(
+                'switch-date-repeats',
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.date_repeats),
+                  value: _repeats,
+                  onChanged: (v) => setState(() {
+                    _repeats = v;
+                    _error = null;
+                  }),
+                ),
+              ),
+            if (_error != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error!,
+                  style: text.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.lg),
+            AppButton(
+              testId: 'btn-save-date',
+              label: l10n.common_save,
+              expand: true,
+              onPressed: _save,
+            ),
+            if (widget.date != null) ...[
+              const SizedBox(height: AppSpacing.sm),
+              AppButton(
+                testId: 'btn-delete-date',
+                label: l10n.common_delete,
+                variant: AppButtonVariant.text,
+                expand: true,
+                onPressed: () => Navigator.of(context).pop(const DateDeleted()),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

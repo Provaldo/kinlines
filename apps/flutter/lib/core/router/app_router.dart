@@ -1,6 +1,7 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
+import 'package:circles/features/dates/presentation/upcoming_screen.dart';
 import 'package:circles/features/people/presentation/people_screen.dart';
 import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
@@ -10,8 +11,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_router.g.dart';
 
-/// Tabs appear when their milestone ships (ux-flows.md): M1 = People ·
-/// Settings. Each tab keeps its own navigation stack.
+/// Tabs appear when their milestone ships (ux-flows.md): People ·
+/// Upcoming (M2) · Settings. Each tab keeps its own navigation stack.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final router = GoRouter(
@@ -51,6 +52,15 @@ GoRouter appRouter(Ref ref) {
                     ],
                   ),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: RouteNames.upcoming,
+                path: RoutePaths.upcoming,
+                builder: (context, state) => const UpcomingScreen(),
               ),
             ],
           ),

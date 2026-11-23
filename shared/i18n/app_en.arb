@@ -685,5 +685,152 @@
   "link_deleted": "Removed from important people",
   "@link_deleted": {
     "description": "Snackbar after deleting an important-person link."
+  },
+  "nav_upcoming": "Upcoming",
+  "@nav_upcoming": {
+    "description": "Bottom navigation tab: upcoming birthdays and other dates."
+  },
+  "dateKind_birthday": "Birthday",
+  "@dateKind_birthday": {
+    "description": "Kind of important date."
+  },
+  "dateKind_anniversary": "Anniversary",
+  "@dateKind_anniversary": {
+    "description": "Kind of important date."
+  },
+  "dateKind_nameDay": "Name day",
+  "@dateKind_nameDay": {
+    "description": "Kind of important date (Greek: γιορτή)."
+  },
+  "dateKind_custom": "Other",
+  "@dateKind_custom": {
+    "description": "Kind of important date with a user-given name."
+  },
+  "dates_title": "Important dates",
+  "@dates_title": {
+    "description": "Section heading on a person page."
+  },
+  "dates_add": "Add date",
+  "@dates_add": {
+    "description": "Button that opens the date editor."
+  },
+  "dates_empty": "Birthdays, anniversaries, name days…",
+  "@dates_empty": {
+    "description": "Hint shown when a person has no dates."
+  },
+  "date_editorNew": "New date",
+  "@date_editorNew": {
+    "description": "Title of the sheet that adds a date."
+  },
+  "date_editorEdit": "Edit date",
+  "@date_editorEdit": {
+    "description": "Title of the sheet that edits a date."
+  },
+  "date_kind": "What",
+  "@date_kind": {
+    "description": "Label above the kind-of-date choices."
+  },
+  "date_label": "Name",
+  "@date_label": {
+    "description": "Name of a custom date, e.g. \"Exam\"."
+  },
+  "date_month": "Month",
+  "@date_month": {
+    "description": "Month picker label."
+  },
+  "date_day": "Day",
+  "@date_day": {
+    "description": "Day picker label."
+  },
+  "date_year": "Year (optional)",
+  "@date_year": {
+    "description": "Year field label."
+  },
+  "date_yearHelp": "Leave empty if you don't know it",
+  "@date_yearHelp": {
+    "description": "Helper under the year field."
+  },
+  "date_repeats": "Repeats every year",
+  "@date_repeats": {
+    "description": "Switch: the custom date repeats yearly."
+  },
+  "date_errorInvalidDay": "This day doesn't exist in that month",
+  "@date_errorInvalidDay": {
+    "description": "Validation: e.g. 30 February."
+  },
+  "date_errorLabel": "Give the date a name",
+  "@date_errorLabel": {
+    "description": "Validation: custom dates need a name."
+  },
+  "date_errorYear": "A date that happens once needs a year",
+  "@date_errorYear": {
+    "description": "Validation: one-off dates need a year."
+  },
+  "date_errorBirthday": "They already have a birthday",
+  "@date_errorBirthday": {
+    "description": "Validation: one birthday per person."
+  },
+  "date_deleted": "Date deleted",
+  "@date_deleted": {
+    "description": "Snackbar after deleting a date."
+  },
+  "date_today": "Today",
+  "@date_today": {
+    "description": "Countdown text: the date is today."
+  },
+  "date_inDays": "{days, plural, =1{Tomorrow} other{In {days} days}}",
+  "@date_inDays": {
+    "description": "Countdown until the next occurrence.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "date_past": "Past",
+  "@date_past": {
+    "description": "A one-off date that has passed."
+  },
+  "date_turns": "turns {age}",
+  "@date_turns": {
+    "description": "Birthday: the age the person turns on that day.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "date_years": "{years, plural, =1{1 year} other{{years} years}}",
+  "@date_years": {
+    "description": "Anniversary / other date: years since the stored year.",
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "upcoming_title": "Upcoming",
+  "@upcoming_title": {
+    "description": "Title of the Upcoming tab."
+  },
+  "upcoming_today": "Today",
+  "@upcoming_today": {
+    "description": "Upcoming tab section."
+  },
+  "upcoming_thisWeek": "This week",
+  "@upcoming_thisWeek": {
+    "description": "Upcoming tab section: the next 6 days."
+  },
+  "upcoming_later": "Later",
+  "@upcoming_later": {
+    "description": "Upcoming tab section: 7 to 59 days ahead."
+  },
+  "upcoming_empty": "No dates in the next 60 days",
+  "@upcoming_empty": {
+    "description": "Empty Upcoming tab: title."
+  },
+  "upcoming_emptyMessage": "Add birthdays and anniversaries on people's pages to see them here.",
+  "@upcoming_emptyMessage": {
+    "description": "Empty Upcoming tab: hint."
   }
 }

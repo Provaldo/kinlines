@@ -54,7 +54,7 @@ void main() {
     );
   });
 
-  test('a person\'s dates come back by month and day', () async {
+  test("a person's dates come back by month and day", () async {
     await repo.create(
       ann,
       const DateDraft(kind: DateKind.anniversary, date: StoredDate(9, 1)),
