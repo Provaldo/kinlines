@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 2 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 3 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -43,3 +43,31 @@ CREATE TABLE people (
 
 -- Seed on database creation only (BR-CIRCLE-05): 7 rows with default_key set,
 -- name NULL, is_default 1, sort_order 0..6 in the order listed above.
+
+-- Version 3 (F-003) --------------------------------------------------------
+
+CREATE TABLE facts (
+  id          TEXT    NOT NULL PRIMARY KEY,
+  created_at  TEXT    NOT NULL,
+  updated_at  TEXT    NOT NULL,
+  deleted_at  TEXT,
+  person_id   TEXT    NOT NULL REFERENCES people (id),
+  type        TEXT    NOT NULL,   -- nickname | inside_joke | occupation | education | dream | fear | hope | habit |
+                                  -- like | dislike | health | important_info | other
+  title       TEXT,
+  body        TEXT    NOT NULL,                                  -- BR-FACT-01
+  pinned      INTEGER NOT NULL DEFAULT 0 CHECK (pinned IN (0, 1)),
+  sensitive   INTEGER NOT NULL DEFAULT 0 CHECK (sensitive IN (0, 1))  -- BR-FACT-03
+);
+
+CREATE TABLE person_links (
+  id                TEXT NOT NULL PRIMARY KEY,
+  created_at        TEXT NOT NULL,
+  updated_at        TEXT NOT NULL,
+  deleted_at        TEXT,
+  person_id         TEXT NOT NULL REFERENCES people (id),   -- owner
+  related_person_id TEXT REFERENCES people (id),            -- exactly one of related_person_id / name (BR-LINK-01)
+  name              TEXT,
+  relation          TEXT NOT NULL,  -- partner | parent | child | sibling | friend | colleague | boss | employee | pet | other
+  notes             TEXT
+);

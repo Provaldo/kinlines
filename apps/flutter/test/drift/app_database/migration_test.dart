@@ -5,6 +5,9 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
+import 'generated/schema_v2.dart' as v2;
+
+const _t = '2026-01-01T00:00:00.000Z';
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -53,4 +56,33 @@ void main() {
     expect(rows.every((r) => r.isDefault && r.name == null), isTrue);
     await db.close();
   });
+
+  test(
+    'v2 -> v3 keeps circles and people and adds empty F-003 tables',
+    () async {
+      final schema = await verifier.schemaAt(2);
+
+      // Write v2 data with the v2 snapshot class (AppDatabase would migrate).
+      final v2db = v2.DatabaseAtV2(schema.newConnection());
+      await v2db.customStatement(
+        'INSERT INTO circles '
+        '(id, created_at, updated_at, color_token, sort_order) '
+        "VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+      );
+      await v2db.customStatement(
+        'INSERT INTO people '
+        '(id, created_at, updated_at, circle_id, first_name) '
+        "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+      );
+      await v2db.close();
+
+      final db = AppDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 3);
+      expect((await db.select(db.people).get()).single.firstName, 'Ann');
+      expect((await db.select(db.circles).get()).single.id, 'c1');
+      expect(await db.select(db.facts).get(), isEmpty);
+      expect(await db.select(db.personLinks).get(), isEmpty);
+      await db.close();
+    },
+  );
 }

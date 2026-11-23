@@ -3,6 +3,8 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/facts/presentation/facts_section.dart';
+import 'package:circles/features/important_people/presentation/important_people_section.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -102,7 +104,10 @@ class PersonScreen extends ConsumerWidget {
                 style: text.headlineSmall,
               ),
             ),
-            if (person.displayName != null)
+            // Full name under the nickname, unless it's the same text.
+            if (person.displayName != null &&
+                person.displayName !=
+                    [person.firstName, ?person.lastName].join(' '))
               Text(
                 [person.firstName, ?person.lastName].join(' '),
                 textAlign: TextAlign.center,
@@ -130,6 +135,10 @@ class PersonScreen extends ConsumerWidget {
                   ),
               ],
             ),
+            const SizedBox(height: AppSpacing.xl),
+            FactsSection(personId: person.id),
+            const SizedBox(height: AppSpacing.lg),
+            ImportantPeopleSection(personId: person.id),
             if (person.notes != null) ...[
               const SizedBox(height: AppSpacing.xl),
               SectionHeader(l10n.person_notes),

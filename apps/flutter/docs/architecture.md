@@ -18,7 +18,8 @@ lib/
 └─ features/
    ├─ people/        { domain/ data/ presentation/ }
    ├─ circles/
-   ├─ facts/
+   ├─ facts/                         # F-003 facts
+   ├─ important_people/              # F-003 person links
    ├─ interactions/
    ├─ follow_ups/
    ├─ goals/
