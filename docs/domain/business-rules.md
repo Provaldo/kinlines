@@ -4,31 +4,31 @@ Every rule has a stable ID. Unit tests reference the ID in their description (e.
 Status: **Draft** rules are proposals until the related feature spec is approved.
 
 ## Circles
-- **BR-CIRCLE-01** (Draft): A person belongs to exactly one circle. (Multi-circle membership/tags may come later.)
-- **BR-CIRCLE-02** (Draft): Default circles can be renamed or recolored. Deleting a circle requires moving its people to another circle.
-- **BR-CIRCLE-03** (Draft): A circle name is required. It is trimmed, and must be unique among non-deleted circles,
+- **BR-CIRCLE-01** (Approved, F-001/F-002): A person belongs to exactly one circle. (Multi-circle membership/tags may come later.)
+- **BR-CIRCLE-02** (Approved, F-001/F-002): Default circles can be renamed or recolored. Deleting a circle requires moving its people to another circle.
+- **BR-CIRCLE-03** (Approved, F-001/F-002): A circle name is required. It is trimmed, and must be unique among non-deleted circles,
   ignoring case and accents ("Friends" = " friends ").
-- **BR-CIRCLE-04** (Draft): At least one circle always exists; the last one cannot be deleted.
-- **BR-CIRCLE-05** (Draft): Default circles are seeded once, on first launch. Deleted defaults are never re-seeded.
-- **BR-CIRCLE-06** (Draft): Circles have a user-defined order (`sort_order`); a new circle goes last. Every circle list,
+- **BR-CIRCLE-04** (Approved, F-001/F-002): At least one circle always exists; the last one cannot be deleted.
+- **BR-CIRCLE-05** (Approved, F-001/F-002): Default circles are seeded once, on first launch. Deleted defaults are never re-seeded.
+- **BR-CIRCLE-06** (Approved, F-001/F-002): Circles have a user-defined order (`sort_order`); a new circle goes last. Every circle list,
   filter and picker uses this order.
-- **BR-CIRCLE-07** (Draft): An untouched default circle shows its localized name (`default_key`); once renamed, the
+- **BR-CIRCLE-07** (Approved, F-001/F-002): An untouched default circle shows its localized name (`default_key`); once renamed, the
   user's name is shown in every language.
 
 ## People
-- **BR-PERSON-01** (Draft): First name is required (trimmed, non-empty). All name fields are trimmed; empty optional
+- **BR-PERSON-01** (Approved, F-001/F-002): First name is required (trimmed, non-empty). All name fields are trimmed; empty optional
   fields are stored as null. Duplicate names are allowed.
-- **BR-PERSON-02** (Draft): Display label = nickname (`display_name`) if set, otherwise "first last" (or first only).
-- **BR-PERSON-03** (Draft): Lists are sorted by display label, ignoring case and accents (Unicode NFD, marks removed,
+- **BR-PERSON-02** (Approved, F-001/F-002): Display label = nickname (`display_name`) if set, otherwise "first last" (or first only).
+- **BR-PERSON-03** (Approved, F-001/F-002): Lists are sorted by display label, ignoring case and accents (Unicode NFD, marks removed,
   lowercase), then by last name, then by creation time. Latin sorts before Greek.
-- **BR-PERSON-04** (Draft): Search matches the start of any word in first name, last name or nickname, after the same
+- **BR-PERSON-04** (Approved, F-001/F-002): Search matches the start of any word in first name, last name or nickname, after the same
   normalization (case- and accent-insensitive; "ελενη" finds "Ελένη"). Archived and deleted people are excluded
   unless the "Archived" filter is active.
-- **BR-PERSON-05** (Draft): Archiving sets `archived_at`; archived people are hidden from lists, search, statuses
+- **BR-PERSON-05** (Approved, F-001/F-002): Archiving sets `archived_at`; archived people are hidden from lists, search, statuses
   and Reach out (BR-GOAL-06) but keep all their data. Unarchiving clears it.
-- **BR-PERSON-07** (Draft): Favorites (`is_favorite`) are listed first (sorted by BR-PERSON-03 among themselves),
+- **BR-PERSON-07** (Approved, F-001/F-002): Favorites (`is_favorite`) are listed first (sorted by BR-PERSON-03 among themselves),
   then everyone else. The "Favorites" filter shows only favorites. Favoriting doesn't change goals or status.
-- **BR-PERSON-06** (Draft): Deleting a person is a soft delete (BR-DATA-01) and can be undone until the purge;
+- **BR-PERSON-06** (Approved, F-001/F-002): Deleting a person is a soft delete (BR-DATA-01) and can be undone until the purge;
   in the UI, Undo is offered right after deleting.
 
 ## Goals & status
@@ -51,4 +51,4 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-REM-04** (Draft): Logging an interaction with a person completes their open follow-ups that are due on or before now, after the user confirms.
 
 ## Data
-- **BR-DATA-01** (Draft): Deletes are soft (`deleted_at`) and purged after 30 days, or immediately on "delete all data".
+- **BR-DATA-01** (Approved, F-001/F-002): Deletes are soft (`deleted_at`) and purged after 30 days, or immediately on "delete all data".

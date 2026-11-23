@@ -1,6 +1,6 @@
 # F-002 — Circles
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M1 (built **before** F-001, which needs circles to exist)
 - **Personas:** P1 (many circles, custom ones like "Dance"), P3 (good defaults, zero setup)
 - **Related:** ADR-0003, ADR-0010 (accent hues), ADR-0014 (localized default names), BR-CIRCLE-*, F-001

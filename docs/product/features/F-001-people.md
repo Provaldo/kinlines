@@ -1,6 +1,6 @@
 # F-001 — People: add, edit, list, search, archive, delete
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M1 (after F-002)
 - **Personas:** P1 (hundreds of people, needs fast search), P3 (adds a few people quickly)
 - **Related:** ADR-0003, ADR-0009, ADR-0013, ADR-0014, BR-PERSON-*, BR-CIRCLE-01, BR-DATA-01, F-002
