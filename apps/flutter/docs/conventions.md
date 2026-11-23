@@ -25,6 +25,15 @@
 ## Material
 - Import `package:material_ui/material_ui.dart`. `package:flutter/material.dart` is deprecated since Flutter 3.47.
 
+## Design tokens
+- Theme-dependent values: `context.tokens.colors / .status / .accents.of(hue)` or `Theme.of(context)`.
+- Theme-independent values: `AppSpacing`, `AppRadius`, `AppSizes`, `AppDurations`, `AppGradients`, `AppTypography` (static).
+- Never edit `app_tokens.dart`; change `shared/design-tokens/tokens.json` and regenerate. Contrast is tested.
+- Components take a `testId` and wrap themselves in `TestId` (Key + semantics identifier).
+- Design-system widgets never import feature code: features map their domain types to design-system enums
+  (e.g. contact status → `StatusBadgeKind`, circle color → `AccentHue`).
+- User-entered text (names, circle names) is never uppercased (it breaks Greek accents).
+
 ## Strings & l10n
 - All user-facing text in `/shared/i18n/app_en.arb`, accessed via `context.l10n` (Greek `app_el.arb` later). Keys are `feature_context_meaning`.
 

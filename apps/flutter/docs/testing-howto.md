@@ -6,10 +6,15 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
   Control time with `withClock(Clock.fixed(...), () { … })`.
 - **Repository:** `AppDatabase(NativeDatabase.memory())`, exercise the real drift queries.
 - **Migrations:** drift `schema dump` + generated `SchemaVerifier` tests for every version step.
-- **Widget:** `pumpApp(widget, overrides: [...])` helper in `test/helpers/pump_app.dart` wraps the widget in
+- **Widget:** `pumpApp(widget, overrides: [...], themeMode:, settle:)` (use `settle: false` with spinners) helper in `test/helpers/pump_app.dart` wraps the widget in
   `ProviderScope` + theme + l10n. Find by `find.byKey(const Key('btn-save'))`.
-- **Golden (alchemist):** `goldenTest('AppButton variants', …)` in `test/core/design_system/`. Update with
-  `flutter test --update-goldens` **only intentionally**, and review the PNG diff in the PR.
+- **Golden (alchemist):** `test/core/design_system/components/components_golden_test.dart`, one file per component ×
+  light / dark / dark at 2× text. Update with `flutter test --update-goldens test/core/design_system` **only
+  intentionally**, and review the PNG diff in the PR. `goldens/ci/` (text drawn as blocks, OS-independent) is committed
+  and checked in CI; `goldens/windows|macos|linux/` (real fonts) are local-only previews and git-ignored.
+- **Accessibility:** call `expectMeetsA11yGuidelines(tester)` (`test/helpers/a11y.dart`) in every component and screen
+  test: tap targets (Android + iOS), labeled tap targets, text contrast. Token contrast pairs are unit-tested in
+  `test/core/design_system/tokens/contrast_test.dart`.
 - **E2E:** Maestro flows in `/e2e/maestro`; build and install the dev flavor first.
 
 - **Encryption:** `test/core/database/encrypted_executor_test.dart` proves the bundled SQLite is SQLCipher and the file

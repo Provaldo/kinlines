@@ -11,5 +11,11 @@
 - Reusable UI lives in `lib/core/design_system/`. Feature code composes these components and never styles raw Material widgets ad hoc.
 - **Widgetbook** catalogs every design-system component with its states. Golden tests cover them in light and dark.
 
+## Implementation notes (2026-11-23)
+- Generator: `apps/flutter/tool/generate_tokens.dart` (plain Dart, no packages). Its output `app_tokens.dart` is
+  **committed** so reviewers see token diffs; CI runs it with `--check` and fails if it is stale.
+- Widgetbook use cases are registered by hand (no `widgetbook_generator`: build-time telemetry, ISSUE-005).
+- Font: Manrope variable font, bundled; weights via `FontVariation('wght')` + `FontWeight`.
+
 ## Consequences
 Consistent UI, theming in one place, and a showcase-quality component library. A React Native port reuses the tokens.

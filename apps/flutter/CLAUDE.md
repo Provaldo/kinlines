@@ -12,7 +12,8 @@ Read the root `CLAUDE.md` first. This file adds the Flutter-specific rules.
 - Layers: `presentation → domain ← data`. `domain/` never imports Flutter, drift or any plugin.
 - State & DI only through Riverpod generated providers (`@riverpod`). No singletons, no `get_it`, no global mutable state.
 - Never call `DateTime.now()` in domain/data code. Use the injected `clockProvider`.
-- UI uses `lib/core/design_system` components and `context.tokens` / theme. No `Color(0x…)`, no literal paddings,
+- Import `package:material_ui/material_ui.dart`, never `package:flutter/material.dart` (ISSUE-004).
+- UI uses `lib/core/design_system` components and `context.tokens` / theme / `AppSpacing`… No `Color(0x…)`, no literal paddings,
   no inline `TextStyle(...)`, no hard-coded user-facing strings (use `context.l10n`).
 - Every interactive widget gets the test id from `docs/design/components.md` (`Key` + `Semantics(identifier:)`).
 - Generated files (`*.g.dart`, `*.freezed.dart`) are never edited by hand. Run
@@ -26,8 +27,10 @@ Read the root `CLAUDE.md` first. This file adds the Flutter-specific rules.
 flutter pub get
 flutter gen-l10n
 dart run build_runner build --delete-conflicting-outputs
+dart run tool/generate_tokens.dart        # after editing shared/design-tokens/tokens.json
 dart format .
 flutter analyze
+dart run tool/check_rules.dart
 flutter test --coverage
 flutter run --flavor dev -t lib/main_dev.dart
 ```

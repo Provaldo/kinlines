@@ -35,3 +35,9 @@ pulling changes that touch providers, drift tables or strings.
 The Android NDK version the build asks for is installed with the new Android CLI
 (`<sdk>/cmdline-tools/latest/bin/android sdk install "ndk;<version>"`), see ISSUE-002.
 Give the emulator at least 4 GB RAM (ISSUE-003).
+
+## Design-system catalog (Widgetbook)
+```
+cd apps/flutter/widgetbook
+flutter run -d chrome      # or -d windows
+```
