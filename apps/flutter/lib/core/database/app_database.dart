@@ -21,13 +21,14 @@ part 'app_database.g.dart';
     ImportantDates,
     Interactions,
     FollowUps,
+    AppSettings,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -61,6 +62,24 @@ class AppDatabase extends _$AppDatabase {
       // v6: follow-ups (F-006).
       from5To6: (m, schema) async {
         await m.createTable(schema.followUps);
+      },
+      // v7: reminders (F-007). Settings table; circle rules; date offsets
+      // become nullable and the old '[]' (never set by any UI) becomes NULL =
+      // "follow the circle rule".
+      from6To7: (m, schema) async {
+        await m.createTable(schema.appSettings);
+        await m.addColumn(schema.circles, schema.circles.reminderRules);
+        await m.alterTable(
+          TableMigration(
+            schema.importantDates,
+            columnTransformer: {
+              schema.importantDates.reminderOffsetsDays:
+                  const CustomExpression<String>(
+                    "NULLIF(reminder_offsets_days, '[]')",
+                  ),
+            },
+          ),
+        );
       },
     ),
     beforeOpen: (details) async {

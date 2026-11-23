@@ -9,6 +9,7 @@ import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
+import 'generated/schema_v6.dart' as v6;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -169,6 +170,37 @@ void main() {
     await verifier.migrateAndValidate(db, 6);
     expect((await db.select(db.interactions).get()).single.medium, 'call');
     expect(await db.select(db.followUps).get(), isEmpty);
+    await db.close();
+  });
+
+  test("v6 -> v7: date offsets '[]' become NULL; circle rules and settings "
+      'added', () async {
+    final schema = await verifier.schemaAt(6);
+    final v6db = v6.DatabaseAtV6(schema.newConnection());
+    await v6db.customStatement(
+      'INSERT INTO circles '
+      '(id, created_at, updated_at, color_token, sort_order) '
+      "VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+    );
+    await v6db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+    );
+    await v6db.customStatement(
+      'INSERT INTO important_dates '
+      '(id, created_at, updated_at, person_id, kind, date, '
+      'reminder_offsets_days) '
+      "VALUES ('d1', '$_t', '$_t', 'p1', 'birthday', '--03-14', '[]')",
+    );
+    await v6db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 7);
+    final date = (await db.select(db.importantDates).get()).single;
+    expect(date.date, '--03-14');
+    expect(date.reminderOffsetsDays, isNull);
+    expect((await db.select(db.circles).get()).single.reminderRules, isNull);
+    expect(await db.select(db.appSettings).get(), isEmpty);
     await db.close();
   });
 }

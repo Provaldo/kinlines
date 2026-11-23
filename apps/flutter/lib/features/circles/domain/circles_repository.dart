@@ -1,4 +1,5 @@
 import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
 
 /// Thrown when deleting the last remaining circle (BR-CIRCLE-04).
 class LastCircleException implements Exception {
@@ -24,6 +25,9 @@ abstract interface class CirclesRepository {
   Future<void> rename(String id, String name);
 
   Future<void> recolor(String id, CircleColor color);
+
+  /// F-007: defaults are stored as NULL.
+  Future<void> setReminderRules(String id, ReminderRules rules);
 
   /// Persists the order given by [orderedIds] (all active circle ids).
   Future<void> reorder(List<String> orderedIds);

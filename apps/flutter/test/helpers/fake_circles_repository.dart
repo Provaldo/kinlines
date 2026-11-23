@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/domain/circle_rules.dart';
 import 'package:circles/features/circles/domain/circles_repository.dart';
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
 
 /// In-memory [CirclesRepository] for widget tests (testing-strategy.md:
 /// prefer fakes). Starts with the 7 default circles, like a fresh install.
@@ -81,6 +82,10 @@ class FakeCirclesRepository implements CirclesRepository {
   @override
   Future<void> recolor(String id, CircleColor color) async =>
       _replace(id, (c) => c.copyWith(color: color));
+
+  @override
+  Future<void> setReminderRules(String id, ReminderRules rules) async =>
+      _replace(id, (c) => c.copyWith(reminderRules: rules));
 
   @override
   Future<void> reorder(List<String> orderedIds) async {

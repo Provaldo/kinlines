@@ -24,6 +24,9 @@ class Circles extends Table with BaseColumns {
   TextColumn get icon => text().nullable()();
   IntColumn get sortOrder => integer()();
   BoolColumn get isDefault => boolean().withDefault(const Constant(false))();
+
+  /// JSON reminder rules (F-007, BR-REM-06); null = app defaults.
+  TextColumn get reminderRules => text().nullable()();
 }
 
 /// `Person` in data-model.md / schema.sql.
@@ -84,9 +87,9 @@ class ImportantDates extends Table with BaseColumns {
   /// `Recurrence.name`.
   TextColumn get recurrence => text().withDefault(const Constant('yearly'))();
 
-  /// JSON list of days before the date to remind (used from M4, F-007).
-  TextColumn get reminderOffsetsDays =>
-      text().withDefault(const Constant('[]'))();
+  /// JSON list of days before the date to remind; `[]` = off; null = follow
+  /// the circle rule (BR-REM-06, F-007).
+  TextColumn get reminderOffsetsDays => text().nullable()();
 }
 
 /// `Interaction` in data-model.md / schema.sql (F-005).
@@ -124,4 +127,15 @@ class FollowUps extends Table with BaseColumns {
   BoolColumn get notify => boolean().nullable()();
   TextColumn get completedByInteractionId =>
       text().nullable().references(Interactions, #id)();
+}
+
+/// `AppSetting` in data-model.md (F-007, ADR-0015): small key-value settings,
+/// stored in the encrypted database.
+@DataClassName('AppSettingRow')
+class AppSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
 }

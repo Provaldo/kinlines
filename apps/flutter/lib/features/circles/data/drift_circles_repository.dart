@@ -2,6 +2,7 @@ import 'package:circles/core/database/app_database.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/domain/circle_rules.dart';
 import 'package:circles/features/circles/domain/circles_repository.dart';
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
@@ -75,6 +76,14 @@ class DriftCirclesRepository implements CirclesRepository {
       _update(id, CirclesCompanion(colorToken: Value(color.name)));
 
   @override
+  Future<void> setReminderRules(String id, ReminderRules rules) => _update(
+    id,
+    CirclesCompanion(
+      reminderRules: Value(rules.isDefault ? null : rules.toJsonString()),
+    ),
+  );
+
+  @override
   Future<void> reorder(List<String> orderedIds) => _db.transaction(() async {
     for (final (i, id) in orderedIds.indexed) {
       await _update(id, CirclesCompanion(sortOrder: Value(i)));
@@ -141,5 +150,6 @@ class DriftCirclesRepository implements CirclesRepository {
     defaultKey: DefaultCircle.fromKey(row.defaultKey),
     color: CircleColor.values.asNameMap()[row.colorToken] ?? CircleColor.sky,
     sortOrder: row.sortOrder,
+    reminderRules: ReminderRules.fromJsonString(row.reminderRules),
   );
 }

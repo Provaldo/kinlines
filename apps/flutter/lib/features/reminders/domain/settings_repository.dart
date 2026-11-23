@@ -1,0 +1,9 @@
+import 'package:circles/features/reminders/domain/reminders.dart';
+
+/// App settings storage (ADR-0015: encrypted `app_settings` table).
+abstract interface class SettingsRepository {
+  /// Current reminder settings (defaults when never saved). Reactive.
+  Stream<ReminderSettings> watchReminderSettings();
+
+  Future<void> saveReminderSettings(ReminderSettings settings);
+}
