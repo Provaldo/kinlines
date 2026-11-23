@@ -7,3 +7,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Project foundation: documentation structure, ADRs 0001–0011, AI development rules.
 - Flutter app skeleton: dev/prod flavors (Android), Riverpod, go_router, l10n from `/shared/i18n`, placeholder theme,
   SQLCipher-encrypted drift database with a keystore-held key, GitHub Actions CI.
+- Design system: tokens in `shared/design-tokens/tokens.json` (dark-first periwinkle palette, 8 circle accents,
+  calm status colors, Manrope), generated Dart tokens, Material 3 light/dark theme, components AppButton,
+  CircleChip, StatusBadge, PersonAvatar, AppCard, SectionHeader; Widgetbook catalog; golden, a11y and contrast tests.
+- Tooling: riverpod_lint, project-rule checker, token freshness check in CI.
+
+### Fixed
+- Material strings (dialogs, pickers) would not have been translated: switched to material_ui localizations (ISSUE-004).

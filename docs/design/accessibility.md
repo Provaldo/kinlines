@@ -9,3 +9,5 @@ Target: **WCAG 2.2 AA** on both platforms.
 - Supports system text scaling up to 200% without clipping. Golden tests include 1.0 and 2.0 scale.
 - Logical focus/reading order; screen readers tested with TalkBack (Android) and VoiceOver (iOS, via TestFlight).
 - Respects "reduce motion".
+
+Enforcement: [ADR-0013](../adr/0013-accessibility.md) (token contrast tests, guideline matchers in widget tests, 2× text goldens).

@@ -24,6 +24,7 @@ dependencies:
   sqlite3: ^3.9.2
 
 dev_dependencies:
+  alchemist: ^0.15.0
   build_runner: ^2.17.1
   drift_dev: ^2.35.3
   flutter_test:
@@ -34,6 +35,14 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/fonts/manrope/OFL.txt
+  # Manrope (OFL), bundled: fonts are never fetched at runtime (no network calls).
+  # One variable file; weights are selected via FontVariation('wght') in AppTypography.
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/manrope/Manrope-Variable.ttf
 
 # package:sqlite3 bundles SQLite via build hooks. We select the SQLCipher build so the database is
 # encrypted at rest (ADR-0009). This replaces the end-of-life sqlcipher_flutter_libs package.

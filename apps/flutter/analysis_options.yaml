@@ -3,6 +3,7 @@ include: package:very_good_analysis/analysis_options.yaml
 analyzer:
   exclude:
     - build/**
+    - widgetbook/**
     - android/**
     - ios/**
     - "**/*.g.dart"
@@ -12,3 +13,6 @@ linter:
   rules:
     # App code, not a published library: dartdoc on every public member is noise.
     public_member_api_docs: false
+
+plugins:
+  riverpod_lint: ^3.2.0
