@@ -47,6 +47,20 @@ extension InteractionTextsX on BuildContext {
     );
   }
 
+  /// For list rows (owner decision, F-005): "contacted today",
+  /// "contacted yesterday", otherwise the same as [sinceText].
+  String rowSinceText(DateTime utc, DateTime today) {
+    final local = utc.toLocal();
+    return switch (relativeTime(
+      DateTime.utc(local.year, local.month, local.day),
+      today,
+    )) {
+      RelativeToday() => l10n.row_contactedToday,
+      RelativeYesterday() => l10n.row_contactedYesterday,
+      final other => relativeText(other),
+    };
+  }
+
   /// "Call · 18:40" (local time).
   String bubbleTitle(Interaction i) =>
       '${mediumLabel(i.medium)} · '
