@@ -5,6 +5,8 @@ import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/goals/domain/goal_rules.dart';
+import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:circles/features/interactions/domain/interaction_rules.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
@@ -173,6 +175,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                       ? sortByLongestSinceContact(value, last)
                       : value,
                   lastContacted: last,
+                  statuses: ref.watch(goalStatusesProvider).value ?? const {},
                   today: today,
                   circles: {for (final c in circles) c.id: c},
                   showSections: _filter is AllPeople,
@@ -294,11 +297,13 @@ class _PeopleList extends StatelessWidget {
     required this.showSections,
     required this.empty,
     required this.lastContacted,
+    required this.statuses,
     required this.today,
   });
 
   final List<Person> people;
   final Map<String, DateTime> lastContacted;
+  final Map<String, PersonGoalStatus> statuses;
   final DateTime today;
   final Map<String, Circle> circles;
   final bool showSections;
@@ -332,6 +337,7 @@ class _PeopleList extends StatelessWidget {
           person: p,
           circle: circles[p.circleId],
           lastContacted: lastContacted[p.id],
+          status: statuses[p.id]?.status,
           today: today,
         ),
         _ => const SizedBox.shrink(),
@@ -345,12 +351,16 @@ class _PersonRow extends StatelessWidget {
     required this.person,
     required this.circle,
     required this.lastContacted,
+    required this.status,
     required this.today,
   });
 
   final Person person;
   final Circle? circle;
   final DateTime? lastContacted;
+
+  /// Only Overdue / Due today show a badge in the list (F-008).
+  final ContactStatus? status;
   final DateTime today;
 
   @override
@@ -368,6 +378,11 @@ class _PersonRow extends StatelessWidget {
     hue: circle == null ? null : accentOf(circle!.color),
     isFavorite: person.isFavorite,
     favoriteLabel: context.l10n.person_favorite,
+    status: switch (status) {
+      Overdue() => StatusBadgeKind.overdue,
+      DueToday() => StatusBadgeKind.due,
+      _ => null,
+    },
     onTap: () => context.pushNamed(
       RouteNames.person,
       pathParameters: {'personId': person.id},

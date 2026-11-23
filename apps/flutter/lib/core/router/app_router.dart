@@ -1,6 +1,7 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
+import 'package:circles/features/goals/presentation/contact_goals_screen.dart';
 import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
 import 'package:circles/features/interactions/presentation/timeline_section.dart';
 import 'package:circles/features/people/presentation/people_screen.dart';
@@ -101,6 +102,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.circles,
                     path: RoutePaths.circles,
                     builder: (context, state) => const CirclesScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.contactGoals,
+                    path: RoutePaths.contactGoals,
+                    builder: (context, state) => const ContactGoalsScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.reminderSettings,
