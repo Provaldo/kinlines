@@ -24,6 +24,7 @@ Versions are pinned in `pubspec.yaml`; this table records *why*.
 | `riverpod_lint` (analyzer plugin in `analysis_options.yaml`) | Riverpod lints | 0012 | in use |
 | `mocktail` | Mocks (platform services) | 0011 | in use |
 | `alchemist` | Golden tests | 0011 | in use |
+| `fake_async` (dev) | Time-controlled tests (timers, midnight rollover) | 0011 | in use |
 | `build_runner` | Code generation | — | in use |
 
 Bundled assets (not packages): **Manrope** font, OFL 1.1, `assets/fonts/manrope/` (license shown on the app's licenses page).

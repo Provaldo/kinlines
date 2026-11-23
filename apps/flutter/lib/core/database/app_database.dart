@@ -12,12 +12,12 @@ part 'app_database.g.dart';
 /// Schema change checklist (apps/flutter/CLAUDE.md): bump [schemaVersion],
 /// run `dart run drift_dev make-migrations`, add the step below, keep the
 /// generated migration tests green, update schema.sql + data-model.md.
-@DriftDatabase(tables: [Circles, People, Facts, PersonLinks])
+@DriftDatabase(tables: [Circles, People, Facts, PersonLinks, ImportantDates])
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -36,6 +36,12 @@ class AppDatabase extends _$AppDatabase {
       from2To3: (m, schema) async {
         await m.createTable(schema.facts);
         await m.createTable(schema.personLinks);
+      },
+      // v4: important dates (F-004); people.birthday dropped (never used,
+      // the birthday lives in important_dates). Rebuilds the people table.
+      from3To4: (m, schema) async {
+        await m.createTable(schema.importantDates);
+        await m.alterTable(TableMigration(schema.people));
       },
     ),
     beforeOpen: (details) async {
