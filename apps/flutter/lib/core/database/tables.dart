@@ -88,3 +88,20 @@ class ImportantDates extends Table with BaseColumns {
   TextColumn get reminderOffsetsDays =>
       text().withDefault(const Constant('[]'))();
 }
+
+/// `Interaction` in data-model.md / schema.sql (F-005).
+@DataClassName('InteractionRow')
+@TableIndex(name: 'interactions_person_time', columns: {#personId, #occurredAt})
+class Interactions extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+
+  /// UTC.
+  DateTimeColumn get occurredAt => dateTime()();
+
+  /// `Medium.key`.
+  TextColumn get medium => text()();
+
+  /// `Initiator.name`: me | them | unknown.
+  TextColumn get initiatedBy => text().withDefault(const Constant('unknown'))();
+  TextColumn get notes => text().nullable()();
+}

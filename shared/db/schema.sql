@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 4 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 5 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -86,3 +86,18 @@ CREATE TABLE important_dates (
   recurrence            TEXT NOT NULL DEFAULT 'yearly',   -- yearly | none (only custom may be none)
   reminder_offsets_days TEXT NOT NULL DEFAULT '[]'        -- JSON, used from M4 (F-007)
 );
+
+-- Version 5 (F-005) --------------------------------------------------------
+
+CREATE TABLE interactions (
+  id           TEXT NOT NULL PRIMARY KEY,
+  created_at   TEXT NOT NULL,
+  updated_at   TEXT NOT NULL,
+  deleted_at   TEXT,
+  person_id    TEXT NOT NULL REFERENCES people (id),
+  occurred_at  TEXT NOT NULL,                     -- UTC, never in the future (BR-INT-01)
+  medium       TEXT NOT NULL,                     -- call | video_call | message | social_media | email | in_person | other
+  initiated_by TEXT NOT NULL DEFAULT 'unknown',   -- me | them | unknown
+  notes        TEXT
+);
+CREATE INDEX interactions_person_time ON interactions (person_id, occurred_at);

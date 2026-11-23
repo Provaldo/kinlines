@@ -29,8 +29,11 @@ void main() {
       .map((t) => t.name)
       .toList();
 
-  Future<void> openAddForm(WidgetTester tester) =>
-      tapKey(tester, 'btn-add-person');
+  // F-005: + opens a small menu (Add person / Log interaction).
+  Future<void> openAddForm(WidgetTester tester) async {
+    await tapKey(tester, 'btn-add-person');
+    await tapKey(tester, 'menu-add-person');
+  }
 
   Future<void> search(WidgetTester tester, String text) async {
     await tester.enterText(field('field-people-search'), text);

@@ -1,6 +1,6 @@
 # F-005 — Interactions: log, timeline, last contacted
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** Done (2026-11-23)
 - **Milestone:** M3
 - **Personas:** P1 (captures notes right after a conversation), P2 (meeting notes, last contacted), P3 (sees who
   they haven't called in a while)
@@ -56,31 +56,31 @@ I remember it next time, and so I can see who I haven't been in touch with latel
 New (Draft): BR-INT-01…07 (see `business-rules.md`). Existing: BR-PERSON-03/07, BR-DATA-01, BR-GOAL-05 (later).
 
 ## Acceptance criteria
-- [ ] **AC1** — Given a person page, when the user taps "Log interaction", picks "Call" and saves, then an interaction
+- [x] **AC1** — Given a person page, when the user taps "Log interaction", picks "Call" and saves, then an interaction
   with medium call, time = now and "who reached out" not set is stored, and it appears at the top of the timeline.
   (BR-INT-01)
-- [ ] **AC2** — Given the log sheet, when the user picks an earlier date and time, then it is saved with that time;
+- [x] **AC2** — Given the log sheet, when the user picks an earlier date and time, then it is saved with that time;
   times in the future can't be picked. (BR-INT-01)
-- [ ] **AC3** — Given the People tab, when the user taps + → "Log interaction", picks a person (searching by name) and
+- [x] **AC3** — Given the People tab, when the user taps + → "Log interaction", picks a person (searching by name) and
   saves, then the interaction is stored for that person. + → "Add person" still opens the add form.
-- [ ] **AC4** — Given the person picker, then people are ordered by last contacted (most recent first), then
+- [x] **AC4** — Given the person picker, then people are ordered by last contacted (most recent first), then
   never-contacted A–Z; archived people are not listed. (BR-INT-07)
-- [ ] **AC5** — Given several interactions, then the timeline is newest first with month separators; "me" bubbles are
+- [x] **AC5** — Given several interactions, then the timeline is newest first with month separators; "me" bubbles are
   on the right and labelled "You reached out", others on the left. (BR-INT-02)
-- [ ] **AC6** — Given more than 5 interactions, then the profile shows the latest 5 and "See all" opens the full
+- [x] **AC6** — Given more than 5 interactions, then the profile shows the latest 5 and "See all" opens the full
   timeline.
-- [ ] **AC7** — Given an interaction, when the user edits medium, time, who or notes, then the timeline and "last
+- [x] **AC7** — Given an interaction, when the user edits medium, time, who or notes, then the timeline and "last
   contacted" update; deleting it offers Undo. (BR-INT-06)
-- [ ] **AC8** — Given the last interaction was 21 days ago, then the profile shows "Last contacted 3 weeks ago" and
+- [x] **AC8** — Given the last interaction was 21 days ago, then the profile shows "Last contacted 3 weeks ago" and
   the list row "… · 3 weeks ago"; with none, "Not contacted yet". (BR-INT-03, BR-INT-04)
-- [ ] **AC9** — Relative times: today, yesterday, 2–6 days, 1–4 weeks, 1–11 months, "over a year ago", using local
+- [x] **AC9** — Relative times: today, yesterday, 2–6 days, 1–4 weeks, 1–11 months, "over a year ago", using local
   calendar days and the injected clock. (BR-INT-04)
-- [ ] **AC10** — Given the sort "Longest since contact", then never-contacted people come first (A–Z), then the oldest
+- [x] **AC10** — Given the sort "Longest since contact", then never-contacted people come first (A–Z), then the oldest
   last contact first; favorites remain on top, sorted the same way. A–Z is the default. (BR-INT-05)
-- [ ] **AC11** — Logging an interaction for someone updates their position under "Longest since contact" immediately.
-- [ ] **AC12** — Notes never appear in logs. (CLAUDE.md rule 9)
-- [ ] **AC13** — Logging "call, now" takes at most 3 taps from the person page (open sheet, Call, Save). (vision G2)
-- [ ] **AC14** — Log sheet, timeline, picker and full timeline meet ADR-0013 in light/dark and at 200% text; who
+- [x] **AC11** — Logging an interaction for someone updates their position under "Longest since contact" immediately.
+- [x] **AC12** — Notes never appear in logs. (CLAUDE.md rule 9)
+- [x] **AC13** — Logging "call, now" takes at most 3 taps from the person page (open sheet, Call, Save). (vision G2)
+- [x] **AC14** — Log sheet, timeline, picker and full timeline meet ADR-0013 in light/dark and at 200% text; who
   initiated is conveyed by text, not only side or color; Greek text works.
 
 ## Test plan
@@ -93,6 +93,16 @@ New (Draft): BR-INT-01…07 (see `business-rules.md`). Existing: BR-PERSON-03/07
 - Golden: `InteractionItem` (me / them, with and without notes), light/dark/2×.
 - E2E: `e2e/maestro/log_interaction.yaml`.
 - Manual QA: `docs/qa/F-005.md`.
+
+## Implementation notes
+- Feature `interactions/`. Schema v5 (`interactions` + index `interactions_person_time`), v4→v5 data migration test.
+- Last contacted comes from one grouped SQL query (`MAX(occurred_at)` per person); the "Longest since contact" sort
+  is applied in the domain (`sortByLongestSinceContact`) on top of the A–Z list, so favorites rules stay in one place.
+- `todayProvider` moved to `core/utils/clock_provider.dart` (shared by dates and interactions).
+- Fix found by AC3: the tab pages are nested in the shell's Scaffold, so snackbars appeared in the outer Scaffold
+  and covered the + button. The shell now gives the tab pages their own `ScaffoldMessenger`.
+- The person page is a non-lazy scroll view (bounded content), so every section is built for screen readers.
+- AC12: notes are never passed to `AppLogger`.
 
 ## Decisions (owner, 2026-11-23)
 - Log from the person page and from the People tab's + menu (with a person picker).

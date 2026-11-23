@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:circles/core/database/database_providers.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/dates/data/drift_dates_repository.dart';
@@ -16,17 +14,6 @@ DatesRepository datesRepository(Ref ref) => DriftDatesRepository(
   ref.watch(appDatabaseProvider),
   ref.watch(clockProvider),
 );
-
-/// Today's local calendar day from the injected clock (AC12). Recomputes at
-/// the next local midnight, so open screens (Upcoming) don't go stale.
-@riverpod
-DateTime today(Ref ref) {
-  final now = ref.watch(clockProvider).now();
-  final midnight = DateTime(now.year, now.month, now.day + 1);
-  final timer = Timer(midnight.difference(now), ref.invalidateSelf);
-  ref.onDispose(timer.cancel);
-  return calendarDay(now);
-}
 
 /// A person's dates, by month and day.
 @riverpod

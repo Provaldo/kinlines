@@ -21,7 +21,7 @@ lib/
    ├─ dates/                         # F-004 important dates + Upcoming tab
    ├─ facts/                         # F-003 facts
    ├─ important_people/              # F-003 person links
-   ├─ interactions/
+   ├─ interactions/                  # F-005 log, timeline, last contacted
    ├─ follow_ups/
    ├─ goals/
    ├─ reach_out/                     # (M5)

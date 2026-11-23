@@ -113,6 +113,8 @@ void main() {
     expect(find.bySemanticsLabel(RegExp('Deep water')), findsNothing);
     expect(find.text('Sensitive · tap to show'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Sensitive · tap to show'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sensitive · tap to show'));
     await tester.pumpAndSettle();
     expect(find.text('Deep water'), findsOneWidget);
