@@ -1,6 +1,6 @@
 # F-005 — Interactions: log, timeline, last contacted
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-23)
 - **Milestone:** M3
 - **Personas:** P1 (captures notes right after a conversation), P2 (meeting notes, last contacted), P3 (sees who
   they haven't called in a while)
