@@ -17,6 +17,6 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-008](F-008-communication-goals.md) | Communication goals | Done |
 | [F-009](F-009-reach-out.md) | Reach out (home) | Done |
 | [F-010](F-010-contacts.md) | Contact methods and phone-contact import | Done |
-| [F-011](F-011-quick-actions.md) | Quick actions and "log this?" | Approved (in review, PR #25) |
+| [F-011](F-011-quick-actions.md) | Quick actions and "log this?" | Done |
 | [F-014](F-014-onboarding-tour.md) | Onboarding tour | Approved |
 | [F-015](F-015-contact-exchange.md) | My card and contact exchange | Draft |
