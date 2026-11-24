@@ -1,6 +1,6 @@
 # F-010 — Contact methods and phone-contact import
 
-- **Status:** Approved (owner, 2026-11-24)
+- **Status:** Done (2026-11-24)
 - **Milestone:** M6
 - **Personas:** P1, P2
 - **Related:** ADR-0016 (phone contacts), BR-CONTACT-*, F-001 (people), F-004 (dates), F-011 (quick actions)

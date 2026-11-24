@@ -7,7 +7,7 @@
 
 ## Context
 `docs/design/accessibility.md` sets the target (WCAG 2.2 AA), but nothing enforces it yet. Accessibility added at the
-end (M8) is expensive. Built in from the first component, it costs very little.
+end (M9) is expensive. Built in from the first component, it costs very little.
 
 ## Options considered
 1. **Manual a11y pass before release only:** cheap now, expensive rework later, easy to regress.

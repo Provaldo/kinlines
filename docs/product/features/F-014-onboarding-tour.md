@@ -1,7 +1,7 @@
 # F-014 — Onboarding tour
 
 - **Status:** Approved (owner, 2026-11-23)
-- **Milestone:** M8 (can move earlier; it doesn't depend on M6–M7)
+- **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
 - **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013
 

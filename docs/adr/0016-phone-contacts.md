@@ -56,5 +56,5 @@ raw contact per app under the app's account type, holding a name row, a phone ro
 
 ## Consequences
 - Android manifest gets `READ_CONTACTS`; iOS Info.plist gets a localized `NSContactsUsageDescription`.
-- Store listings must declare contacts access (privacy policy, M8): read on device, never uploaded.
+- Store listings must declare contacts access (privacy policy, M9): read on device, never uploaded.
 - The 1,000+ contact list needs a lazy, searchable list (performance test in QA).
