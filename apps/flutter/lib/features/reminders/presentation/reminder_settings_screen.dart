@@ -44,6 +44,18 @@ class ReminderSettingsScreen extends ConsumerWidget {
               ),
             ),
             TestId(
+              'switch-reach-out-summary',
+              child: SwitchListTile(
+                title: Text(l10n.reminders_summary),
+                subtitle: Text(l10n.reminders_summaryHelp),
+                value: settings.enabled && settings.reachOutSummary,
+                onChanged: settings.enabled
+                    ? (v) =>
+                          controller.save(settings.copyWith(reachOutSummary: v))
+                    : null,
+              ),
+            ),
+            TestId(
               'reminder-time',
               child: ListTile(
                 enabled: settings.enabled,

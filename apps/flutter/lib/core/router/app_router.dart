@@ -7,6 +7,7 @@ import 'package:circles/features/interactions/presentation/timeline_section.dart
 import 'package:circles/features/people/presentation/people_screen.dart';
 import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
+import 'package:circles/features/reach_out/presentation/reach_out_screen.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
@@ -22,17 +23,30 @@ part 'app_router.g.dart';
 GlobalKey<NavigatorState> rootNavigatorKey(Ref ref) =>
     GlobalKey<NavigatorState>(debugLabel: 'root');
 
-/// Tabs appear when their milestone ships (ux-flows.md): People ·
-/// Upcoming (M2) · Settings. Each tab keeps its own navigation stack.
+/// Where the app opens: Reach out (F-009). Tests of other tabs override it.
+@Riverpod(keepAlive: true)
+String initialLocation(Ref ref) => RoutePaths.reachOut;
+
+/// Tabs appear when their milestone ships (ux-flows.md): Reach out (M5) ·
+/// People · Upcoming (M2) · Settings. Each tab keeps its own navigation stack.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final router = GoRouter(
     navigatorKey: ref.watch(rootNavigatorKeyProvider),
-    initialLocation: RoutePaths.people,
+    initialLocation: ref.watch(initialLocationProvider),
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(shell: shell),
         branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                name: RouteNames.reachOut,
+                path: RoutePaths.reachOut,
+                builder: (context, state) => const ReachOutScreen(),
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               GoRoute(

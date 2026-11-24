@@ -31,7 +31,10 @@ void main() {
     circles = FakeCirclesRepository();
     dates = FakeDatesRepository(people);
     followUps = FakeFollowUpsRepository(people);
-    settings = FakeSettingsRepository();
+    // Daily summaries (F-009) are tested on their own.
+    settings = FakeSettingsRepository(
+      const ReminderSettings(reachOutSummary: false),
+    );
     notifications = FakeNotificationService(permitted: true);
   });
 
@@ -106,7 +109,7 @@ void main() {
     expect(scheduled(), hasLength(2));
 
     await settings.saveReminderSettings(
-      const ReminderSettings(hour: 18, minute: 30),
+      const ReminderSettings(hour: 18, minute: 30, reachOutSummary: false),
     );
     await settleAsync(tester);
     expect(scheduled().first.$1, DateTime(2027, 3, 12, 18, 30));

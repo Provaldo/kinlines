@@ -25,6 +25,9 @@ abstract class ReminderSettings with _$ReminderSettings {
 
     /// The permission explainer was already shown (AC7).
     @Default(false) bool permissionAsked,
+
+    /// Daily reach-out summary (F-009, BR-REM-07).
+    @Default(true) bool reachOutSummary,
   }) = _ReminderSettings;
 }
 
@@ -42,6 +45,9 @@ sealed class ReminderSubject with _$ReminderSubject {
   }) = DateReminder;
 
   const factory followUp() = FollowUpReminder;
+
+  /// "N people to reach out to" (BR-REM-07); opens Reach out.
+  const factory reachOut({required int count}) = ReachOutSummary;
 }
 
 /// One notification to schedule.
@@ -97,6 +103,9 @@ List<PlannedReminder> remindersFor({
   required Map<String, ReminderRules> circleRules,
   required ReminderSettings settings,
   required DateTime now,
+
+  /// Day → people Overdue or Due today that day (BR-REM-07).
+  Map<DateTime, int> summary = const {},
 }) {
   if (!settings.enabled) return const [];
   final today = DateTime.utc(now.year, now.month, now.day);
@@ -167,7 +176,27 @@ List<PlannedReminder> remindersFor({
     );
   }
   result.sort((a, b) => a.when.compareTo(b.when));
-  return result.take(maxScheduledReminders).toList();
+  final kept = result.take(maxScheduledReminders).toList();
+
+  // BR-REM-07: summaries only fill the slots left by dates and follow-ups.
+  if (settings.reachOutSummary) {
+    final summaries = [
+      for (final MapEntry(key: day, value: count) in summary.entries)
+        if (count > 0 && inWindow(at(day)))
+          PlannedReminder(
+            id: _stableId('reach-out:${day.toIso8601String()}'),
+            sourceId: 'reach-out',
+            personId: '',
+            personLabel: '',
+            when: at(day),
+            subject: ReminderSubject.reachOut(count: count),
+          ),
+    ]..sort((a, b) => a.when.compareTo(b.when));
+    kept
+      ..addAll(summaries.take(maxScheduledReminders - kept.length))
+      ..sort((a, b) => a.when.compareTo(b.when));
+  }
+  return kept;
 }
 
 /// FNV-1a, 31 bits: a stable, non-negative notification id.
