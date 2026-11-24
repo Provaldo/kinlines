@@ -7,6 +7,7 @@ abstract final class RouteNames {
   static const personEdit = 'person-edit';
   static const personLog = 'person-log';
   static const personTimeline = 'person-timeline';
+  static const importContacts = 'import-contacts';
   static const upcoming = 'upcoming';
   static const settings = 'settings';
   static const circles = 'circles';
@@ -25,6 +26,9 @@ abstract final class RoutePaths {
   static const personEdit = 'edit';
   static const personLog = 'log';
   static const personTimeline = 'timeline';
+
+  /// Relative to [people] (F-010). `?pick=1` picks one contact for the form.
+  static const importContacts = 'import';
   static const upcoming = '/upcoming';
   static const settings = '/settings';
 

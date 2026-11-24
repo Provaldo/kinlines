@@ -1,9 +1,11 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/contact_methods/presentation/contact_section.dart';
+import 'package:circles/features/contacts_import/presentation/contacts_import_controller.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/facts/presentation/facts_section.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_block.dart';
@@ -17,7 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Action { edit, archive, unarchive, delete }
+enum _Action { edit, updateFromPhone, archive, unarchive, delete }
 
 /// A person's page (F-001 version; later milestones add facts, dates and
 /// interactions). Test id: `screen-person-<id>`.
@@ -70,6 +72,12 @@ class PersonScreen extends ConsumerWidget {
                     value: _Action.edit,
                     child: Text(l10n.person_edit),
                   ),
+                  if (person.phoneContactId != null)
+                    PopupMenuItem(
+                      key: const Key('menu-update-from-phone'),
+                      value: _Action.updateFromPhone,
+                      child: Text(l10n.person_updateFromPhone),
+                    ),
                   if (person.isArchived)
                     PopupMenuItem(
                       value: _Action.unarchive,
@@ -187,6 +195,8 @@ class PersonScreen extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     final name = displayLabel(person);
+    // Read before awaiting: the page may close meanwhile (snackbar actions).
+    final openSettings = ref.read(contactsSourceProvider).openSettings;
 
     void undoSnack(String message, VoidCallback undo) => messenger
       ..hideCurrentSnackBar()
@@ -205,6 +215,26 @@ class PersonScreen extends ConsumerWidget {
           RouteNames.personEdit,
           pathParameters: {'personId': person.id},
         );
+      case _Action.updateFromPhone:
+        final result = await ref
+            .read(contactsImportControllerProvider.notifier)
+            .updateFromPhone(person);
+        final noAccess = result is UpdateNoAccess;
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            appSnackBar(
+              message: switch (result) {
+                UpdateAdded(:final count) => l10n.person_updateAdded(count),
+                UpdateNothingNew() => l10n.person_updateNothing,
+                UpdateContactGone() => l10n.person_updateGone,
+                UpdateNoAccess() => l10n.person_updateNoAccess,
+              },
+              actionLabel: noAccess ? l10n.common_settings : null,
+              actionId: noAccess ? 'btn-open-settings' : null,
+              onAction: noAccess ? openSettings : null,
+            ),
+          );
       case _Action.unarchive:
         await controller.setArchived(person.id, archived: false);
       case _Action.archive:

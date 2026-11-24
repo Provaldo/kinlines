@@ -37,41 +37,53 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
     super.dispose();
   }
 
-  /// The + menu (F-005): Add person / Log interaction.
+  /// The + menu: Add person / Import from contacts (F-010) / Add follow-up /
+  /// Log interaction. Scrolls at large text sizes.
   Future<void> _openAddMenu() async {
     final l10n = context.l10n;
     final choice = await showModalBottomSheet<String>(
       context: context,
       useRootNavigator: true,
+      isScrollControlled: true,
       builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TestId(
-              'menu-add-person',
-              child: ListTile(
-                leading: const Icon(Icons.person_add_alt_1_rounded),
-                title: Text(l10n.people_add),
-                onTap: () => Navigator.of(sheet).pop('add'),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TestId(
+                'menu-add-person',
+                child: ListTile(
+                  leading: const Icon(Icons.person_add_alt_1_rounded),
+                  title: Text(l10n.people_add),
+                  onTap: () => Navigator.of(sheet).pop('add'),
+                ),
               ),
-            ),
-            TestId(
-              'menu-add-follow-up',
-              child: ListTile(
-                leading: const Icon(Icons.add_alarm_rounded),
-                title: Text(l10n.followUps_add),
-                onTap: () => Navigator.of(sheet).pop('follow-up'),
+              TestId(
+                'menu-import-contacts',
+                child: ListTile(
+                  leading: const Icon(Icons.contacts_outlined),
+                  title: Text(l10n.import_menu),
+                  onTap: () => Navigator.of(sheet).pop('import'),
+                ),
               ),
-            ),
-            TestId(
-              'menu-log-interaction',
-              child: ListTile(
-                leading: const Icon(Icons.add_comment_outlined),
-                title: Text(l10n.interactions_log),
-                onTap: () => Navigator.of(sheet).pop('log'),
+              TestId(
+                'menu-add-follow-up',
+                child: ListTile(
+                  leading: const Icon(Icons.add_alarm_rounded),
+                  title: Text(l10n.followUps_add),
+                  onTap: () => Navigator.of(sheet).pop('follow-up'),
+                ),
               ),
-            ),
-          ],
+              TestId(
+                'menu-log-interaction',
+                child: ListTile(
+                  leading: const Icon(Icons.add_comment_outlined),
+                  title: Text(l10n.interactions_log),
+                  onTap: () => Navigator.of(sheet).pop('log'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -79,6 +91,8 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
     switch (choice) {
       case 'add':
         _addPerson();
+      case 'import':
+        await _importContacts();
       case 'log':
         await context.pushNamed(RouteNames.personLog);
       case 'follow-up':
@@ -87,6 +101,22 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
           queryParameters: {'for': 'follow-up'},
         );
     }
+  }
+
+  /// F-010 AC3: import several contacts, then say how many were added.
+  Future<void> _importContacts() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final count = await context.pushNamed<int>(
+      RouteNames.importContacts,
+      queryParameters: {
+        if (_filter case PeopleInCircle(:final circleId)) 'circleId': circleId,
+      },
+    );
+    if (count == null) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(appSnackBar(message: l10n.import_added(count)));
   }
 
   void _addPerson() => context.pushNamed(

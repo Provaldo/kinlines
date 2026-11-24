@@ -1,5 +1,6 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
+import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
@@ -19,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_circles_repository.dart';
 import 'fake_contact_methods_repository.dart';
+import 'fake_contacts_source.dart';
 import 'fake_dates_repository.dart';
 import 'fake_facts_repository.dart';
 import 'fake_follow_ups_repository.dart';
@@ -42,6 +44,7 @@ Future<void> pumpCirclesApp(
   FakeSettingsRepository? settings,
   FakeGoalsRepository? goals,
   FakeContactMethodsRepository? contactMethods,
+  FakeContactsSource? contactsSource,
   FakeNotificationService? notifications,
 
   /// Pins "now" (AC12: dates use the injected clock).
@@ -82,6 +85,11 @@ Future<void> pumpCirclesApp(
         contactMethodsRepositoryProvider.overrideWithValue(
           contactMethods ?? FakeContactMethodsRepository(),
         ),
+        contactsSourceProvider.overrideWithValue(
+          contactsSource ?? FakeContactsSource(),
+        ),
+        // BR-CONTACT-04: numbers without a country code are Greek in tests.
+        phoneRegionProvider.overrideWithValue('GR'),
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
         ),

@@ -22,6 +22,13 @@ abstract interface class PeopleRepository {
 
   Future<void> setArchived(String id, {required bool archived});
 
+  /// Phone contact ids linked to people who aren't deleted (archived
+  /// included), for "Already in Circles" (BR-CONTACT-02). Reactive.
+  Stream<Set<String>> watchLinkedPhoneContactIds();
+
+  /// Links [id] to a phone contact and records the sync time (F-010).
+  Future<void> linkPhoneContact(String id, String phoneContactId);
+
   /// Soft delete (BR-PERSON-06, BR-DATA-01).
   Future<void> delete(String id);
 

@@ -1,6 +1,7 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
+import 'package:circles/features/contacts_import/presentation/import_contacts_screen.dart';
 import 'package:circles/features/goals/presentation/contact_goals_screen.dart';
 import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
 import 'package:circles/features/interactions/presentation/timeline_section.dart';
@@ -58,6 +59,14 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.personNew,
                     path: RoutePaths.personNew,
                     builder: (context, state) => PersonFormScreen(
+                      initialCircleId: state.uri.queryParameters['circleId'],
+                    ),
+                  ),
+                  GoRoute(
+                    name: RouteNames.importContacts,
+                    path: RoutePaths.importContacts,
+                    builder: (context, state) => ImportContactsScreen(
+                      pickOne: state.uri.queryParameters['pick'] == '1',
                       initialCircleId: state.uri.queryParameters['circleId'],
                     ),
                   ),
