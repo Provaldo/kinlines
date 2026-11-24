@@ -21,7 +21,7 @@ lands on the profile with prompts to add facts.
 Settings → Contact goals → circle → goal (n per period, on/off, preferred media) (F-008). Person page → "Contact
 goal" row → Circle goal / Custom / No goal. Birthday reminders are per circle under Reminders (F-007).
 
-## Flow 5 — Exchange at an event (F-015, proposed)
+## Flow 5 — Exchange at an event (F-015)
 Meet someone → People "+" → Share my card (QR) **or** Scan a card → New contact: circle, Met at (prefilled from the
 last one used that day), Met on = today, optional follow-up → Add → person page. Later the follow-up appears in
 Upcoming and Reach out.

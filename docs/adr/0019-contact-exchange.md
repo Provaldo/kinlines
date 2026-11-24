@@ -1,6 +1,6 @@
 # ADR-0019 — Exchanging contact cards (QR, share sheet, incoming files)
 
-- **Status:** Proposed
+- **Status:** Accepted (owner, 2026-11-24; the scanner choice is confirmed by the spike below)
 - **Date:** 2026-11-24
 - **Deciders:** Owner
 - **Scope:** Product + Flutter
@@ -35,7 +35,7 @@ technical needs: a card format, drawing QR codes, scanning them, and sending / r
    document types; delivered to Dart either with **`receive_sharing_intent`** or with a small own channel in
    `MainActivity.kt` / `AppDelegate.swift` (like ADR-0018).
 
-## Proposed decision
+## Decision
 - Format: vCard 3.0 through `flutter_contacts`' vCard API, behind a pure `CardCodec` (tested round trip).
 - QR: `qr` + own `QrCode` painter (always dark on light, quiet zone, error correction M).
 - Scanning: `mobile_scanner`, **after a spike** that checks on a device that the bundled ML Kit makes no network

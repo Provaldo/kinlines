@@ -35,7 +35,7 @@ missing kinds / NULL = app defaults (BR-REM-06).
 `search_key` (derived, stored): normalized first + last + display name for search and sorting (BR-PERSON-03/04),
 maintained by the repository.
 
-### MyCard (F-015, proposed)
+### MyCard (F-015)
 `id`, `label` (e.g. Work), `first_name`, `last_name?`, `title?`, `company?`, `note?`, `methods` (JSON list of
 `{kind, value, label?}`, kinds as ContactMethod), `is_default`, `sort_order`, timestamps. Person gets `met_where?`
 and `met_on?` (`YYYY-MM-DD`). Schema v11.

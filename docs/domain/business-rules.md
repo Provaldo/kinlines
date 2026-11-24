@@ -161,17 +161,19 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-QA-03** (Approved, F-011): Circles sends nothing itself; actions only open the other app with the number or handle.
 
 ## Contact exchange
-- **BR-CARD-01** (Proposed, F-015): A shared card holds only what the user chose: name, title, company, note (My card
+- **BR-CARD-01** (Approved, F-015): A shared card holds only what the user chose: name, title, company, note (My card
   only) and the ticked numbers / emails / handles. Never notes, facts, dates, interactions, important people or circle.
-- **BR-CARD-02** (Proposed, F-015): Exchange is direct: a QR code holds the vCard itself, files go through the phone's
+- **BR-CARD-02** (Approved, F-015): Exchange is direct: a QR code holds the vCard itself, files go through the phone's
   share sheet. Circles uploads and hosts nothing.
-- **BR-CARD-03** (Proposed, F-015): A received card becomes a person with its name, methods (as received,
+- **BR-CARD-03** (Approved, F-015): A received card becomes a person with its name, methods (as received,
   BR-CONTACT-04) and title / company as an occupation fact. If a non-deleted person shares a normalized number or a
   case-insensitive email, Circles offers to update them (BR-CONTACT-03) instead of adding a duplicate.
-- **BR-CARD-04** (Proposed, F-015): "Met on" defaults to today (local day, injected clock); "Met at" is optional free
+- **BR-CARD-04** (Approved, F-015): "Met on" defaults to today (local day, injected clock); "Met at" is optional free
   text (max 100 characters).
-- **BR-CARD-05** (Proposed, F-015): Cards are vCard 3.0. A card larger than a readable QR code (to be measured; target
+- **BR-CARD-05** (Approved, F-015): Cards are vCard 3.0. A card larger than a readable QR code (to be measured; target
   QR version ≤ 15 at error correction M) can't be shown as QR; the user is offered the share sheet instead.
+- **BR-CARD-06** (Approved, F-015): Sharing another person's details asks for confirmation each time, naming the
+  person; sharing my own card doesn't.
 
 ## Data
 - **BR-DATA-01** (Approved, F-001/F-002): Deletes are soft (`deleted_at`) and purged after 30 days, or immediately on "delete all data".

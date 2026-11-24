@@ -1,9 +1,9 @@
 # F-015 — My card and contact exchange
 
-- **Status:** Draft (for owner approval)
+- **Status:** Approved (owner, 2026-11-24)
 - **Milestone:** M7
 - **Personas:** P2 (primary for this feature), P1
-- **Related:** ADR-0019 (proposed), ADR-0003 (local-first), ADR-0016 (phone contacts, read-only), BR-CARD-*,
+- **Related:** ADR-0019, ADR-0003 (local-first), ADR-0016 (phone contacts, read-only), BR-CARD-*,
   BR-CONTACT-03/04, F-001 (people), F-006 (follow-ups), F-010 (contact methods)
 
 ## Problem / user story
@@ -26,7 +26,8 @@ point for professional use. **NFC is deferred.** This is a new **M7**, before se
   - **Share sheet:** a `.vcf` file plus a plain-text version, through any app the phone offers (WhatsApp, Viber,
     email, SMS…).
 - **Share a person** (person page menu → Share contact): pick which of their numbers / emails / handles to include,
-  then QR or share sheet. Only contact details are shared (BR-CARD-01).
+  **confirm** ("You're about to share Ann's details with someone else", owner decision 2026-11-24), then QR or share
+  sheet. Only contact details are shared (BR-CARD-01).
 - **Receive a card:**
   - **Scan** in Circles (People "+" → Scan a card): camera, asked in context with an explainer like F-010.
   - **Open a `.vcf`** that someone sent (from WhatsApp, email, files…): Circles appears in the phone's "Open with"
@@ -71,8 +72,8 @@ BR-CARD-01 … 05 (new, Proposed).
 - [ ] **AC2** — Show QR displays a code that a phone's own camera reads as a contact with the same name, title,
   company and methods (manual QA: Android camera, iPhone camera).
 - [ ] **AC3** — Share sends a `.vcf` and a text version through the share sheet. (BR-CARD-02)
-- [ ] **AC4** — Share contact on a person shares only the details I tick; never notes, facts, dates, interactions,
-  important people or circle. (BR-CARD-01)
+- [ ] **AC4** — Share contact on a person asks for confirmation first, then shares only the details I tick; never
+  notes, facts, dates, interactions, important people or circle. Cancelling shares nothing. (BR-CARD-01/06)
 - [ ] **AC5** — Scanning a contact QR opens New contact with the received details; a non-contact QR says so; the
   camera is asked for only after an explainer, and denying it leaves "Open a file" as the way in.
 - [ ] **AC6** — Opening a `.vcf` sent from another app opens New contact (one card; several cards → a list to pick
@@ -94,6 +95,5 @@ BR-CARD-01 … 05 (new, Proposed).
   email; Circles ↔ Circles on two devices.
 
 ## Open questions
-- Several cards from the start, or one card first? (Spec assumes several; one would save a screen.)
-- Should "Share contact" on a person need a confirmation ("You're sharing Ann's number with someone"), as a privacy
-  nudge? (Spec assumes no, since the user picks the details.)
+- ~~Several cards or one?~~ Several from the start (owner, 2026-11-24).
+- ~~Confirm before sharing a person?~~ Yes (owner, 2026-11-24): BR-CARD-06.
