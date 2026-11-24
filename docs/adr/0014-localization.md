@@ -32,7 +32,7 @@ Option 1.
 
 ## Languages (decided by the owner, 2026-11-23)
 - **English** at v1.
-- **Greek** before the public release (M8).
+- **Greek** before the public release (M9).
 
 ## Consequences
 - Positive: adding a language means adding one file. Translations can be reused by a React Native port.

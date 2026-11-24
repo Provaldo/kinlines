@@ -35,6 +35,11 @@ missing kinds / NULL = app defaults (BR-REM-06).
 `search_key` (derived, stored): normalized first + last + display name for search and sorting (BR-PERSON-03/04),
 maintained by the repository.
 
+### MyCard (F-015, proposed)
+`id`, `label` (e.g. Work), `first_name`, `last_name?`, `title?`, `company?`, `note?`, `methods` (JSON list of
+`{kind, value, label?}`, kinds as ContactMethod), `is_default`, `sort_order`, timestamps. Person gets `met_where?`
+and `met_on?` (`YYYY-MM-DD`). Schema v11.
+
 ### ContactMethod
 `id`, `person_id`, `kind` (phone | email | whatsapp | viber | signal | telegram | instagram | messenger | facebook |
 linkedin | other), `value` (number as entered, email, handle or link; empty for a number-based app on the primary
