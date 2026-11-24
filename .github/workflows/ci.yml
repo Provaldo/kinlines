@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_goldens:
+        description: Re-render the CI goldens on Linux and upload them
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -49,6 +55,17 @@ jobs:
 
       - name: Project rules (ADR-0012)
         run: dart run tool/check_rules.dart
+
+      - name: Update CI goldens (manual run)
+        if: ${{ inputs.update_goldens }}
+        run: flutter test --update-goldens test/core/design_system
+
+      - name: Upload CI goldens (manual run)
+        if: ${{ inputs.update_goldens }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-goldens
+          path: apps/flutter/test/core/design_system/components/goldens/ci/
 
       - name: Test (unit, widget, CI goldens)
         run: flutter test --coverage
