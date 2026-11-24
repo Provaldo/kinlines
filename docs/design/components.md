@@ -44,3 +44,7 @@ Contact exchange (F-015): Settings `settings-my-cards` > `screen-my-cards` (`car
 `menu-share-contact` > `screen-share-contact` (`share-method-<methodId>`, `btn-share-qr`, `btn-share-sheet`, confirm
 `btn-share-confirm` / `btn-share-cancel`); person form `field-met-where`, `btn-met-on`, `btn-clear-met-on`; person page
 `person-met`.
+Receiving (F-015 part 2): People "+" `menu-scan-card` > `screen-scan-card` (`empty-camera-explainer` > `btn-start-camera`,
+`empty-camera-denied` > `btn-open-settings`, `scan-status`); `screen-received-card` (`received-pick-<i>` for several
+cards, `card-received-match` > `btn-received-update`, `received-method-<i>`, `received-circle-<circleId>`,
+`field-received-met-where`, `btn-received-met-on`, `switch-received-follow-up`, `btn-received-add`).

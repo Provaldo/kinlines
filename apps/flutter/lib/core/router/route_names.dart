@@ -10,6 +10,8 @@ abstract final class RouteNames {
   static const importContacts = 'import-contacts';
   static const myCard = 'my-card';
   static const personShare = 'person-share';
+  static const scanCard = 'scan-card';
+  static const receivedCard = 'received-card';
   static const myCards = 'my-cards';
   static const cardNew = 'card-new';
   static const card = 'card';
@@ -39,6 +41,12 @@ abstract final class RoutePaths {
 
   /// Relative to [people] (F-015): the default card, from People "+".
   static const myCard = 'my-card';
+
+  /// Relative to [people] (F-015).
+  static const scanCard = 'scan';
+
+  /// Relative to [people] (F-015); `extra` is the list of received cards.
+  static const receivedCard = 'received';
 
   /// Relative to [person] (F-015).
   static const personShare = 'share';

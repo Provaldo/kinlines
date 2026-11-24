@@ -1,9 +1,12 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
+import 'package:circles/features/contact_exchange/domain/my_card.dart';
 import 'package:circles/features/contact_exchange/presentation/card_editor_screen.dart';
 import 'package:circles/features/contact_exchange/presentation/card_screen.dart';
 import 'package:circles/features/contact_exchange/presentation/my_cards_screen.dart';
+import 'package:circles/features/contact_exchange/presentation/received_card_screen.dart';
+import 'package:circles/features/contact_exchange/presentation/scan_card_screen.dart';
 import 'package:circles/features/contact_exchange/presentation/share_contact_screen.dart';
 import 'package:circles/features/contacts_import/presentation/import_contacts_screen.dart';
 import 'package:circles/features/goals/presentation/contact_goals_screen.dart';
@@ -65,6 +68,18 @@ GoRouter appRouter(Ref ref) {
                     path: RoutePaths.personNew,
                     builder: (context, state) => PersonFormScreen(
                       initialCircleId: state.uri.queryParameters['circleId'],
+                    ),
+                  ),
+                  GoRoute(
+                    name: RouteNames.scanCard,
+                    path: RoutePaths.scanCard,
+                    builder: (context, state) => const ScanCardScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.receivedCard,
+                    path: RoutePaths.receivedCard,
+                    builder: (context, state) => ReceivedCardScreen(
+                      cards: state.extra! as List<SharedCard>,
                     ),
                   ),
                   GoRoute(
