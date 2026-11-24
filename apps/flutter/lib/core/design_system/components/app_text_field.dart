@@ -21,6 +21,7 @@ class AppTextField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.sentences,
     this.prefixIcon,
     this.numeric = false,
+    this.keyboardType,
     super.key,
   });
 
@@ -48,6 +49,9 @@ class AppTextField extends StatelessWidget {
   /// Digits only (number keyboard).
   final bool numeric;
 
+  /// Overrides the keyboard (e.g. phone, email address).
+  final TextInputType? keyboardType;
+
   @override
   Widget build(BuildContext context) => TestId(
     testId,
@@ -61,11 +65,13 @@ class AppTextField extends StatelessWidget {
       textCapitalization: textCapitalization,
       minLines: multiline ? 3 : 1,
       maxLines: multiline ? null : 1,
-      keyboardType: numeric
-          ? TextInputType.number
-          : multiline
-          ? TextInputType.multiline
-          : TextInputType.text,
+      keyboardType:
+          keyboardType ??
+          (numeric
+              ? TextInputType.number
+              : multiline
+              ? TextInputType.multiline
+              : TextInputType.text),
       inputFormatters: [
         if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
         if (numeric) FilteringTextInputFormatter.digitsOnly,

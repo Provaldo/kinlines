@@ -4,6 +4,7 @@ import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
+import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/facts/presentation/facts_controller.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_circles_repository.dart';
+import 'fake_contact_methods_repository.dart';
 import 'fake_dates_repository.dart';
 import 'fake_facts_repository.dart';
 import 'fake_follow_ups_repository.dart';
@@ -39,6 +41,7 @@ Future<void> pumpCirclesApp(
   FakeFollowUpsRepository? followUps,
   FakeSettingsRepository? settings,
   FakeGoalsRepository? goals,
+  FakeContactMethodsRepository? contactMethods,
   FakeNotificationService? notifications,
 
   /// Pins "now" (AC12: dates use the injected clock).
@@ -75,6 +78,9 @@ Future<void> pumpCirclesApp(
         ),
         goalsRepositoryProvider.overrideWithValue(
           goals ?? FakeGoalsRepository(),
+        ),
+        contactMethodsRepositoryProvider.overrideWithValue(
+          contactMethods ?? FakeContactMethodsRepository(),
         ),
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),

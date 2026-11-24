@@ -25,12 +25,34 @@ Option 1, with these rules:
   entry keeps working; Settings / the import screen explain how to allow it.
 - **Copy what's picked, nothing else:** the list is read into memory for the import screen and discarded; only picked
   contacts are stored, in the encrypted database (ADR-0009), with the phone contact id as a link.
-- **Messaging-app entries (Android):** if the package exposes a contact's linked accounts (WhatsApp, Viber, Signal,
-  Telegram), they mark those apps for the number. To be verified in a spike before F-010 is built; otherwise those
-  apps are marked by hand.
+- **Messaging-app entries (Android):** a contact's linked accounts (WhatsApp, Viber, Signal, Telegram) mark those
+  apps for the number. Verified in the spike below.
 - Behind a `ContactsSource` interface (architecture.md), faked in tests.
 - `flutter_contacts` is added to `tech-stack.md` (status "in use") in the F-010 PR, after checking its source for
   network calls.
+
+## Spike result (2026-11-24)
+`flutter_contacts` 2.6.0, Android 17 emulator, with a contact seeded the way the messaging apps write theirs: one
+raw contact per app under the app's account type, holding a name row, a phone row and the app's own data row.
+
+- **Which apps:** `getAll(properties: {name, phone, identifiers})` returns each raw contact's account type in
+  `contact.android.identifiers.rawContacts[].account.type` (also `contact.metadata.accounts`): `com.whatsapp`,
+  `com.viber.voip`, `org.thoughtcrime.securesms` (Signal), `org.telegram.messenger`. This is a documented property,
+  cheap enough to use for the whole import list.
+- **Which number:** the number each app uses is the phone row of that app's raw contact. The package exposes it only
+  through `get(id, properties: {…, debugData})`, which returns every data row for the contact (Android only; the
+  package documents it as "for debugging purposes"). It's used per **picked** contact only, never for the list. If a
+  later version drops it, the app falls back to F-010's default (the primary mobile number), so nothing breaks.
+  Telegram's own row holds a user id, not a username, so Telegram is marked by number.
+- **Duplicate numbers:** the same number shows up once per raw contact (`6912345678` and `+306912345678`); import
+  keeps one per normalized value (BR-CONTACT-04).
+- **Performance (debug build):** `getAll` of 1,201 contacts with name, phone and identifiers took ~250 ms;
+  `get` with debugData ~21 ms per contact.
+- **Source check:** no network code; zero runtime dependencies; the plugin's manifest declares no permissions (the
+  app adds `READ_CONTACTS` only).
+- **iOS:** no equivalent (the Contacts framework doesn't expose other apps' accounts); those apps are marked by hand.
+- **Still to confirm:** the seeded data mirrors what the apps are known to write, not a capture from the real apps.
+  QA (`docs/qa/F-010.md`) checks it on a real Android phone with WhatsApp / Viber / Signal / Telegram installed.
 
 ## Consequences
 - Android manifest gets `READ_CONTACTS`; iOS Info.plist gets a localized `NSContactsUsageDescription`.

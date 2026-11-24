@@ -14,6 +14,7 @@ import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
 import 'generated/schema_v7.dart' as v7;
 import 'generated/schema_v8.dart' as v8;
+import 'generated/schema_v9.dart' as v9;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -293,6 +294,28 @@ void main() {
     };
     expect(goals, {'c1': '1/week', 'c2': '1/quarter'});
     expect(await db.select(db.circles).get(), hasLength(5));
+    await db.close();
+  });
+
+  test('v9 -> v10 keeps people and adds contact_methods (F-010)', () async {
+    final schema = await verifier.schemaAt(9);
+    final v9db = v9.DatabaseAtV9(schema.newConnection());
+    await v9db.customStatement(
+      'INSERT INTO circles (id, created_at, updated_at, color_token, '
+      "sort_order) VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+    );
+    await v9db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name, '
+      "phone_contact_id) VALUES ('p1', '$_t', '$_t', 'c1', 'Ann', '42')",
+    );
+    await v9db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 10);
+    final ann = await db.select(db.people).getSingle();
+    expect(ann.phoneContactId, '42');
+    expect(ann.phoneContactSyncedAt, isNull);
+    expect(await db.select(db.contactMethods).get(), isEmpty);
     await db.close();
   });
 }

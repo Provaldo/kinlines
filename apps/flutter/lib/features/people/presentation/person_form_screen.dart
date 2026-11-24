@@ -6,6 +6,9 @@ import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/contact_methods/domain/contact_method.dart';
+import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
+import 'package:circles/features/contact_methods/presentation/contact_methods_editor.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -34,6 +37,8 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
   final _notes = TextEditingController();
   String? _circleId;
   PersonDraft? _initial;
+  final _rows = <ContactRow>[];
+  List<ContactMethodDraft> _initialMethods = const [];
   var _touched = false;
   var _leaving = false;
 
@@ -43,6 +48,9 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
   void dispose() {
     for (final c in [_first, _last, _nick, _notes]) {
       c.dispose();
+    }
+    for (final r in _rows) {
+      r.dispose();
     }
     super.dispose();
   }
@@ -64,11 +72,25 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
         PersonInvalid() => d,
       },
     };
-    return clean(_draft) != clean(_initial);
+    return clean(_draft) != clean(_initial) ||
+        !_sameMethods(draftsOf(_rows), _initialMethods);
   }
 
-  void _initFrom(Person? person, List<Circle> circles) {
+  static bool _sameMethods(
+    List<ContactMethodDraft> a,
+    List<ContactMethodDraft> b,
+  ) =>
+      a.length == b.length &&
+      [for (final (i, d) in a.indexed) d == b[i]].every((same) => same);
+
+  void _initFrom(
+    Person? person,
+    List<Circle> circles,
+    List<ContactMethod> methods,
+  ) {
     if (_initial != null) return;
+    _rows.addAll(methods.map(ContactRow.fromMethod));
+    _initialMethods = draftsOf(_rows);
     if (person != null) {
       _first.text = person.firstName;
       _last.text = person.lastName ?? '';
@@ -87,11 +109,14 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
       PersonValid(:final draft) => draft,
       PersonInvalid() => null,
     };
-    if (draft == null) return;
+    if (draft == null || !rowsValid(_rows)) return;
     final controller = ref.read(peopleControllerProvider.notifier);
+    final methods = ref.read(contactMethodsControllerProvider.notifier);
+    final drafts = draftsOf(_rows);
     _leaving = true;
     if (_isNew) {
       final person = await controller.create(draft);
+      await methods.saveAll(person.id, drafts);
       if (!mounted) return;
       context.pushReplacementNamed(
         RouteNames.person,
@@ -99,6 +124,9 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
       );
     } else {
       await controller.update(widget.personId!, draft);
+      if (!_sameMethods(drafts, _initialMethods)) {
+        await methods.saveAll(widget.personId!, drafts);
+      }
       if (mounted) context.pop();
     }
   }
@@ -141,8 +169,12 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
     final person = _isNew
         ? null
         : ref.watch(personProvider(widget.personId!)).value;
-    final ready = circles.isNotEmpty && (_isNew || person != null);
-    if (ready) _initFrom(person, circles);
+    final methods = _isNew
+        ? const <ContactMethod>[]
+        : ref.watch(contactMethodsProvider(widget.personId!)).value;
+    final ready =
+        circles.isNotEmpty && (_isNew || person != null) && methods != null;
+    if (ready) _initFrom(person, circles, methods);
 
     final validation = validatePerson(_draft);
     final errors = switch (validation) {
@@ -227,6 +259,11 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
                         ],
                       ),
                       const SizedBox(height: AppSpacing.xl),
+                      ContactMethodsEditor(
+                        rows: _rows,
+                        onChanged: () => setState(() => _touched = true),
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
                       AppTextField(
                         testId: 'field-notes',
                         label: l10n.form_notes,
@@ -240,7 +277,9 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
                         testId: 'btn-save-person',
                         label: l10n.common_save,
                         expand: true,
-                        onPressed: validation is PersonValid ? _save : null,
+                        onPressed: validation is PersonValid && rowsValid(_rows)
+                            ? _save
+                            : null,
                       ),
                     ],
                   ),

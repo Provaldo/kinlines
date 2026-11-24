@@ -37,8 +37,11 @@ maintained by the repository.
 
 ### ContactMethod
 `id`, `person_id`, `kind` (phone | email | whatsapp | viber | signal | telegram | instagram | messenger | facebook |
-linkedin | other), `value` (number as entered, email, handle or link), `label?` (mobile / home / work / other or free
-text), `is_primary`, timestamps. Number-based apps without a value use the primary mobile number (F-010). Schema v10.
+linkedin | other), `value` (number as entered, email, handle or link; empty for a number-based app on the primary
+mobile), `label?` (mobile / home / work / other for phones and emails; free text for `other`), `is_primary` (one phone
+and one email per person: the first marked, else the first), timestamps. Number-based apps without a value use the
+primary mobile number, else the first mobile; unlabelled numbers count as mobile (F-010). Telegram's value is a number
+or a username (stored without `@`). Index on `person_id`. Schema v10.
 
 ### Fact
 `id`, `person_id`, `type` (nickname | inside_joke | occupation | education | dream | fear | hope | habit |

@@ -73,5 +73,6 @@ BR-CONTACT-01 … 04 (new).
 - Manual QA: `docs/qa/F-010.md` (real phone contacts on the emulator and a real device).
 
 ## Open questions
-- Whether the contacts package exposes the WhatsApp / Viber / Signal / Telegram entries on Android — checked in the
-  ADR spike before building; if not, those apps are marked by hand.
+- ~~Whether the contacts package exposes the WhatsApp / Viber / Signal / Telegram entries on Android~~ — yes
+  (ADR-0016 spike, 2026-11-24): the apps and the number each uses are read on import; on iOS they're marked by hand.
+  To confirm on a real phone in QA.

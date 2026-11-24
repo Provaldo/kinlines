@@ -26,13 +26,14 @@ part 'app_database.g.dart';
     FollowUps,
     AppSettings,
     CommunicationGoals,
+    ContactMethods,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -120,6 +121,12 @@ class AppDatabase extends _$AppDatabase {
       from8To9: (m, schema) async {
         await m.createTable(schema.communicationGoals);
         await _seedDefaultGoals();
+      },
+      // v10: contact methods + phone contact link time (F-010).
+      from9To10: (m, schema) async {
+        await m.createTable(schema.contactMethods);
+        await m.createIndex(schema.contactMethodsPerson);
+        await m.addColumn(schema.people, schema.people.phoneContactSyncedAt);
       },
     ),
     beforeOpen: (details) async {

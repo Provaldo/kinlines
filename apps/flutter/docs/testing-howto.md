@@ -29,6 +29,8 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
   `expectMeetsA11yGuidelines(tester)` (`test/helpers/a11y.dart`) in every component and screen
   test: tap targets (Android + iOS), labeled tap targets, text contrast. Token contrast pairs are unit-tested in
   `test/core/design_system/tokens/contrast_test.dart`.
+- **Large text:** 200% tests set `tester.platformDispatcher.textScaleFactorTestValue = 2` **and** call
+  `usePhoneViewport(tester)`; at the default 800 px width overflows don't show (ISSUE-007).
 - **E2E:** Maestro flows in `/e2e/maestro`; build and install the dev flavor first.
 
 - **Encryption:** `test/core/database/encrypted_executor_test.dart` proves the bundled SQLite is SQLCipher and the file

@@ -38,7 +38,12 @@ class People extends Table with BaseColumns {
   TextColumn get displayName => text().nullable()();
   TextColumn get photoPath => text().nullable()();
   TextColumn get notes => text().nullable()();
+
+  /// Link to the phone contact it was imported from (F-010).
   TextColumn get phoneContactId => text().nullable()();
+
+  /// Last import / "Update from phone" (F-010).
+  DateTimeColumn get phoneContactSyncedAt => dateTime().nullable()();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
   DateTimeColumn get archivedAt => dateTime().nullable()();
 
@@ -164,4 +169,21 @@ class CommunicationGoals extends Table with BaseColumns {
   List<Set<Column<Object>>> get uniqueKeys => [
     {ownerType, ownerId},
   ];
+}
+
+/// `ContactMethod` in data-model.md / schema.sql (F-010).
+@DataClassName('ContactMethodRow')
+@TableIndex(name: 'contact_methods_person', columns: {#personId})
+class ContactMethods extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+
+  /// `ContactKind.key`.
+  TextColumn get kind => text()();
+
+  /// As entered (BR-CONTACT-04); empty for an app on the primary mobile.
+  TextColumn get value => text()();
+
+  /// `MethodLabel.key` (phone / email) or free text (other).
+  TextColumn get label => text().nullable()();
+  BoolColumn get isPrimary => boolean().withDefault(const Constant(false))();
 }

@@ -35,7 +35,7 @@ CREATE TABLE people (
   display_name     TEXT,                                       -- nickname (BR-PERSON-02)
   photo_path       TEXT,                                       -- reserved
   notes            TEXT,
-  phone_contact_id TEXT,                                       -- reserved (M6)
+  phone_contact_id TEXT,                                       -- phone contact link (F-010)
   is_favorite      INTEGER NOT NULL DEFAULT 0 CHECK (is_favorite IN (0, 1)),
   archived_at      TEXT,                                       -- BR-PERSON-05
   search_key       TEXT    NOT NULL DEFAULT ''                 -- normalized names (BR-PERSON-03/04)
@@ -148,3 +148,20 @@ CREATE TABLE communication_goals (
   UNIQUE (owner_type, owner_id)
 );
 -- The migration (and a fresh install) seeds the default circle goals (BR-GOAL-07).
+
+-- Version 10 (F-010) ---------------------------------------------------------
+
+ALTER TABLE people ADD COLUMN phone_contact_synced_at TEXT;  -- last import / Update from phone
+
+CREATE TABLE contact_methods (
+  id          TEXT    NOT NULL PRIMARY KEY,
+  created_at  TEXT    NOT NULL,
+  updated_at  TEXT    NOT NULL,
+  deleted_at  TEXT,                                   -- BR-DATA-01
+  person_id   TEXT    NOT NULL REFERENCES people (id),
+  kind        TEXT    NOT NULL,  -- phone | email | whatsapp | viber | signal | telegram | instagram | messenger | facebook | linkedin | other
+  value       TEXT    NOT NULL,  -- as entered (BR-CONTACT-04); '' = number app on the primary mobile
+  label       TEXT,              -- mobile | home | work | other (phone, email); free text (other)
+  is_primary  INTEGER NOT NULL DEFAULT 0 CHECK (is_primary IN (0, 1))  -- at most one phone and one email per person
+);
+CREATE INDEX contact_methods_person ON contact_methods (person_id);
