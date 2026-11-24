@@ -61,6 +61,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   the reminder time for the next 7 days (no names; switch in Settings → Reminders); tapping it opens Reach out.
 
 ### Fixed
+- Unselected chips (e.g. Today / Tomorrow in the follow-up sheet) were invisible in bottom sheets; they now have an
+  outline (>= 3:1 contrast). New size token `outline` (1 px).
 - "Add follow-up" in the "Interaction logged" message did nothing after logging from a Reach out card (the card was
   already gone). Snackbars now have a close button, close by themselves after 4 s (kept open while a screen reader is
   on) and close when you switch tabs.

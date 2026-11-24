@@ -366,6 +366,9 @@ abstract final class AppSizes {
   static const double avatarMd = 48;
   static const double avatarLg = 72;
   static const double statusDot = 12;
+
+  /// Default border width (unselected chips, inputs).
+  static const double outline = 1;
   static const double outlineSelected = 2;
 }
 

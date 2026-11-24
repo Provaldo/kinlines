@@ -201,4 +201,50 @@ void main() {
       expect(find.bySemanticsLabel('Maria Lopez, Overdue'), findsOneWidget);
     });
   });
+
+  group('AppFilterChip', () {
+    // Owner finding (2026-11-24): unselected chips were invisible in bottom
+    // sheets (same fill as the sheet). They get an outline (>= 3:1).
+    ShapeBorder? shapeOf(WidgetTester tester, String id) => tester
+        .widget<Material>(
+          find
+              .descendant(
+                of: find.byKey(Key(id)),
+                matching: find.byType(Material),
+              )
+              .first,
+        )
+        .shape;
+
+    testWidgets('unselected chips have an outline; selected ones a fill', (
+      tester,
+    ) async {
+      await tester.pumpApp(
+        Scaffold(
+          body: Row(
+            children: [
+              AppFilterChip(
+                testId: 'chip-on',
+                label: 'On',
+                selected: true,
+                onTap: () {},
+              ),
+              AppFilterChip(
+                testId: 'chip-off',
+                label: 'Off',
+                selected: false,
+                onTap: () {},
+              ),
+            ],
+          ),
+        ),
+      );
+      final context = tester.element(find.byKey(const Key('chip-off')));
+      final off = shapeOf(tester, 'chip-off')! as StadiumBorder;
+      expect(off.side.color, context.tokens.colors.outline);
+      expect(off.side.width, AppSizes.outline);
+      final on = shapeOf(tester, 'chip-on')! as StadiumBorder;
+      expect(on.side, BorderSide.none);
+    });
+  });
 }
