@@ -40,7 +40,13 @@ class AppFilterChip extends StatelessWidget {
             heightFactor: 1,
             child: Material(
               color: fill,
-              shape: const StadiumBorder(),
+              // Unselected chips share the sheet's fill, so they need an
+              // outline to read as buttons (>= 3:1, WCAG 1.4.11).
+              shape: StadiumBorder(
+                side: selected
+                    ? BorderSide.none
+                    : BorderSide(color: c.outline), // width = AppSizes.outline
+              ),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: onTap,
