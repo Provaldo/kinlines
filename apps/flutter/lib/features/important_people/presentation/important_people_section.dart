@@ -125,13 +125,11 @@ class _EntryRow extends ConsumerWidget {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.link_deleted),
-          action: SnackBarAction(
-            key: const Key('btn-undo'),
-            label: l10n.common_undo,
-            onPressed: () => controller.undoDelete(entry.linkId),
-          ),
+        appSnackBar(
+          message: l10n.link_deleted,
+          actionLabel: l10n.common_undo,
+          actionId: 'btn-undo',
+          onAction: () => controller.undoDelete(entry.linkId),
         ),
       );
   }

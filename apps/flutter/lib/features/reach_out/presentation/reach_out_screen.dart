@@ -1,5 +1,6 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/domain/circle.dart';
@@ -248,6 +249,7 @@ class _Card extends ConsumerWidget {
 
   Future<void> _log(BuildContext context, WidgetRef ref) async {
     final messenger = ScaffoldMessenger.of(context);
+    final root = ref.read(rootNavigatorKeyProvider);
     final l10n = context.l10n;
     final result = await LogInteractionSheet.show(
       context,
@@ -256,7 +258,7 @@ class _Card extends ConsumerWidget {
     if (result != LogSheetResult.saved) return;
     showLoggedWithFollowUpAction(
       messenger,
-      ref,
+      root,
       personId: entry.person.id,
       message: l10n.log_saved,
       actionLabel: l10n.followUps_add,
