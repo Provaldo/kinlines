@@ -31,13 +31,14 @@ missing kinds / NULL = app defaults (BR-REM-06).
 ### Person
 `id`, `circle_id`, `first_name`, `last_name?`, `display_name?` (nickname shown in lists), `photo_path?`,
 `notes?` (free text), `phone_contact_id?`
-(link to the device contact), `is_favorite`, `archived_at?`, timestamps.
+(link to the device contact, F-010), `phone_contact_synced_at?`, `is_favorite`, `archived_at?`, timestamps.
 `search_key` (derived, stored): normalized first + last + display name for search and sorting (BR-PERSON-03/04),
 maintained by the repository.
 
 ### ContactMethod
-`id`, `person_id`, `kind` (phone | email | whatsapp | instagram | facebook | linkedin | telegram | other),
-`value`, `label?`, `is_primary`, timestamps.
+`id`, `person_id`, `kind` (phone | email | whatsapp | viber | signal | telegram | instagram | messenger | facebook |
+linkedin | other), `value` (number as entered, email, handle or link), `label?` (mobile / home / work / other or free
+text), `is_primary`, timestamps. Number-based apps without a value use the primary mobile number (F-010). Schema v10.
 
 ### Fact
 `id`, `person_id`, `type` (nickname | inside_joke | occupation | education | dream | fear | hope | habit |

@@ -15,8 +15,8 @@ Versions are pinned in `pubspec.yaml`; this table records *why*.
 | `clock` | Testable time | — | in use |
 | `intl`, `flutter_localizations` | i18n, date formats. Material strings come from `material_ui`'s `GlobalMaterialLocalizations` (ISSUE-004). | 0014 | in use |
 | `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | 0015 | in use (F-007) |
-| `flutter_contacts` | Phone contacts import/link | — | planned (M6) |
-| `url_launcher` | Call/SMS/WhatsApp/email | — | planned (M6) |
+| `flutter_contacts` | Phone contacts import/link | 0016 | planned (M6, F-010) |
+| `url_launcher` | Call / SMS / email / chat apps | 0017 | planned (M6, F-011) |
 | `local_auth` | Biometric app lock | — | planned (M7) |
 | `widgetbook` (in `widgetbook/` app only) | Component catalog | 0010 | in use |
 | ~~`widgetbook_annotation`, `widgetbook_generator`~~ | Not used: the generator sends usage telemetry (git identity hash, repo URL, use-case names) to Mixpanel at build time (ISSUE-005). Use cases are registered by hand. | 0010 | rejected |
