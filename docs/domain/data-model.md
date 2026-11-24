@@ -68,7 +68,7 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 
 ### AppSetting (F-007, ADR-0015)
 `key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM), `reminder_permission_asked` (the explainer was shown, AC7),
-`reach_out_summary` (F-009).
+`reach_out_summary` (F-009), `phone_region` (ISO country for phone numbers; absent = Automatic, F-010, ADR-0018).
 
 ### CommunicationGoal
 `id`, `owner_type` (circle | person), `owner_id` (unique with `owner_type`), `cadence_count` (1–10),

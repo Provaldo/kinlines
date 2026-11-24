@@ -1,6 +1,7 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
+import 'package:circles/features/contacts_import/presentation/import_contacts_screen.dart';
 import 'package:circles/features/goals/presentation/contact_goals_screen.dart';
 import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
 import 'package:circles/features/interactions/presentation/timeline_section.dart';
@@ -9,6 +10,7 @@ import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
 import 'package:circles/features/reach_out/presentation/reach_out_screen.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
+import 'package:circles/features/settings/presentation/phone_region_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -58,6 +60,14 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.personNew,
                     path: RoutePaths.personNew,
                     builder: (context, state) => PersonFormScreen(
+                      initialCircleId: state.uri.queryParameters['circleId'],
+                    ),
+                  ),
+                  GoRoute(
+                    name: RouteNames.importContacts,
+                    path: RoutePaths.importContacts,
+                    builder: (context, state) => ImportContactsScreen(
+                      pickOne: state.uri.queryParameters['pick'] == '1',
                       initialCircleId: state.uri.queryParameters['circleId'],
                     ),
                   ),
@@ -121,6 +131,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.contactGoals,
                     path: RoutePaths.contactGoals,
                     builder: (context, state) => const ContactGoalsScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.phoneRegion,
+                    path: RoutePaths.phoneRegion,
+                    builder: (context, state) => const PhoneRegionScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.reminderSettings,

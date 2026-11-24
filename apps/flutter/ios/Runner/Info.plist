@@ -6,6 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Circles copies the contacts you pick (names, numbers, emails, birthdays) into its encrypted storage on this phone. Nothing is uploaded.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Circles</string>
 	<key>CFBundleExecutable</key>

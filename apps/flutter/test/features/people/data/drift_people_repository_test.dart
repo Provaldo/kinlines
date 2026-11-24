@@ -157,4 +157,28 @@ void main() {
       expect((await repo.watchPerson(z.id).first)!.isFavorite, isTrue);
     },
   );
+
+  test('F-010 linkPhoneContact stores the link and sync time; '
+      'BR-CONTACT-02 linked ids exclude deleted people only', () async {
+    final ann = await add('Ann');
+    final bob = await add('Bob');
+    final cy = await add('Cy');
+    await repo.linkPhoneContact(ann.id, '5');
+    await repo.linkPhoneContact(bob.id, '6');
+    await repo.linkPhoneContact(cy.id, '7');
+    await repo.setArchived(bob.id, archived: true);
+    await repo.delete(cy.id);
+
+    final linked = await repo.watchPerson(ann.id).first;
+    expect(linked!.phoneContactId, '5');
+    expect(linked.phoneContactSyncedAt, _now);
+    expect(await repo.watchLinkedPhoneContactIds().first, {'5', '6'});
+  });
+
+  test('editing a person keeps the phone contact link', () async {
+    final ann = await add('Ann');
+    await repo.linkPhoneContact(ann.id, '5');
+    await repo.update(ann.id, PersonDraft(firstName: 'Anna', circleId: family));
+    expect((await repo.watchPerson(ann.id).first)!.phoneContactId, '5');
+  });
 }

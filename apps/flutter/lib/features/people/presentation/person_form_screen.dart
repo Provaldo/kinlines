@@ -9,6 +9,8 @@ import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/contact_methods/domain/contact_method.dart';
 import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
 import 'package:circles/features/contact_methods/presentation/contact_methods_editor.dart';
+import 'package:circles/features/contacts_import/presentation/contacts_import_controller.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -38,6 +40,10 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
   String? _circleId;
   PersonDraft? _initial;
   final _rows = <ContactRow>[];
+
+  /// Set by "Import from phone" (F-010 AC4); stored on save.
+  String? _contactId;
+  StoredDate? _birthday;
   List<ContactMethodDraft> _initialMethods = const [];
   var _touched = false;
   var _leaving = false;
@@ -117,6 +123,16 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
     if (_isNew) {
       final person = await controller.create(draft);
       await methods.saveAll(person.id, drafts);
+      if (_contactId case final String contactId) {
+        await ref
+            .read(contactsImportControllerProvider.notifier)
+            .saveImported(
+              personId: person.id,
+              contactId: contactId,
+              methods: const [],
+              birthday: _birthday,
+            );
+      }
       if (!mounted) return;
       context.pushReplacementNamed(
         RouteNames.person,
@@ -129,6 +145,33 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
       }
       if (mounted) context.pop();
     }
+  }
+
+  /// AC4: fills the form from one phone contact.
+  Future<void> _importFromPhone() async {
+    final id = await context.pushNamed<String>(
+      RouteNames.importContacts,
+      queryParameters: {'pick': '1'},
+    );
+    if (id == null || !mounted) return;
+    final mapped = await ref
+        .read(contactsImportControllerProvider.notifier)
+        .mapForForm(id, _circleId ?? '');
+    if (mapped == null || !mounted) return;
+    setState(() {
+      _first.text = mapped.person.firstName;
+      _last.text = mapped.person.lastName ?? '';
+      _nick.text = mapped.person.displayName ?? '';
+      for (final r in _rows) {
+        r.dispose();
+      }
+      _rows
+        ..clear()
+        ..addAll(mapped.methods.map(ContactRow.fromDraft));
+      _contactId = id;
+      _birthday = mapped.birthday;
+      _touched = true;
+    });
   }
 
   Future<void> _confirmDiscard() async {
@@ -208,6 +251,23 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (_isNew) ...[
+                        AppButton(
+                          testId: 'btn-import-from-phone',
+                          label: l10n.form_importFromPhone,
+                          icon: Icons.contacts_outlined,
+                          variant: AppButtonVariant.secondary,
+                          onPressed: _importFromPhone,
+                        ),
+                        if (_birthday != null) ...[
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            l10n.form_birthdayFromPhone,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                        const SizedBox(height: AppSpacing.lg),
+                      ],
                       AppTextField(
                         testId: 'field-first-name',
                         label: l10n.form_firstName,

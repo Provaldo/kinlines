@@ -29,6 +29,9 @@ contacts in one go, so that I don't type everything twice and can reach them fro
     contact is deleted or the permission is revoked. Person page menu → **Update from phone** merges new numbers and
     emails in (BR-CONTACT-03).
 - Denied permission: import isn't available; a short explanation links to system settings. Manual entry always works.
+- **Settings → Country for phone numbers** (owner decision 2026-11-24, ADR-0018): Automatic (the SIM's country on
+  Android, else the phone's language region) or a picked country; used for numbers without a country code
+  (BR-CONTACT-04).
 
 **Out (later):**
 - Two-way sync (writing back to the phone's contacts); automatic background sync; contact photos (later, with an ADR
@@ -65,6 +68,8 @@ BR-CONTACT-01 … 04 (new).
 - [ ] **AC7** — Numbers are normalized for links (+30 69… from 69… with the phone's region) but shown as entered.
   (BR-CONTACT-04)
 - [ ] **AC8** — ADR-0013: TalkBack, 200% text, light/dark, Greek; the import list works with 1,000+ contacts.
+- [ ] **AC9** — Settings → Country for phone numbers shows Automatic (with the detected country) and the supported
+  countries; picking Greece makes `69…` and `+30 69…` the same number on import. (BR-CONTACT-04, ADR-0018)
 
 ## Test plan
 - Unit: import mapping, duplicate detection, merge rules, number normalization (BR-CONTACT-*).

@@ -7,11 +7,13 @@ abstract final class RouteNames {
   static const personEdit = 'person-edit';
   static const personLog = 'person-log';
   static const personTimeline = 'person-timeline';
+  static const importContacts = 'import-contacts';
   static const upcoming = 'upcoming';
   static const settings = 'settings';
   static const circles = 'circles';
   static const reminderSettings = 'reminder-settings';
   static const contactGoals = 'contact-goals';
+  static const phoneRegion = 'phone-region';
 }
 
 abstract final class RoutePaths {
@@ -25,6 +27,9 @@ abstract final class RoutePaths {
   static const personEdit = 'edit';
   static const personLog = 'log';
   static const personTimeline = 'timeline';
+
+  /// Relative to [people] (F-010). `?pick=1` picks one contact for the form.
+  static const importContacts = 'import';
   static const upcoming = '/upcoming';
   static const settings = '/settings';
 
@@ -32,4 +37,5 @@ abstract final class RoutePaths {
   static const circles = 'circles';
   static const reminderSettings = 'reminders';
   static const contactGoals = 'goals';
+  static const phoneRegion = 'phone-region';
 }

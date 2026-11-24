@@ -33,6 +33,7 @@ class FakePeopleRepository implements PeopleRepository {
     String? notes,
     bool favorite = false,
     bool archived = false,
+    String? phoneContactId,
   }) {
     final p = Person(
       id: 'person-${_seq++}',
@@ -43,6 +44,7 @@ class FakePeopleRepository implements PeopleRepository {
       notes: notes,
       isFavorite: favorite,
       archivedAt: archived ? now : null,
+      phoneContactId: phoneContactId,
       createdAt: now.add(Duration(seconds: _seq)),
     );
     _people[p.id] = p;
@@ -113,6 +115,20 @@ class FakePeopleRepository implements PeopleRepository {
   @override
   Future<void> setArchived(String id, {required bool archived}) async =>
       _change(id, (p) => p.copyWith(archivedAt: archived ? now : null));
+
+  @override
+  Stream<Set<String>> watchLinkedPhoneContactIds() =>
+      _watch(() => {for (final p in all) ?p.phoneContactId});
+
+  @override
+  Future<void> linkPhoneContact(String id, String phoneContactId) async =>
+      _change(
+        id,
+        (p) => p.copyWith(
+          phoneContactId: phoneContactId,
+          phoneContactSyncedAt: now,
+        ),
+      );
 
   @override
   Future<void> delete(String id) async {

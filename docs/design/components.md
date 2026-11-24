@@ -24,3 +24,9 @@ Screens use stable ids too: `screen-reach-out`, `screen-people`, `screen-person-
 Contact methods (F-010): person page `contact-<methodId>`, `btn-add-contact`; person form rows by position
 `contact-row-<i>`, `field-contact-<i>`, `field-contact-label-<i>` (Other), `contact-label-<i>` → `label-option-<label>`,
 `contact-primary-<i>`, `btn-remove-contact-<i>`; `btn-add-phone`, `btn-add-email`, `btn-add-app` → `app-option-<kind>`.
+
+Import (F-010): `screen-import-contacts`, `menu-import-contacts` (People +), `empty-contacts-explainer` →
+`btn-allow-contacts`, `empty-contacts-blocked` → `btn-open-settings`, `field-import-search`, `import-contact-<phoneId>`,
+`import-circle` → `import-circle-<circleId>`, `btn-import`, `empty-contacts`, `empty-import-search`; Add person form
+`btn-import-from-phone`; person menu `menu-update-from-phone`. Settings: `settings-phone-region` →
+`screen-phone-region`, `region-auto`, `region-<ISO>` (ADR-0018).

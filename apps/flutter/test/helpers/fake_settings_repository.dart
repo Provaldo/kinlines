@@ -17,6 +17,22 @@ class FakeSettingsRepository implements SettingsRepository {
     }
   }
 
+  String? phoneRegion;
+
+  @override
+  Stream<String?> watchPhoneRegion() async* {
+    yield phoneRegion;
+    await for (final _ in _changes.stream) {
+      yield phoneRegion;
+    }
+  }
+
+  @override
+  Future<void> savePhoneRegion(String? region) async {
+    phoneRegion = region;
+    _changes.add(null);
+  }
+
   @override
   Future<void> saveReminderSettings(ReminderSettings s) async {
     settings = s;

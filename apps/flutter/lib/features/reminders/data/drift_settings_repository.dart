@@ -12,6 +12,7 @@ class DriftSettingsRepository implements SettingsRepository {
   static const _time = 'reminder_time';
   static const _asked = 'reminder_permission_asked';
   static const _summary = 'reach_out_summary';
+  static const _region = 'phone_region';
 
   @override
   Stream<ReminderSettings> watchReminderSettings() =>
@@ -26,6 +27,21 @@ class DriftSettingsRepository implements SettingsRepository {
           reachOutSummary: map[_summary] != 'false',
         );
       });
+
+  @override
+  Stream<String?> watchPhoneRegion() =>
+      (_db.select(_db.appSettings)..where((s) => s.key.equals(_region)))
+          .watchSingleOrNull()
+          .map((row) => row?.value);
+
+  @override
+  Future<void> savePhoneRegion(String? region) => region == null
+      ? (_db.delete(_db.appSettings)..where((s) => s.key.equals(_region))).go()
+      : _db
+            .into(_db.appSettings)
+            .insertOnConflictUpdate(
+              AppSettingsCompanion.insert(key: _region, value: region),
+            );
 
   @override
   Future<void> saveReminderSettings(ReminderSettings s) => _db.batch((b) {
