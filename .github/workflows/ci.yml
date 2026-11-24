@@ -53,6 +53,16 @@ jobs:
       - name: Test (unit, widget, CI goldens)
         run: flutter test --coverage
 
+      # Golden mismatches: upload what Linux rendered (failures/*_testImage.png)
+      # so a CI golden can be replaced with the Linux image (testing-howto.md).
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: apps/flutter/test/**/failures/
+          if-no-files-found: ignore
+
       - name: Widgetbook analyzes
         working-directory: apps/flutter/widgetbook
         run: |
