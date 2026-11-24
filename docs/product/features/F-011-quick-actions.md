@@ -1,6 +1,6 @@
 # F-011 — Quick actions and "log this?"
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-11-24)
 - **Milestone:** M6
 - **Personas:** P1, P2
 - **Related:** ADR-0017 (opening other apps), BR-QA-*, F-005 (interactions), F-008 (preferred ways), F-009 (Reach

@@ -1,6 +1,6 @@
 # ADR-0016 — Reading phone contacts
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-24
 - **Deciders:** Owner
 - **Scope:** Product + Flutter

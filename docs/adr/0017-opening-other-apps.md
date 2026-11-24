@@ -1,6 +1,6 @@
 # ADR-0017 — Opening the phone's apps for quick actions
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-24
 - **Deciders:** Owner
 - **Scope:** Product + Flutter

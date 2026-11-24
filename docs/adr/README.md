@@ -20,5 +20,5 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0013](0013-accessibility.md) | Accessibility standard and enforcement | Product + Flutter | Accepted |
 | [0014](0014-localization.md) | Localization (i18n) and future translations | Product + Flutter | Accepted |
 | [0015](0015-local-notifications.md) | Local notifications for reminders | Product + Flutter | Accepted |
-| [0016](0016-phone-contacts.md) | Reading phone contacts | Product + Flutter | Proposed |
-| [0017](0017-opening-other-apps.md) | Opening the phone's apps for quick actions | Product + Flutter | Proposed |
+| [0016](0016-phone-contacts.md) | Reading phone contacts | Product + Flutter | Accepted |
+| [0017](0017-opening-other-apps.md) | Opening the phone's apps for quick actions | Product + Flutter | Accepted |
