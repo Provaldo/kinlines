@@ -24,73 +24,93 @@ class SettingsScreen extends ConsumerWidget {
       'screen-settings',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.settings_title)),
-        body: ListView(
-          children: [
-            TestId(
-              'settings-circles',
-              child: ListTile(
-                leading: const Icon(Icons.bubble_chart_outlined),
-                title: Text(l10n.settings_circles),
-                subtitle: Text(l10n.settings_circlesSubtitle),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.goNamed(RouteNames.circles),
+        // A short, fixed list: a Column, so every row is built (screen
+        // readers and tests see them all; a lazy ListView drops rows that
+        // scroll away at large text sizes).
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TestId(
+                'settings-circles',
+                child: ListTile(
+                  leading: const Icon(Icons.bubble_chart_outlined),
+                  title: Text(l10n.settings_circles),
+                  subtitle: Text(l10n.settings_circlesSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.circles),
+                ),
               ),
-            ),
-            TestId(
-              'settings-goals',
-              child: ListTile(
-                leading: const Icon(Icons.track_changes_rounded),
-                title: Text(l10n.settings_goals),
-                subtitle: Text(l10n.settings_goalsSubtitle),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.goNamed(RouteNames.contactGoals),
+              TestId(
+                'settings-goals',
+                child: ListTile(
+                  leading: const Icon(Icons.track_changes_rounded),
+                  title: Text(l10n.settings_goals),
+                  subtitle: Text(l10n.settings_goalsSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.contactGoals),
+                ),
               ),
-            ),
-            TestId(
-              'settings-reminders',
-              child: ListTile(
-                leading: const Icon(Icons.notifications_outlined),
-                title: Text(l10n.settings_reminders),
-                subtitle: Text(l10n.settings_remindersSubtitle),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.goNamed(RouteNames.reminderSettings),
+              TestId(
+                'settings-reminders',
+                child: ListTile(
+                  leading: const Icon(Icons.notifications_outlined),
+                  title: Text(l10n.settings_reminders),
+                  subtitle: Text(l10n.settings_remindersSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.reminderSettings),
+                ),
               ),
-            ),
-            TestId(
-              'settings-phone-region',
-              child: ListTile(
-                leading: const Icon(Icons.public_rounded),
-                title: Text(l10n.settings_phoneRegion),
-                subtitle: Text(
-                  phoneRegionLabel(
-                    context,
-                    picked: ref.watch(phoneRegionSettingProvider).value,
-                    device: ref.watch(deviceRegionProvider).value,
+              TestId(
+                'settings-my-cards',
+                child: ListTile(
+                  leading: const Icon(Icons.badge_outlined),
+                  title: Text(l10n.settings_myCards),
+                  subtitle: Text(l10n.settings_myCardsSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.myCards),
+                ),
+              ),
+              TestId(
+                'settings-phone-region',
+                child: ListTile(
+                  leading: const Icon(Icons.public_rounded),
+                  title: Text(l10n.settings_phoneRegion),
+                  subtitle: Text(
+                    phoneRegionLabel(
+                      context,
+                      picked: ref.watch(phoneRegionSettingProvider).value,
+                      device: ref.watch(deviceRegionProvider).value,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.phoneRegion),
+                ),
+              ),
+              // Dev build only (environments.md): generated test data.
+              if (isDev) ...[
+                const Divider(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                  ),
+                  child: SectionHeader(l10n.settings_developer),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                  ),
+                  child: AppButton(
+                    testId: 'btn-seed-people',
+                    label: l10n.dev_seedPeople,
+                    icon: Icons.science_outlined,
+                    variant: AppButtonVariant.secondary,
+                    onPressed: () => _seed(context, ref),
                   ),
                 ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.goNamed(RouteNames.phoneRegion),
-              ),
-            ),
-            // Dev build only (environments.md): generated test data.
-            if (isDev) ...[
-              const Divider(),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                child: SectionHeader(l10n.settings_developer),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                child: AppButton(
-                  testId: 'btn-seed-people',
-                  label: l10n.dev_seedPeople,
-                  icon: Icons.science_outlined,
-                  variant: AppButtonVariant.secondary,
-                  onPressed: () => _seed(context, ref),
-                ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

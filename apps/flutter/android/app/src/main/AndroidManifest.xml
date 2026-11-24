@@ -1,4 +1,10 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- No network, ever (ADR-0019): libraries such as ML Kit's usage-log transport add these
+         through manifest merging; removing them keeps the release app offline. Checked by
+         tool/check_rules.dart. Debug / profile builds add INTERNET back for Flutter tooling. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <!-- Reminders (F-007, ADR-0015): re-schedule after a reboot. POST_NOTIFICATIONS comes
          from flutter_local_notifications. No exact-alarm permission: scheduling is inexact. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

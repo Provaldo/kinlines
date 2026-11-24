@@ -14,6 +14,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `FactCard` | A fact by type; sensitive ones collapsed until tapped | normal, pinned, sensitive | `fact-<factId>` | ✅ |
 | `InteractionItem` | Timeline bubble: mine on the right, theirs on the left, with a "who reached out" label | mine, theirs, unknown; notes / no notes | `interaction-<id>` | ✅ |
 | `QuickActionBar` | Round 48 dp buttons with a text label under each (Call, SMS, Email, chat apps), scrolls sideways | only available actions are passed in | `qa-<kind>` | ✅ |
+| `QrCode` | A QR code, always dark on light in both themes, with a quiet zone; `fits()` checks BR-CARD-05 | — | `qr-<name>` | ✅ |
 | `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ✅ |
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
 | `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
@@ -35,3 +36,11 @@ Quick actions (F-011): person page `qa-<kind>` (`call`, `sms`, `email`, `whatsap
 `instagram`, `messenger`, `facebook`, `linkedin`); Reach out card `qa-<kind>-<personId>`, `btn-reach-out-more-<personId>`;
 `sheet-quick-actions` (long-press on a People row / More) with `qa-<kind>` rows and `btn-qa-add-contact`;
 `sheet-log-this` with `btn-log-this`, `btn-log-this-edit`, `btn-log-this-not-now`.
+
+Contact exchange (F-015): Settings `settings-my-cards` > `screen-my-cards` (`card-<cardId>`, `btn-add-card`,
+`empty-cards` / `btn-empty-add-card`); `screen-card` (`qr-card` or `card-qr-too-big`, `btn-share-card`,
+`btn-card-menu` > `menu-card-default`, `menu-card-delete`); `screen-card-form` (`field-card-label`, `-first`, `-last`,
+`-title`, `-company`, `-note`, contact rows as F-010, `btn-save-card`); People "+" `menu-share-my-card`; person menu
+`menu-share-contact` > `screen-share-contact` (`share-method-<methodId>`, `btn-share-qr`, `btn-share-sheet`, confirm
+`btn-share-confirm` / `btn-share-cancel`); person form `field-met-where`, `btn-met-on`, `btn-clear-met-on`; person page
+`person-met`.

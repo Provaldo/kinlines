@@ -17,6 +17,9 @@ Versions are pinned in `pubspec.yaml`; this table records *why*.
 | `flutter_local_notifications`, `timezone`, `flutter_timezone` | Local reminders | 0015 | in use (F-007) |
 | `flutter_contacts` | Phone contacts import/link, read-only (source checked: no network code, no runtime dependencies) | 0016 | in use (F-010) |
 | `url_launcher` | Call / SMS / email / chat apps (links only; Flutter team package, no network itself) | 0017 | in use (F-011) |
+| `qr` | QR code encoding for contact cards (pure Dart; drawn by the design system's `QrCode`). Source checked: no network code | 0019 | in use (F-015) |
+| `share_plus` | Share sheet for cards (`.vcf` + text). Source checked: no network code | 0019 | in use (F-015) |
+| `mobile_scanner` | Scanning cards (bundled ML Kit / Apple Vision). Its telemetry transport adds INTERNET; the app manifest removes it (ADR-0019 spike) | 0019 | planned (F-015 part 2) |
 | `local_auth` | Biometric app lock | — | planned (M7) |
 | `widgetbook` (in `widgetbook/` app only) | Component catalog | 0010 | in use |
 | ~~`widgetbook_annotation`, `widgetbook_generator`~~ | Not used: the generator sends usage telemetry (git identity hash, repo URL, use-case names) to Mixpanel at build time (ISSUE-005). Use cases are registered by hand. | 0010 | rejected |

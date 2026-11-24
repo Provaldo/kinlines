@@ -370,6 +370,9 @@ abstract final class AppSizes {
   /// Default border width (unselected chips, inputs).
   static const double outline = 1;
   static const double outlineSelected = 2;
+
+  /// Largest side of a card QR code (F-015).
+  static const double qrMax = 320;
 }
 
 abstract final class AppDurations {

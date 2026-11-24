@@ -47,6 +47,29 @@ technical needs: a card format, drawing QR codes, scanning them, and sending / r
 - All behind interfaces in `core/platform` (`Scanner`, `Sharer`, `IncomingFiles`), faked in tests.
 - Each package's source is checked for network code before it's added to `tech-stack.md`.
 
+## Spike result (2026-11-24)
+Scratch app with `mobile_scanner` 7.5.0 (bundled ML Kit) and `qr` 4.0.1, release build, Pixel 8 emulator
+(Android 17):
+- **ML Kit brings a telemetry uploader.** The merged manifest gains `INTERNET` and `ACCESS_NETWORK_STATE` from
+  `com.google.android.datatransport:transport-backend-cct` (Google's usage-log transport), plus its job service.
+  The Circles release build today has **no `INTERNET` permission at all** (checked: merged `prodRelease` manifest),
+  which is a privacy property worth keeping.
+- **With both permissions removed** (`tools:node="remove"` in our manifest), the scanner still works fully offline:
+  a vCard QR (version 10, 165 bytes, Greek name) decoded in 269 ms as a contact (`contactInfo`, name and number
+  correct). ML Kit **does** try to send usage events: the log shows "Error scheduling event … ACCESS_NETWORK_STATE"
+  repeatedly, harmlessly, with no crash.
+- **Receiving files:** `receive_sharing_intent` needs an iOS Share Extension target for the share sheet; plain
+  "Open with" needs only intent filters (Android) and document types + `application(_:open:)` (iOS). A small own
+  channel (`app.circles/incoming`, like ADR-0018's) is less native code than the package.
+
+**So, decided:**
+- `mobile_scanner` with the bundled model, and the app manifest **removes `INTERNET` and `ACCESS_NETWORK_STATE`**
+  (`tools:node="remove"`). The release app therefore can't reach the network at all; ML Kit's usage events fail on
+  the device. A project rule (`tool/check_rules.dart`) keeps both removals in the manifest.
+- Receiving `.vcf`: intent filters / document types + own `app.circles/incoming` channel; no
+  `receive_sharing_intent`.
+- iOS: Apple's Vision framework is on-device; App Store privacy details still list no data collection.
+
 ## Consequences
 - Camera permission (Android `CAMERA`, iOS `NSCameraUsageDescription`), asked in context only.
 - App size grows by the bundled ML Kit model on Android.

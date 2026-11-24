@@ -8,6 +8,12 @@ abstract final class RouteNames {
   static const personLog = 'person-log';
   static const personTimeline = 'person-timeline';
   static const importContacts = 'import-contacts';
+  static const myCard = 'my-card';
+  static const personShare = 'person-share';
+  static const myCards = 'my-cards';
+  static const cardNew = 'card-new';
+  static const card = 'card';
+  static const cardEdit = 'card-edit';
   static const upcoming = 'upcoming';
   static const settings = 'settings';
   static const circles = 'circles';
@@ -30,6 +36,18 @@ abstract final class RoutePaths {
 
   /// Relative to [people] (F-010). `?pick=1` picks one contact for the form.
   static const importContacts = 'import';
+
+  /// Relative to [people] (F-015): the default card, from People "+".
+  static const myCard = 'my-card';
+
+  /// Relative to [person] (F-015).
+  static const personShare = 'share';
+
+  /// Relative to [settings] (F-015).
+  static const myCards = 'cards';
+  static const cardNew = 'new';
+  static const card = ':cardId';
+  static const cardEdit = 'edit';
   static const upcoming = '/upcoming';
   static const settings = '/settings';
 
