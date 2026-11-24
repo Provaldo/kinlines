@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 // dart format width=80
 import 'package:circles/core/database/app_database.dart';
 import 'package:drift/drift.dart' hide isNull;
@@ -10,6 +12,7 @@ import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
+import 'generated/schema_v7.dart' as v7;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -196,11 +199,69 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     await verifier.migrateAndValidate(db, 7);
-    final date = (await db.select(db.importantDates).get()).single;
-    expect(date.date, '--03-14');
-    expect(date.reminderOffsetsDays, isNull);
+    // Read with SQL: the current classes have v8's renamed column.
+    final date = await db
+        .customSelect('SELECT date, reminder_offsets_days FROM important_dates')
+        .getSingle();
+    expect(date.read<String>('date'), '--03-14');
+    expect(date.readNullable<String>('reminder_offsets_days'), isNull);
     expect((await db.select(db.circles).get()).single.reminderRules, isNull);
     expect(await db.select(db.appSettings).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v7 -> v8: day numbers become {n, unit} reminders (dates and circle '
+      'rules)', () async {
+    final schema = await verifier.schemaAt(7);
+    final v7db = v7.DatabaseAtV7(schema.newConnection());
+    await v7db.customStatement(
+      'INSERT INTO circles '
+      '(id, created_at, updated_at, color_token, sort_order, reminder_rules) '
+      "VALUES ('c1', '$_t', '$_t', 'sky', 0, "
+      ''''{"birthday":[],"anniversary":[7,0],"follow_up":false}')''',
+    );
+    await v7db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+    );
+    for (final (id, offsets) in [
+      ('d1', "'[7,0]'"),
+      ('d2', 'NULL'),
+      ('d3', "'[]'"),
+      ('d4', "'[3,14]'"),
+    ]) {
+      await v7db.customStatement(
+        'INSERT INTO important_dates '
+        '(id, created_at, updated_at, person_id, kind, date, '
+        'reminder_offsets_days) '
+        "VALUES ('$id', '$_t', '$_t', 'p1', 'birthday', '--03-14', $offsets)",
+      );
+    }
+    await v7db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 8);
+    final rows = {
+      for (final r in await db.select(db.importantDates).get())
+        r.id: r.reminders,
+    };
+    expect(rows, {
+      'd1': '[{"n":1,"unit":"week"},{"n":0,"unit":"day"}]',
+      'd2': null,
+      'd3': '[]',
+      'd4': '[{"n":3,"unit":"day"},{"n":2,"unit":"week"}]',
+    });
+    final rules = jsonDecode(
+      (await db.select(db.circles).get()).single.reminderRules!,
+    );
+    expect(rules, {
+      'birthday': <Object>[],
+      'anniversary': [
+        {'n': 1, 'unit': 'week'},
+        {'n': 0, 'unit': 'day'},
+      ],
+      'follow_up': false,
+    });
     await db.close();
   });
 }

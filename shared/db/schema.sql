@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 7 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 8 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -21,7 +21,7 @@ CREATE TABLE circles (
   icon         TEXT,                      -- reserved (unused in M1)
   sort_order   INTEGER NOT NULL,          -- BR-CIRCLE-06
   is_default   INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0, 1)),
-  reminder_rules TEXT                     -- v7: JSON rules (BR-REM-06); NULL = app defaults
+  reminder_rules TEXT                     -- v7: JSON rules (BR-REM-06), v8: lists of {n, unit}; NULL = app defaults
 );
 
 CREATE TABLE people (
@@ -85,7 +85,7 @@ CREATE TABLE important_dates (
   label                 TEXT,                             -- required for custom
   date                  TEXT NOT NULL,                    -- YYYY-MM-DD or --MM-DD (BR-DATE-01)
   recurrence            TEXT NOT NULL DEFAULT 'yearly',   -- yearly | none (only custom may be none)
-  reminder_offsets_days TEXT                              -- v7: JSON days before; NULL = circle rule, '[]' = off (BR-REM-06)
+  reminders             TEXT                              -- v8: JSON [{n, unit}] (BR-REM-08); NULL = circle rule, '[]' = off
 );
 
 -- Version 5 (F-005) --------------------------------------------------------
@@ -126,3 +126,8 @@ CREATE TABLE app_settings (
   key   TEXT NOT NULL PRIMARY KEY,   -- reminders_enabled | reminder_time | reminder_permission_asked
   value TEXT NOT NULL              -- 'true' / 'false'; reminder_time is HH:MM (local)
 );
+
+-- Version 8 (F-007 change 1) ------------------------------------------------
+-- important_dates.reminder_offsets_days (day numbers) renamed to reminders and
+-- converted to [{"n": 1, "unit": "week"}, ...] (unit: hour | day | week |
+-- month); circles.reminder_rules lists converted the same way.

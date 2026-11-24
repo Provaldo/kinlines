@@ -1,3 +1,4 @@
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'important_date.freezed.dart';
@@ -61,9 +62,9 @@ abstract class ImportantDate with _$ImportantDate {
     /// Required for [DateKind.custom].
     String? label,
 
-    /// Explicit reminder days before the date ([] = off); null = follow the
-    /// circle rule (BR-REM-06).
-    List<int>? reminderOffsetsDays,
+    /// Explicit reminders ([] = off); null = follow the circle rule
+    /// (BR-REM-06/08).
+    List<ReminderOffset>? reminders,
   }) = _ImportantDate;
 }
 
@@ -77,7 +78,7 @@ abstract class DateDraft with _$DateDraft {
     String? label,
 
     /// null = circle default (BR-REM-06).
-    List<int>? reminderOffsetsDays,
+    List<ReminderOffset>? reminders,
   }) = _DateDraft;
 
   factory fromDate(ImportantDate d) => DateDraft(
@@ -85,6 +86,6 @@ abstract class DateDraft with _$DateDraft {
     date: d.date,
     recurrence: d.recurrence,
     label: d.label,
-    reminderOffsetsDays: d.reminderOffsetsDays,
+    reminders: d.reminders,
   );
 }

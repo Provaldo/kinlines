@@ -1156,54 +1156,45 @@
   "@notif_channelDescription": {
     "description": "Android notification channel description."
   },
-  "notif_birthday": "{when, select, today{{name}'s birthday today} tomorrow{{name}'s birthday tomorrow} week{{name}'s birthday in 1 week} other{{name}'s birthday in {days} days}}",
+  "notif_birthday": "{name}'s birthday {when}",
   "@notif_birthday": {
-    "description": "Notification text; \"when\" is today | tomorrow | week | other. Only the name and the event type, never notes (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03).",
     "placeholders": {
       "name": {
         "type": "String"
       },
       "when": {
         "type": "String"
-      },
-      "days": {
-        "type": "int"
       }
     }
   },
-  "notif_anniversary": "{when, select, today{{name}'s anniversary today} tomorrow{{name}'s anniversary tomorrow} week{{name}'s anniversary in 1 week} other{{name}'s anniversary in {days} days}}",
+  "notif_anniversary": "{name}'s anniversary {when}",
   "@notif_anniversary": {
-    "description": "Notification text; \"when\" is today | tomorrow | week | other. Only the name and the event type, never notes (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03).",
     "placeholders": {
       "name": {
         "type": "String"
       },
       "when": {
         "type": "String"
-      },
-      "days": {
-        "type": "int"
       }
     }
   },
-  "notif_nameDay": "{when, select, today{{name}'s name day today} tomorrow{{name}'s name day tomorrow} week{{name}'s name day in 1 week} other{{name}'s name day in {days} days}}",
+  "notif_nameDay": "{name}'s name day {when}",
   "@notif_nameDay": {
-    "description": "Notification text; \"when\" is today | tomorrow | week | other. Only the name and the event type, never notes (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03). Greek: γιορτή.",
     "placeholders": {
       "name": {
         "type": "String"
       },
       "when": {
         "type": "String"
-      },
-      "days": {
-        "type": "int"
       }
     }
   },
-  "notif_custom": "{when, select, today{{name}: {label} today} tomorrow{{name}: {label} tomorrow} week{{name}: {label} in 1 week} other{{name}: {label} in {days} days}}",
+  "notif_custom": "{name}: {label} {when}",
   "@notif_custom": {
-    "description": "Notification text for a custom date with its user-given label; \"when\" is today | tomorrow | week | other.",
+    "description": "Notification text for a custom date with its user-given label; {when} as above.",
     "placeholders": {
       "name": {
         "type": "String"
@@ -1213,9 +1204,6 @@
       },
       "when": {
         "type": "String"
-      },
-      "days": {
-        "type": "int"
       }
     }
   },
@@ -1296,10 +1284,6 @@
   "@remind_onDay": {
     "description": "Reminder choice."
   },
-  "remind_weekAndDay": "1 week before + on the day",
-  "@remind_weekAndDay": {
-    "description": "Reminder choice."
-  },
   "remind_on": "On",
   "@remind_on": {
     "description": "Reminder choice (follow-ups)."
@@ -1340,5 +1324,133 @@
   "circleReminders_reset": "Reset to defaults",
   "@circleReminders_reset": {
     "description": "Button."
+  },
+  "when_today": "today",
+  "@when_today": {
+    "description": "Used inside notification texts: \"Ann's birthday today\"."
+  },
+  "when_tomorrow": "tomorrow",
+  "@when_tomorrow": {
+    "description": "Used inside notification texts."
+  },
+  "when_inDays": "{count, plural, =1{in 1 day} other{in {count} days}}",
+  "@when_inDays": {
+    "description": "Used inside notification texts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "when_inWeeks": "{count, plural, =1{in 1 week} other{in {count} weeks}}",
+  "@when_inWeeks": {
+    "description": "Used inside notification texts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "when_inMonths": "{count, plural, =1{in 1 month} other{in {count} months}}",
+  "@when_inMonths": {
+    "description": "Used inside notification texts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remind_hoursBefore": "{n, plural, =0{At midnight} =1{1 hour before} other{{n} hours before}}",
+  "@remind_hoursBefore": {
+    "description": "Reminder pill. 0 hours = at midnight at the start of the day (BR-REM-08).",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remind_daysBefore": "{n, plural, =0{On the day} =1{1 day before} other{{n} days before}}",
+  "@remind_daysBefore": {
+    "description": "Reminder pill.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remind_weeksBefore": "{n, plural, =1{1 week before} other{{n} weeks before}}",
+  "@remind_weeksBefore": {
+    "description": "Reminder pill.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remind_monthsBefore": "{n, plural, =1{1 month before} other{{n} months before}}",
+  "@remind_monthsBefore": {
+    "description": "Reminder pill.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remind_custom": "Custom",
+  "@remind_custom": {
+    "description": "Chip that opens the custom reminder picker."
+  },
+  "remind_customTitle": "Custom reminder",
+  "@remind_customTitle": {
+    "description": "Title of the custom reminder dialog."
+  },
+  "remind_amount": "How many",
+  "@remind_amount": {
+    "description": "Label of the number (0–9) picker."
+  },
+  "remind_unitHour": "Hours",
+  "@remind_unitHour": {
+    "description": "Unit chip."
+  },
+  "remind_unitDay": "Days",
+  "@remind_unitDay": {
+    "description": "Unit chip."
+  },
+  "remind_unitWeek": "Weeks",
+  "@remind_unitWeek": {
+    "description": "Unit chip."
+  },
+  "remind_unitMonth": "Months",
+  "@remind_unitMonth": {
+    "description": "Unit chip."
+  },
+  "remind_hoursHelp": "Dates have no time of day, so hours count back from midnight at the start of the day. 2 hours before = 10 PM the evening before.",
+  "@remind_hoursHelp": {
+    "description": "Shown when Hours is selected (owner decision, BR-REM-08)."
+  },
+  "remind_otherUnitsHelp": "Sent at your daily reminder time.",
+  "@remind_otherUnitsHelp": {
+    "description": "Shown for days / weeks / months."
+  },
+  "remind_add": "Add",
+  "@remind_add": {
+    "description": "Dialog button."
+  },
+  "remind_none": "No reminders",
+  "@remind_none": {
+    "description": "Shown when no reminder is selected."
+  },
+  "remind_remove": "Remove reminder: {label}",
+  "@remind_remove": {
+    "description": "Screen reader label of a removable reminder pill.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "remind_max": "Up to 5 reminders",
+  "@remind_max": {
+    "description": "Shown when the limit is reached."
   }
 }

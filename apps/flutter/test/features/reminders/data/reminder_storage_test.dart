@@ -2,6 +2,7 @@ import 'package:circles/core/database/app_database.dart';
 import 'package:circles/features/circles/data/drift_circles_repository.dart';
 import 'package:circles/features/dates/data/drift_dates_repository.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/people/data/drift_people_repository.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/reminders/data/drift_settings_repository.dart';
@@ -61,7 +62,10 @@ void main() {
       expect(business.reminderRules, const ReminderRules());
 
       const rules = ReminderRules(
-        dateOffsets: {DateKind.birthday: [], DateKind.nameDay: []},
+        dateOffsets: {
+          DateKind.birthday: <ReminderOffset>[],
+          DateKind.nameDay: [ReminderOffset(n: 3, unit: ReminderUnit.day)],
+        },
         followUps: false,
       );
       await repo.setReminderRules(business.id, rules);
@@ -78,8 +82,8 @@ void main() {
     });
   });
 
-  group('date reminder override (important_dates.reminder_offsets_days)', () {
-    test('null = circle default, [] = off, [7, 0] explicit', () async {
+  group('date reminders (important_dates.reminders)', () {
+    test('null = circle default, [] = off, explicit {n, unit} items', () async {
       final circle = (await db.select(db.circles).get()).first.id;
       final ann = (await DriftPeopleRepository(
         db,
@@ -96,7 +100,7 @@ void main() {
         const DateDraft(
           kind: DateKind.anniversary,
           date: StoredDate(5, 1),
-          reminderOffsetsDays: [],
+          reminders: [],
         ),
       );
       await repo.update(
@@ -104,18 +108,27 @@ void main() {
         const DateDraft(
           kind: DateKind.birthday,
           date: StoredDate(3, 14),
-          reminderOffsetsDays: [7, 0],
+          reminders: [
+            ReminderOffset.oneWeek,
+            ReminderOffset(n: 2, unit: ReminderUnit.hour),
+          ],
         ),
       );
       final dates = {for (final d in await repo.watchDates(ann).first) d.id: d};
-      expect(dates[a.id]!.reminderOffsetsDays, [7, 0]);
-      expect(dates[b.id]!.reminderOffsetsDays, isEmpty);
+      expect(dates[a.id]!.reminders, const [
+        ReminderOffset.oneWeek,
+        ReminderOffset(n: 2, unit: ReminderUnit.hour),
+      ]);
+      expect(dates[b.id]!.reminders, isEmpty);
 
       final rows = {
         for (final r in await db.select(db.importantDates).get())
-          r.id: r.reminderOffsetsDays,
+          r.id: r.reminders,
       };
-      expect(rows, {a.id: '[7,0]', b.id: '[]'});
+      expect(rows, {
+        a.id: '[{"n":1,"unit":"week"},{"n":2,"unit":"hour"}]',
+        b.id: '[]',
+      });
     });
   });
 }

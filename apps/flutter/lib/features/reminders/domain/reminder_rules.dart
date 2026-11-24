@@ -1,32 +1,27 @@
 import 'dart:convert';
 
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'reminder_rules.freezed.dart';
 
-/// App defaults (BR-REM-01): days before the date to remind.
-const defaultOffsets = <DateKind, List<int>>{
-  DateKind.birthday: [7, 0],
-  DateKind.anniversary: [7, 0],
-  DateKind.nameDay: [0],
-  DateKind.custom: [0],
+/// App defaults (BR-REM-01).
+const defaultOffsets = <DateKind, List<ReminderOffset>>{
+  DateKind.birthday: [ReminderOffset.oneWeek, ReminderOffset.onTheDay],
+  DateKind.anniversary: [ReminderOffset.oneWeek, ReminderOffset.onTheDay],
+  DateKind.nameDay: [ReminderOffset.onTheDay],
+  DateKind.custom: [ReminderOffset.onTheDay],
 };
-
-/// The reminder choices offered in the UI.
-const offsetChoices = <List<int>>[
-  [],
-  [0],
-  [7, 0],
-];
 
 /// A circle's reminder rules (F-007, owner request). Missing entries follow
 /// the app defaults. Stored as JSON in `circles.reminder_rules`.
 @freezed
 abstract class ReminderRules with _$ReminderRules {
   const factory({
-    @Default(<DateKind, List<int>>{}) Map<DateKind, List<int>> dateOffsets,
+    @Default(<DateKind, List<ReminderOffset>>{})
+    Map<DateKind, List<ReminderOffset>> dateOffsets,
 
     /// null = default (on).
     bool? followUps,
@@ -40,8 +35,7 @@ abstract class ReminderRules with _$ReminderRules {
     return ReminderRules(
       dateOffsets: {
         for (final k in DateKind.values)
-          if (map[k.key] is List)
-            k: [for (final v in map[k.key] as List) v as int],
+          if (map[k.key] is List) k: offsetsFromJson(map[k.key]),
       },
       followUps: map['follow_up'] as bool?,
     );
@@ -50,21 +44,25 @@ abstract class ReminderRules with _$ReminderRules {
   bool get isDefault => dateOffsets.isEmpty && followUps == null;
 
   String toJsonString() => jsonEncode({
-    for (final e in dateOffsets.entries) e.key.key: e.value,
+    for (final e in dateOffsets.entries)
+      e.key.key: [
+        for (final o in e.value) {'n': o.n, 'unit': o.unit.key},
+      ],
     'follow_up': ?followUps,
   });
 
   /// This circle's offsets for [kind] (its own or the app default).
-  List<int> offsetsFor(DateKind kind) =>
+  List<ReminderOffset> offsetsFor(DateKind kind) =>
       dateOffsets[kind] ?? defaultOffsets[kind]!;
 
   bool get followUpsOn => followUps ?? true;
 }
 
 /// BR-REM-06: the date's explicit choice → its circle's rule → default.
-List<int> effectiveOffsets(ImportantDate date, ReminderRules? circle) =>
-    date.reminderOffsetsDays ??
-    (circle ?? const ReminderRules()).offsetsFor(date.kind);
+List<ReminderOffset> effectiveOffsets(
+  ImportantDate date,
+  ReminderRules? circle,
+) => date.reminders ?? (circle ?? const ReminderRules()).offsetsFor(date.kind);
 
 /// BR-REM-06 for follow-ups: explicit `notify` → circle rule → on.
 bool followUpNotifies(FollowUp f, ReminderRules? circle) =>

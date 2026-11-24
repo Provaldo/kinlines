@@ -1,4 +1,5 @@
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
@@ -216,7 +217,9 @@ void main() {
     await tapKey(tester, 'circle-menu-business');
     await tester.tap(find.text('Reminders').last);
     await tester.pumpAndSettle();
-    await tapKey(tester, 'rule-birthday-off');
+    // Off = no pill selected.
+    await tapKey(tester, 'rule-birthday-week');
+    await tapKey(tester, 'rule-birthday-day');
     await tapKey(tester, 'rule-follow-up-off');
     await tapKey(tester, 'btn-save-circle-reminders');
 
@@ -265,7 +268,7 @@ void main() {
     await tapKey(tester, 'date-remind-day');
     await tapKey(tester, 'btn-save-date');
 
-    expect(dates.of(bo.id).single.reminderOffsetsDays, [0]);
+    expect(dates.of(bo.id).single.reminders, [ReminderOffset.onTheDay]);
     expect(scheduled(), [(DateTime(2027, 3, 12, 9), "Bo's birthday today")]);
   });
 
@@ -317,5 +320,121 @@ void main() {
     await tester.pumpAndSettle();
     await tapKey(tester, 'btn-save-circle-reminders');
     expect(tester.takeException(), isNull);
+  });
+
+  group('F-007 change 1: custom reminder times', () {
+    Future<void> openNewBirthday(WidgetTester tester, String personId) async {
+      await tapKey(tester, 'person-$personId');
+      await tapKey(tester, 'btn-add-date');
+      await tapKey(tester, 'date-kind-birthday');
+      await tapKey(tester, 'field-date-month');
+      await tester.tap(find.text('March').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byKey(const Key('field-date-day')),
+          matching: find.byType(EditableText),
+        ),
+        '20',
+      );
+      await tester.pump();
+    }
+
+    Future<void> addCustom(WidgetTester tester, int n, String unit) async {
+      await tapKey(tester, 'date-remind-custom');
+      await tapKey(tester, 'field-reminder-amount');
+      await tester.tap(find.text('$n').last);
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'reminder-unit-$unit');
+      await tapKey(tester, 'btn-add-reminder');
+    }
+
+    testWidgets('AC15 the quick pills toggle independently; none = off', (
+      tester,
+    ) async {
+      final ann = people.seed('Ann');
+      await pump(tester);
+      await openNewBirthday(tester, ann.id);
+      // Circle default (Friends) = 1 week before + on the day.
+      await tapKey(tester, 'date-remind-week');
+      await tapKey(tester, 'date-remind-day');
+      expect(find.text('No reminders'), findsOneWidget);
+      await tapKey(tester, 'btn-save-date');
+      expect(dates.of(ann.id).single.reminders, isEmpty);
+      expect(notifications.scheduled, isEmpty);
+    });
+
+    testWidgets('AC16 a custom "3 days before" is saved and scheduled', (
+      tester,
+    ) async {
+      final ann = people.seed('Ann');
+      await pump(tester);
+      await openNewBirthday(tester, ann.id);
+      await addCustom(tester, 3, 'day');
+      expect(find.text('3 days before'), findsOneWidget);
+      await tapKey(tester, 'btn-save-date');
+
+      expect(dates.of(ann.id).single.reminders, const [
+        ReminderOffset.oneWeek,
+        ReminderOffset.onTheDay,
+        ReminderOffset(n: 3, unit: ReminderUnit.day),
+      ]);
+      expect(
+        scheduled(),
+        contains((DateTime(2027, 3, 17, 9), "Ann's birthday in 3 days")),
+      );
+    });
+
+    testWidgets('AC17 choosing Hours explains midnight', (tester) async {
+      final ann = people.seed('Ann');
+      await pump(tester);
+      await openNewBirthday(tester, ann.id);
+      await tapKey(tester, 'date-remind-custom');
+      expect(find.textContaining('daily reminder time'), findsOneWidget);
+      await tapKey(tester, 'reminder-unit-hour');
+      expect(find.textContaining('count back from midnight'), findsOneWidget);
+      expect(find.text('1 hour before'), findsOneWidget);
+    });
+
+    testWidgets('AC18 circle rules take custom reminders too', (tester) async {
+      final bo = people.seed('Bo', circleId: 'business');
+      await birthday(bo.id, 3, 20);
+      await pump(tester);
+      await tapKey(tester, 'tab-settings');
+      await tapKey(tester, 'settings-circles');
+      await tapKey(tester, 'circle-menu-business');
+      await tester.tap(find.text('Reminders').last);
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'rule-birthday-custom');
+      await tapKey(tester, 'field-reminder-amount');
+      await tester.tap(find.text('2').last);
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'btn-add-reminder');
+      await tapKey(tester, 'btn-save-circle-reminders');
+
+      expect(
+        circles.byId('business')!.reminderRules.offsetsFor(DateKind.birthday),
+        const [
+          ReminderOffset.oneWeek,
+          ReminderOffset.onTheDay,
+          ReminderOffset(n: 2, unit: ReminderUnit.day),
+        ],
+      );
+      expect(scheduled().map((x) => x.$1), contains(DateTime(2027, 3, 18, 9)));
+    });
+
+    testWidgets('AC20 at most 5: + Custom disappears', (tester) async {
+      final ann = people.seed('Ann');
+      await pump(tester);
+      await openNewBirthday(tester, ann.id);
+      await addCustom(tester, 1, 'day');
+      await addCustom(tester, 2, 'day');
+      await addCustom(tester, 3, 'day');
+      expect(find.byKey(const Key('date-remind-custom')), findsNothing);
+      expect(find.text('Up to 5 reminders'), findsOneWidget);
+      // Removing one (tap the pill) brings it back.
+      await tapKey(tester, 'date-remind-2day');
+      expect(find.byKey(const Key('date-remind-custom')), findsOneWidget);
+    });
   });
 }

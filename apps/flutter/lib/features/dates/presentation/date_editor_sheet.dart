@@ -2,7 +2,9 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/presentation/reminder_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -24,7 +26,12 @@ final class DateDeleted extends DateEditorResult {
 /// Bottom sheet to add or edit an important date (F-004). Day / month / year
 /// are separate fields so the year can stay unknown.
 class DateEditorSheet extends StatefulWidget {
-  const new({required this.existing, this.date, super.key});
+  const new({
+    required this.existing,
+    this.date,
+    this.circleRules = const ReminderRules(),
+    super.key,
+  });
 
   /// The person's dates (BR-DATE-02 one birthday).
   final List<ImportantDate> existing;
@@ -32,16 +39,24 @@ class DateEditorSheet extends StatefulWidget {
   /// `null` to add a date.
   final ImportantDate? date;
 
+  /// The person's circle rules, shown when "Circle default" is selected.
+  final ReminderRules circleRules;
+
   static Future<DateEditorResult?> show(
     BuildContext context, {
     required List<ImportantDate> existing,
     ImportantDate? date,
+    ReminderRules circleRules = const ReminderRules(),
   }) => showModalBottomSheet<DateEditorResult>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     useRootNavigator: true,
-    builder: (_) => DateEditorSheet(existing: existing, date: date),
+    builder: (_) => DateEditorSheet(
+      existing: existing,
+      date: date,
+      circleRules: circleRules,
+    ),
   );
 
   @override
@@ -62,7 +77,7 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
       (canAddBirthday(widget.existing)
           ? DateKind.birthday
           : DateKind.anniversary);
-  late List<int>? _remind = widget.date?.reminderOffsetsDays;
+  late List<ReminderOffset>? _remind = widget.date?.reminders;
   late bool _repeats =
       (widget.date?.recurrence ?? Recurrence.yearly) == Recurrence.yearly;
   String? _error;
@@ -93,7 +108,7 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
       label: _kind == DateKind.custom ? _label.text : null,
       date: StoredDate(_month!, day, year: year),
       recurrence: _repeats ? Recurrence.yearly : Recurrence.none,
-      reminderOffsetsDays: _remind,
+      reminders: _remind,
     );
     switch (validateDate(draft, _others)) {
       case DateValid(:final draft):
@@ -223,9 +238,10 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
             const SizedBox(height: AppSpacing.lg),
             Text(l10n.remind_title, style: text.titleSmall),
             const SizedBox(height: AppSpacing.sm),
-            DateReminderChoice(
+            ReminderSetPicker(
               testIdPrefix: 'date-remind',
               value: _remind,
+              circleDefault: widget.circleRules.offsetsFor(_kind),
               onChanged: (v) => setState(() => _remind = v),
             ),
             if (_error != null) ...[

@@ -1,5 +1,6 @@
 import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
@@ -33,7 +34,10 @@ abstract class ReminderSettings with _$ReminderSettings {
 sealed class ReminderSubject with _$ReminderSubject {
   const factory date({
     required DateKind kind,
-    required int daysBefore,
+    required ReminderOffset offset,
+
+    /// Calendar days from the notification's day to the date.
+    required int daysUntil,
     String? label,
   }) = DateReminder;
 
@@ -58,7 +62,32 @@ abstract class PlannedReminder with _$PlannedReminder {
   }) = _PlannedReminder;
 }
 
-/// BR-REM-01/02/05/06: every reminder in the next [reminderWindowDays] days
+/// BR-REM-08: when [offset] before the date falling on [occurrence] (a
+/// UTC-midnight calendar day) fires, in local wall-clock time.
+DateTime reminderTime(
+  ReminderOffset offset,
+  DateTime occurrence,
+  ReminderSettings settings,
+) {
+  final (y, m, d) = (occurrence.year, occurrence.month, occurrence.day);
+  final n = offset.n;
+  DateTime at(int year, int month, int day) =>
+      DateTime(year, month, day, settings.hour, settings.minute);
+  switch (offset.unit) {
+    case ReminderUnit.hour:
+      return DateTime(y, m, d, -n);
+    case ReminderUnit.day:
+      return at(y, m, d - n);
+    case ReminderUnit.week:
+      return at(y, m, d - 7 * n);
+    case ReminderUnit.month:
+      final first = DateTime(y, m - n);
+      final lastDay = DateTime(first.year, first.month + 1, 0).day;
+      return at(first.year, first.month, d > lastDay ? lastDay : d);
+  }
+}
+
+/// BR-REM-01/02/05/06/08: every reminder in the next [reminderWindowDays] days
 /// after [now] (local), nearest first, at most [maxScheduledReminders].
 /// Callers pass only active people (not archived/deleted) and their open
 /// follow-ups / non-deleted dates.
@@ -72,33 +101,48 @@ List<PlannedReminder> remindersFor({
   if (!settings.enabled) return const [];
   final today = DateTime.utc(now.year, now.month, now.day);
   final windowEnd = today.add(const Duration(days: reminderWindowDays));
+  final windowEndLocal = DateTime(
+    windowEnd.year,
+    windowEnd.month,
+    windowEnd.day,
+  );
   DateTime at(DateTime day) =>
       DateTime(day.year, day.month, day.day, settings.hour, settings.minute);
-  bool inWindow(DateTime day, DateTime when) =>
-      when.isAfter(now) && day.isBefore(windowEnd);
+  bool inWindow(DateTime when) =>
+      when.isAfter(now) && when.isBefore(windowEndLocal);
 
   final result = <PlannedReminder>[];
   for (final (date, person) in dates) {
     for (final offset in effectiveOffsets(date, circleRules[person.circleId])) {
-      // The occurrence whose reminder day is today or later.
-      final occurrence = nextOccurrence(
-        date,
-        today.add(Duration(days: offset)),
-      );
-      if (occurrence == null) continue;
-      final day = occurrence.subtract(Duration(days: offset));
-      final when = at(day);
-      if (!inWindow(day, when)) continue;
+      // The first occurrence (from today) whose reminder is still ahead.
+      DateTime? occurrence;
+      DateTime? fireAt;
+      var from = today;
+      for (var i = 0; i < 3; i++) {
+        final occ = nextOccurrence(date, from);
+        if (occ == null) break;
+        final fire = reminderTime(offset, occ, settings);
+        if (fire.isAfter(now)) {
+          occurrence = occ;
+          fireAt = fire;
+          break;
+        }
+        from = occ.add(const Duration(days: 1));
+      }
+      if (occurrence == null || fireAt == null || !inWindow(fireAt)) continue;
+      final when = fireAt;
+      final fireDay = DateTime.utc(when.year, when.month, when.day);
       result.add(
         PlannedReminder(
-          id: _stableId('${date.id}:$offset'),
+          id: _stableId('${date.id}:${offset.n}${offset.unit.key}'),
           sourceId: date.id,
           personId: person.id,
           personLabel: displayLabel(person),
           when: when,
           subject: ReminderSubject.date(
             kind: date.kind,
-            daysBefore: offset,
+            offset: offset,
+            daysUntil: occurrence.difference(fireDay).inDays,
             label: date.kind == DateKind.custom ? date.label : null,
           ),
         ),
@@ -110,7 +154,7 @@ List<PlannedReminder> remindersFor({
       continue;
     }
     final when = at(f.dueDate);
-    if (!inWindow(f.dueDate, when)) continue;
+    if (!inWindow(when)) continue;
     result.add(
       PlannedReminder(
         id: _stableId('${f.id}:follow-up'),

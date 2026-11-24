@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:circles/core/database/app_database.steps.dart';
 import 'package:circles/core/database/tables.dart';
 import 'package:circles/features/circles/domain/circle.dart';
@@ -28,7 +30,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -81,6 +83,35 @@ class AppDatabase extends _$AppDatabase {
           ),
         );
       },
+      // v8: custom reminder times (F-007 change 1, BR-REM-08). Day numbers
+      // become {n, unit} items: 0 → 0 days, multiples of 7 → weeks, else days.
+      from7To8: (m, schema) async {
+        await m.alterTable(
+          TableMigration(
+            schema.importantDates,
+            columnTransformer: {
+              schema.importantDates.reminders: const CustomExpression<String>(
+                _legacyOffsetsToRemindersSql,
+              ),
+            },
+          ),
+        );
+        final rows = await customSelect(
+          'SELECT id, reminder_rules FROM circles '
+          'WHERE reminder_rules IS NOT NULL',
+        ).get();
+        for (final row in rows) {
+          await customUpdate(
+            'UPDATE circles SET reminder_rules = ? WHERE id = ?',
+            variables: [
+              Variable.withString(
+                legacyRulesToV8(row.read<String>('reminder_rules')),
+              ),
+              Variable.withString(row.read<String>('id')),
+            ],
+          );
+        }
+      },
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -108,4 +139,28 @@ class AppDatabase extends _$AppDatabase {
       }
     });
   }
+}
+
+/// v8 migration of a date's day numbers, e.g. `[7, 0]` →
+/// `[{"n":1,"unit":"week"},{"n":0,"unit":"day"}]`.
+const _legacyOffsetsToRemindersSql =
+    'CASE WHEN reminder_offsets_days IS NULL THEN NULL ELSE '
+    '(SELECT json_group_array(CASE WHEN value > 0 AND value % 7 = 0 '
+    "THEN json_object('n', value / 7, 'unit', 'week') "
+    "ELSE json_object('n', value, 'unit', 'day') END) "
+    'FROM json_each(reminder_offsets_days)) END';
+
+/// v8 migration of `circles.reminder_rules`: day numbers → `{n, unit}`.
+String legacyRulesToV8(String json) {
+  Map<String, Object> item(int v) => v > 0 && v % 7 == 0
+      ? {'n': v ~/ 7, 'unit': 'week'}
+      : {'n': v, 'unit': 'day'};
+  final map = jsonDecode(json) as Map<String, dynamic>;
+  return jsonEncode({
+    for (final MapEntry(:key, :value) in map.entries)
+      key: switch (value) {
+        final List<dynamic> days => [for (final v in days) item(v as int)],
+        _ => value,
+      },
+  });
 }
