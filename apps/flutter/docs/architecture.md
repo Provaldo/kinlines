@@ -23,6 +23,7 @@ lib/
    ├─ important_people/              # F-003 person links
    ├─ interactions/                  # F-005 log, timeline, last contacted
    ├─ follow_ups/                    # F-006
+   ├─ contact_methods/               # F-010 numbers, emails, app handles; BR-CONTACT-04 normalization
    ├─ upcoming/                      # Upcoming tab: dates + follow-ups (F-004, F-006)
    ├─ goals/
    ├─ reach_out/                     # (M5)

@@ -2,7 +2,8 @@ import 'package:circles/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Header above a group of items, with an optional trailing action
-/// (usually an `AppButton` with the text variant).
+/// (usually an `AppButton` with the text variant), right-aligned; it wraps
+/// below the title when both don't fit on one line.
 class SectionHeader extends StatelessWidget {
   const new(this.title, {this.action, super.key});
 
@@ -15,11 +16,13 @@ class SectionHeader extends StatelessWidget {
         ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      child: Row(
+      // A Wrap, not a Row: with large text the action moves under the title
+      // instead of overflowing (ADR-0013, ISSUE-007).
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Expanded(
-            child: Semantics(header: true, child: Text(title, style: style)),
-          ),
+          Semantics(header: true, child: Text(title, style: style)),
           ?action,
         ],
       ),
