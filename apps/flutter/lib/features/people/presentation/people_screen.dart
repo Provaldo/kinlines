@@ -13,6 +13,7 @@ import 'package:circles/features/interactions/presentation/interactions_controll
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -417,5 +418,8 @@ class _PersonRow extends StatelessWidget {
       RouteNames.person,
       pathParameters: {'personId': person.id},
     ),
+    // F-011 AC4: long-press → call / message.
+    onLongPress: () => showQuickActionsSheet(context, person),
+    longPressHint: context.l10n.qa_longPressHint,
   );
 }

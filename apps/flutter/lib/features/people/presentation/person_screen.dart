@@ -15,6 +15,7 @@ import 'package:circles/features/interactions/presentation/timeline_section.dart
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -152,6 +153,8 @@ class PersonScreen extends ConsumerWidget {
                     ),
                 ],
               ),
+              // F-011: call / message under the name.
+              PersonQuickActions(person: person),
               LastContactedLine(personId: person.id),
               ContactGoalRow(person: person, circle: circle),
               NextDateHighlight(personId: person.id),

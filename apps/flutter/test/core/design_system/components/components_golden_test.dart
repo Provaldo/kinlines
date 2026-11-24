@@ -272,6 +272,37 @@ void main() {
       ),
   });
 
+  goldens('quick_action_bar', {
+    'call, SMS, WhatsApp': SizedBox(
+      width: 320,
+      child: QuickActionBar(
+        items: [
+          QuickActionItem(
+            testId: 'qa-call',
+            icon: Icons.phone_outlined,
+            label: 'Call',
+            semanticLabel: 'Call Ann',
+            onTap: () {},
+          ),
+          QuickActionItem(
+            testId: 'qa-sms',
+            icon: Icons.sms_outlined,
+            label: 'SMS',
+            semanticLabel: 'SMS Ann',
+            onTap: () {},
+          ),
+          QuickActionItem(
+            testId: 'qa-whatsapp',
+            icon: Icons.chat_bubble_outline_rounded,
+            label: 'WhatsApp',
+            semanticLabel: 'WhatsApp Ann',
+            onTap: () {},
+          ),
+        ],
+      ),
+    ),
+  });
+
   goldens('section_header', {
     'with action': SizedBox(
       width: 320,

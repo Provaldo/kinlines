@@ -399,6 +399,39 @@ final _directories = <WidgetbookNode>[
           ),
         ],
       ),
+      WidgetbookComponent(
+        name: 'QuickActionBar',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Call, SMS, WhatsApp',
+            builder: (_) => QuickActionBar(
+              items: [
+                QuickActionItem(
+                  testId: 'qa-call',
+                  icon: Icons.phone_outlined,
+                  label: 'Call',
+                  semanticLabel: 'Call Ann',
+                  onTap: () {},
+                ),
+                QuickActionItem(
+                  testId: 'qa-sms',
+                  icon: Icons.sms_outlined,
+                  label: 'SMS',
+                  semanticLabel: 'SMS Ann',
+                  onTap: () {},
+                ),
+                QuickActionItem(
+                  testId: 'qa-whatsapp',
+                  icon: Icons.chat_bubble_outline_rounded,
+                  label: 'WhatsApp',
+                  semanticLabel: 'WhatsApp Ann',
+                  onTap: () {},
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     ],
   ),
 ];

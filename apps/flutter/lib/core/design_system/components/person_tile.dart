@@ -15,6 +15,8 @@ class PersonTile extends StatelessWidget {
     this.isFavorite = false,
     this.favoriteLabel,
     this.status,
+    this.onLongPress,
+    this.longPressHint,
     super.key,
   });
 
@@ -35,6 +37,12 @@ class PersonTile extends StatelessWidget {
   final StatusBadgeKind? status;
   final VoidCallback onTap;
 
+  /// E.g. the quick actions sheet (F-011).
+  final VoidCallback? onLongPress;
+
+  /// What long-press does, read by screen readers ("quick actions").
+  final String? longPressHint;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -42,6 +50,11 @@ class PersonTile extends StatelessWidget {
       testId,
       child: Semantics(
         button: true,
+        // The InkWell's own semantics are excluded below, so the actions are
+        // given here (TalkBack double-tap / long-press).
+        onTap: onTap,
+        onLongPress: onLongPress,
+        onLongPressHint: longPressHint,
         label: [
           name,
           ?subtitle,
@@ -51,6 +64,7 @@ class PersonTile extends StatelessWidget {
         excludeSemantics: true,
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minHeight: AppSizes.touchTarget + AppSpacing.lg,
