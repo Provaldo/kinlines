@@ -138,5 +138,25 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   reminder settings, and at local midnight. Nothing is scheduled for archived/deleted people, done/dismissed
   follow-ups, reminders turned off per item, or when the master switch is off.
 
+## Contacts
+- **BR-CONTACT-01** (Draft, F-010): Import copies first / last name, nickname, phone numbers, emails and birthday (as a
+  birthday important date, BR-DATE-02) of each picked phone contact, and stores the phone contact id. Only picked
+  contacts are stored.
+- **BR-CONTACT-02** (Draft, F-010): A phone contact already linked to a (non-deleted) person can't be imported again;
+  the list shows it as "Already in Circles".
+- **BR-CONTACT-03** (Draft, F-010): Update from phone adds numbers and emails that aren't there yet (compared by
+  normalized value) and a birthday if none exists; it never deletes or changes anything already in Circles.
+- **BR-CONTACT-04** (Draft, F-010): Numbers are stored as entered and normalized to international format (E.164) for
+  links and comparisons, using the phone's region when the number has no country code.
+
+## Quick actions
+- **BR-QA-01** (Draft, F-011): An action is shown when the person has what it needs (a number for call / SMS / number
+  apps, an email, or a handle) and its app can be opened on this phone. Order: the person's preferred ways (F-008)
+  first, then call, SMS, email, chat apps A–Z.
+- **BR-QA-02** (Draft, F-011): Returning to Circles after an action prompts once to log it, with the medium mapped:
+  call → call; SMS and chat apps → message; Instagram / Facebook / LinkedIn → social media; email → email. Logging uses
+  the current time.
+- **BR-QA-03** (Draft, F-011): Circles sends nothing itself; actions only open the other app with the number or handle.
+
 ## Data
 - **BR-DATA-01** (Approved, F-001/F-002): Deletes are soft (`deleted_at`) and purged after 30 days, or immediately on "delete all data".
