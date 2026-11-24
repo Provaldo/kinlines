@@ -10,7 +10,10 @@ const maxNameLength = 80;
 /// Longest notes text.
 const maxNotesLength = 10000;
 
-enum PersonField { firstName, lastName, displayName, notes, circle }
+/// Longest "Met at" (BR-CARD-04).
+const maxMetWhereLength = 100;
+
+enum PersonField { firstName, lastName, displayName, notes, circle, metWhere }
 
 enum PersonError { required, tooLong }
 
@@ -36,6 +39,8 @@ PersonValidation validatePerson(PersonDraft input) {
     displayName: clean(input.displayName),
     notes: clean(input.notes),
     circleId: input.circleId,
+    metWhere: clean(input.metWhere),
+    metOn: input.metOn,
   );
 
   final errors = <PersonField, PersonError>{
@@ -49,6 +54,8 @@ PersonValidation validatePerson(PersonDraft input) {
       PersonField.displayName: PersonError.tooLong,
     if ((draft.notes?.length ?? 0) > maxNotesLength)
       PersonField.notes: PersonError.tooLong,
+    if ((draft.metWhere?.length ?? 0) > maxMetWhereLength)
+      PersonField.metWhere: PersonError.tooLong,
   };
   return errors.isEmpty
       ? PersonValidation.valid(draft)

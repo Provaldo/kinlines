@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
+import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
@@ -11,6 +12,7 @@ import 'package:circles/features/contact_methods/presentation/contact_methods_co
 import 'package:circles/features/contact_methods/presentation/contact_methods_editor.dart';
 import 'package:circles/features/contacts_import/presentation/contacts_import_controller.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -37,6 +39,10 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
   final _last = TextEditingController();
   final _nick = TextEditingController();
   final _notes = TextEditingController();
+  final _metWhere = TextEditingController();
+
+  /// F-015: when we met (local day, UTC midnight).
+  DateTime? _metOn;
   String? _circleId;
   PersonDraft? _initial;
   final _rows = <ContactRow>[];
@@ -52,7 +58,7 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
 
   @override
   void dispose() {
-    for (final c in [_first, _last, _nick, _notes]) {
+    for (final c in [_first, _last, _nick, _notes, _metWhere]) {
       c.dispose();
     }
     for (final r in _rows) {
@@ -67,6 +73,8 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
     displayName: _nick.text,
     notes: _notes.text,
     circleId: _circleId ?? '',
+    metWhere: _metWhere.text,
+    metOn: _metOn,
   );
 
   /// Compares cleaned values so trailing spaces don't count as changes.
@@ -102,6 +110,8 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
       _last.text = person.lastName ?? '';
       _nick.text = person.displayName ?? '';
       _notes.text = person.notes ?? '';
+      _metWhere.text = person.metWhere ?? '';
+      _metOn = person.metOn;
       _circleId = person.circleId;
     } else {
       _circleId = widget.initialCircleId ?? circles.firstOrNull?.id;
@@ -174,6 +184,22 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
     });
   }
 
+  Future<void> _pickMetOn() async {
+    final now = ref.read(clockProvider).now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _metOn ?? now,
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+    if (picked != null) {
+      setState(() {
+        _metOn = DateTime.utc(picked.year, picked.month, picked.day);
+        _touched = true;
+      });
+    }
+  }
+
   Future<void> _confirmDiscard() async {
     final l10n = context.l10n;
     final discard = await showDialog<bool>(
@@ -226,9 +252,11 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
     };
     String? errorFor(PersonField f) => switch (errors[f]) {
       PersonError.required when _touched => l10n.form_errorFirstName,
-      PersonError.tooLong => l10n.form_errorTooLong(
-        f == PersonField.notes ? maxNotesLength : maxNameLength,
-      ),
+      PersonError.tooLong => l10n.form_errorTooLong(switch (f) {
+        PersonField.notes => maxNotesLength,
+        PersonField.metWhere => maxMetWhereLength,
+        _ => maxNameLength,
+      }),
       _ => null,
     };
     void changed(String _) => setState(() => _touched = true);
@@ -315,6 +343,47 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
                               hue: accentOf(c.color),
                               selected: c.id == _circleId,
                               onTap: () => setState(() => _circleId = c.id),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.xl),
+                      // F-015: where and when we met.
+                      AppTextField(
+                        testId: 'field-met-where',
+                        label: l10n.form_metWhere,
+                        controller: _metWhere,
+                        maxLength: maxMetWhereLength,
+                        textInputAction: TextInputAction.next,
+                        errorText: errorFor(PersonField.metWhere),
+                        onChanged: changed,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          AppButton(
+                            testId: 'btn-met-on',
+                            label: _metOn == null
+                                ? l10n.form_metOn
+                                : context.storedDateText(
+                                    StoredDate(
+                                      _metOn!.month,
+                                      _metOn!.day,
+                                      year: _metOn!.year,
+                                    ),
+                                  ),
+                            icon: Icons.event_outlined,
+                            variant: AppButtonVariant.secondary,
+                            onPressed: _pickMetOn,
+                          ),
+                          if (_metOn != null)
+                            TestId(
+                              'btn-clear-met-on',
+                              child: IconButton(
+                                tooltip: l10n.form_metOnClear,
+                                icon: const Icon(Icons.close_rounded),
+                                onPressed: () => setState(() => _metOn = null),
+                              ),
                             ),
                         ],
                       ),

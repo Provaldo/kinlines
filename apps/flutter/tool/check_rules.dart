@@ -112,9 +112,34 @@ void main() {
     }
   }
 
+  violations += _checkNoNetwork();
+
   if (violations > 0) {
     print('\n$violations project-rule violation(s).');
     exit(1);
   }
   print('Project rules: OK');
+}
+
+/// ADR-0019: the release app has no network access. Libraries (ML Kit's
+/// telemetry transport) add INTERNET / ACCESS_NETWORK_STATE through manifest
+/// merging, so the app manifest must remove both.
+int _checkNoNetwork() {
+  const path = 'android/app/src/main/AndroidManifest.xml';
+  final manifest = File(path).readAsStringSync();
+  var violations = 0;
+  for (final permission in ['INTERNET', 'ACCESS_NETWORK_STATE']) {
+    final removed = RegExp(
+      'android:name="android\\.permission\\.$permission"\\s+'
+      'tools:node="remove"',
+    ).hasMatch(manifest);
+    if (!removed) {
+      violations++;
+      print(
+        '$path: [no-network] android.permission.$permission must be '
+        'removed with tools:node="remove" (ADR-0019).',
+      );
+    }
+  }
+  return violations;
 }

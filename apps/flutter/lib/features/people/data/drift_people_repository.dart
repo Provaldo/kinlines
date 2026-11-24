@@ -91,6 +91,8 @@ class DriftPeopleRepository implements PeopleRepository {
             lastName: Value(draft.lastName),
             displayName: Value(draft.displayName),
             notes: Value(draft.notes),
+            metWhere: Value(draft.metWhere),
+            metOn: Value(_dayOrNull(draft.metOn)),
             searchKey: Value(_searchKey(draft)),
             createdAt: now,
             updatedAt: now,
@@ -108,6 +110,8 @@ class DriftPeopleRepository implements PeopleRepository {
       lastName: Value(draft.lastName),
       displayName: Value(draft.displayName),
       notes: Value(draft.notes),
+      metWhere: Value(draft.metWhere),
+      metOn: Value(_dayOrNull(draft.metOn)),
       searchKey: Value(_searchKey(draft)),
     ),
   );
@@ -144,6 +148,19 @@ class DriftPeopleRepository implements PeopleRepository {
     ),
   );
 
+  /// Local day `YYYY-MM-DD` (F-015, like follow-ups).
+  static String? _dayOrNull(DateTime? d) => d == null
+      ? null
+      : '${d.year.toString().padLeft(4, '0')}-'
+            '${d.month.toString().padLeft(2, '0')}-'
+            '${d.day.toString().padLeft(2, '0')}';
+
+  static DateTime? _parseDay(String? s) {
+    if (s == null) return null;
+    final p = s.split('-').map(int.parse).toList();
+    return DateTime.utc(p[0], p[1], p[2]);
+  }
+
   static Iterable<String> _searchWords(String search) =>
       normalizeText(search).split(' ').where((w) => w.isNotEmpty);
 
@@ -161,6 +178,8 @@ class DriftPeopleRepository implements PeopleRepository {
     archivedAt: r.archivedAt,
     phoneContactId: r.phoneContactId,
     phoneContactSyncedAt: r.phoneContactSyncedAt,
+    metWhere: r.metWhere,
+    metOn: _parseDay(r.metOn),
     createdAt: r.createdAt,
   );
 }

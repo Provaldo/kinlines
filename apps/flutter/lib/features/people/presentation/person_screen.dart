@@ -6,6 +6,8 @@ import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/contact_methods/presentation/contact_section.dart';
 import 'package:circles/features/contacts_import/presentation/contacts_import_controller.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/facts/presentation/facts_section.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_block.dart';
@@ -156,6 +158,8 @@ class PersonScreen extends ConsumerWidget {
               // F-011: call / message under the name.
               PersonQuickActions(person: person),
               LastContactedLine(personId: person.id),
+              if (person.metWhere != null || person.metOn != null)
+                _MetLine(person: person),
               ContactGoalRow(person: person, circle: circle),
               NextDateHighlight(personId: person.id),
               const SizedBox(height: AppSpacing.xl),
@@ -255,5 +259,40 @@ class PersonScreen extends ConsumerWidget {
           () => controller.undoDelete(person.id),
         );
     }
+  }
+}
+
+/// "Met at Web Summit · Nov 12, 2026" (F-015).
+class _MetLine extends StatelessWidget {
+  const new({required this.person});
+
+  final Person person;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final on = person.metOn;
+    final when = on == null
+        ? null
+        : context.storedDateText(StoredDate(on.month, on.day, year: on.year));
+    final where = person.metWhere;
+    final text = switch ((where, when)) {
+      (final String w, final String d) => l10n.person_metAtOn(w, d),
+      (final String w, null) => l10n.person_metAt(w),
+      (null, final String d) => l10n.person_metOn(d),
+      (null, null) => '',
+    };
+    return TestId(
+      'person-met',
+      child: Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.xs),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+      ),
+    );
   }
 }

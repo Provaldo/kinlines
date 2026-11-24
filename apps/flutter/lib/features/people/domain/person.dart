@@ -25,6 +25,12 @@ abstract class Person with _$Person {
 
     /// Last import / "Update from phone" (F-010).
     DateTime? phoneContactSyncedAt,
+
+    /// Where we met (F-015, BR-CARD-04).
+    String? metWhere,
+
+    /// When we met: local day as UTC midnight (F-015).
+    DateTime? metOn,
   }) = _Person;
 
   const new _();
@@ -41,6 +47,10 @@ abstract class PersonDraft with _$PersonDraft {
     String? lastName,
     String? displayName,
     String? notes,
+
+    /// F-015.
+    String? metWhere,
+    DateTime? metOn,
   }) = _PersonDraft;
 
   factory fromPerson(Person p) => PersonDraft(
@@ -49,6 +59,8 @@ abstract class PersonDraft with _$PersonDraft {
     displayName: p.displayName,
     notes: p.notes,
     circleId: p.circleId,
+    metWhere: p.metWhere,
+    metOn: p.metOn,
   );
 }
 

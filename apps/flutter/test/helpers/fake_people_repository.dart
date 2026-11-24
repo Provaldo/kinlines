@@ -83,13 +83,18 @@ class FakePeopleRepository implements PeopleRepository {
       _watch(() => _deleted.contains(id) ? null : _people[id]);
 
   @override
-  Future<Person> create(PersonDraft d) async => seed(
-    d.firstName,
-    circleId: d.circleId,
-    lastName: d.lastName,
-    displayName: d.displayName,
-    notes: d.notes,
-  );
+  Future<Person> create(PersonDraft d) async {
+    final p = seed(
+      d.firstName,
+      circleId: d.circleId,
+      lastName: d.lastName,
+      displayName: d.displayName,
+      notes: d.notes,
+    );
+    if (d.metWhere == null && d.metOn == null) return p;
+    _change(p.id, (x) => x.copyWith(metWhere: d.metWhere, metOn: d.metOn));
+    return _people[p.id]!;
+  }
 
   void _change(String id, Person Function(Person) f) {
     _people[id] = f(_people[id]!);
@@ -105,6 +110,8 @@ class FakePeopleRepository implements PeopleRepository {
       displayName: d.displayName,
       notes: d.notes,
       circleId: d.circleId,
+      metWhere: d.metWhere,
+      metOn: d.metOn,
     ),
   );
 
