@@ -49,6 +49,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   count back from midnight at the start of the day, explained in the picker. Database schema v8 (existing choices
   converted).
 
+- F-008 Contact goals: a goal per circle ("n per week / month / quarter / year", on/off, preferred ways to get in
+  touch) with defaults (Close Friends, Family, Romantic, Flirts 1/week; Friends 2/month; Business 1/quarter), Settings →
+  Contact goals, per-person override (Circle goal / Custom / No goal), status On track · Due soon · Due today · Overdue
+  on the person page and Overdue / Due today badges in the People list. New people become due one interval after being
+  added. Database schema v9.
+
 ### Fixed
 - Lists and chip rows can be scrolled by dragging with a mouse (emulator, desktop), not only by touch.
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.

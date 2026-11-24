@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_goldens:
+        description: Re-render the CI goldens on Linux and upload them
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -50,8 +56,29 @@ jobs:
       - name: Project rules (ADR-0012)
         run: dart run tool/check_rules.dart
 
+      - name: Update CI goldens (manual run)
+        if: ${{ inputs.update_goldens }}
+        run: flutter test --update-goldens test/core/design_system
+
+      - name: Upload CI goldens (manual run)
+        if: ${{ inputs.update_goldens }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-goldens
+          path: apps/flutter/test/core/design_system/components/goldens/ci/
+
       - name: Test (unit, widget, CI goldens)
         run: flutter test --coverage
+
+      # Golden mismatches: upload what Linux rendered (failures/*_testImage.png)
+      # so a CI golden can be replaced with the Linux image (testing-howto.md).
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: apps/flutter/test/**/failures/
+          if-no-files-found: ignore
 
       - name: Widgetbook analyzes
         working-directory: apps/flutter/widgetbook

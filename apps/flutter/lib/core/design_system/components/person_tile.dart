@@ -1,4 +1,5 @@
 import 'package:circles/core/design_system/components/person_avatar.dart';
+import 'package:circles/core/design_system/components/status_badge.dart';
 import 'package:circles/core/design_system/components/test_id.dart';
 import 'package:circles/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ class PersonTile extends StatelessWidget {
     this.hue,
     this.isFavorite = false,
     this.favoriteLabel,
+    this.status,
     super.key,
   });
 
@@ -28,6 +30,9 @@ class PersonTile extends StatelessWidget {
 
   /// Localized word read by screen readers for the star ("Favorite").
   final String? favoriteLabel;
+
+  /// Contact status badge under the subtitle (F-008), e.g. Overdue.
+  final StatusBadgeKind? status;
   final VoidCallback onTap;
 
   @override
@@ -37,7 +42,12 @@ class PersonTile extends StatelessWidget {
       testId,
       child: Semantics(
         button: true,
-        label: [name, ?subtitle, if (isFavorite) ?favoriteLabel].join(', '),
+        label: [
+          name,
+          ?subtitle,
+          ?status?.label(context),
+          if (isFavorite) ?favoriteLabel,
+        ].join(', '),
         excludeSemantics: true,
         child: InkWell(
           onTap: onTap,
@@ -71,6 +81,11 @@ class PersonTile extends StatelessWidget {
                             style: theme.textTheme.bodySmall,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
+                          ),
+                        if (status != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xxs),
+                            child: StatusBadge(status!),
                           ),
                       ],
                     ),

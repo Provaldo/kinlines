@@ -34,6 +34,16 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             TestId(
+              'settings-goals',
+              child: ListTile(
+                leading: const Icon(Icons.track_changes_rounded),
+                title: Text(l10n.settings_goals),
+                subtitle: Text(l10n.settings_goalsSubtitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.goNamed(RouteNames.contactGoals),
+              ),
+            ),
+            TestId(
               'settings-reminders',
               child: ListTile(
                 leading: const Icon(Icons.notifications_outlined),

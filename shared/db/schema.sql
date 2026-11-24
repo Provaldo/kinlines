@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 8 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 9 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -131,3 +131,20 @@ CREATE TABLE app_settings (
 -- important_dates.reminder_offsets_days (day numbers) renamed to reminders and
 -- converted to [{"n": 1, "unit": "week"}, ...] (unit: hour | day | week |
 -- month); circles.reminder_rules lists converted the same way.
+
+-- Version 9 (F-008) ----------------------------------------------------------
+
+CREATE TABLE communication_goals (
+  id              TEXT    NOT NULL PRIMARY KEY,
+  created_at      TEXT    NOT NULL,
+  updated_at      TEXT    NOT NULL,
+  deleted_at      TEXT,                          -- unused: rows are replaced or deleted
+  owner_type      TEXT    NOT NULL,              -- circle | person
+  owner_id        TEXT    NOT NULL,
+  cadence_count   INTEGER NOT NULL,              -- 1–10 (BR-GOAL-01)
+  cadence_period  TEXT    NOT NULL,              -- week | month | quarter | year
+  preferred_media TEXT    NOT NULL DEFAULT '[]', -- JSON list of medium keys
+  enabled         INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),  -- person: 0 = "No goal"
+  UNIQUE (owner_type, owner_id)
+);
+-- The migration (and a fresh install) seeds the default circle goals (BR-GOAL-07).
