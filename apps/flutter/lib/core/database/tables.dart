@@ -87,9 +87,9 @@ class ImportantDates extends Table with BaseColumns {
   /// `Recurrence.name`.
   TextColumn get recurrence => text().withDefault(const Constant('yearly'))();
 
-  /// JSON list of days before the date to remind; `[]` = off; null = follow
-  /// the circle rule (BR-REM-06, F-007).
-  TextColumn get reminderOffsetsDays => text().nullable()();
+  /// JSON list of `{n, unit}` reminders; `[]` = off; null = follow the
+  /// circle rule (BR-REM-06/08). Was `reminder_offsets_days` (days) until v8.
+  TextColumn get reminders => text().nullable()();
 }
 
 /// `Interaction` in data-model.md / schema.sql (F-005).

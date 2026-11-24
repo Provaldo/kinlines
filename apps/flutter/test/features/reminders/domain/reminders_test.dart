@@ -1,4 +1,5 @@
 import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
@@ -17,14 +18,17 @@ ImportantDate _d(
   String person,
   StoredDate date, {
   DateKind kind = DateKind.birthday,
-  List<int>? offsets,
+  List<ReminderOffset>? offsets,
 }) => ImportantDate(
   id: id,
   personId: person,
   kind: kind,
   date: date,
-  reminderOffsetsDays: offsets,
+  reminders: offsets,
 );
+
+const ReminderOffset _d0 = ReminderOffset.onTheDay;
+const ReminderOffset _w1 = ReminderOffset.oneWeek;
 
 FollowUp _f(String id, String person, DateTime day, {bool? notify}) => FollowUp(
   id: id,
@@ -65,8 +69,16 @@ void main() {
         DateTime(2027, 3, 14, 9),
       ]);
       expect(r.map((x) => x.subject), [
-        const ReminderSubject.date(kind: DateKind.birthday, daysBefore: 7),
-        const ReminderSubject.date(kind: DateKind.birthday, daysBefore: 0),
+        const ReminderSubject.date(
+          kind: DateKind.birthday,
+          offset: _w1,
+          daysUntil: 7,
+        ),
+        const ReminderSubject.date(
+          kind: DateKind.birthday,
+          offset: _d0,
+          daysUntil: 0,
+        ),
       ]);
       expect(r.first.personId, 'Ann');
       expect(r.first.personLabel, 'Ann');
@@ -164,7 +176,7 @@ void main() {
     test('AC12 an explicit date setting wins over the circle', () {
       final r = plan(
         dates: [
-          (_d('b', 'Bo', const StoredDate(3, 14), offsets: [0]), business),
+          (_d('b', 'Bo', const StoredDate(3, 14), offsets: [_d0]), business),
         ],
         rules: rules,
         now: march1,
@@ -193,10 +205,10 @@ void main() {
     });
 
     test('effectiveOffsets falls back to the defaults', () {
-      expect(defaultOffsets[DateKind.birthday], [7, 0]);
-      expect(defaultOffsets[DateKind.anniversary], [7, 0]);
-      expect(defaultOffsets[DateKind.nameDay], [0]);
-      expect(defaultOffsets[DateKind.custom], [0]);
+      expect(defaultOffsets[DateKind.birthday], [_w1, _d0]);
+      expect(defaultOffsets[DateKind.anniversary], [_w1, _d0]);
+      expect(defaultOffsets[DateKind.nameDay], [_d0]);
+      expect(defaultOffsets[DateKind.custom], [_d0]);
     });
   });
 
@@ -264,7 +276,7 @@ void main() {
       final r = plan(
         dates: [
           (
-            _d('b', 'Ann', const StoredDate(2, 29, year: 2000), offsets: [0]),
+            _d('b', 'Ann', const StoredDate(2, 29, year: 2000), offsets: [_d0]),
             ann,
           ),
         ],
@@ -279,13 +291,161 @@ void main() {
       const rules = ReminderRules(
         dateOffsets: {
           DateKind.birthday: [],
-          DateKind.custom: [0],
+          DateKind.custom: [_d0, ReminderOffset(n: 2, unit: ReminderUnit.hour)],
         },
         followUps: false,
       );
       expect(ReminderRules.fromJsonString(rules.toJsonString()), rules);
       expect(ReminderRules.fromJsonString(null), const ReminderRules());
       expect(const ReminderRules().isDefault, isTrue);
+    });
+  });
+
+  group('BR-REM-08 custom reminders (F-007 change 1)', () {
+    // Birthday on 14 March; "now" is 1 January 2027, 08:00.
+    final jan1 = DateTime(2027, 1, 1, 8);
+    List<DateTime> times(List<ReminderOffset> o, {DateTime? now}) => plan(
+      dates: [(_d('b', 'Ann', const StoredDate(3, 14), offsets: o), ann)],
+      now: now ?? jan1,
+    ).map((x) => x.when).toList();
+
+    test('AC16 days, months and hours before', () {
+      expect(
+        times([
+          const ReminderOffset(n: 3, unit: ReminderUnit.day),
+        ], now: DateTime(2027, 2, 1, 8)),
+        [DateTime(2027, 3, 11, 9)],
+      );
+      expect(times([const ReminderOffset(n: 2, unit: ReminderUnit.month)]), [
+        DateTime(2027, 1, 14, 9),
+      ]);
+      expect(
+        times([const ReminderOffset(n: 2, unit: ReminderUnit.hour)]),
+        isEmpty,
+        reason: 'outside the 60-day window from 1 January',
+      );
+      expect(
+        plan(
+          dates: [
+            (
+              _d(
+                'b',
+                'Ann',
+                const StoredDate(3, 14),
+                offsets: [const ReminderOffset(n: 2, unit: ReminderUnit.hour)],
+              ),
+              ann,
+            ),
+          ],
+          now: march1,
+        ).single.when,
+        DateTime(2027, 3, 13, 22),
+        reason: 'hours count back from midnight at the start of the day',
+      );
+    });
+
+    test('0 hours = midnight on the day; weeks = 7 days at reminder time', () {
+      final r = plan(
+        dates: [
+          (
+            _d(
+              'b',
+              'Ann',
+              const StoredDate(3, 14),
+              offsets: const [
+                ReminderOffset(n: 0, unit: ReminderUnit.hour),
+                ReminderOffset(n: 2, unit: ReminderUnit.week),
+              ],
+            ),
+            ann,
+          ),
+        ],
+        now: DateTime(2027, 2, 1, 8),
+      );
+      expect(r.map((x) => x.when), [
+        DateTime(2027, 2, 28, 9),
+        DateTime(2027, 3, 14),
+      ]);
+    });
+
+    test('months clamp to the end of the month', () {
+      final fire = reminderTime(
+        const ReminderOffset(n: 1, unit: ReminderUnit.month),
+        DateTime.utc(2027, 5, 31),
+        _nine,
+      );
+      expect(fire, DateTime(2027, 4, 30, 9));
+    });
+
+    test('the occurrence after this year is used when this one is past', () {
+      // On 20 October, "2 months before" a 5 January birthday belongs to
+      // next year's occurrence: it fires on 5 November.
+      final r = plan(
+        dates: [
+          (
+            _d(
+              'b',
+              'Ann',
+              const StoredDate(1, 5),
+              offsets: const [ReminderOffset(n: 2, unit: ReminderUnit.month)],
+            ),
+            ann,
+          ),
+        ],
+        now: DateTime(2027, 10, 20, 8),
+      );
+      expect(r.single.when, DateTime(2027, 11, 5, 9));
+      expect((r.single.subject as DateReminder).daysUntil, 61);
+    });
+
+    test('ids differ per offset', () {
+      final r = plan(
+        dates: [
+          (
+            _d(
+              'b',
+              'Ann',
+              const StoredDate(3, 14),
+              offsets: const [
+                ReminderOffset(n: 1, unit: ReminderUnit.day),
+                ReminderOffset(n: 1, unit: ReminderUnit.hour),
+              ],
+            ),
+            ann,
+          ),
+        ],
+        now: march1,
+      );
+      expect(r.map((x) => x.id).toSet(), hasLength(2));
+    });
+  });
+
+  group('AC20 editing a reminder set', () {
+    test('adds, normalizes 0 weeks/months to on the day, no duplicates', () {
+      var set = addOffset(const [], _d0);
+      set = addOffset(set, const ReminderOffset(n: 0, unit: ReminderUnit.week));
+      expect(set, [_d0]);
+      set = addOffset(set, _w1);
+      expect(set, [_d0, _w1]);
+    });
+
+    test('at most 5', () {
+      var set = const <ReminderOffset>[];
+      for (var n = 1; n <= 7; n++) {
+        set = addOffset(set, ReminderOffset(n: n, unit: ReminderUnit.day));
+      }
+      expect(set, hasLength(maxRemindersPerDate));
+    });
+
+    test('JSON: {n, unit} items', () {
+      const set = [_w1, ReminderOffset(n: 2, unit: ReminderUnit.hour)];
+      expect(
+        encodeOffsets(set),
+        '[{"n":1,"unit":"week"},{"n":2,"unit":"hour"}]',
+      );
+      expect(decodeOffsets(encodeOffsets(set)), set);
+      expect(decodeOffsets(null), isNull);
+      expect(decodeOffsets('[]'), isEmpty);
     });
   });
 }

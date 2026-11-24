@@ -6,7 +6,10 @@ import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/presentation/date_editor_sheet.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
+import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
+import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -119,10 +122,14 @@ class DatesSection extends ConsumerWidget {
     final controller = ref.read(datesControllerProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
+    final circleId = ref.read(personProvider(personId)).value?.circleId;
     final result = await DateEditorSheet.show(
       context,
       existing: dates,
       date: date,
+      circleRules:
+          ref.read(circleRulesProvider).value?[circleId] ??
+          const ReminderRules(),
     );
     switch (result) {
       case DateSaved(:final draft) when date == null:
