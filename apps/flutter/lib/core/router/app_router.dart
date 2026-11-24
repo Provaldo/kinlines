@@ -10,6 +10,7 @@ import 'package:circles/features/people/presentation/person_form_screen.dart';
 import 'package:circles/features/people/presentation/person_screen.dart';
 import 'package:circles/features/reach_out/presentation/reach_out_screen.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
+import 'package:circles/features/settings/presentation/phone_region_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -130,6 +131,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.contactGoals,
                     path: RoutePaths.contactGoals,
                     builder: (context, state) => const ContactGoalsScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.phoneRegion,
+                    path: RoutePaths.phoneRegion,
+                    builder: (context, state) => const PhoneRegionScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.reminderSettings,

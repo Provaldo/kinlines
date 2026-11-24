@@ -11,7 +11,7 @@ lib/
 │  ├─ router/                       # go_router config, route names
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
-│  ├─ platform/                     # ContactsSource (+ flutter_contacts impl, ADR-0016), phone region; url launching, biometrics later
+│  ├─ platform/                     # ContactsSource (+ flutter_contacts impl, ADR-0016); device region (MethodChannel `app.circles/device` → MainActivity.kt, ADR-0018)
 │  ├─ l10n/                         # context.l10n extension + generated localizations (ARB source: /shared/i18n)
 │  ├─ logging/                      # AppLogger
 │  └─ utils/                        # Clock, Result, extensions

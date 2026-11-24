@@ -2037,5 +2037,48 @@
   "common_settings": "Settings",
   "@common_settings": {
     "description": "Snackbar action opening the system settings."
+  },
+  "country_name": "{code, select, GR{Greece} CY{Cyprus} IT{Italy} ES{Spain} PT{Portugal} FR{France} DE{Germany} AT{Austria} CH{Switzerland} NL{Netherlands} BE{Belgium} LU{Luxembourg} GB{United Kingdom} IE{Ireland} DK{Denmark} NO{Norway} SE{Sweden} FI{Finland} IS{Iceland} PL{Poland} CZ{Czechia} SK{Slovakia} HU{Hungary} RO{Romania} BG{Bulgaria} HR{Croatia} SI{Slovenia} RS{Serbia} AL{Albania} MK{North Macedonia} MT{Malta} EE{Estonia} LV{Latvia} LT{Lithuania} UA{Ukraine} RU{Russia} TR{Türkiye} US{United States} CA{Canada} MX{Mexico} BR{Brazil} AR{Argentina} CL{Chile} CO{Colombia} IL{Israel} AE{United Arab Emirates} SA{Saudi Arabia} EG{Egypt} ZA{South Africa} NG{Nigeria} MA{Morocco} IN{India} CN{China} JP{Japan} KR{South Korea} SG{Singapore} PH{Philippines} TH{Thailand} ID{Indonesia} AU{Australia} NZ{New Zealand} other{{code}}}",
+  "@country_name": {
+    "description": "Country name by ISO code (countries in phone_regions.dart).",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "settings_phoneRegion": "Country for phone numbers",
+  "@settings_phoneRegion": {
+    "description": "Settings row and screen title (ADR-0018)."
+  },
+  "settings_phoneRegionHelp": "Used for numbers saved without a country code, like 69…",
+  "@settings_phoneRegionHelp": {
+    "description": "Explanation on the country screen."
+  },
+  "settings_phoneRegionAuto": "Automatic ({country})",
+  "@settings_phoneRegionAuto": {
+    "description": "Settings value when the country is detected; country = its name.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "settings_phoneRegionAutoUnknown": "Automatic",
+  "@settings_phoneRegionAutoUnknown": {
+    "description": "Settings value when no country could be detected."
+  },
+  "settings_phoneRegionAutoHelp": "From the SIM card, or the phone's language region",
+  "@settings_phoneRegionAutoHelp": {
+    "description": "Subtitle of the Automatic option."
+  },
+  "settings_callingCode": "+{code}",
+  "@settings_callingCode": {
+    "description": "Country calling code under a country, e.g. +30.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

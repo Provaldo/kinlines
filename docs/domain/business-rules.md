@@ -147,7 +147,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-CONTACT-03** (Approved, F-010): Update from phone adds numbers and emails that aren't there yet (compared by
   normalized value) and a birthday if none exists; it never deletes or changes anything already in Circles.
 - **BR-CONTACT-04** (Approved, F-010): Numbers are stored as entered and normalized to international format (E.164) for
-  links and comparisons, using the phone's region when the number has no country code.
+  links and comparisons, using the phone's region when the number has no country code. The region is the country
+  picked in Settings → Country for phone numbers, else (Automatic) the SIM / network country on Android, else the
+  device locale's country (ADR-0018).
 
 ## Quick actions
 - **BR-QA-01** (Approved, F-011): An action is shown when the person has what it needs (a number for call / SMS / number

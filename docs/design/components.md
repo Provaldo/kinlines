@@ -28,4 +28,5 @@ Contact methods (F-010): person page `contact-<methodId>`, `btn-add-contact`; pe
 Import (F-010): `screen-import-contacts`, `menu-import-contacts` (People +), `empty-contacts-explainer` →
 `btn-allow-contacts`, `empty-contacts-blocked` → `btn-open-settings`, `field-import-search`, `import-contact-<phoneId>`,
 `import-circle` → `import-circle-<circleId>`, `btn-import`, `empty-contacts`, `empty-import-search`; Add person form
-`btn-import-from-phone`; person menu `menu-update-from-phone`.
+`btn-import-from-phone`; person menu `menu-update-from-phone`. Settings: `settings-phone-region` →
+`screen-phone-region`, `region-auto`, `region-<ISO>` (ADR-0018).

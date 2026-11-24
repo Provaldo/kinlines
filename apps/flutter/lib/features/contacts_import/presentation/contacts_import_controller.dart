@@ -7,6 +7,7 @@ import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/settings/presentation/phone_region_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'contacts_import_controller.g.dart';
@@ -53,7 +54,8 @@ class ContactsImportController extends _$ContactsImportController {
   @override
   void build() {}
 
-  String? get _region => ref.read(phoneRegionProvider);
+  Future<String?> _region() =>
+      ref.read(phoneRegionControllerProvider.notifier).current();
 
   /// AC3: one person per picked contact, in [circleId], with methods,
   /// birthday and link. Contacts already in Circles are skipped
@@ -72,7 +74,7 @@ class ContactsImportController extends _$ContactsImportController {
       final mapped = mapPhoneContact(
         contact,
         circleId: circleId,
-        region: _region,
+        region: await _region(),
       );
       final person = await ref
           .read(peopleRepositoryProvider)
@@ -91,9 +93,12 @@ class ContactsImportController extends _$ContactsImportController {
   /// AC4: one contact mapped for the Add person form.
   Future<ImportedPerson?> mapForForm(String contactId, String circleId) async {
     final contact = await ref.read(contactsSourceProvider).get(contactId);
-    return contact == null
-        ? null
-        : mapPhoneContact(contact, circleId: circleId, region: _region);
+    if (contact == null) return null;
+    return mapPhoneContact(
+      contact,
+      circleId: circleId,
+      region: await _region(),
+    );
   }
 
   /// Stores what an import adds to a just-created person.
@@ -135,14 +140,14 @@ class ContactsImportController extends _$ContactsImportController {
     final mapped = mapPhoneContact(
       contact,
       circleId: person.circleId,
-      region: _region,
+      region: await _region(),
     );
     final methodsRepo = ref.read(contactMethodsRepositoryProvider);
     final existing = await methodsRepo.watchMethods(person.id).first;
     final added = newMethodsFromPhone(
       existing: existing,
       incoming: mapped.methods,
-      region: _region,
+      region: await _region(),
     );
     if (added.isNotEmpty) {
       await methodsRepo.saveAll(person.id, [

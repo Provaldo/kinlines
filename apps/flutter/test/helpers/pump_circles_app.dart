@@ -45,6 +45,7 @@ Future<void> pumpCirclesApp(
   FakeGoalsRepository? goals,
   FakeContactMethodsRepository? contactMethods,
   FakeContactsSource? contactsSource,
+  String? deviceRegion = 'GR',
   FakeNotificationService? notifications,
 
   /// Pins "now" (AC12: dates use the injected clock).
@@ -88,8 +89,8 @@ Future<void> pumpCirclesApp(
         contactsSourceProvider.overrideWithValue(
           contactsSource ?? FakeContactsSource(),
         ),
-        // BR-CONTACT-04: numbers without a country code are Greek in tests.
-        phoneRegionProvider.overrideWithValue('GR'),
+        // BR-CONTACT-04: the device is Greek in tests unless said otherwise.
+        deviceRegionProvider.overrideWith((ref) async => deviceRegion),
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
         ),
