@@ -11,6 +11,7 @@ class DriftSettingsRepository implements SettingsRepository {
   static const _enabled = 'reminders_enabled';
   static const _time = 'reminder_time';
   static const _asked = 'reminder_permission_asked';
+  static const _summary = 'reach_out_summary';
 
   @override
   Stream<ReminderSettings> watchReminderSettings() =>
@@ -22,6 +23,7 @@ class DriftSettingsRepository implements SettingsRepository {
           hour: int.tryParse(time.first) ?? 9,
           minute: int.tryParse(time.last) ?? 0,
           permissionAsked: map[_asked] == 'true',
+          reachOutSummary: map[_summary] != 'false',
         );
       });
 
@@ -35,6 +37,7 @@ class DriftSettingsRepository implements SettingsRepository {
         value: '${two(s.hour)}:${two(s.minute)}',
       ),
       AppSettingsCompanion.insert(key: _asked, value: '${s.permissionAsked}'),
+      AppSettingsCompanion.insert(key: _summary, value: '${s.reachOutSummary}'),
     ]);
   });
 }

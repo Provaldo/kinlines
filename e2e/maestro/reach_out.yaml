@@ -1,0 +1,14 @@
+# F-009 Reach out: the app opens on Reach out and logging from a card works.
+# Needs someone due (e.g. dev build → Settings → seed people, then wait or log an
+# old interaction). Ids: docs/design/components.md.
+appId: app.circles.dev
+---
+- launchApp
+- assertVisible:
+    id: screen-reach-out
+- tapOn:
+    id: tab-people
+- tapOn:
+    id: tab-reach-out
+- assertVisible:
+    id: screen-reach-out

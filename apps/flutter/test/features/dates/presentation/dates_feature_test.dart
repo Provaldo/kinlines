@@ -223,14 +223,19 @@ void main() {
     expect(dates.of(ann.id), isEmpty);
   });
 
-  testWidgets('AC11 bottom navigation is People · Upcoming · Settings', (
+  testWidgets('AC11 bottom navigation: … People · Upcoming · Settings', (
     tester,
   ) async {
     await pump(tester);
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(bar.destinations, hasLength(3));
+    expect(bar.destinations, hasLength(4)); // F-009 put Reach out first
     final x = [
-      for (final k in ['tab-people', 'tab-upcoming', 'tab-settings'])
+      for (final k in [
+        'tab-reach-out',
+        'tab-people',
+        'tab-upcoming',
+        'tab-settings',
+      ])
         tester.getCenter(find.byKey(Key(k))).dx,
     ];
     expect(x, orderedEquals([...x]..sort()));

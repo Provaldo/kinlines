@@ -26,13 +26,14 @@ void main() {
   }
 
   testWidgets(
-    'F-001 AC17 boots into People; tabs are People, Upcoming, Settings',
+    'F-009 AC1 boots into Reach out; tabs are Reach out, People, Upcoming, '
+    'Settings',
     (tester) async {
       await pumpApp(tester);
 
-      expect(find.byKey(const Key('screen-people')), findsOneWidget);
+      expect(find.byKey(const Key('screen-reach-out')), findsOneWidget);
       final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-      expect(bar.destinations, hasLength(3)); // F-004 AC11 added Upcoming
+      expect(bar.destinations, hasLength(4)); // F-009 added Reach out
       expect(find.text('People'), findsWidgets);
       expect(find.text('Settings'), findsOneWidget);
       await expectMeetsA11yGuidelines(tester);
