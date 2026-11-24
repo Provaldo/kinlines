@@ -64,7 +64,7 @@ point for professional use. **NFC is deferred.** This is a new **M7**, before se
 - Schema v11. Nothing received is kept except what the user adds (like F-010).
 
 ## Business rules
-BR-CARD-01 … 05 (new, Proposed).
+BR-CARD-01 … 06 (Approved).
 
 ## Acceptance criteria
 - [ ] **AC1** — I can create, edit and delete cards (label, name, title, company, note, chosen methods) and mark
