@@ -142,6 +142,16 @@ void main() {
     expect(find.byKey(const Key('empty-reach-out')), findsOneWidget);
   });
 
+  testWidgets('the Log button keeps its test id and says who it is for '
+      '(emulator finding)', (tester) async {
+    final cy = people.seed('Cy', circleId: 'close_friends');
+    await contacted(cy.id, 10);
+    await pump(tester);
+    final id = find.bySemanticsIdentifier('btn-reach-out-log-${cy.id}');
+    expect(id, findsOneWidget);
+    expect(find.bySemanticsLabel('Log an interaction with Cy'), findsOneWidget);
+  });
+
   testWidgets('AC5 archived people never appear', (tester) async {
     final cy = people.seed('Cy', circleId: 'close_friends', archived: true);
     await contacted(cy.id, 30);

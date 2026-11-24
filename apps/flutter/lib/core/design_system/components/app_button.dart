@@ -28,6 +28,7 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expand = false,
+    this.semanticLabel,
     super.key,
   });
 
@@ -44,6 +45,10 @@ class AppButton extends StatelessWidget {
 
   /// Fills the available width.
   final bool expand;
+
+  /// What screen readers say instead of [label], e.g. "Log an interaction
+  /// with Ann" for a short "Log". The test id stays on the same node.
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +109,8 @@ class AppButton extends StatelessWidget {
 
     return Semantics(
       value: isLoading ? context.l10n.common_loading : null,
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
       child: leading == null
           ? Text(label)
           : Row(
