@@ -19,6 +19,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_card_scanner.dart';
 import 'fake_circles_repository.dart';
 import 'fake_contact_methods_repository.dart';
 import 'fake_contacts_source.dart';
@@ -52,6 +53,8 @@ Future<void> pumpCirclesApp(
   FakeLauncher? launcher,
   FakeMyCardsRepository? myCards,
   FakeSharer? sharer,
+  FakeCardScanner? scanner,
+  FakeIncomingCards? incoming,
   String? deviceRegion = 'GR',
   FakeNotificationService? notifications,
 
@@ -95,6 +98,10 @@ Future<void> pumpCirclesApp(
         ),
         launcherProvider.overrideWithValue(launcher ?? FakeLauncher()),
         sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
+        cardScannerProvider.overrideWithValue(scanner ?? FakeCardScanner()),
+        incomingCardsProvider.overrideWithValue(
+          incoming ?? FakeIncomingCards(),
+        ),
         myCardsRepositoryProvider.overrideWithValue(
           myCards ?? FakeMyCardsRepository(),
         ),

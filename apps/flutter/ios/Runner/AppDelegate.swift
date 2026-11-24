@@ -14,5 +14,9 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // F-015: .vcf files opened with Circles (see SceneDelegate.swift).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CirclesIncomingCards") {
+      IncomingCards.shared.attach(messenger: registrar.messenger())
+    }
   }
 }

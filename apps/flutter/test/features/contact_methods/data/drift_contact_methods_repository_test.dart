@@ -85,4 +85,16 @@ void main() {
     await repo.saveAll(ann, [ContactMethodDraft.fromMethod(bobPhone)]);
     expect((await repo.watchMethods(bob).first).single.value, phone.value);
   });
+
+  test(
+    'BR-CARD-03 livingMethods leaves out deleted people and methods',
+    () async {
+      await repo.saveAll(ann, [phone, work]);
+      await repo.saveAll(bob, [email]);
+      await repo.saveAll(ann, [phone]); // work removed
+      await DriftPeopleRepository(db, const Clock()).delete(bob);
+      final living = await repo.livingMethods();
+      expect(living.map((m) => m.value), [phone.value]);
+    },
+  );
 }

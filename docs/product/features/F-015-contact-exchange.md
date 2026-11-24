@@ -1,6 +1,6 @@
 # F-015 — My card and contact exchange
 
-- **Status:** Approved (owner, 2026-11-24)
+- **Status:** Done (2026-11-24)
 - **Milestone:** M7
 - **Personas:** P2 (primary for this feature), P1
 - **Related:** ADR-0019, ADR-0003 (local-first), ADR-0016 (phone contacts, read-only), BR-CARD-*,

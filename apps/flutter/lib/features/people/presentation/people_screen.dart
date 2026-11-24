@@ -68,6 +68,14 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                 ),
               ),
               TestId(
+                'menu-scan-card',
+                child: ListTile(
+                  leading: const Icon(Icons.qr_code_scanner_rounded),
+                  title: Text(l10n.scan_menu),
+                  onTap: () => Navigator.of(sheet).pop('scan'),
+                ),
+              ),
+              TestId(
                 'menu-share-my-card',
                 child: ListTile(
                   leading: const Icon(Icons.badge_outlined),
@@ -104,6 +112,8 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
         await _importContacts();
       case 'my-card':
         await context.pushNamed(RouteNames.myCard);
+      case 'scan':
+        await context.pushNamed(RouteNames.scanCard);
       case 'log':
         await context.pushNamed(RouteNames.personLog);
       case 'follow-up':

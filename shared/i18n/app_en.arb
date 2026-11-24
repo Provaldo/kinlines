@@ -2357,5 +2357,121 @@
   "share_nothing": "Tick at least one detail to share.",
   "@share_nothing": {
     "description": "Share contact screen when nothing is ticked."
+  },
+  "scan_menu": "Scan a card",
+  "@scan_menu": {
+    "description": "People tab + menu item (F-015)."
+  },
+  "scan_title": "Scan a card",
+  "@scan_title": {
+    "description": "Scan screen title."
+  },
+  "scan_explainTitle": "Scan their QR code",
+  "@scan_explainTitle": {
+    "description": "Camera explainer title (F-015 AC5)."
+  },
+  "scan_explainBody": "Circles uses the camera only to read the code, on this phone. Nothing is recorded or uploaded.",
+  "@scan_explainBody": {
+    "description": "Camera explainer body."
+  },
+  "scan_start": "Use the camera",
+  "@scan_start": {
+    "description": "Button starting the camera after the explainer."
+  },
+  "scan_hint": "Point the camera at their QR code",
+  "@scan_hint": {
+    "description": "Under the viewfinder."
+  },
+  "scan_notACard": "This QR code isn’t a contact card",
+  "@scan_notACard": {
+    "description": "When a scanned QR has no contact."
+  },
+  "scan_deniedTitle": "Camera access is off",
+  "@scan_deniedTitle": {
+    "description": "When the camera permission is refused."
+  },
+  "scan_deniedBody": "Allow the camera for Circles in the phone settings, or ask them to send their card as a file and open it with Circles.",
+  "@scan_deniedBody": {
+    "description": "Camera denied explanation (AC5)."
+  },
+  "received_title": "New contact",
+  "@received_title": {
+    "description": "Screen after scanning or opening a card (F-015 AC7)."
+  },
+  "received_pickTitle": "Which contact?",
+  "@received_pickTitle": {
+    "description": "When a file holds several cards (AC6)."
+  },
+  "received_details": "Details to keep",
+  "@received_details": {
+    "description": "Header above the received numbers / emails."
+  },
+  "received_metWhere": "Where did you meet?",
+  "@received_metWhere": {
+    "description": "Field on the New contact screen."
+  },
+  "received_metOn": "Met on {date}",
+  "@received_metOn": {
+    "description": "Button showing the date met; tap to change.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "received_followUp": "Add a follow-up next",
+  "@received_followUp": {
+    "description": "Switch: open the follow-up sheet after adding (F-006)."
+  },
+  "received_add": "Add to Circles",
+  "@received_add": {
+    "description": "Adds the received contact."
+  },
+  "received_added": "{name} added",
+  "@received_added": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "received_match": "{name} is already in Circles",
+  "@received_match": {
+    "description": "When the card matches someone (BR-CARD-03, AC8).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "received_update": "Update {name}",
+  "@received_update": {
+    "description": "Adds what is new to the existing person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "received_addAnyway": "Add as someone new",
+  "@received_addAnyway": {
+    "description": "Adds a new person despite the match."
+  },
+  "received_updated": "{count, plural, =0{{name} is up to date} =1{1 new detail for {name}} other{{count} new details for {name}}}",
+  "@received_updated": {
+    "description": "Snackbar after updating.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "received_unreadable": "This file isn’t a contact card Circles can read",
+  "@received_unreadable": {
+    "description": "Snackbar when an opened file has no contact."
   }
 }
