@@ -55,6 +55,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   on the person page and Overdue / Due today badges in the People list. New people become due one interval after being
   added. Database schema v9.
 
+- F-009 Reach out: a new first tab and home screen listing who to get in touch with today, in sections Today (dates and
+  follow-ups) · Overdue (most overdue relative to the goal first) · Due today · Coming up, one card per person with every
+  reason, last contact and preferred ways, and a Log button. Daily summary notification "N people to reach out to" at
+  the reminder time for the next 7 days (no names; switch in Settings → Reminders); tapping it opens Reach out.
+
 ### Fixed
 - Lists and chip rows can be scrolled by dragging with a mouse (emulator, desktop), not only by touch.
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.

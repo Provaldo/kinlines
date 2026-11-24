@@ -1,6 +1,6 @@
 # F-009 — Reach out (home)
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** Done (2026-11-24)
 - **Milestone:** M5
 - **Personas:** P1, P2
 - **Related:** BR-REACH-*, BR-GOAL-*, BR-REM-*, ADR-0015, F-004 (Upcoming), F-006 (follow-ups), F-007 (reminders),
@@ -53,7 +53,8 @@ BR-REACH-01, BR-REACH-02 (new), BR-REM-07 (new), BR-GOAL-*.
   sections are hidden. (BR-REACH-01)
 - [ ] **AC3** — A person with a birthday today and an overdue goal appears once, under Today, with both reasons.
   (BR-REACH-02)
-- [ ] **AC4** — Logging from a card removes the person from Overdue/Due; undoing the log brings them back.
+- [ ] **AC4** — Logging from a card removes the person from Overdue/Due (deleting that interaction from the timeline
+  brings them back; logging has no undo, F-005).
 - [ ] **AC5** — Archived people never appear. (BR-GOAL-06)
 - [ ] **AC6** — Empty state "All caught up"; with no goals at all, it links to Contact goals.
 - [ ] **AC7** — The daily summary is scheduled at the reminder time with the right count per day for the next 7 days;
