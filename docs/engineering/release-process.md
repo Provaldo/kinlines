@@ -2,7 +2,7 @@
 
 ## Versioning
 SemVer `MAJOR.MINOR.PATCH+BUILD`. The build number is set by CI. Conventional Commits drive the CHANGELOG
-(release-please or a similar tool, decided by ADR when we reach M8).
+(release-please or a similar tool, decided by ADR when we reach M9).
 
 ## Environments / flavors
 See `environments.md`. Only the `prod` flavor goes to the stores.
@@ -18,7 +18,7 @@ See `environments.md`. Only the `prod` flavor goes to the stores.
 Internal (owner) → Closed testing (friends; Google Play requires 12 testers for 14 days for new personal accounts) →
 Production with a staged rollout (10% → 50% → 100%).
 
-## Store readiness checklist (M8)
+## Store readiness checklist (M9)
 - [ ] Privacy policy URL (hosted page) and in-app link
 - [ ] Google Play Data Safety form; Apple privacy "nutrition labels"
 - [ ] Permission rationales (contacts, notifications) in-app and in the iOS `Info.plist` strings

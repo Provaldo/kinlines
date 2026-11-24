@@ -13,4 +13,10 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-004](F-004-important-dates.md) | Important dates and the Upcoming tab | Done |
 | [F-005](F-005-interactions.md) | Interactions: log, timeline, last contacted | Done |
 | [F-006](F-006-follow-ups.md) | Follow-ups | Done |
-| [F-007](F-007-reminders.md) | Reminders (local notifications) | Approved |
+| [F-007](F-007-reminders.md) | Reminders (local notifications) | Done |
+| [F-008](F-008-communication-goals.md) | Communication goals | Done |
+| [F-009](F-009-reach-out.md) | Reach out (home) | Done |
+| [F-010](F-010-contacts.md) | Contact methods and phone-contact import | Done |
+| [F-011](F-011-quick-actions.md) | Quick actions and "log this?" | Done |
+| [F-014](F-014-onboarding-tour.md) | Onboarding tour | Approved |
+| [F-015](F-015-contact-exchange.md) | My card and contact exchange | Approved |

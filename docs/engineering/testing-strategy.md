@@ -34,7 +34,7 @@ tests → Maestro flow. CI must be green at every step.
 - Bugs: write a failing test that reproduces the bug before fixing it.
 
 ## Coverage
-Gate: 70% on `domain/` + `data/` at M1, raised to 85% by M8. UI coverage is tracked but not gated.
+Gate: 70% on `domain/` + `data/` at M1, raised to 85% by M9. UI coverage is tracked but not gated.
 
 ## Manual testing
 - Per feature: `docs/qa/F-xxx.md` checklist (happy path, edge cases, a11y, dark mode, offline, permissions denied).
