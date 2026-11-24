@@ -10,6 +10,7 @@ abstract final class RouteNames {
   static const settings = 'settings';
   static const circles = 'circles';
   static const reminderSettings = 'reminder-settings';
+  static const contactGoals = 'contact-goals';
 }
 
 abstract final class RoutePaths {
@@ -27,4 +28,5 @@ abstract final class RoutePaths {
   /// Relative to [settings].
   static const circles = 'circles';
   static const reminderSettings = 'reminders';
+  static const contactGoals = 'goals';
 }

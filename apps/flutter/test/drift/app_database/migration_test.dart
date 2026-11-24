@@ -13,6 +13,7 @@ import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
 import 'generated/schema_v7.dart' as v7;
+import 'generated/schema_v8.dart' as v8;
 
 const _t = '2026-01-01T00:00:00.000Z';
 
@@ -262,6 +263,36 @@ void main() {
       ],
       'follow_up': false,
     });
+    await db.close();
+  });
+
+  test('v8 -> v9: default goals seeded for existing default circles only '
+      '(AC9)', () async {
+    final schema = await verifier.schemaAt(8);
+    final v8db = v8.DatabaseAtV8(schema.newConnection());
+    for (final (id, key, deleted) in [
+      ('c1', "'close_friends'", 'NULL'),
+      ('c2', "'business'", 'NULL'),
+      ('c3', "'acquaintances'", 'NULL'),
+      ('c4', "'family'", "'$_t'"),
+      ('c5', 'NULL', 'NULL'),
+    ]) {
+      await v8db.customStatement(
+        'INSERT INTO circles (id, created_at, updated_at, deleted_at, '
+        'color_token, sort_order, default_key) '
+        "VALUES ('$id', '$_t', '$_t', $deleted, 'sky', 0, $key)",
+      );
+    }
+    await v8db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 9);
+    final goals = {
+      for (final g in await db.select(db.communicationGoals).get())
+        g.ownerId: '${g.cadenceCount}/${g.cadencePeriod}',
+    };
+    expect(goals, {'c1': '1/week', 'c2': '1/quarter'});
+    expect(await db.select(db.circles).get(), hasLength(5));
     await db.close();
   });
 }

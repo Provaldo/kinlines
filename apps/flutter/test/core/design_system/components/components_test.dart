@@ -170,7 +170,7 @@ void main() {
       for (final (k, text) in [
         (StatusBadgeKind.onTrack, 'On track'),
         (StatusBadgeKind.dueSoon, 'Due soon'),
-        (StatusBadgeKind.due, 'Due'),
+        (StatusBadgeKind.due, 'Due today'),
         (StatusBadgeKind.overdue, 'Overdue'),
       ]) {
         final badge = find.byKey(Key('status-${k.testName}'));

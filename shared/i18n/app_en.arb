@@ -235,7 +235,7 @@
   "@status_dueSoon": {
     "description": "Contact status: it will soon be time to reach out to this person."
   },
-  "status_due": "Due",
+  "status_due": "Due today",
   "@status_due": {
     "description": "Contact status: it is time to reach out to this person."
   },
@@ -1452,5 +1452,201 @@
   "remind_max": "Up to 5 reminders",
   "@remind_max": {
     "description": "Shown when the limit is reached."
+  },
+  "settings_goals": "Contact goals",
+  "@settings_goals": {
+    "description": "Settings entry (F-008)."
+  },
+  "settings_goalsSubtitle": "How often to stay in touch",
+  "@settings_goalsSubtitle": {
+    "description": "Secondary text under Contact goals."
+  },
+  "goals_title": "Contact goals",
+  "@goals_title": {
+    "description": "Title of Settings → Contact goals."
+  },
+  "goals_intro": "Each circle has its own goal. Turn it on or off, or tap a circle to choose how often you'd like to be in touch.",
+  "@goals_intro": {
+    "description": "Intro line on the Contact goals page (also shown in the onboarding tour)."
+  },
+  "goals_off": "Off",
+  "@goals_off": {
+    "description": "A circle without an active goal."
+  },
+  "goals_switch": "Goal for {circle}",
+  "@goals_switch": {
+    "description": "Screen-reader label of a circle goal switch.",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      }
+    }
+  },
+  "goal_perWeek": "{count} per week",
+  "@goal_perWeek": {
+    "description": "Goal summary, e.g. \"2 per week\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goal_perMonth": "{count} per month",
+  "@goal_perMonth": {
+    "description": "Goal summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goal_perQuarter": "{count} per quarter",
+  "@goal_perQuarter": {
+    "description": "Goal summary (3 months).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goal_perYear": "{count} per year",
+  "@goal_perYear": {
+    "description": "Goal summary.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goal_editorTitle": "Contact goal for {name}",
+  "@goal_editorTitle": {
+    "description": "Title of the goal editor; name is a circle or a person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goal_count": "How many times",
+  "@goal_count": {
+    "description": "Label above the count stepper."
+  },
+  "goal_fewer": "Fewer",
+  "@goal_fewer": {
+    "description": "Tooltip of the − button."
+  },
+  "goal_more": "More",
+  "@goal_more": {
+    "description": "Tooltip of the + button."
+  },
+  "goal_period": "Per",
+  "@goal_period": {
+    "description": "Label above the period chips."
+  },
+  "goal_periodWeek": "Week",
+  "@goal_periodWeek": {
+    "description": "Period chip."
+  },
+  "goal_periodMonth": "Month",
+  "@goal_periodMonth": {
+    "description": "Period chip."
+  },
+  "goal_periodQuarter": "Quarter",
+  "@goal_periodQuarter": {
+    "description": "Period chip (3 months)."
+  },
+  "goal_periodYear": "Year",
+  "@goal_periodYear": {
+    "description": "Period chip."
+  },
+  "goal_media": "Preferred ways",
+  "@goal_media": {
+    "description": "Label above the preferred media chips."
+  },
+  "goal_everyDays": "{days, plural, =1{About every day} other{About every {days} days}}",
+  "@goal_everyDays": {
+    "description": "Live summary in the goal editor.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "goal_everyWeeks": "{count, plural, =1{About every week} other{About every {count} weeks}}",
+  "@goal_everyWeeks": {
+    "description": "Live summary in the goal editor.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goal_row": "Contact goal",
+  "@goal_row": {
+    "description": "Row label on the person page."
+  },
+  "goal_followsCircle": "Follows {circle} · {goal}",
+  "@goal_followsCircle": {
+    "description": "Person page: the person uses their circle's goal.",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "goal_custom": "Custom · {goal}",
+  "@goal_custom": {
+    "description": "Person page: the person has their own goal.",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "goal_none": "No contact goal",
+  "@goal_none": {
+    "description": "Person page: no goal applies."
+  },
+  "goal_choiceCircle": "Circle goal",
+  "@goal_choiceCircle": {
+    "description": "Override choice."
+  },
+  "goal_choiceCustom": "Custom",
+  "@goal_choiceCustom": {
+    "description": "Override choice."
+  },
+  "goal_choiceNone": "No goal",
+  "@goal_choiceNone": {
+    "description": "Override choice."
+  },
+  "goal_circleOff": "{circle} has no goal",
+  "@goal_circleOff": {
+    "description": "Shown under \"Circle goal\" when the circle's goal is off.",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      }
+    }
+  },
+  "status_dueIn": "{days, plural, =1{Due tomorrow} other{Due in {days} days}}",
+  "@status_dueIn": {
+    "description": "Contact status text (BR-GOAL-04).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "status_overdueDays": "{days, plural, =1{Overdue · 1 day} other{Overdue · {days} days}}",
+  "@status_overdueDays": {
+    "description": "Contact status text.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

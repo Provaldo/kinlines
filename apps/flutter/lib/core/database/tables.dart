@@ -139,3 +139,29 @@ class AppSettings extends Table {
   @override
   Set<Column<Object>> get primaryKey => {key};
 }
+
+/// `CommunicationGoal` in data-model.md (F-008). One per circle and at most
+/// one override per person. Rows are replaced or hard-deleted (settings-like).
+@DataClassName('CommunicationGoalRow')
+class CommunicationGoals extends Table with BaseColumns {
+  /// circle | person.
+  TextColumn get ownerType => text()();
+  TextColumn get ownerId => text()();
+
+  /// 1–10 (BR-GOAL-01).
+  IntColumn get cadenceCount => integer()();
+
+  /// week | month | quarter | year.
+  TextColumn get cadencePeriod => text()();
+
+  /// JSON list of `Medium.key`.
+  TextColumn get preferredMedia => text().withDefault(const Constant('[]'))();
+
+  /// Circle: Off when false. Person: "No goal" when false (BR-GOAL-02).
+  BoolColumn get enabled => boolean().withDefault(const Constant(true))();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {ownerType, ownerId},
+  ];
+}
