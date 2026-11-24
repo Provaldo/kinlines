@@ -149,6 +149,8 @@ abstract final class AppTheme {
         backgroundColor: c.surfaceHighest,
         contentTextStyle: textTheme.bodyMedium,
         actionTextColor: c.primary,
+        showCloseIcon: true,
+        closeIconColor: c.onSurfaceMuted,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),

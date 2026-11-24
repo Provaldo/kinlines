@@ -152,13 +152,11 @@ class _CirclesList extends ConsumerWidget {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.circles_deleted(name)),
-          action: SnackBarAction(
-            key: const Key('btn-undo'),
-            label: l10n.common_undo,
-            onPressed: () => controller.undoDelete(deletion),
-          ),
+        appSnackBar(
+          message: l10n.circles_deleted(name),
+          actionLabel: l10n.common_undo,
+          actionId: 'btn-undo',
+          onAction: () => controller.undoDelete(deletion),
         ),
       );
   }

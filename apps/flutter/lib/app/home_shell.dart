@@ -5,10 +5,19 @@ import 'package:material_ui/material_ui.dart';
 
 /// Bottom navigation (labels always shown, ADR-0013): Reach out · People ·
 /// Upcoming · Settings.
-class HomeShell extends StatelessWidget {
+class HomeShell extends StatefulWidget {
   const new({required this.shell, super.key});
 
   final StatefulNavigationShell shell;
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  StatefulNavigationShell get shell => widget.shell;
 
   @override
   Widget build(BuildContext context) {
@@ -17,11 +26,14 @@ class HomeShell extends StatelessWidget {
       // Own messenger for the tab pages: snackbars then belong to each page's
       // Scaffold, so its + button moves above them instead of being covered
       // (nested Scaffolds only show snackbars in the outermost one).
-      body: ScaffoldMessenger(child: shell),
+      body: ScaffoldMessenger(key: _messenger, child: shell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        onDestinationSelected: (i) {
+          // A snackbar belongs to the tab it was shown on (owner request).
+          _messenger.currentState?.removeCurrentSnackBar();
+          shell.goBranch(i, initialLocation: i == shell.currentIndex);
+        },
         destinations: [
           TestId(
             'tab-reach-out',
