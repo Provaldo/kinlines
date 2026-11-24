@@ -1749,5 +1749,172 @@
         "type": "String"
       }
     }
+  },
+  "contact_title": "Contact",
+  "@contact_title": {
+    "description": "Heading of the contact details group (person form and page)."
+  },
+  "contact_addPhone": "Phone",
+  "@contact_addPhone": {
+    "description": "Button adding a phone number row in the person form."
+  },
+  "contact_addEmail": "Email",
+  "@contact_addEmail": {
+    "description": "Button adding an email row in the person form."
+  },
+  "contact_addApp": "Other app",
+  "@contact_addApp": {
+    "description": "Button adding a messaging app / social profile row in the person form."
+  },
+  "contact_pickAppTitle": "Add an app",
+  "@contact_pickAppTitle": {
+    "description": "Title of the sheet listing apps to add to a person."
+  },
+  "contact_add": "Add",
+  "@contact_add": {
+    "description": "Button on the person page to add contact details (opens the form)."
+  },
+  "contact_empty": "No phone, email or apps yet",
+  "@contact_empty": {
+    "description": "Person page when there are no contact details."
+  },
+  "contactKind_phone": "Phone",
+  "@contactKind_phone": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_email": "Email",
+  "@contactKind_email": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_whatsapp": "WhatsApp",
+  "@contactKind_whatsapp": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_viber": "Viber",
+  "@contactKind_viber": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_signal": "Signal",
+  "@contactKind_signal": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_telegram": "Telegram",
+  "@contactKind_telegram": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_instagram": "Instagram",
+  "@contactKind_instagram": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_messenger": "Messenger",
+  "@contactKind_messenger": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_facebook": "Facebook",
+  "@contactKind_facebook": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_linkedin": "LinkedIn",
+  "@contactKind_linkedin": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactKind_other": "Other",
+  "@contactKind_other": {
+    "description": "Name of a way to reach someone (contact method kind)."
+  },
+  "contactLabel_mobile": "Mobile",
+  "@contactLabel_mobile": {
+    "description": "Label of a phone number or email."
+  },
+  "contactLabel_home": "Home",
+  "@contactLabel_home": {
+    "description": "Label of a phone number or email."
+  },
+  "contactLabel_work": "Work",
+  "@contactLabel_work": {
+    "description": "Label of a phone number or email."
+  },
+  "contactLabel_other": "Other",
+  "@contactLabel_other": {
+    "description": "Label of a phone number or email."
+  },
+  "contact_labelTooltip": "Label: {label}",
+  "@contact_labelTooltip": {
+    "description": "Tooltip / screen reader text of the label chooser of a number or email.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "contact_primary": "Primary",
+  "@contact_primary": {
+    "description": "Chip marking the primary number or email."
+  },
+  "contact_remove": "Remove {what}",
+  "@contact_remove": {
+    "description": "Screen reader text of the remove button of a contact row; what = e.g. \"Phone\".",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "contact_otherLabel": "What is it?",
+  "@contact_otherLabel": {
+    "description": "Label field of an \"Other\" contact method, e.g. \"Blog\"."
+  },
+  "contact_appNumberHelper": "Leave empty to use the mobile number",
+  "@contact_appNumberHelper": {
+    "description": "Helper under the number of WhatsApp / Viber / Signal."
+  },
+  "contact_telegramHelper": "Number or username; empty = mobile number",
+  "@contact_telegramHelper": {
+    "description": "Helper under the Telegram field."
+  },
+  "contact_handleHelper": "Username or profile link",
+  "@contact_handleHelper": {
+    "description": "Helper under Instagram / Messenger / Facebook / LinkedIn fields."
+  },
+  "contact_errorPhone": "Enter a phone number",
+  "@contact_errorPhone": {
+    "description": "Validation error."
+  },
+  "contact_errorEmail": "Enter an email address like name@example.com",
+  "@contact_errorEmail": {
+    "description": "Validation error."
+  },
+  "contact_errorHandle": "Enter a number or a username",
+  "@contact_errorHandle": {
+    "description": "Validation error (Telegram)."
+  },
+  "contact_errorRequired": "Enter a username or link",
+  "@contact_errorRequired": {
+    "description": "Validation error (empty handle)."
+  },
+  "contact_errorLabel": "Say what it is",
+  "@contact_errorLabel": {
+    "description": "Validation error (Other without a label)."
+  },
+  "contact_usesNumber": "Uses {number}",
+  "@contact_usesNumber": {
+    "description": "Under an app that uses the mobile number.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "contact_noMobile": "Add a mobile number to use it",
+  "@contact_noMobile": {
+    "description": "Under an app that has no number to use."
+  },
+  "contact_copied": "Copied",
+  "@contact_copied": {
+    "description": "Snackbar after copying a number / email / handle."
+  },
+  "contact_copyHint": "copy",
+  "@contact_copyHint": {
+    "description": "Screen reader hint for long-pressing a contact method."
   }
 }

@@ -3,6 +3,7 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/contact_methods/presentation/contact_section.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/facts/presentation/facts_section.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_block.dart';
@@ -150,6 +151,11 @@ class PersonScreen extends ConsumerWidget {
               FollowUpsBlock(personId: person.id),
               const SizedBox(height: AppSpacing.lg),
               TimelineSection(personId: person.id),
+              const SizedBox(height: AppSpacing.lg),
+              ContactSection(
+                personId: person.id,
+                onAdd: () => _onAction(context, ref, person, _Action.edit),
+              ),
               const SizedBox(height: AppSpacing.lg),
               DatesSection(personId: person.id),
               const SizedBox(height: AppSpacing.lg),
