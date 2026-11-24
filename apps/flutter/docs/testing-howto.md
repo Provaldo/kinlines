@@ -14,11 +14,14 @@ Strategy: `docs/engineering/testing-strategy.md`. This page covers the mechanics
 - **Golden (alchemist):** `test/core/design_system/components/components_golden_test.dart`, one file per component ×
   light / dark / dark at 2× text. Update with `flutter test --update-goldens test/core/design_system` **only
   intentionally**, and review the PNG diff in the PR. `goldens/ci/` (text drawn as blocks, OS-independent) is committed
-  and checked in CI; `goldens/windows|macos|linux/` (real fonts) are local-only previews and git-ignored.
-  CI goldens allow a 0.05% pixel diff (`test/flutter_test_config.dart`) for Windows-vs-Linux anti-aliasing.
-  If a CI golden still fails only on Linux (small images can exceed 0.05%), download the `golden-failures` artifact
-  of the failed run (`gh run download <run> -n golden-failures`) and commit its `*_testImage.png` as the golden after
-  checking it shows the intended change.
+  and checked on Linux only (CI); `goldens/windows|macos|linux/` (real fonts) are local previews and git-ignored.
+  Windows renders the block text's edge differently (a whole pixel column, >1% on small images), so CI goldens are
+  rendered on Linux too (`test/flutter_test_config.dart`):
+  - **Changed golden:** push; the failed run uploads `golden-failures` (`gh run download <run> -n golden-failures`);
+    commit its `*_testImage.png` as the golden after checking it shows the intended change.
+  - **New golden or many changes:** run the CI workflow by hand with **Update CI goldens**
+    (`gh workflow run ci.yml -f update_goldens=true --ref <branch>`), download the `ci-goldens` artifact and commit
+    it into `goldens/ci/`.
 - **Async after taps:** some actions do async work without scheduling frames (e.g. saving an interaction looks up
   due follow-ups), which `pumpAndSettle` does not wait for. Use `settleAsync(tester)` (`test/helpers/settle.dart`).
 - **Accessibility:** call `usePhoneViewport(tester)` first (412×915 like a Pixel 8; the 800×600 default puts
