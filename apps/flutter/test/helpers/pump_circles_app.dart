@@ -5,6 +5,7 @@ import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
+import 'package:circles/features/contact_exchange/presentation/my_cards_controller.dart';
 import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/facts/presentation/facts_controller.dart';
@@ -28,9 +29,11 @@ import 'fake_goals_repository.dart';
 import 'fake_interactions_repository.dart';
 import 'fake_launcher.dart';
 import 'fake_links_repository.dart';
+import 'fake_my_cards_repository.dart';
 import 'fake_notification_service.dart';
 import 'fake_people_repository.dart';
 import 'fake_settings_repository.dart';
+import 'fake_sharer.dart';
 
 /// Pumps the whole app (router, theme, l10n) on fake repositories.
 Future<void> pumpCirclesApp(
@@ -47,6 +50,8 @@ Future<void> pumpCirclesApp(
   FakeContactMethodsRepository? contactMethods,
   FakeContactsSource? contactsSource,
   FakeLauncher? launcher,
+  FakeMyCardsRepository? myCards,
+  FakeSharer? sharer,
   String? deviceRegion = 'GR',
   FakeNotificationService? notifications,
 
@@ -89,6 +94,10 @@ Future<void> pumpCirclesApp(
           contactMethods ?? FakeContactMethodsRepository(),
         ),
         launcherProvider.overrideWithValue(launcher ?? FakeLauncher()),
+        sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
+        myCardsRepositoryProvider.overrideWithValue(
+          myCards ?? FakeMyCardsRepository(),
+        ),
         contactsSourceProvider.overrideWithValue(
           contactsSource ?? FakeContactsSource(),
         ),

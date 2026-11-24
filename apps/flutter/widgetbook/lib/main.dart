@@ -400,6 +400,22 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'QrCode',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Contact card',
+            builder: (_) => const SizedBox(
+              width: 240,
+              child: QrCode(
+                testId: 'qr-card',
+                data: 'Ann Lee · +30 691 234 5678',
+                semanticLabel: 'QR code',
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'QuickActionBar',
         useCases: [
           WidgetbookUseCase(

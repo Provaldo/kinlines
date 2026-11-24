@@ -22,7 +22,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Action { edit, updateFromPhone, archive, unarchive, delete }
+enum _Action { edit, share, updateFromPhone, archive, unarchive, delete }
 
 /// A person's page (F-001 version; later milestones add facts, dates and
 /// interactions). Test id: `screen-person-<id>`.
@@ -74,6 +74,11 @@ class PersonScreen extends ConsumerWidget {
                   PopupMenuItem(
                     value: _Action.edit,
                     child: Text(l10n.person_edit),
+                  ),
+                  PopupMenuItem(
+                    key: const Key('menu-share-contact'),
+                    value: _Action.share,
+                    child: Text(l10n.share_contactMenu),
                   ),
                   if (person.phoneContactId != null)
                     PopupMenuItem(
@@ -220,6 +225,11 @@ class PersonScreen extends ConsumerWidget {
       case _Action.edit:
         await context.pushNamed(
           RouteNames.personEdit,
+          pathParameters: {'personId': person.id},
+        );
+      case _Action.share:
+        await context.pushNamed(
+          RouteNames.personShare,
           pathParameters: {'personId': person.id},
         );
       case _Action.updateFromPhone:

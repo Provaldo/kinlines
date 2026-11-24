@@ -2209,5 +2209,153 @@
         "type": "String"
       }
     }
+  },
+  "settings_myCards": "My cards",
+  "@settings_myCards": {
+    "description": "Settings row (F-015)."
+  },
+  "settings_myCardsSubtitle": "Share your details with a QR code",
+  "@settings_myCardsSubtitle": {
+    "description": "Settings row subtitle (F-015)."
+  },
+  "cards_title": "My cards",
+  "@cards_title": {
+    "description": "My cards screen title."
+  },
+  "cards_add": "New card",
+  "@cards_add": {
+    "description": "Button creating a card."
+  },
+  "cards_emptyTitle": "Create your card",
+  "@cards_emptyTitle": {
+    "description": "My cards empty state title."
+  },
+  "cards_emptyMessage": "Share your number, email and apps with a QR code or a message: phone to phone, nothing uploaded.",
+  "@cards_emptyMessage": {
+    "description": "My cards empty state."
+  },
+  "cards_default": "Default",
+  "@cards_default": {
+    "description": "Badge on the default card."
+  },
+  "cards_setDefault": "Make default",
+  "@cards_setDefault": {
+    "description": "Menu item on a card."
+  },
+  "cards_edit": "Edit",
+  "@cards_edit": {
+    "description": "Menu item on a card."
+  },
+  "cards_delete": "Delete card",
+  "@cards_delete": {
+    "description": "Menu item on a card."
+  },
+  "cards_deleted": "Card deleted",
+  "@cards_deleted": {
+    "description": "Snackbar."
+  },
+  "cards_newTitle": "New card",
+  "@cards_newTitle": {
+    "description": "Card editor title (new)."
+  },
+  "cards_editTitle": "Edit card",
+  "@cards_editTitle": {
+    "description": "Card editor title (edit)."
+  },
+  "cards_label": "Card name",
+  "@cards_label": {
+    "description": "Card editor field, e.g. Work."
+  },
+  "cards_labelHelper": "For you only, e.g. Work or Personal",
+  "@cards_labelHelper": {
+    "description": "Helper under the card name."
+  },
+  "cards_title_field": "Title",
+  "@cards_title_field": {
+    "description": "Card editor field: job title."
+  },
+  "cards_company": "Company",
+  "@cards_company": {
+    "description": "Card editor field."
+  },
+  "cards_note": "What I do",
+  "@cards_note": {
+    "description": "Card editor field: a short line shared with the card."
+  },
+  "cards_errorRequired": "Required",
+  "@cards_errorRequired": {
+    "description": "Card editor validation."
+  },
+  "cards_showQr": "Show QR code",
+  "@cards_showQr": {
+    "description": "Button on a card / share screen."
+  },
+  "cards_share": "Share",
+  "@cards_share": {
+    "description": "Button opening the share sheet with the card."
+  },
+  "cards_qrLabel": "QR code with {name}’s details",
+  "@cards_qrLabel": {
+    "description": "Screen reader text of a card QR code.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cards_qrHelp": "Let them scan it with their phone’s camera.",
+  "@cards_qrHelp": {
+    "description": "Text under a card QR code."
+  },
+  "cards_tooBig": "Too many details for a QR code. Share it as a file instead.",
+  "@cards_tooBig": {
+    "description": "BR-CARD-05."
+  },
+  "cards_shareMyCard": "Share my card",
+  "@cards_shareMyCard": {
+    "description": "People tab + menu item (F-015)."
+  },
+  "share_contactMenu": "Share contact",
+  "@share_contactMenu": {
+    "description": "Person page menu item (F-015)."
+  },
+  "share_contactTitle": "Share {name}’s details",
+  "@share_contactTitle": {
+    "description": "Share contact screen title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_contactHelp": "Only what you tick is shared. Notes, facts and history never leave Circles.",
+  "@share_contactHelp": {
+    "description": "Share contact screen explanation (BR-CARD-01)."
+  },
+  "share_confirmTitle": "Share {name}’s details?",
+  "@share_confirmTitle": {
+    "description": "Confirmation before sharing a person (BR-CARD-06).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_confirmBody": "You’re about to give {name}’s contact details to someone else.",
+  "@share_confirmBody": {
+    "description": "Confirmation body.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_confirm": "Share",
+  "@share_confirm": {
+    "description": "Confirms sharing a person."
+  },
+  "share_nothing": "Tick at least one detail to share.",
+  "@share_nothing": {
+    "description": "Share contact screen when nothing is ticked."
   }
 }
