@@ -32,6 +32,15 @@ class DriftContactMethodsRepository implements ContactMethodsRepository {
           });
 
   @override
+  Future<List<ContactMethod>> livingMethods() async {
+    final people = _db.people;
+    final rows = await (_db.select(_methods).join([
+      innerJoin(people, people.id.equalsExp(_methods.personId)),
+    ])..where(_methods.deletedAt.isNull() & people.deletedAt.isNull())).get();
+    return [for (final r in rows) _toDomain(r.readTable(_methods))];
+  }
+
+  @override
   Future<void> saveAll(String personId, List<ContactMethodDraft> drafts) =>
       _db.transaction(() async {
         final now = _clock.now().toUtc();

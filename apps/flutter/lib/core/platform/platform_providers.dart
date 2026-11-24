@@ -1,8 +1,10 @@
 import 'dart:ui';
 
 import 'package:circles/core/logging/app_logger.dart';
+import 'package:circles/core/platform/card_scanner.dart';
 import 'package:circles/core/platform/contacts_source.dart';
 import 'package:circles/core/platform/flutter_contacts_source.dart';
+import 'package:circles/core/platform/incoming_cards.dart';
 import 'package:circles/core/platform/launcher.dart';
 import 'package:circles/core/platform/share_plus_sharer.dart';
 import 'package:circles/core/platform/sharer.dart';
@@ -23,6 +25,14 @@ Launcher launcher(Ref ref) => const UrlLauncherLauncher();
 /// The share sheet (ADR-0019). Overridden in tests with a fake.
 @Riverpod(keepAlive: true)
 Sharer sharer(Ref ref) => const SharePlusSharer();
+
+/// The QR scanner (ADR-0019). Overridden in tests with a fake.
+@Riverpod(keepAlive: true)
+CardScanner cardScanner(Ref ref) => const MobileScannerCardScanner();
+
+/// `.vcf` files opened with Circles (ADR-0019). Overridden in tests.
+@Riverpod(keepAlive: true)
+IncomingCards incomingCards(Ref ref) => ChannelIncomingCards();
 
 const _deviceChannel = MethodChannel('app.circles/device');
 

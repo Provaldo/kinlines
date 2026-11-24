@@ -52,6 +52,15 @@ class FakeContactMethodsRepository implements ContactMethodsRepository {
     }
   }
 
+  /// Test people aren't deleted unless listed here.
+  final deletedPeople = <String>{};
+
+  @override
+  Future<List<ContactMethod>> livingMethods() async => [
+    for (final m in _methods)
+      if (!deletedPeople.contains(m.personId)) m,
+  ];
+
   @override
   Future<void> saveAll(String personId, List<ContactMethodDraft> drafts) async {
     final existing = {
