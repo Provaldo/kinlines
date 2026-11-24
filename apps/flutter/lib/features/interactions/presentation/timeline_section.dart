@@ -1,5 +1,6 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
@@ -66,6 +67,7 @@ class TimelineSection extends ConsumerWidget {
             variant: AppButtonVariant.text,
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
+              final root = ref.read(rootNavigatorKeyProvider);
               final l10n = context.l10n;
               final result = await LogInteractionSheet.show(
                 context,
@@ -74,7 +76,7 @@ class TimelineSection extends ConsumerWidget {
               if (result != LogSheetResult.saved) return;
               showLoggedWithFollowUpAction(
                 messenger,
-                ref,
+                root,
                 personId: personId,
                 message: l10n.log_saved,
                 actionLabel: l10n.followUps_add,
@@ -170,13 +172,11 @@ class TimelineList extends ConsumerWidget {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.interactions_deleted),
-          action: SnackBarAction(
-            key: const Key('btn-undo'),
-            label: l10n.common_undo,
-            onPressed: () => controller.undoDelete(i.id),
-          ),
+        appSnackBar(
+          message: l10n.interactions_deleted,
+          actionLabel: l10n.common_undo,
+          actionId: 'btn-undo',
+          onAction: () => controller.undoDelete(i.id),
         ),
       );
   }

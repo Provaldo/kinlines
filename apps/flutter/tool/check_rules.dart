@@ -18,6 +18,8 @@ class Rule {
 
 bool _notTokens(String p) => !p.startsWith('lib/core/design_system/tokens/');
 
+bool _notDesignSystem(String p) => !p.startsWith('lib/core/design_system/');
+
 bool _uiCode(String p) =>
     (p.startsWith('lib/features/') && p.contains('/presentation/')) ||
     p.startsWith('lib/core/design_system/components/');
@@ -38,6 +40,12 @@ final rules = [
     'no-print',
     RegExp(r'\b(print|debugPrint)\('),
     'Log via AppLogger (and never log personal data).',
+  ),
+  Rule(
+    'no-raw-snackbar',
+    RegExp(r'(?<![A-Za-z_])SnackBar\('),
+    'Use appSnackBar(...) from the design system (close button, auto-close).',
+    appliesTo: _notDesignSystem,
   ),
   Rule(
     'no-timezone-browser',

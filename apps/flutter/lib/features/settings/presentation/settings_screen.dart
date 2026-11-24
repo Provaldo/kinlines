@@ -85,6 +85,6 @@ class SettingsScreen extends ConsumerWidget {
       ref.read(peopleRepositoryProvider),
       circleIds: [for (final c in circles) c.circle.id],
     );
-    messenger.showSnackBar(SnackBar(content: Text(l10n.dev_seeded(count))));
+    messenger.showSnackBar(appSnackBar(message: l10n.dev_seeded(count)));
   }
 }

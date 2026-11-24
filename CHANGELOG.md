@@ -61,6 +61,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   the reminder time for the next 7 days (no names; switch in Settings → Reminders); tapping it opens Reach out.
 
 ### Fixed
+- "Add follow-up" in the "Interaction logged" message did nothing after logging from a Reach out card (the card was
+  already gone). Snackbars now have a close button, close by themselves after 4 s (kept open while a screen reader is
+  on) and close when you switch tabs.
 - Lists and chip rows can be scrolled by dragging with a mouse (emulator, desktop), not only by touch.
 - Snackbars (Undo, "Interaction logged") covered the People tab's + button; tab pages now have their own messenger.
 - Forms could save stale values if Save was tapped before the next frame; they now validate at tap time.

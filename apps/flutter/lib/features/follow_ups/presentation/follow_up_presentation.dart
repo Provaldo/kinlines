@@ -1,8 +1,10 @@
+import 'dart:async';
+
+import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,9 +27,13 @@ extension FollowUpTextsX on BuildContext {
 
 /// "Interaction logged" (or another [message]) with an "Add follow-up"
 /// action (F-006 AC6). Works after the calling page is gone.
+///
+/// Takes the root navigator (not a `WidgetRef`): callers read it before
+/// opening the log sheet, because the widget that logged may be gone by now
+/// (a Reach out card disappears once the interaction is logged).
 void showLoggedWithFollowUpAction(
   ScaffoldMessengerState messenger,
-  WidgetRef ref, {
+  GlobalKey<NavigatorState> root, {
   required String personId,
   required String message,
   required String actionLabel,
@@ -35,13 +41,16 @@ void showLoggedWithFollowUpAction(
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(
-        content: Text(message),
-        action: SnackBarAction(
-          key: const Key('btn-snack-add-follow-up'),
-          label: actionLabel,
-          onPressed: () => FollowUpSheet.showFromRoot(ref, personId: personId),
-        ),
+      appSnackBar(
+        message: message,
+        actionLabel: actionLabel,
+        actionId: 'btn-snack-add-follow-up',
+        onAction: () {
+          final context = root.currentContext;
+          if (context != null) {
+            unawaited(FollowUpSheet.show(context, personId: personId));
+          }
+        },
       ),
     );
 }
