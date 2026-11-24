@@ -2080,5 +2080,92 @@
         "type": "String"
       }
     }
+  },
+  "qa_call": "Call",
+  "@qa_call": {
+    "description": "Quick action button label (F-011)."
+  },
+  "qa_sms": "SMS",
+  "@qa_sms": {
+    "description": "Quick action button label (F-011)."
+  },
+  "qa_email": "Email",
+  "@qa_email": {
+    "description": "Quick action button label (F-011)."
+  },
+  "qa_actionFor": "{action} {name}",
+  "@qa_actionFor": {
+    "description": "Screen reader text of a quick action, e.g. \"Call Ann\"; reorder freely in translations.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qa_more": "More",
+  "@qa_more": {
+    "description": "Reach out card button opening the other quick actions."
+  },
+  "qa_sheetTitle": "Reach {name}",
+  "@qa_sheetTitle": {
+    "description": "Title of the quick actions sheet (long-press on a person, More on a card).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qa_noActions": "No phone, email or app for {name} yet",
+  "@qa_noActions": {
+    "description": "Quick actions sheet when the person has none.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qa_addContact": "Add contact details",
+  "@qa_addContact": {
+    "description": "Button in the empty quick actions sheet, opens the person form."
+  },
+  "qa_openFailed": "Couldn’t open {app}",
+  "@qa_openFailed": {
+    "description": "Snackbar when the other app could not be opened.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "qa_logTitle": "{medium, select, call{Log this call with {name}?} message{Log this message with {name}?} email{Log this email with {name}?} other{Log this with {name}?}}",
+  "@qa_logTitle": {
+    "description": "\"Log this?\" prompt after coming back from a quick action (F-011 AC5). medium = call | message | email | social_media.",
+    "placeholders": {
+      "medium": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qa_log": "Log",
+  "@qa_log": {
+    "description": "Logs the interaction from the \"Log this?\" prompt."
+  },
+  "qa_notNow": "Not now",
+  "@qa_notNow": {
+    "description": "Dismisses the \"Log this?\" prompt without logging."
+  },
+  "qa_edit": "Edit",
+  "@qa_edit": {
+    "description": "Opens the full log sheet from the \"Log this?\" prompt."
+  },
+  "qa_longPressHint": "call or message",
+  "@qa_longPressHint": {
+    "description": "Screen reader hint for long-pressing a person row (opens quick actions)."
   }
 }

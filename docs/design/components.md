@@ -13,7 +13,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `StatusBadge` | OnTrack / DueSoon / Due / Overdue: color + icon + text | 4 states | `status-<state>` (`on-track`, `due-soon`, `due`, `overdue`) | ✅ |
 | `FactCard` | A fact by type; sensitive ones collapsed until tapped | normal, pinned, sensitive | `fact-<factId>` | ✅ |
 | `InteractionItem` | Timeline bubble: mine on the right, theirs on the left, with a "who reached out" label | mine, theirs, unknown; notes / no notes | `interaction-<id>` | ✅ |
-| `QuickActionBar` | Call / SMS / WhatsApp / Email | enabled per available method | `qa-<kind>` | ⬜ |
+| `QuickActionBar` | Round 48 dp buttons with a text label under each (Call, SMS, Email, chat apps), scrolls sideways | only available actions are passed in | `qa-<kind>` | ✅ |
 | `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ✅ |
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
 | `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
@@ -30,3 +30,8 @@ Import (F-010): `screen-import-contacts`, `menu-import-contacts` (People +), `em
 `import-circle` → `import-circle-<circleId>`, `btn-import`, `empty-contacts`, `empty-import-search`; Add person form
 `btn-import-from-phone`; person menu `menu-update-from-phone`. Settings: `settings-phone-region` →
 `screen-phone-region`, `region-auto`, `region-<ISO>` (ADR-0018).
+
+Quick actions (F-011): person page `qa-<kind>` (`call`, `sms`, `email`, `whatsapp`, `viber`, `signal`, `telegram`,
+`instagram`, `messenger`, `facebook`, `linkedin`); Reach out card `qa-<kind>-<personId>`, `btn-reach-out-more-<personId>`;
+`sheet-quick-actions` (long-press on a People row / More) with `qa-<kind>` rows and `btn-qa-add-contact`;
+`sheet-log-this` with `btn-log-this`, `btn-log-this-edit`, `btn-log-this-not-now`.

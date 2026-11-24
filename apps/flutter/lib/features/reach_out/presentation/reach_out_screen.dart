@@ -14,6 +14,9 @@ import 'package:circles/features/interactions/presentation/interaction_presentat
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/interactions/presentation/log_interaction_sheet.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/quick_actions/presentation/quick_action_presentation.dart';
+import 'package:circles/features/quick_actions/presentation/quick_actions_controller.dart';
+import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
 import 'package:circles/features/reach_out/domain/reach_out.dart';
 import 'package:circles/features/reach_out/presentation/reach_out_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -126,6 +129,11 @@ class _Card extends ConsumerWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final person = entry.person;
+    final actions = ref.watch(quickActionsProvider(person.id));
+    final preferred = [
+      for (final a in actions)
+        if (a.preferred) a,
+    ];
     final name = displayLabel(person);
     final media = [
       for (final r in entry.reasons)
@@ -219,18 +227,42 @@ class _Card extends ConsumerWidget {
                       ),
               ),
             const SizedBox(height: AppSpacing.xs),
-            Row(
+            // F-011 AC3: the preferred ways are buttons, the rest under More.
+            // Without a usable preferred way, the preferred media stay icons.
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              alignment: WrapAlignment.end,
               children: [
-                for (final m in media)
-                  Padding(
-                    padding: const EdgeInsets.only(right: AppSpacing.sm),
-                    child: Icon(
+                if (preferred.isEmpty)
+                  for (final m in media)
+                    Icon(
                       m.icon,
                       size: AppSizes.iconSm,
                       semanticLabel: context.mediumLabel(m),
                     ),
+                for (final a in preferred)
+                  AppButton(
+                    testId: '${a.kind.testId}-${person.id}',
+                    label: a.kind.label(context),
+                    semanticLabel: l10n.qa_actionFor(
+                      a.kind.label(context),
+                      name,
+                    ),
+                    icon: a.kind.icon,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => runQuickAction(context, ref, a, person),
                   ),
-                const Spacer(),
+                if (actions.length > preferred.length)
+                  AppButton(
+                    testId: 'btn-reach-out-more-${person.id}',
+                    label: l10n.qa_more,
+                    semanticLabel: l10n.qa_sheetTitle(name),
+                    icon: Icons.more_horiz_rounded,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => showQuickActionsSheet(context, person),
+                  ),
                 AppButton(
                   testId: 'btn-reach-out-log-${person.id}',
                   label: l10n.reachOut_log,

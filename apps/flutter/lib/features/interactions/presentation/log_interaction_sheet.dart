@@ -14,24 +14,36 @@ enum LogSheetResult { saved, deleted }
 /// Bottom sheet to log or edit an interaction (F-005). "Call, now" is
 /// 2 taps inside the sheet: pick Call, Save (vision G2).
 class LogInteractionSheet extends ConsumerStatefulWidget {
-  const new({required this.personId, this.interaction, super.key});
+  const new({
+    required this.personId,
+    this.interaction,
+    this.initialMedium,
+    super.key,
+  });
 
   final String personId;
 
   /// `null` to log a new one.
   final Interaction? interaction;
 
+  /// Preselected medium of a new one (F-011 "Log this?" → Edit).
+  final Medium? initialMedium;
+
   static Future<LogSheetResult?> show(
     BuildContext context, {
     required String personId,
     Interaction? interaction,
+    Medium? initialMedium,
   }) => showModalBottomSheet<LogSheetResult>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     useRootNavigator: true,
-    builder: (_) =>
-        LogInteractionSheet(personId: personId, interaction: interaction),
+    builder: (_) => LogInteractionSheet(
+      personId: personId,
+      interaction: interaction,
+      initialMedium: initialMedium,
+    ),
   );
 
   @override
@@ -40,7 +52,7 @@ class LogInteractionSheet extends ConsumerStatefulWidget {
 
 class _LogSheetState extends ConsumerState<LogInteractionSheet> {
   late final _notes = TextEditingController(text: widget.interaction?.notes);
-  late Medium? _medium = widget.interaction?.medium;
+  late Medium? _medium = widget.interaction?.medium ?? widget.initialMedium;
   late Initiator _who = widget.interaction?.initiatedBy ?? Initiator.unknown;
 
   /// UTC; null = now.
@@ -98,7 +110,14 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
         final controller = ref.read(interactionsControllerProvider.notifier);
         if (widget.interaction == null) {
           final created = await controller.create(widget.personId, draft);
-          await _offerToCompleteFollowUps(created.id);
+          if (mounted) {
+            await offerToCompleteFollowUps(
+              context,
+              ref,
+              personId: widget.personId,
+              interactionId: created.id,
+            );
+          }
         } else {
           await controller.update(widget.interaction!.id, draft);
         }
@@ -113,35 +132,6 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
           },
         );
     }
-  }
-
-  /// BR-REM-04: after logging, offer to complete the person's follow-ups
-  /// that are due today or earlier.
-  Future<void> _offerToCompleteFollowUps(String interactionId) async {
-    final followUps = ref.read(followUpsControllerProvider.notifier);
-    final due = await followUps.dueOnContact(widget.personId);
-    if (due.isEmpty || !mounted) return;
-    final l10n = context.l10n;
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(l10n.followUp_completeTitle(due.length)),
-        actions: [
-          AppButton(
-            testId: 'btn-complete-no',
-            label: l10n.followUp_completeNo,
-            variant: AppButtonVariant.text,
-            onPressed: () => Navigator.of(dialog).pop(false),
-          ),
-          AppButton(
-            testId: 'btn-complete-yes',
-            label: l10n.followUp_completeYes,
-            onPressed: () => Navigator.of(dialog).pop(true),
-          ),
-        ],
-      ),
-    );
-    if (yes ?? false) await followUps.completeOnContact(due, interactionId);
   }
 
   @override
@@ -262,4 +252,38 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
       ),
     );
   }
+}
+
+/// BR-REM-04: after logging, offer to complete the person's follow-ups that
+/// are due today or earlier. Shared by the log sheet and "Log this?" (F-011).
+Future<void> offerToCompleteFollowUps(
+  BuildContext context,
+  WidgetRef ref, {
+  required String personId,
+  required String interactionId,
+}) async {
+  final followUps = ref.read(followUpsControllerProvider.notifier);
+  final due = await followUps.dueOnContact(personId);
+  if (due.isEmpty || !context.mounted) return;
+  final l10n = context.l10n;
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      title: Text(l10n.followUp_completeTitle(due.length)),
+      actions: [
+        AppButton(
+          testId: 'btn-complete-no',
+          label: l10n.followUp_completeNo,
+          variant: AppButtonVariant.text,
+          onPressed: () => Navigator.of(dialog).pop(false),
+        ),
+        AppButton(
+          testId: 'btn-complete-yes',
+          label: l10n.followUp_completeYes,
+          onPressed: () => Navigator.of(dialog).pop(true),
+        ),
+      ],
+    ),
+  );
+  if (yes ?? false) await followUps.completeOnContact(due, interactionId);
 }

@@ -11,7 +11,7 @@ lib/
 │  ├─ router/                       # go_router config, route names
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
-│  ├─ platform/                     # ContactsSource (+ flutter_contacts impl, ADR-0016); device region (MethodChannel `app.circles/device` → MainActivity.kt, ADR-0018)
+│  ├─ platform/                     # ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); device region (MethodChannel `app.circles/device`, ADR-0018)
 │  ├─ l10n/                         # context.l10n extension + generated localizations (ARB source: /shared/i18n)
 │  ├─ logging/                      # AppLogger
 │  └─ utils/                        # Clock, Result, extensions
@@ -25,6 +25,7 @@ lib/
    ├─ follow_ups/                    # F-006
    ├─ contact_methods/               # F-010 numbers, emails, app handles; BR-CONTACT-04 normalization
    ├─ contacts_import/               # F-010 import / update from phone contacts (uses core/platform ContactsSource)
+   ├─ quick_actions/                 # F-011 links per app (QuickActionLinks), BR-QA rules, bar / sheet / "Log this?"
    ├─ upcoming/                      # Upcoming tab: dates + follow-ups (F-004, F-006)
    ├─ goals/
    ├─ reach_out/                     # (M5)
