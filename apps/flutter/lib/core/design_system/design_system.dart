@@ -12,6 +12,7 @@ export 'components/fact_card.dart';
 export 'components/interaction_item.dart';
 export 'components/person_avatar.dart';
 export 'components/person_tile.dart';
+export 'components/quick_action_bar.dart';
 export 'components/section_header.dart';
 export 'components/status_badge.dart';
 export 'components/test_id.dart';

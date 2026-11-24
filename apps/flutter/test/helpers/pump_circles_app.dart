@@ -26,6 +26,7 @@ import 'fake_facts_repository.dart';
 import 'fake_follow_ups_repository.dart';
 import 'fake_goals_repository.dart';
 import 'fake_interactions_repository.dart';
+import 'fake_launcher.dart';
 import 'fake_links_repository.dart';
 import 'fake_notification_service.dart';
 import 'fake_people_repository.dart';
@@ -45,6 +46,7 @@ Future<void> pumpCirclesApp(
   FakeGoalsRepository? goals,
   FakeContactMethodsRepository? contactMethods,
   FakeContactsSource? contactsSource,
+  FakeLauncher? launcher,
   String? deviceRegion = 'GR',
   FakeNotificationService? notifications,
 
@@ -86,6 +88,7 @@ Future<void> pumpCirclesApp(
         contactMethodsRepositoryProvider.overrideWithValue(
           contactMethods ?? FakeContactMethodsRepository(),
         ),
+        launcherProvider.overrideWithValue(launcher ?? FakeLauncher()),
         contactsSourceProvider.overrideWithValue(
           contactsSource ?? FakeContactsSource(),
         ),
