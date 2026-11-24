@@ -105,7 +105,7 @@ const summaryDays = 7;
 
 /// BR-REM-07: for each of the next [summaryDays] days (from [today]), how many
 /// people will be Overdue or Due today if nobody is contacted meanwhile.
-Map<DateTime, int> summaryCounts({
+Map<DateTime, int> summaryCountsFor({
   required List<({CommunicationGoal goal, DateTime startDay})> goals,
   required DateTime today,
 }) => {

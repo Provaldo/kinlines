@@ -3,12 +3,17 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/notifications/notification_service.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
+import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:circles/features/goals/presentation/goals_controller.dart';
+import 'package:circles/features/interactions/presentation/interactions_controller.dart';
+import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/reach_out/domain/reach_out.dart';
 import 'package:circles/features/reminders/data/drift_settings_repository.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
@@ -32,10 +37,14 @@ SettingsRepository settingsRepository(Ref ref) =>
 Stream<ReminderSettings> reminderSettings(Ref ref) =>
     ref.watch(settingsRepositoryProvider).watchReminderSettings();
 
+/// Payload of the daily summary: opens the Reach out tab (F-009 AC8).
+const reachOutPayload = 'reach-out';
+
 /// The notification texts (BR-REM-03: display name + event type only).
 ScheduledNotification toNotification(PlannedReminder r, AppLocalizations l10n) {
   final title = switch (r.subject) {
     FollowUpReminder() => l10n.notif_followUp(r.personLabel),
+    ReachOutSummary(:final count) => l10n.notif_reachOut(count),
     DateReminder(:final kind, :final offset, :final daysUntil, :final label) =>
       () {
         final when = whenPhrase(offset, daysUntil, l10n);
@@ -55,7 +64,7 @@ ScheduledNotification toNotification(PlannedReminder r, AppLocalizations l10n) {
     id: r.id,
     when: r.when,
     title: title,
-    payload: r.personId,
+    payload: r.subject is ReachOutSummary ? reachOutPayload : r.personId,
   );
 }
 
@@ -89,6 +98,7 @@ Future<int> reminderSync(Ref ref) async {
   final dates = await ref.watch(activeDatesForRemindersProvider.future);
   final followUps = await ref.watch(activeFollowUpsForRemindersProvider.future);
   final rules = await ref.watch(circleRulesProvider.future);
+  final summary = await ref.watch(summaryCountsProvider.future);
 
   final planned = remindersFor(
     dates: dates,
@@ -96,6 +106,7 @@ Future<int> reminderSync(Ref ref) async {
     circleRules: rules,
     settings: settings,
     now: ref.read(clockProvider).now(),
+    summary: summary,
   );
   final l10n = lookupAppLocalizations(appLocale());
   await ref.read(notificationServiceProvider).replaceAll([
@@ -111,6 +122,38 @@ Stream<List<(ImportantDate, Person)>> activeDatesForReminders(Ref ref) =>
 @Riverpod(keepAlive: true)
 Stream<List<(FollowUp, Person)>> activeFollowUpsForReminders(Ref ref) =>
     ref.watch(followUpsRepositoryProvider).watchOpenActive();
+
+/// BR-REM-07: people Overdue or Due today on each of the next 7 days.
+@Riverpod(keepAlive: true)
+Stream<Map<DateTime, int>> summaryCounts(Ref ref) async* {
+  final today = ref.watch(todayProvider);
+  final circleGoals = await ref.watch(circleGoalsProvider.future);
+  final personGoals = await ref.watch(personGoalsProvider.future);
+  final last = await ref.watch(lastContactedForRemindersProvider.future);
+  yield* ref.watch(peopleRepositoryProvider).watchPeople().map((people) {
+    final goals = [
+      for (final p in people)
+        if (goalStatusOf(
+              person: p,
+              circleGoals: circleGoals,
+              personGoals: personGoals,
+              lastContacted: last[p.id],
+              today: today,
+            ).goal
+            case final goal?)
+          (
+            goal: goal,
+            startDay: calendarDay((last[p.id] ?? p.createdAt).toLocal()),
+          ),
+    ];
+    return summaryCountsFor(goals: goals, today: today);
+  });
+}
+
+/// person id → last contact (kept alive for the sync).
+@Riverpod(keepAlive: true)
+Stream<Map<String, DateTime>> lastContactedForReminders(Ref ref) =>
+    ref.watch(interactionsRepositoryProvider).watchLastContacted();
 
 /// circle id → reminder rules (BR-REM-06).
 @Riverpod(keepAlive: true)

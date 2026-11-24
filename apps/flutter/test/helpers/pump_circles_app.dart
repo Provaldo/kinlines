@@ -1,5 +1,7 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
+import 'package:circles/core/router/app_router.dart';
+import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
@@ -42,12 +44,16 @@ Future<void> pumpCirclesApp(
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
   Flavor flavor = Flavor.prod,
+
+  /// Most feature tests start on People; Reach out tests pass its path.
+  String initialLocation = RoutePaths.people,
 }) async {
   final peopleRepo = people ?? FakePeopleRepository();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         flavorProvider.overrideWithValue(flavor),
+        initialLocationProvider.overrideWithValue(initialLocation),
         circlesRepositoryProvider.overrideWithValue(
           circles ?? FakeCirclesRepository(),
         ),

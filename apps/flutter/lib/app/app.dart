@@ -25,10 +25,14 @@ class App extends ConsumerWidget {
       // AC6: a tapped notification opens the person.
       ..listen(notificationOpensProvider, (_, next) {
         if (next case AsyncData(:final value)) {
-          router.goNamed(
-            RouteNames.person,
-            pathParameters: {'personId': value.personId},
-          );
+          if (value.personId == reachOutPayload) {
+            router.goNamed(RouteNames.reachOut); // daily summary (F-009 AC8)
+          } else {
+            router.goNamed(
+              RouteNames.person,
+              pathParameters: {'personId': value.personId},
+            );
+          }
         }
       });
     final flavor = ref.watch(flavorProvider);

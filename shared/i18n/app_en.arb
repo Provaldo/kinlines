@@ -1648,5 +1648,106 @@
         "type": "int"
       }
     }
+  },
+  "nav_reachOut": "Reach out",
+  "@nav_reachOut": {
+    "description": "Bottom navigation tab (home, F-009)."
+  },
+  "reachOut_title": "Reach out",
+  "@reachOut_title": {
+    "description": "Title of the Reach out tab."
+  },
+  "reachOut_today": "Today",
+  "@reachOut_today": {
+    "description": "Section: dates and follow-ups today."
+  },
+  "reachOut_overdue": "Overdue",
+  "@reachOut_overdue": {
+    "description": "Section."
+  },
+  "reachOut_dueToday": "Due today",
+  "@reachOut_dueToday": {
+    "description": "Section."
+  },
+  "reachOut_comingUp": "Coming up",
+  "@reachOut_comingUp": {
+    "description": "Section: due in the next few days."
+  },
+  "reachOut_log": "Log",
+  "@reachOut_log": {
+    "description": "Card button: log an interaction with this person."
+  },
+  "reachOut_logTooltip": "Log an interaction with {name}",
+  "@reachOut_logTooltip": {
+    "description": "Screen-reader label of the Log button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reachOut_followUp": "Follow-up: {topics}",
+  "@reachOut_followUp": {
+    "description": "Reason on a card; topics are shown only inside the app.",
+    "placeholders": {
+      "topics": {
+        "type": "String"
+      }
+    }
+  },
+  "reachOut_followUpNoTopics": "Follow-up",
+  "@reachOut_followUpNoTopics": {
+    "description": "Reason on a card when the follow-up has no topics."
+  },
+  "reachOut_followUpOverdue": "{days, plural, =1{Follow-up · 1 day overdue} other{Follow-up · {days} days overdue}}",
+  "@reachOut_followUpOverdue": {
+    "description": "Reason for an overdue follow-up.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reachOut_emptyTitle": "All caught up",
+  "@reachOut_emptyTitle": {
+    "description": "Empty state title."
+  },
+  "reachOut_emptyBody": "Nobody needs a message today. Enjoy your day!",
+  "@reachOut_emptyBody": {
+    "description": "Empty state body."
+  },
+  "reachOut_emptyNoGoals": "Set contact goals to see who to get in touch with.",
+  "@reachOut_emptyNoGoals": {
+    "description": "Empty state body when no circle has a goal."
+  },
+  "reachOut_setGoals": "Set contact goals",
+  "@reachOut_setGoals": {
+    "description": "Empty state button."
+  },
+  "notif_reachOut": "{count, plural, =1{1 person to reach out to} other{{count} people to reach out to}}",
+  "@notif_reachOut": {
+    "description": "Daily summary notification. No names (BR-REM-03/07).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminders_summary": "Daily reach-out summary",
+  "@reminders_summary": {
+    "description": "Switch in Settings → Reminders (F-009)."
+  },
+  "reminders_summaryHelp": "How many people to reach out to, at your reminder time",
+  "@reminders_summaryHelp": {
+    "description": "Switch explanation."
+  },
+  "reachOut_dateToday": "{what} today",
+  "@reachOut_dateToday": {
+    "description": "Reason on a card, e.g. \"Birthday today\"; what = the date's title.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -45,11 +45,13 @@ List<PlannedReminder> plan({
   List<(ImportantDate, Person)> dates = const [],
   List<(FollowUp, Person)> followUps = const [],
   Map<String, ReminderRules> rules = const {},
+  Map<DateTime, int> summary = const {},
   ReminderSettings settings = _nine,
 }) => remindersFor(
   dates: dates,
   followUps: followUps,
   circleRules: rules,
+  summary: summary,
   settings: settings,
   now: now,
 );
@@ -446,6 +448,61 @@ void main() {
       expect(decodeOffsets(encodeOffsets(set)), set);
       expect(decodeOffsets(null), isNull);
       expect(decodeOffsets('[]'), isEmpty);
+    });
+  });
+
+  group('BR-REM-07 daily reach-out summary (F-009)', () {
+    final mar1 = DateTime.utc(2027, 3);
+    final summary = {
+      mar1: 2,
+      mar1.add(const Duration(days: 1)): 0,
+      mar1.add(const Duration(days: 2)): 3,
+    };
+
+    test('AC7 one per day with N >= 1, at the reminder time; none for 0', () {
+      final r = plan(summary: summary, now: march1);
+      expect(r.map((x) => (x.when, x.subject)), [
+        (DateTime(2027, 3, 1, 9), const ReminderSubject.reachOut(count: 2)),
+        (DateTime(2027, 3, 3, 9), const ReminderSubject.reachOut(count: 3)),
+      ]);
+      expect(r.first.personId, isEmpty, reason: 'opens Reach out, no person');
+    });
+
+    test('AC7 off with its switch or the master switch', () {
+      expect(
+        plan(
+          summary: summary,
+          settings: const ReminderSettings(reachOutSummary: false),
+          now: march1,
+        ),
+        isEmpty,
+      );
+      expect(
+        plan(
+          summary: summary,
+          settings: const ReminderSettings(enabled: false),
+          now: march1,
+        ),
+        isEmpty,
+      );
+    });
+
+    test('summaries give way to date and follow-up reminders at the cap', () {
+      final r = plan(
+        summary: summary,
+        followUps: [
+          for (var i = 0; i < 60; i++)
+            (_f('f$i', 'Ann', DateTime.utc(2027, 3, 2 + (i % 40))), ann),
+        ],
+        now: march1,
+      );
+      expect(r, hasLength(60));
+      expect(
+        r.whereType<PlannedReminder>().where(
+          (x) => x.subject is ReachOutSummary,
+        ),
+        isEmpty,
+      );
     });
   });
 }

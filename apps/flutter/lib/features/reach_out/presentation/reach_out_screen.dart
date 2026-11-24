@@ -1,0 +1,269 @@
+import 'package:circles/core/design_system/design_system.dart';
+import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/router/route_names.dart';
+import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/circles/presentation/circle_presentation.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/dates/presentation/date_presentation.dart';
+import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
+import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
+import 'package:circles/features/goals/presentation/goal_presentation.dart';
+import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
+import 'package:circles/features/interactions/presentation/interactions_controller.dart';
+import 'package:circles/features/interactions/presentation/log_interaction_sheet.dart';
+import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/reach_out/domain/reach_out.dart';
+import 'package:circles/features/reach_out/presentation/reach_out_controller.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Home tab (F-009): who to get in touch with today.
+/// Test id: `screen-reach-out`.
+class ReachOutScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final entries = ref.watch(reachOutEntriesProvider);
+    final today = ref.watch(todayProvider);
+    final circles = {
+      for (final c
+          in ref.watch(circlesProvider).value ?? const <CircleWithCount>[])
+        c.circle.id: c.circle,
+    };
+    final last = ref.watch(lastContactedMapProvider).value ?? const {};
+
+    return TestId(
+      'screen-reach-out',
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.reachOut_title)),
+        body: switch (entries) {
+          AsyncData(:final value) when value.isEmpty => _Empty(),
+          AsyncData(:final value) => ListView(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+            children: [
+              for (final section in ReachOutSection.values)
+                if (value.any((e) => e.section == section)) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.lg,
+                      AppSpacing.sm,
+                    ),
+                    child: SectionHeader(
+                      _sectionTitle(context, section),
+                      key: Key('section-${section.name}'),
+                    ),
+                  ),
+                  for (final e in value.where((e) => e.section == section))
+                    _Card(
+                      entry: e,
+                      circle: circles[e.person.circleId],
+                      lastContacted: last[e.person.id],
+                      today: today,
+                    ),
+                ],
+            ],
+          ),
+          AsyncError() => Center(child: Text(l10n.common_error)),
+          _ => const Center(child: CircularProgressIndicator()),
+        },
+      ),
+    );
+  }
+
+  static String _sectionTitle(BuildContext context, ReachOutSection s) =>
+      switch (s) {
+        ReachOutSection.today => context.l10n.reachOut_today,
+        ReachOutSection.overdue => context.l10n.reachOut_overdue,
+        ReachOutSection.dueToday => context.l10n.reachOut_dueToday,
+        ReachOutSection.comingUp => context.l10n.reachOut_comingUp,
+      };
+}
+
+class _Empty extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final anyGoal = ref.watch(anyCircleGoalProvider).value ?? true;
+    return EmptyState(
+      testId: 'empty-reach-out',
+      icon: Icons.self_improvement_rounded,
+      title: l10n.reachOut_emptyTitle,
+      message: anyGoal ? l10n.reachOut_emptyBody : l10n.reachOut_emptyNoGoals,
+      action: anyGoal
+          ? null
+          : AppButton(
+              testId: 'btn-set-goals',
+              label: l10n.reachOut_setGoals,
+              variant: AppButtonVariant.secondary,
+              onPressed: () => context.goNamed(RouteNames.contactGoals),
+            ),
+    );
+  }
+}
+
+class _Card extends ConsumerWidget {
+  const new({
+    required this.entry,
+    required this.circle,
+    required this.lastContacted,
+    required this.today,
+  });
+
+  final ReachOutEntry entry;
+  final Circle? circle;
+  final DateTime? lastContacted;
+  final DateTime today;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final person = entry.person;
+    final name = displayLabel(person);
+    final media = [
+      for (final r in entry.reasons)
+        if (r case GoalReason(:final goal)) ...goal.preferredMedia,
+    ];
+    final reasons = [
+      for (final r in entry.reasons)
+        switch (r) {
+          DateReason(:final date) => (
+            date.kind.icon,
+            l10n.reachOut_dateToday(context.dateTitle(date)),
+            null,
+          ),
+          FollowUpReason(:final followUp) => (
+            Icons.event_repeat_rounded,
+            switch (overdueDays(followUp, today)) {
+              > 0 && final days => l10n.reachOut_followUpOverdue(days),
+              _ =>
+                followUp.topics == null || followUp.topics!.isEmpty
+                    ? l10n.reachOut_followUpNoTopics
+                    : l10n.reachOut_followUp(followUp.topics!),
+            },
+            null,
+          ),
+          GoalReason(:final status) => (
+            null,
+            context.statusText(status)!,
+            badgeOf(status),
+          ),
+        },
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.xs,
+      ),
+      child: AppCard(
+        testId: 'reach-out-${person.id}',
+        hue: circle == null ? null : accentOf(circle!.color),
+        onTap: () => context.go('${RoutePaths.people}/${person.id}'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                PersonAvatar(
+                  testId: 'reach-out-${person.id}-avatar',
+                  name: name,
+                  hue: circle == null ? null : accentOf(circle!.color),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: text.titleMedium),
+                      Text(
+                        [
+                          if (circle != null) context.circleName(circle!),
+                          if (lastContacted == null)
+                            l10n.notContacted
+                          else
+                            context.rowSinceText(lastContacted!, today),
+                        ].join(' · '),
+                        style: text.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            for (final (icon, label, badge) in reasons)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
+                child: badge != null
+                    ? Row(
+                        children: [
+                          StatusBadge(badge),
+                          const SizedBox(width: AppSpacing.sm),
+                          Flexible(child: Text(label, style: text.bodySmall)),
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          Icon(icon, size: AppSizes.iconSm),
+                          const SizedBox(width: AppSpacing.sm),
+                          Flexible(child: Text(label, style: text.bodyMedium)),
+                        ],
+                      ),
+              ),
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              children: [
+                for (final m in media)
+                  Padding(
+                    padding: const EdgeInsets.only(right: AppSpacing.sm),
+                    child: Icon(
+                      m.icon,
+                      size: AppSizes.iconSm,
+                      semanticLabel: context.mediumLabel(m),
+                    ),
+                  ),
+                const Spacer(),
+                Semantics(
+                  label: l10n.reachOut_logTooltip(name),
+                  excludeSemantics: true,
+                  button: true,
+                  child: AppButton(
+                    testId: 'btn-reach-out-log-${person.id}',
+                    label: l10n.reachOut_log,
+                    icon: Icons.add_comment_outlined,
+                    variant: AppButtonVariant.secondary,
+                    onPressed: () => _log(context, ref),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _log(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final result = await LogInteractionSheet.show(
+      context,
+      personId: entry.person.id,
+    );
+    if (result != LogSheetResult.saved) return;
+    showLoggedWithFollowUpAction(
+      messenger,
+      ref,
+      personId: entry.person.id,
+      message: l10n.log_saved,
+      actionLabel: l10n.followUps_add,
+    );
+  }
+}

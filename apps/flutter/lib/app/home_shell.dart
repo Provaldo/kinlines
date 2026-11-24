@@ -3,8 +3,8 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Bottom navigation (labels always shown, ADR-0013): People · Upcoming ·
-/// Settings.
+/// Bottom navigation (labels always shown, ADR-0013): Reach out · People ·
+/// Upcoming · Settings.
 class HomeShell extends StatelessWidget {
   const new({required this.shell, super.key});
 
@@ -23,6 +23,14 @@ class HomeShell extends StatelessWidget {
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
+          TestId(
+            'tab-reach-out',
+            child: NavigationDestination(
+              icon: const Icon(Icons.waving_hand_outlined),
+              selectedIcon: const Icon(Icons.waving_hand_rounded),
+              label: l10n.nav_reachOut,
+            ),
+          ),
           TestId(
             'tab-people',
             child: NavigationDestination(

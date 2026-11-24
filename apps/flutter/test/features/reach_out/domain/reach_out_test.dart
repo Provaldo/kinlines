@@ -165,7 +165,7 @@ void main() {
 
   group('BR-REM-07 daily summary counts', () {
     test('Overdue or Due today per day for the next 7 days', () {
-      final counts = summaryCounts(
+      final counts = summaryCountsFor(
         goals: [
           // due on day 0 (today), stays overdue after
           (goal: _weekly, startDay: today.subtract(const Duration(days: 7))),
