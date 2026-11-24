@@ -185,13 +185,11 @@ class PersonScreen extends ConsumerWidget {
     void undoSnack(String message, VoidCallback undo) => messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          action: SnackBarAction(
-            key: const Key('btn-undo'),
-            label: l10n.common_undo,
-            onPressed: undo,
-          ),
+        appSnackBar(
+          message: message,
+          actionLabel: l10n.common_undo,
+          actionId: 'btn-undo',
+          onAction: undo,
         ),
       );
 

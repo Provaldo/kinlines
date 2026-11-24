@@ -1,5 +1,6 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
@@ -31,12 +32,13 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
 
   Future<void> _pick(Person person) async {
     final messenger = ScaffoldMessenger.of(context);
+    final root = ref.read(rootNavigatorKeyProvider);
     final l10n = context.l10n;
     if (widget.forFollowUp) {
       final saved = await FollowUpSheet.show(context, personId: person.id);
       if (saved != true || !mounted) return;
       context.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l10n.followUp_added)));
+      messenger.showSnackBar(appSnackBar(message: l10n.followUp_added));
       return;
     }
     final result = await LogInteractionSheet.show(context, personId: person.id);
@@ -44,7 +46,7 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
     context.pop();
     showLoggedWithFollowUpAction(
       messenger,
-      ref,
+      root,
       personId: person.id,
       message: l10n.log_saved,
       actionLabel: l10n.followUps_add,

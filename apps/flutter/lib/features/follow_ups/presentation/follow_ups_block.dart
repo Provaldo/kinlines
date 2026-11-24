@@ -140,15 +140,13 @@ class _FollowUpCard extends ConsumerWidget {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(
-            done ? l10n.followUp_doneSnack : l10n.followUp_dismissedSnack,
-          ),
-          action: SnackBarAction(
-            key: const Key('btn-undo'),
-            label: l10n.common_undo,
-            onPressed: () => controller.reopen(followUp.id),
-          ),
+        appSnackBar(
+          message: done
+              ? l10n.followUp_doneSnack
+              : l10n.followUp_dismissedSnack,
+          actionLabel: l10n.common_undo,
+          actionId: 'btn-undo',
+          onAction: () => controller.reopen(followUp.id),
         ),
       );
   }

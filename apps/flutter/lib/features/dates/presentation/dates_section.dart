@@ -143,13 +143,11 @@ class DatesSection extends ConsumerWidget {
         messenger
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            SnackBar(
-              content: Text(l10n.date_deleted),
-              action: SnackBarAction(
-                key: const Key('btn-undo'),
-                label: l10n.common_undo,
-                onPressed: () => controller.undoDelete(date.id),
-              ),
+            appSnackBar(
+              message: l10n.date_deleted,
+              actionLabel: l10n.common_undo,
+              actionId: 'btn-undo',
+              onAction: () => controller.undoDelete(date.id),
             ),
           );
       case null:

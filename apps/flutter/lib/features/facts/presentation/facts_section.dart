@@ -73,13 +73,11 @@ class FactsSection extends ConsumerWidget {
         messenger
           ..hideCurrentSnackBar()
           ..showSnackBar(
-            SnackBar(
-              content: Text(l10n.fact_deleted),
-              action: SnackBarAction(
-                key: const Key('btn-undo'),
-                label: l10n.common_undo,
-                onPressed: () => controller.undoDelete(fact.id),
-              ),
+            appSnackBar(
+              message: l10n.fact_deleted,
+              actionLabel: l10n.common_undo,
+              actionId: 'btn-undo',
+              onAction: () => controller.undoDelete(fact.id),
             ),
           );
       case null:
