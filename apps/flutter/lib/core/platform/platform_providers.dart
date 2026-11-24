@@ -4,6 +4,8 @@ import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/core/platform/contacts_source.dart';
 import 'package:circles/core/platform/flutter_contacts_source.dart';
 import 'package:circles/core/platform/launcher.dart';
+import 'package:circles/core/platform/share_plus_sharer.dart';
+import 'package:circles/core/platform/sharer.dart';
 import 'package:circles/core/platform/url_launcher_launcher.dart';
 import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,6 +19,10 @@ ContactsSource contactsSource(Ref ref) => const FlutterContactsSource();
 /// Opens other apps (ADR-0017). Overridden in tests with a fake.
 @Riverpod(keepAlive: true)
 Launcher launcher(Ref ref) => const UrlLauncherLauncher();
+
+/// The share sheet (ADR-0019). Overridden in tests with a fake.
+@Riverpod(keepAlive: true)
+Sharer sharer(Ref ref) => const SharePlusSharer();
 
 const _deviceChannel = MethodChannel('app.circles/device');
 

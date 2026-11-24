@@ -7,6 +7,7 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
+import 'generated/schema_v10.dart' as v10;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
@@ -316,6 +317,30 @@ void main() {
     expect(ann.phoneContactId, '42');
     expect(ann.phoneContactSyncedAt, isNull);
     expect(await db.select(db.contactMethods).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v10 -> v11 keeps people and adds my_cards and met_where / met_on '
+      '(F-015)', () async {
+    final schema = await verifier.schemaAt(10);
+    final v10db = v10.DatabaseAtV10(schema.newConnection());
+    await v10db.customStatement(
+      'INSERT INTO circles (id, created_at, updated_at, color_token, '
+      "sort_order) VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+    );
+    await v10db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+    );
+    await v10db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 11);
+    final ann = await db.select(db.people).getSingle();
+    expect(ann.firstName, 'Ann');
+    expect(ann.metWhere, isNull);
+    expect(ann.metOn, isNull);
+    expect(await db.select(db.myCards).get(), isEmpty);
     await db.close();
   });
 }

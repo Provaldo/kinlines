@@ -272,6 +272,17 @@ void main() {
       ),
   });
 
+  goldens('qr_code', {
+    'card': const SizedBox(
+      width: 160,
+      child: QrCode(
+        testId: 'qr-card',
+        data: 'Ann Lee · +30 691 234 5678',
+        semanticLabel: 'QR code',
+      ),
+    ),
+  });
+
   goldens('quick_action_bar', {
     'call, SMS, WhatsApp': SizedBox(
       width: 320,

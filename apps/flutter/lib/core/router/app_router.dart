@@ -1,6 +1,10 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
+import 'package:circles/features/contact_exchange/presentation/card_editor_screen.dart';
+import 'package:circles/features/contact_exchange/presentation/card_screen.dart';
+import 'package:circles/features/contact_exchange/presentation/my_cards_screen.dart';
+import 'package:circles/features/contact_exchange/presentation/share_contact_screen.dart';
 import 'package:circles/features/contacts_import/presentation/import_contacts_screen.dart';
 import 'package:circles/features/goals/presentation/contact_goals_screen.dart';
 import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
@@ -64,6 +68,11 @@ GoRouter appRouter(Ref ref) {
                     ),
                   ),
                   GoRoute(
+                    name: RouteNames.myCard,
+                    path: RoutePaths.myCard,
+                    builder: (context, state) => const CardScreen(),
+                  ),
+                  GoRoute(
                     name: RouteNames.importContacts,
                     path: RoutePaths.importContacts,
                     builder: (context, state) => ImportContactsScreen(
@@ -100,6 +109,13 @@ GoRouter appRouter(Ref ref) {
                           personId: state.pathParameters['personId'],
                         ),
                       ),
+                      GoRoute(
+                        name: RouteNames.personShare,
+                        path: RoutePaths.personShare,
+                        builder: (context, state) => ShareContactScreen(
+                          personId: state.pathParameters['personId']!,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -122,6 +138,33 @@ GoRouter appRouter(Ref ref) {
                 path: RoutePaths.settings,
                 builder: (context, state) => const SettingsScreen(),
                 routes: [
+                  GoRoute(
+                    name: RouteNames.myCards,
+                    path: RoutePaths.myCards,
+                    builder: (context, state) => const MyCardsScreen(),
+                    routes: [
+                      GoRoute(
+                        name: RouteNames.cardNew,
+                        path: RoutePaths.cardNew,
+                        builder: (context, state) => const CardEditorScreen(),
+                      ),
+                      GoRoute(
+                        name: RouteNames.card,
+                        path: RoutePaths.card,
+                        builder: (context, state) =>
+                            CardScreen(cardId: state.pathParameters['cardId']),
+                        routes: [
+                          GoRoute(
+                            name: RouteNames.cardEdit,
+                            path: RoutePaths.cardEdit,
+                            builder: (context, state) => CardEditorScreen(
+                              cardId: state.pathParameters['cardId'],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                   GoRoute(
                     name: RouteNames.circles,
                     path: RoutePaths.circles,

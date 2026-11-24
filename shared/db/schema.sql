@@ -165,3 +165,24 @@ CREATE TABLE contact_methods (
   is_primary  INTEGER NOT NULL DEFAULT 0 CHECK (is_primary IN (0, 1))  -- at most one phone and one email per person
 );
 CREATE INDEX contact_methods_person ON contact_methods (person_id);
+
+-- Version 11 (F-015) ---------------------------------------------------------
+
+ALTER TABLE people ADD COLUMN met_where TEXT;  -- where we met (BR-CARD-04)
+ALTER TABLE people ADD COLUMN met_on    TEXT;  -- YYYY-MM-DD, local day
+
+CREATE TABLE my_cards (
+  id          TEXT    NOT NULL PRIMARY KEY,
+  created_at  TEXT    NOT NULL,
+  updated_at  TEXT    NOT NULL,
+  deleted_at  TEXT,                          -- BR-DATA-01
+  label       TEXT    NOT NULL,              -- "Work", for the user only
+  first_name  TEXT    NOT NULL,
+  last_name   TEXT,
+  title       TEXT,
+  company     TEXT,
+  note        TEXT,                          -- "What I do", shared
+  methods     TEXT    NOT NULL DEFAULT '[]', -- JSON [{kind, value, label?, primary?}]
+  is_default  INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0, 1)),
+  sort_order  INTEGER NOT NULL
+);

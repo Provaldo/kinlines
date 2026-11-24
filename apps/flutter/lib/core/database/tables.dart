@@ -44,6 +44,12 @@ class People extends Table with BaseColumns {
 
   /// Last import / "Update from phone" (F-010).
   DateTimeColumn get phoneContactSyncedAt => dateTime().nullable()();
+
+  /// Where we met, free text (F-015, BR-CARD-04).
+  TextColumn get metWhere => text().nullable()();
+
+  /// When we met, local day `YYYY-MM-DD` (F-015).
+  TextColumn get metOn => text().nullable()();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
   DateTimeColumn get archivedAt => dateTime().nullable()();
 
@@ -186,4 +192,20 @@ class ContactMethods extends Table with BaseColumns {
   /// `MethodLabel.key` (phone / email) or free text (other).
   TextColumn get label => text().nullable()();
   BoolColumn get isPrimary => boolean().withDefault(const Constant(false))();
+}
+
+/// `MyCard` in data-model.md / schema.sql (F-015): the user's own cards.
+@DataClassName('MyCardRow')
+class MyCards extends Table with BaseColumns {
+  TextColumn get label => text()();
+  TextColumn get firstName => text()();
+  TextColumn get lastName => text().nullable()();
+  TextColumn get title => text().nullable()();
+  TextColumn get company => text().nullable()();
+  TextColumn get note => text().nullable()();
+
+  /// JSON list of `{kind, value, label?}` (ContactKind keys).
+  TextColumn get methods => text().withDefault(const Constant('[]'))();
+  BoolColumn get isDefault => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer()();
 }
