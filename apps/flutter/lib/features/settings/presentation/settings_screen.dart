@@ -1,10 +1,13 @@
 import 'package:circles/app/flavor.dart';
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/people/data/fake_people_seed.dart';
 import 'package:circles/features/people/data/people_providers.dart';
+import 'package:circles/features/settings/presentation/phone_region_controller.dart';
+import 'package:circles/features/settings/presentation/phone_region_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,6 +54,22 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Text(l10n.settings_remindersSubtitle),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => context.goNamed(RouteNames.reminderSettings),
+              ),
+            ),
+            TestId(
+              'settings-phone-region',
+              child: ListTile(
+                leading: const Icon(Icons.public_rounded),
+                title: Text(l10n.settings_phoneRegion),
+                subtitle: Text(
+                  phoneRegionLabel(
+                    context,
+                    picked: ref.watch(phoneRegionSettingProvider).value,
+                    device: ref.watch(deviceRegionProvider).value,
+                  ),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.goNamed(RouteNames.phoneRegion),
               ),
             ),
             // Dev build only (environments.md): generated test data.

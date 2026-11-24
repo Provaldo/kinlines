@@ -15,6 +15,7 @@ class ContactRow {
     this.labelKey,
     String? otherLabel,
     this.isPrimary = false,
+    this.focus = false,
   }) : value = TextEditingController(text: value),
        otherLabel = TextEditingController(text: otherLabel ?? '');
 
@@ -27,8 +28,21 @@ class ContactRow {
     isPrimary: m.isPrimary,
   );
 
+  /// From a draft (e.g. an imported phone contact, F-010 AC4).
+  factory fromDraft(ContactMethodDraft d) => ContactRow(
+    id: d.id,
+    kind: d.kind,
+    value: d.value,
+    labelKey: d.kind.hasPrimary ? d.label : null,
+    otherLabel: d.kind == ContactKind.other ? d.label : null,
+    isPrimary: d.isPrimary,
+  );
+
   final String? id;
   final ContactKind kind;
+
+  /// Added by hand just now: its field takes the focus.
+  final bool focus;
   final TextEditingController value;
   final TextEditingController otherLabel;
   String? labelKey;
@@ -73,6 +87,7 @@ class ContactMethodsEditor extends StatelessWidget {
   void _add(ContactKind kind) {
     final row = ContactRow(
       kind: kind,
+      focus: true,
       labelKey: switch (kind) {
         ContactKind.phone => MethodLabel.mobile.key,
         ContactKind.email => MethodLabel.home.key,
@@ -243,7 +258,7 @@ class _RowEditor extends StatelessWidget {
             label: kind.label(context),
             prefixIcon: kind.icon,
             controller: row.value,
-            autofocus: row.id == null && row.value.text.isEmpty,
+            autofocus: row.focus,
             maxLength: maxMethodValueLength,
             textCapitalization: TextCapitalization.none,
             keyboardType: switch (kind) {

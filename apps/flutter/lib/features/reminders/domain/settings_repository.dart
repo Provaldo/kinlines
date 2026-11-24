@@ -6,4 +6,11 @@ abstract interface class SettingsRepository {
   Stream<ReminderSettings> watchReminderSettings();
 
   Future<void> saveReminderSettings(ReminderSettings settings);
+
+  /// The country picked for phone numbers (ISO code), or null for Automatic
+  /// (ADR-0018). Reactive.
+  Stream<String?> watchPhoneRegion();
+
+  /// null = Automatic.
+  Future<void> savePhoneRegion(String? region);
 }

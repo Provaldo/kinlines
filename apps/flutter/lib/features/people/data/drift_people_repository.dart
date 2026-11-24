@@ -58,6 +58,27 @@ class DriftPeopleRepository implements PeopleRepository {
           .map((row) => row == null ? null : _toDomain(row));
 
   @override
+  Stream<Set<String>> watchLinkedPhoneContactIds() =>
+      (_db.selectOnly(_people)
+            ..addColumns([_people.phoneContactId])
+            ..where(
+              _people.deletedAt.isNull() & _people.phoneContactId.isNotNull(),
+            ))
+          .watch()
+          .map(
+            (rows) => {for (final r in rows) ?r.read(_people.phoneContactId)},
+          );
+
+  @override
+  Future<void> linkPhoneContact(String id, String phoneContactId) => _write(
+    id,
+    PeopleCompanion(
+      phoneContactId: Value(phoneContactId),
+      phoneContactSyncedAt: Value(_now),
+    ),
+  );
+
+  @override
   Future<Person> create(PersonDraft draft) async {
     final now = _now;
     final row = await _db
@@ -138,6 +159,8 @@ class DriftPeopleRepository implements PeopleRepository {
     notes: r.notes,
     isFavorite: r.isFavorite,
     archivedAt: r.archivedAt,
+    phoneContactId: r.phoneContactId,
+    phoneContactSyncedAt: r.phoneContactSyncedAt,
     createdAt: r.createdAt,
   );
 }

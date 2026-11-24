@@ -22,3 +22,4 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0015](0015-local-notifications.md) | Local notifications for reminders | Product + Flutter | Accepted |
 | [0016](0016-phone-contacts.md) | Reading phone contacts | Product + Flutter | Accepted |
 | [0017](0017-opening-other-apps.md) | Opening the phone's apps for quick actions | Product + Flutter | Accepted |
+| [0018](0018-phone-number-region.md) | The country used for phone numbers | Product + Flutter | Accepted |

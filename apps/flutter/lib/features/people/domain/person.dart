@@ -19,6 +19,12 @@ abstract class Person with _$Person {
 
     /// Set when archived (BR-PERSON-05).
     DateTime? archivedAt,
+
+    /// The phone contact this person was imported from (F-010).
+    String? phoneContactId,
+
+    /// Last import / "Update from phone" (F-010).
+    DateTime? phoneContactSyncedAt,
   }) = _Person;
 
   const new _();

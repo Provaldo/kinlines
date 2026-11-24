@@ -12,3 +12,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-005](ISSUE-005-widgetbook-generator-telemetry.md) | widgetbook_generator sends telemetry at build time | tooling / privacy | Resolved |
 | [ISSUE-006](ISSUE-006-compile-sdk-37-for-notifications.md) | flutter_local_notifications needs compileSdk 37 | android | Resolved |
 | [ISSUE-007](ISSUE-007-section-header-overflow-at-200-percent.md) | Section headers overflow at 200% text on a phone | ui / a11y | Resolved |
+| [ISSUE-008](ISSUE-008-riverpod-read-future-of-paused-provider.md) | `ref.read(provider.future)` hangs when nothing listens (Riverpod 3) | state | Resolved |

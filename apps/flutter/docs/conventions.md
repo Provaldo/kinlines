@@ -14,6 +14,8 @@
 ## Riverpod
 - `@riverpod` codegen only. `keepAlive: true` only for app-wide services (database, repositories).
 - `ref.watch` in build, `ref.read` in callbacks. Never `ref.read` inside build.
+- Don't `await ref.read(x.future)` in Notifier methods when `x` depends on other async providers: unlistened providers
+  are paused and the future may never complete (ISSUE-008). Read the repository / a `current()` method instead.
 
 ## Models
 - Entities: `@freezed` immutable classes in `domain/`. Use enums for closed sets (Medium, FactType).
