@@ -2473,5 +2473,227 @@
   "received_unreadable": "This file isn’t a contact card Circles can read",
   "@received_unreadable": {
     "description": "Snackbar when an opened file has no contact."
+  },
+  "settings_security": "Security",
+  "@settings_security": {
+    "description": "Settings row (F-012)."
+  },
+  "settings_securityOff": "App lock off",
+  "@settings_securityOff": {
+    "description": "Settings row subtitle when the lock is off (F-012)."
+  },
+  "settings_securityOn": "{method} · {timeout}",
+  "@settings_securityOn": {
+    "description": "Settings row subtitle: unlock method and lock-after time (F-012).",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "timeout": {
+        "type": "String"
+      }
+    }
+  },
+  "security_title": "Security",
+  "@security_title": {
+    "description": "Security screen title (F-012)."
+  },
+  "security_appLock": "App lock",
+  "@security_appLock": {
+    "description": "Switch (F-012)."
+  },
+  "security_appLockHelp": "Ask for your fingerprint, face or PIN to open Circles",
+  "@security_appLockHelp": {
+    "description": "Switch subtitle (F-012)."
+  },
+  "security_unlockWith": "Unlock with",
+  "@security_unlockWith": {
+    "description": "Section header (F-012)."
+  },
+  "security_methodBiometric": "Fingerprint or face",
+  "@security_methodBiometric": {
+    "description": "Unlock method (F-012)."
+  },
+  "security_methodBiometricHelp": "Your PIN still works as a backup",
+  "@security_methodBiometricHelp": {
+    "description": "Unlock method help (F-012)."
+  },
+  "security_methodBiometricMissing": "Set up fingerprint or face in your phone's settings first",
+  "@security_methodBiometricMissing": {
+    "description": "Shown when no biometrics are enrolled (F-012)."
+  },
+  "security_methodPin": "PIN only",
+  "@security_methodPin": {
+    "description": "Unlock method (F-012)."
+  },
+  "security_biometricFallback": "Fingerprint or face isn't available on this phone right now, so Circles asks for your PIN.",
+  "@security_biometricFallback": {
+    "description": "AC7 note (F-012)."
+  },
+  "security_lockAfter": "Lock after",
+  "@security_lockAfter": {
+    "description": "Row title (F-012)."
+  },
+  "security_lockAfterHelp": "How long Circles can be in the background before it locks again",
+  "@security_lockAfterHelp": {
+    "description": "Dialog text (F-012)."
+  },
+  "security_timeoutImmediately": "Immediately",
+  "@security_timeoutImmediately": {
+    "description": "Lock after choice (F-012)."
+  },
+  "security_timeoutSeconds": "{count, plural, =1{1 second} other{{count} seconds}}",
+  "@security_timeoutSeconds": {
+    "description": "Lock after choice (F-012).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "security_timeoutMinutes": "{count, plural, =1{1 minute} other{{count} minutes}}",
+  "@security_timeoutMinutes": {
+    "description": "Lock after choice (F-012).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "security_timeoutHours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@security_timeoutHours": {
+    "description": "Lock after choice (F-012).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "security_changePin": "Change PIN",
+  "@security_changePin": {
+    "description": "Row (F-012)."
+  },
+  "security_hideInRecents": "Hide content in recent apps",
+  "@security_hideInRecents": {
+    "description": "Switch (F-012)."
+  },
+  "security_hideInRecentsHelp": "The app switcher shows a blank screen instead of your notes",
+  "@security_hideInRecentsHelp": {
+    "description": "Switch subtitle (F-012)."
+  },
+  "security_chooseMethodTitle": "Unlock with",
+  "@security_chooseMethodTitle": {
+    "description": "Dialog title after setting a PIN (F-012)."
+  },
+  "pin_setTitle": "Choose a PIN",
+  "@pin_setTitle": {
+    "description": "Set PIN screen (F-012)."
+  },
+  "pin_setHelp": "4 to 8 digits",
+  "@pin_setHelp": {
+    "description": "Set PIN help (F-012)."
+  },
+  "pin_confirmTitle": "Enter the PIN again",
+  "@pin_confirmTitle": {
+    "description": "Set PIN confirm step (F-012)."
+  },
+  "pin_mismatch": "The PINs don't match. Try again.",
+  "@pin_mismatch": {
+    "description": "Set PIN error (F-012)."
+  },
+  "pin_tooSimple": "Choose a harder PIN",
+  "@pin_tooSimple": {
+    "description": "BR-LOCK-03 error (F-012)."
+  },
+  "pin_tooShort": "Use at least 4 digits",
+  "@pin_tooShort": {
+    "description": "BR-LOCK-03 error (F-012)."
+  },
+  "pin_newTitle": "Choose a new PIN",
+  "@pin_newTitle": {
+    "description": "Forgot PIN: new PIN (F-012)."
+  },
+  "pin_ok": "OK",
+  "@pin_ok": {
+    "description": "PIN pad enter key (F-012)."
+  },
+  "pin_delete": "Delete digit",
+  "@pin_delete": {
+    "description": "PIN pad delete key label (F-012)."
+  },
+  "pin_entered": "{count, plural, =0{No digits entered} =1{1 digit entered} other{{count} digits entered}}",
+  "@pin_entered": {
+    "description": "Screen reader text for the PIN dots (F-012).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lock_title": "Circles is locked",
+  "@lock_title": {
+    "description": "Lock screen title (F-012)."
+  },
+  "lock_enterPin": "Enter your PIN",
+  "@lock_enterPin": {
+    "description": "Lock screen hint (F-012)."
+  },
+  "lock_confirmTitle": "Confirm it's you",
+  "@lock_confirmTitle": {
+    "description": "Re-authentication screen title (BR-LOCK-06) (F-012)."
+  },
+  "lock_useBiometrics": "Use fingerprint or face",
+  "@lock_useBiometrics": {
+    "description": "Lock screen button (F-012)."
+  },
+  "lock_reason": "Unlock Circles",
+  "@lock_reason": {
+    "description": "System biometric prompt reason (F-012)."
+  },
+  "lock_confirmReason": "Confirm it's you",
+  "@lock_confirmReason": {
+    "description": "System prompt reason for sensitive actions (F-012)."
+  },
+  "lock_forgotReason": "Confirm it's you to choose a new PIN",
+  "@lock_forgotReason": {
+    "description": "System prompt reason for Forgot PIN (F-012)."
+  },
+  "lock_wrongPin": "{count, plural, =0{Wrong PIN} =1{Wrong PIN. 1 try left before a short wait.} other{Wrong PIN. {count} tries left before a short wait.}}",
+  "@lock_wrongPin": {
+    "description": "Lock screen error (F-012).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lock_wait": "Too many tries. Try again in {time}.",
+  "@lock_wait": {
+    "description": "Lock screen wait (BR-LOCK-04) (F-012).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lock_forgotPin": "Forgot PIN?",
+  "@lock_forgotPin": {
+    "description": "Lock screen link (F-012)."
+  },
+  "lock_noRecoveryTitle": "Can't reset the PIN",
+  "@lock_noRecoveryTitle": {
+    "description": "Dialog title (F-012)."
+  },
+  "lock_noRecovery": "This phone has no screen lock, so Circles can't confirm it's you. The only way back in is to erase Circles' data: uninstall and reinstall the app.",
+  "@lock_noRecovery": {
+    "description": "Dialog text; F-013 will add Delete all data here (F-012)."
+  },
+  "lock_lockedOut": "Too many tries. Use your PIN, or try again later.",
+  "@lock_lockedOut": {
+    "description": "Biometric lockout message (F-012)."
+  },
+  "lock_close": "Close",
+  "@lock_close": {
+    "description": "Close button on the confirm screen (F-012)."
   }
 }

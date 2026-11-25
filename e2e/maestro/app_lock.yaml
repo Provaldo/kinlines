@@ -1,0 +1,69 @@
+# F-012 app lock: turn it on with a PIN, restart, unlock, turn it off.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: tab-settings
+- tapOn:
+    id: settings-security
+- tapOn:
+    id: switch-app-lock
+- assertVisible:
+    id: screen-set-pin
+# BR-LOCK-03: a straight run is refused.
+- tapOn: { id: pin-1 }
+- tapOn: { id: pin-2 }
+- tapOn: { id: pin-3 }
+- tapOn: { id: pin-4 }
+- tapOn: { id: pin-ok }
+- assertVisible: "Choose a harder PIN"
+- tapOn: { id: pin-2 }
+- tapOn: { id: pin-5 }
+- tapOn: { id: pin-8 }
+- tapOn: { id: pin-0 }
+- tapOn: { id: pin-ok }
+- tapOn: { id: pin-2 }
+- tapOn: { id: pin-5 }
+- tapOn: { id: pin-8 }
+- tapOn: { id: pin-0 }
+- tapOn: { id: pin-ok }
+# With an enrolled fingerprint the method dialog appears; pick PIN only.
+- tapOn:
+    id: choose-method-pin
+    optional: true
+- assertVisible:
+    id: screen-security
+# AC3: a cold start is locked.
+- stopApp
+- launchApp
+- assertVisible:
+    id: screen-lock
+- tapOn: { id: pin-1 }
+- tapOn: { id: pin-3 }
+- tapOn: { id: pin-5 }
+- tapOn: { id: pin-7 }
+- tapOn: { id: pin-ok }
+- assertVisible: "Wrong PIN.*"
+- tapOn: { id: pin-2 }
+- tapOn: { id: pin-5 }
+- tapOn: { id: pin-8 }
+- tapOn: { id: pin-0 }
+- tapOn: { id: pin-ok }
+- assertNotVisible:
+    id: screen-lock
+# BR-LOCK-06: turning it off asks for the PIN.
+- tapOn:
+    id: tab-settings
+- tapOn:
+    id: settings-security
+- tapOn:
+    id: switch-app-lock
+- assertVisible:
+    id: screen-confirm-identity
+- tapOn: { id: pin-2 }
+- tapOn: { id: pin-5 }
+- tapOn: { id: pin-8 }
+- tapOn: { id: pin-0 }
+- tapOn: { id: pin-ok }
+- assertVisible: "App lock off|Ask for your fingerprint.*"

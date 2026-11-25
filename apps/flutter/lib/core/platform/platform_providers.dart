@@ -1,15 +1,19 @@
 import 'dart:ui';
 
 import 'package:circles/core/logging/app_logger.dart';
+import 'package:circles/core/platform/authenticator.dart';
 import 'package:circles/core/platform/card_scanner.dart';
 import 'package:circles/core/platform/contacts_source.dart';
 import 'package:circles/core/platform/flutter_contacts_source.dart';
 import 'package:circles/core/platform/incoming_cards.dart';
 import 'package:circles/core/platform/launcher.dart';
+import 'package:circles/core/platform/privacy_screen.dart';
+import 'package:circles/core/platform/secret_store.dart';
 import 'package:circles/core/platform/share_plus_sharer.dart';
 import 'package:circles/core/platform/sharer.dart';
 import 'package:circles/core/platform/url_launcher_launcher.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'platform_providers.g.dart';
@@ -33,6 +37,19 @@ CardScanner cardScanner(Ref ref) => const MobileScannerCardScanner();
 /// `.vcf` files opened with Circles (ADR-0019). Overridden in tests.
 @Riverpod(keepAlive: true)
 IncomingCards incomingCards(Ref ref) => ChannelIncomingCards();
+
+/// Fingerprint / face / screen lock (ADR-0020). Overridden in tests.
+@Riverpod(keepAlive: true)
+Authenticator authenticator(Ref ref) => LocalAuthAuthenticator();
+
+/// Hiding content in recent apps (ADR-0020). Overridden in tests.
+@Riverpod(keepAlive: true)
+PrivacyScreen privacyScreen(Ref ref) => const ChannelPrivacyScreen();
+
+/// The platform keystore (ADR-0020). Overridden in tests.
+@Riverpod(keepAlive: true)
+SecretStore secretStore(Ref ref) =>
+    const SecureStorageSecretStore(FlutterSecureStorage());
 
 const _deviceChannel = MethodChannel('app.circles/device');
 

@@ -1,6 +1,6 @@
 # F-012 — App lock
 
-- **Status:** Approved (2026-11-25)
+- **Status:** Done (2026-11-25)
 - **Milestone:** M8
 - **Personas:** P1, P2
 - **Related:** ADR-0020, ADR-0009 (encrypted DB), BR-LOCK-*, `engineering/security-privacy.md`, F-007 (notifications),
@@ -31,9 +31,10 @@ in Settings; the app **locks again after 1 minute in the background by default**
   *Lock after* time (BR-LOCK-02).
 - **Wrong PIN:** growing wait times after 5 wrong tries (BR-LOCK-04). No data is ever wiped automatically.
 - **Forgot PIN:** with *Fingerprint or face*, unlock with biometrics and set a new PIN. Otherwise "Forgot PIN?"
-  verifies the phone's own screen lock (PIN / pattern / password) and then asks for a new PIN (BR-LOCK-05, open
+  verifies the phone's own screen lock (PIN / pattern / password) and then asks for a new PIN (BR-LOCK-05,
   owner 2026-11-25). If the phone has no screen lock, the only way out is **Delete all data** (F-013) from the lock
-  screen, behind its own confirmation.
+  screen, behind its own confirmation. Until F-013 ships, a dialog explains that reinstalling the app is the only
+  way back in.
 - **Asks again for sensitive actions** while the lock is on: turning the lock off, changing PIN or method, exporting
   a backup, replacing data from a backup, deleting all data (BR-LOCK-06).
 - **Things that open Circles while locked** (a reminder notification, an incoming `.vcf`, a backup file) show the

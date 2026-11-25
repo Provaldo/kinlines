@@ -283,6 +283,33 @@ void main() {
     ),
   });
 
+  goldens('pin_pad', {
+    'two digits entered': Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const PinDots(testId: 'dots', entered: 2, semanticLabel: '2 digits'),
+        const SizedBox(height: AppSpacing.lg),
+        PinPad(
+          testId: 'pin',
+          onDigit: (_) {},
+          onDelete: () {},
+          onSubmit: () {},
+          submitLabel: 'OK',
+          deleteLabel: 'Delete digit',
+        ),
+      ],
+    ),
+    'disabled (wait)': PinPad(
+      testId: 'pin',
+      enabled: false,
+      onDigit: (_) {},
+      onDelete: () {},
+      onSubmit: null,
+      submitLabel: 'OK',
+      deleteLabel: 'Delete digit',
+    ),
+  });
+
   goldens('quick_action_bar', {
     'call, SMS, WhatsApp': SizedBox(
       width: 320,

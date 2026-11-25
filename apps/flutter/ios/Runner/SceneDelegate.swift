@@ -62,3 +62,66 @@ final class IncomingCards {
     }
   }
 }
+
+/// F-012 / ADR-0020: covers the window with a plain view when the app is about
+/// to leave the foreground, so the app switcher's snapshot shows no content.
+/// Turned on from Dart over `app.circles/device` (`setHideInRecents`).
+final class PrivacyCover {
+  static let shared = PrivacyCover()
+
+  private var enabled = false
+  private var cover: UIView?
+
+  func attach(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "app.circles/device", binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard let self else { return result(nil) }
+      switch call.method {
+      case "setHideInRecents":
+        self.enabled = (call.arguments as? Bool) ?? false
+        if !self.enabled { self.hide() }
+        result(nil)
+      default:
+        // simCountry is Android only (ADR-0018): Dart falls back to the locale.
+        result(FlutterMethodNotImplemented)
+      }
+    }
+    let center = NotificationCenter.default
+    center.addObserver(
+      forName: UIScene.willDeactivateNotification, object: nil, queue: .main
+    ) { [weak self] note in
+      self?.show(in: note.object as? UIWindowScene)
+    }
+    center.addObserver(
+      forName: UIScene.didActivateNotification, object: nil, queue: .main
+    ) { [weak self] _ in
+      self?.hide()
+    }
+  }
+
+  private func show(in scene: UIWindowScene?) {
+    guard enabled, cover == nil,
+      let window = scene?.windows.first(where: { $0.isKeyWindow }) ?? scene?.windows.first
+    else { return }
+    let view = UIView(frame: window.bounds)
+    view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+    view.backgroundColor = .systemBackground
+    let icon = UIImageView(image: UIImage(systemName: "lock.fill"))
+    icon.tintColor = .secondaryLabel
+    icon.translatesAutoresizingMaskIntoConstraints = false
+    view.addSubview(icon)
+    NSLayoutConstraint.activate([
+      icon.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+      icon.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+      icon.widthAnchor.constraint(equalToConstant: 48),
+      icon.heightAnchor.constraint(equalToConstant: 48),
+    ])
+    window.addSubview(view)
+    cover = view
+  }
+
+  private func hide() {
+    cover?.removeFromSuperview()
+    cover = nil
+  }
+}
