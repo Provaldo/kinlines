@@ -12,7 +12,7 @@ the README and interview talking points.
 | Design system, design tokens, theming (light/dark), Widgetbook | ADR-0010, `lib/core/design_system` | ⬜ |
 | Accessibility (WCAG 2.2 AA) & i18n | `docs/design/accessibility.md` | ⬜ |
 | Testing pyramid: unit, widget, golden, E2E (Maestro) | ADR-0011, `docs/engineering/testing-strategy.md` | ⬜ |
-| CI/CD (GitHub Actions, Codemagic, store releases) | `.github/workflows`, `release-process.md` | ⬜ |
+| CI/CD (GitHub Actions, Codemagic, store releases) | `.github/workflows`, `codemagic.yaml`, `release-process.md` | 🟨 |
 | Native integration (contacts, notifications, intents/URL schemes, biometrics) | F-007, F-010, F-011, F-012 | ⬜ |
 | Privacy/security engineering | `security-privacy.md` | 🟨 |
 | Documentation & decision-making (ADRs, specs) | `docs/` | ✅ |
