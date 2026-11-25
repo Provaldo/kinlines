@@ -373,6 +373,12 @@ abstract final class AppSizes {
 
   /// Largest side of a card QR code (F-015).
   static const double qrMax = 320;
+
+  /// Side of a PIN pad key (F-012).
+  static const double pinKey = 72;
+
+  /// Entered-digit dot on the PIN screens (F-012).
+  static const double pinDot = 14;
 }
 
 abstract final class AppDurations {

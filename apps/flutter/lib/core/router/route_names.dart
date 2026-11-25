@@ -22,6 +22,7 @@ abstract final class RouteNames {
   static const reminderSettings = 'reminder-settings';
   static const contactGoals = 'contact-goals';
   static const phoneRegion = 'phone-region';
+  static const security = 'security';
 }
 
 abstract final class RoutePaths {
@@ -64,4 +65,5 @@ abstract final class RoutePaths {
   static const reminderSettings = 'reminders';
   static const contactGoals = 'goals';
   static const phoneRegion = 'phone-region';
+  static const security = 'security';
 }

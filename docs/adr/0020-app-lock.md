@@ -54,6 +54,11 @@ times (BR-LOCK-04).
   while locked; deep links and incoming files wait behind it.
 - Lock settings in `app_settings`; PIN hash and counters in secure storage only (never in backups).
 
+## Device check (2026-11-25)
+On Android 17 `setRecentsScreenshotEnabled(false)` blanks the saved snapshot, which is what someone sees in recents
+after the app was left. Opening recents straight from inside Circles still animates the live window (the owner is
+looking at it anyway). Accepted; `FLAG_SECURE` would close that gap but blocks screenshots everywhere in the app.
+
 ## Consequences
 - Positive: two small, maintained packages (one already transitive); no new permissions beyond
   `USE_BIOMETRIC` (Android, added by `local_auth`) and the Face ID usage string (iOS).

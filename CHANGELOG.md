@@ -59,6 +59,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   follow-ups) · Overdue (most overdue relative to the goal first) · Due today · Coming up, one card per person with every
   reason, last contact and preferred ways, and a Log button. Daily summary notification "N people to reach out to" at
   the reminder time for the next 7 days (no names; switch in Settings → Reminders); tapping it opens Reach out.
+- F-012 App lock: Settings → Security turns on a lock with a PIN (4–8 digits, simple runs refused) and, if the
+  phone has them, fingerprint or face (the PIN stays as a backup). Locks on every start and after a chosen time in
+  the background (Immediately / 30 s / 1 min default / 5 / 15 min / 1 h). Wrong PINs: waits from 30 s after 5 tries,
+  doubling up to 15 min, kept across restarts. Forgot PIN: confirm with the phone's screen lock, then a new PIN.
+  Turning the lock off and changing the PIN or method ask first. "Hide content in recent apps". New `PinPad` /
+  `PinDots` components; packages `local_auth`, `crypto` (ADR-0020).
 
 ### Fixed
 - Unselected chips (e.g. Today / Tomorrow in the follow-up sheet) were invisible in bottom sheets; they now have an

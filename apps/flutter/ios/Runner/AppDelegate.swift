@@ -18,5 +18,9 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CirclesIncomingCards") {
       IncomingCards.shared.attach(messenger: registrar.messenger())
     }
+    // F-012 / ADR-0020: "Hide content in recent apps" (see SceneDelegate.swift).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CirclesDevice") {
+      PrivacyCover.shared.attach(messenger: registrar.messenger())
+    }
   }
 }
