@@ -2937,5 +2937,193 @@
   "lock_noRecoveryDelete": "This phone has no screen lock, so Circles can't confirm it's you. The only way back in is to delete all of Circles' data.",
   "@lock_noRecoveryDelete": {
     "description": "Dialog text (F-013)."
+  },
+  "settings_tour": "Take the tour",
+  "@settings_tour": {
+    "description": "Settings row that replays the onboarding tour. (F-014)"
+  },
+  "settings_tourSubtitle": "A quick look at what Circles can do",
+  "@settings_tourSubtitle": {
+    "description": "Subtitle of the Take the tour row. (F-014)"
+  },
+  "tour_stepCounter": "{current} of {total}",
+  "@tour_stepCounter": {
+    "description": "Step counter on the tour tip. (F-014)",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tour_next": "Next",
+  "@tour_next": {
+    "description": "Tour tip button: next step. (F-014)"
+  },
+  "tour_done": "Done",
+  "@tour_done": {
+    "description": "Tour tip button on the last step. (F-014)"
+  },
+  "tour_skip": "Skip",
+  "@tour_skip": {
+    "description": "Tour tip button that ends the tour (asks first). (F-014)"
+  },
+  "tour_skipTitle": "Skip the tour?",
+  "@tour_skipTitle": {
+    "description": "Confirmation dialog title. (F-014)"
+  },
+  "tour_skipBody": "You can take it again from Settings.",
+  "@tour_skipBody": {
+    "description": "Confirmation dialog text. (F-014)"
+  },
+  "tour_skipConfirm": "Skip tour",
+  "@tour_skipConfirm": {
+    "description": "Confirmation dialog button that ends the tour. (F-014)"
+  },
+  "tour_continue": "Continue tour",
+  "@tour_continue": {
+    "description": "Confirmation dialog button that returns to the same step. (F-014)"
+  },
+  "tour_reachOutTitle": "Who to reach out to",
+  "@tour_reachOutTitle": {
+    "description": "Tour step title (reachOut). (F-014)"
+  },
+  "tour_reachOutBody": "People whose contact goal is due show up here: overdue first, then today and coming up.",
+  "@tour_reachOutBody": {
+    "description": "Tour step text (reachOut). (F-014)"
+  },
+  "tour_logTitle": "Talked to them?",
+  "@tour_logTitle": {
+    "description": "Tour step title (log). (F-014)"
+  },
+  "tour_logBody": "Tap Log to note a call, message or meeting. Their goal starts over from there.",
+  "@tour_logBody": {
+    "description": "Tour step text (log). (F-014)"
+  },
+  "tour_searchTitle": "Find anyone",
+  "@tour_searchTitle": {
+    "description": "Tour step title (search). (F-014)"
+  },
+  "tour_searchBody": "Search your people by name or nickname.",
+  "@tour_searchBody": {
+    "description": "Tour step text (search). (F-014)"
+  },
+  "tour_circlesTitle": "Your circles",
+  "@tour_circlesTitle": {
+    "description": "Tour step title (circles). (F-014)"
+  },
+  "tour_circlesBody": "Filter people by circle: close friends, family, business and more. You can rename circles or add your own in Settings.",
+  "@tour_circlesBody": {
+    "description": "Tour step text (circles). (F-014)"
+  },
+  "tour_addTitle": "Add people",
+  "@tour_addTitle": {
+    "description": "Tour step title (add). (F-014)"
+  },
+  "tour_addBody": "Add someone by hand, import them from your phone's contacts, or scan their QR card.",
+  "@tour_addBody": {
+    "description": "Tour step text (add). (F-014)"
+  },
+  "tour_personGoalTitle": "Contact goal",
+  "@tour_personGoalTitle": {
+    "description": "Tour step title (personGoal). (F-014)"
+  },
+  "tour_personGoalBody": "How often you want to be in touch with this person. It follows their circle's goal unless you set one just for them.",
+  "@tour_personGoalBody": {
+    "description": "Tour step text (personGoal). (F-014)"
+  },
+  "tour_factsTitle": "Remember the little things",
+  "@tour_factsTitle": {
+    "description": "Tour step title (facts). (F-014)"
+  },
+  "tour_factsBody": "Keep facts, important dates and follow-ups about each person in one place. Pin the ones that matter most.",
+  "@tour_factsBody": {
+    "description": "Tour step text (facts). (F-014)"
+  },
+  "tour_upcomingTitle": "What's coming up",
+  "@tour_upcomingTitle": {
+    "description": "Tour step title (upcoming). (F-014)"
+  },
+  "tour_upcomingBody": "Birthdays, anniversaries, name days and follow-ups, in date order. Reminders let you know in time.",
+  "@tour_upcomingBody": {
+    "description": "Tour step text (upcoming). (F-014)"
+  },
+  "tour_goalsRowTitle": "Contact goals",
+  "@tour_goalsRowTitle": {
+    "description": "Tour step title (goalsRow). (F-014)"
+  },
+  "tour_goalsRowBody": "Decide how often you want to be in touch with each circle.",
+  "@tour_goalsRowBody": {
+    "description": "Tour step text (goalsRow). (F-014)"
+  },
+  "tour_goalsTitle": "One goal per circle",
+  "@tour_goalsTitle": {
+    "description": "Tour step title (goals). (F-014)"
+  },
+  "tour_goalsBody": "Each circle has its own goal. Turn it on or off with the switch, or tap the circle to choose how often, for example once a week.",
+  "@tour_goalsBody": {
+    "description": "Tour step text (goals). (F-014)"
+  },
+  "tour_remindersTitle": "Reminders",
+  "@tour_remindersTitle": {
+    "description": "Tour step title (reminders). (F-014)"
+  },
+  "tour_remindersBody": "Choose when reminders for birthdays, dates and follow-ups arrive.",
+  "@tour_remindersBody": {
+    "description": "Tour step text (reminders). (F-014)"
+  },
+  "tour_doneTitle": "You're all set",
+  "@tour_doneTitle": {
+    "description": "Tour step title (done). (F-014)"
+  },
+  "tour_doneBody": "Take the tour again from here any time. The people you just saw were examples: your own list starts empty.",
+  "@tour_doneBody": {
+    "description": "Tour step text (done). (F-014)"
+  },
+  "tour_sampleAnnaFirstName": "Anna",
+  "@tour_sampleAnnaFirstName": {
+    "description": "Made-up sample data shown only during the tour: first name. (F-014)"
+  },
+  "tour_sampleAnnaLastName": "Berg",
+  "@tour_sampleAnnaLastName": {
+    "description": "Made-up sample data shown only during the tour: last name. (F-014)"
+  },
+  "tour_sampleAnnaLike": "Hiking and strong coffee",
+  "@tour_sampleAnnaLike": {
+    "description": "Made-up sample data shown only during the tour: a \"like\" fact. (F-014)"
+  },
+  "tour_sampleAnnaJob": "Architect",
+  "@tour_sampleAnnaJob": {
+    "description": "Made-up sample data shown only during the tour: an occupation fact. (F-014)"
+  },
+  "tour_sampleAnnaFollowUp": "Ask how the new job is going",
+  "@tour_sampleAnnaFollowUp": {
+    "description": "Made-up sample data shown only during the tour: follow-up topics. (F-014)"
+  },
+  "tour_sampleMariaFirstName": "Maria",
+  "@tour_sampleMariaFirstName": {
+    "description": "Made-up sample data shown only during the tour: first name. (F-014)"
+  },
+  "tour_sampleMariaNickname": "Mum",
+  "@tour_sampleMariaNickname": {
+    "description": "Made-up sample data shown only during the tour: nickname of a family member. (F-014)"
+  },
+  "tour_sampleNikosFirstName": "Nikos",
+  "@tour_sampleNikosFirstName": {
+    "description": "Made-up sample data shown only during the tour: first name. (F-014)"
+  },
+  "tour_sampleLeoFirstName": "Leo",
+  "@tour_sampleLeoFirstName": {
+    "description": "Made-up sample data shown only during the tour: first name. (F-014)"
+  },
+  "tour_sampleLeoLastName": "Martin",
+  "@tour_sampleLeoLastName": {
+    "description": "Made-up sample data shown only during the tour: last name. (F-014)"
+  },
+  "tour_sampleLeoMetWhere": "Tech meetup",
+  "@tour_sampleLeoMetWhere": {
+    "description": "Made-up sample data shown only during the tour: where we met. (F-014)"
   }
 }

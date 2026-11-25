@@ -13,7 +13,7 @@ Status legend: ⬜ not started · 🟨 in progress · ✅ done
 | **M6 Phone integration** | Import/link phone contacts; quick actions: call, SMS, WhatsApp, email; log after action | F-010, F-011 | ✅ |
 | **M7 Contact exchange** | My card(s); share my card / a person by QR code or share sheet (vCard); scan or open received cards; "Met at / Met on". NFC deferred (owner 2026-11-24) | F-015 | ✅ |
 | **M8 Security & data** | App lock (biometric or PIN, user's choice; re-lock after 1 min by default, a setting), encrypted backup export / import (merge by default, replace behind a deliberate step), delete all data | F-012, F-013 | 🟨 F-012 done, F-013 in progress |
-| **M9 Release** | Onboarding tour (F-014: read-only spotlight tour over sample data, incl. the Contact goals page — owner request 2026-11-23), a11y + l10n pass, store listing, privacy policy, internal → closed → public release | F-014 | ⬜ |
+| **M9 Release** | Onboarding tour (F-014: read-only spotlight tour over sample data, incl. the Contact goals page — owner request 2026-11-23), a11y + l10n pass, store listing, privacy policy, internal → closed → public release | F-014 | 🟨 F-014 in progress |
 | **Later** | Cloud sync (E2E-encrypted), home-screen widgets, insights, React Native port | — | ⬜ |
 
 Feature IDs are reserved here and specified in `features/` when the milestone starts.

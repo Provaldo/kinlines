@@ -47,8 +47,12 @@ Map<String, dynamic> _group(Map<String, dynamic> m, String key) =>
       ..removeWhere((k, _) => k.startsWith(r'$'));
 
 String _color(Object? token) {
-  final hex = ((token! as Map)[r'$value'] as String).substring(1);
-  return 'Color(0xFF${hex.toUpperCase()})';
+  final hex = ((token! as Map)[r'$value'] as String).substring(1).toUpperCase();
+  // `#RRGGBB`, or `#RRGGBBAA` (CSS order) for a see-through color.
+  if (hex.length == 8) {
+    return 'Color(0x${hex.substring(6)}${hex.substring(0, 6)})';
+  }
+  return 'Color(0xFF$hex)';
 }
 
 num _dimension(Object? token) =>

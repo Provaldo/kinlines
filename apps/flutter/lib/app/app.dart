@@ -11,6 +11,8 @@ import 'package:circles/features/app_lock/presentation/app_lock_controller.dart'
 import 'package:circles/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:circles/features/backup/data/backup_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/tour/presentation/tour_controller.dart';
+import 'package:circles/features/tour/presentation/tour_gate.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,9 +26,12 @@ class App extends ConsumerStatefulWidget {
 
 class _AppState extends ConsumerState<App> {
   // F-012: while locked, Android back leaves the app instead of popping the
-  // hidden pages under the lock screen.
+  // hidden pages under the lock screen. F-014: during the tour the tour gate
+  // handles back (Skip), not the hidden app.
   late final _backButton = _LockAwareBackButtonDispatcher(
-    () => ref.read(appLockProvider).phase != LockPhase.unlocked,
+    () =>
+        ref.read(appLockProvider).phase != LockPhase.unlocked ||
+        ref.read(tourProvider) != TourPhase.off,
   );
 
   @override
@@ -66,9 +71,10 @@ class _AppState extends ConsumerState<App> {
       routeInformationParser: router.routeInformationParser,
       routeInformationProvider: router.routeInformationProvider,
       backButtonDispatcher: _backButton,
-      // F-012: the lock screen covers the whole app (ADR-0020).
+      // F-012: the lock screen covers the whole app (ADR-0020), including
+      // the onboarding tour (F-014, ADR-0022).
       builder: (context, child) =>
-          AppLockGate(child: child ?? const SizedBox()),
+          AppLockGate(child: TourGate(child: child ?? const SizedBox())),
       scrollBehavior: const AppScrollBehavior(),
       onGenerateTitle: (context) => context.l10n.app_title,
       theme: AppTheme.light(),
@@ -81,12 +87,14 @@ class _AppState extends ConsumerState<App> {
 }
 
 class _LockAwareBackButtonDispatcher extends RootBackButtonDispatcher {
-  new(this._locked);
+  new(this._covered);
 
-  final bool Function() _locked;
+  /// The lock screen or the tour covers the app.
+  final bool Function() _covered;
 
-  /// Dialogs on the lock screen are closed by `AppLockGate` first.
+  /// Dialogs on the lock screen are closed by `AppLockGate` first; the tour's
+  /// Skip by `TourGate`.
   @override
   Future<bool> didPopRoute() =>
-      _locked() ? SynchronousFuture(false) : super.didPopRoute();
+      _covered() ? SynchronousFuture(false) : super.didPopRoute();
 }
