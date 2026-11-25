@@ -177,3 +177,49 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 
 ## Data
 - **BR-DATA-01** (Approved, F-001/F-002): Deletes are soft (`deleted_at`) and purged after 30 days, or immediately on "delete all data".
+- **BR-DATA-02** (Approved, F-013): "Delete all data" needs the localized confirmation word typed (BR-BACKUP-04) and the
+  app lock if on (BR-LOCK-06). It erases the database file and its key, all settings, secure-storage entries (PIN,
+  lock counters) and scheduled notifications; the app restarts like a fresh install with a new key and the seeded
+  circles.
+
+## App lock
+- **BR-LOCK-01** (Approved, F-012): The lock is optional and off by default. Turning it on always sets a PIN; the user
+  chooses *Unlock with*: biometrics (PIN as the backup) or PIN only. Biometrics can be chosen only when the phone has
+  them enrolled; if they stop being available, the PIN is used.
+- **BR-LOCK-02** (Approved, F-012): The app locks on every cold start and on resume when it was in the background
+  (paused / hidden, not merely inactive) for at least *Lock after*: 0, 30, 60 (default), 300, 900 or 3600 seconds.
+  Time comes from the injected clock; a clock that went backwards counts as expired.
+- **BR-LOCK-03** (Approved, F-012): A PIN has 4–8 digits and is not all the same digit nor a straight ascending or
+  descending run. It is stored only as a salted slow hash in secure storage.
+- **BR-LOCK-04** (Approved, F-012): After 5 wrong PINs in a row the pad waits 30 s; each further wrong PIN doubles the
+  wait, up to 15 min. The count and wait survive restarts; a right PIN (or biometric unlock) resets them. Data is
+  never wiped because of wrong tries.
+- **BR-LOCK-05** (Approved, F-012): Forgot PIN: biometrics (if chosen and available), else the phone's own screen lock,
+  then a new PIN. Without either, only "Delete all data" is offered.
+- **BR-LOCK-06** (Approved, F-012/F-013): While the lock is on, turning it off, changing the PIN or method, backing up,
+  replacing data and deleting all data ask to unlock again first.
+- **BR-LOCK-07** (Approved, F-012): "Hide content in recent apps" (on by default when the lock is turned on) replaces
+  the app-switcher preview with a plain screen. On Android 13+ it doesn't block screenshots.
+
+## Backup & restore
+- **BR-BACKUP-01** (Approved, F-013): A backup holds all database tables (soft-deleted rows included, so deletions can be
+  merged) plus `backup_info`, encrypted with a key derived from the user's password (≥ 8 characters, entered twice,
+  never stored). Circles never sends it anywhere itself: the user saves or shares it.
+- **BR-BACKUP-02** (Approved, F-013): The temporary backup file is deleted after saving / sharing and at start-up;
+  `last_backup_at` records the time of the last successful backup.
+- **BR-BACKUP-03** (Approved, F-013): **Merge** (the default) matches rows by ID: rows only in the backup are added;
+  rows in both keep the version with the later `updated_at` (a tie keeps the current one), including soft
+  deletions; rows only on this phone are kept. Default circles match by `default_key` and references are remapped.
+  Merging the same backup twice changes nothing. Imported people lose `phone_contact_id` /
+  `phone_contact_synced_at` when the backup's `install_id` isn't this install's. This phone's settings and default
+  card are kept.
+- **BR-BACKUP-04** (Approved, F-013): **Replace** is offered only as a secondary step after the backup is opened, and
+  runs only after the user types the localized confirmation word (compared ignoring case and accents) and passes the
+  app lock if on. It deletes all current data and imports the backup's.
+- **BR-BACKUP-05** (Approved, F-013): Security and device settings are never exported or imported: app lock settings,
+  PIN, lock counters, `hide_in_recents`, `install_id`, `last_backup_at`, `reminder_permission_asked`. Replace
+  imports the other settings; Merge imports none.
+- **BR-BACKUP-06** (Approved, F-013): A backup with an older schema is upgraded with the app's migrations before
+  import; one with a newer schema or unknown `format_version` is refused.
+- **BR-BACKUP-07** (Approved, F-013): A restore is all or nothing: any error leaves the data as it was. Reminders are
+  re-scheduled afterwards.
