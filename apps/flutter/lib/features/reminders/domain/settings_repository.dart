@@ -13,4 +13,11 @@ abstract interface class SettingsRepository {
 
   /// null = Automatic.
   Future<void> savePhoneRegion(String? region);
+
+  /// The app language picked in Settings (language code, e.g. `el`), or null
+  /// for the phone's language (ADR-0014). Reactive.
+  Stream<String?> watchLanguage();
+
+  /// null = the phone's language.
+  Future<void> saveLanguage(String? languageCode);
 }
