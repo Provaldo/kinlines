@@ -75,6 +75,7 @@ class _LockAwareBackButtonDispatcher extends RootBackButtonDispatcher {
 
   final bool Function() _locked;
 
+  /// Dialogs on the lock screen are closed by `AppLockGate` first.
   @override
   Future<bool> didPopRoute() =>
       _locked() ? SynchronousFuture(false) : super.didPopRoute();

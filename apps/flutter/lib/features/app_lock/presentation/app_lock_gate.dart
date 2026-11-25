@@ -19,13 +19,17 @@ class AppLockGate extends ConsumerStatefulWidget {
   ConsumerState<AppLockGate> createState() => _AppLockGateState();
 }
 
-class _AppLockGateState extends ConsumerState<AppLockGate> {
+class _AppLockGateState extends ConsumerState<AppLockGate>
+    with WidgetsBindingObserver {
   late final AppLifecycleListener _lifecycle;
+  final _lockNavigator = GlobalKey<NavigatorState>(debugLabel: 'lock');
   var _everUnlocked = false;
 
   @override
   void initState() {
     super.initState();
+    // Registered before the router exists, so it sees Android back first.
+    WidgetsBinding.instance.addObserver(this);
     // hidden / shown, not inactive: the notification shade, system dialogs
     // and the biometric prompt don't count as leaving (BR-LOCK-02).
     _lifecycle = AppLifecycleListener(
@@ -34,8 +38,22 @@ class _AppLockGateState extends ConsumerState<AppLockGate> {
     );
   }
 
+  /// While locked, back closes a dialog on the lock screen; otherwise it
+  /// falls through (the app's dispatcher then leaves the app).
+  @override
+  Future<bool> didPopRoute() async {
+    if (ref.read(appLockProvider).phase == LockPhase.unlocked) return false;
+    final nav = _lockNavigator.currentState;
+    if (nav != null && nav.canPop()) {
+      nav.pop();
+      return true;
+    }
+    return false;
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _lifecycle.dispose();
     super.dispose();
   }
@@ -64,6 +82,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate> {
         else if (locked)
           // Own navigator: dialogs and tooltips need an Overlay.
           Navigator(
+            key: _lockNavigator,
             onGenerateRoute: (_) =>
                 MaterialPageRoute<void>(builder: (_) => const LockScreen()),
           ),

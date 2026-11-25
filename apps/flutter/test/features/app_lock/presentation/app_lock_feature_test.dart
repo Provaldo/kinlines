@@ -7,7 +7,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';
 import '../../../helpers/fake_app_lock.dart';
+import '../../../helpers/fake_notification_service.dart';
+import '../../../helpers/fake_people_repository.dart';
 import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
 
 /// F-012 acceptance tests on the whole app.
 void main() {
@@ -26,10 +29,14 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     String initialLocation = RoutePaths.people,
+    FakePeopleRepository? people,
+    FakeNotificationService? notifications,
   }) async {
     usePhoneViewport(tester);
     await pumpCirclesApp(
       tester,
+      people: people,
+      notifications: notifications,
       lock: repo,
       authenticator: auth,
       privacy: privacy,
@@ -194,6 +201,20 @@ void main() {
       expect(repo.pin, '1357');
     });
 
+    testWidgets('back closes a dialog on the lock screen, not the app', (
+      tester,
+    ) async {
+      repo = FakeLockRepository.locked();
+      auth.screenLock = false;
+      await pump(tester);
+      await tapKey(tester, 'btn-forgot-pin');
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await tester.pumpAndSettle();
+      expect(find.text("Can't reset the PIN"), findsNothing);
+      expect(key('screen-lock'), findsOneWidget);
+      expect(await tester.binding.handlePopRoute(), isFalse);
+    });
+
     testWidgets('AC8: no phone screen lock: explains there is no reset', (
       tester,
     ) async {
@@ -203,6 +224,38 @@ void main() {
       await tapKey(tester, 'btn-forgot-pin');
       expect(find.text("Can't reset the PIN"), findsOneWidget);
       expect(auth.prompts, isEmpty);
+    });
+
+    testWidgets('AC11: a notification that opened the app shows the person '
+        'after the unlock', (tester) async {
+      repo = FakeLockRepository.locked();
+      final people = FakePeopleRepository();
+      final ann = people.seed('Ann');
+      final notifications = FakeNotificationService(permitted: true)
+        ..launch = ann.id;
+      await pump(tester, people: people, notifications: notifications);
+      expect(key('screen-lock'), findsOneWidget);
+      await enterPin(tester, '2580');
+      await settleAsync(tester);
+      expect(key('screen-person-${ann.id}'), findsOneWidget);
+    });
+
+    testWidgets('AC11: a notification tapped while locked shows the person '
+        'after the unlock', (tester) async {
+      repo = FakeLockRepository.locked(timeout: Duration.zero);
+      final people = FakePeopleRepository();
+      final ann = people.seed('Ann');
+      final notifications = FakeNotificationService(permitted: true);
+      await pump(tester, people: people, notifications: notifications);
+      await enterPin(tester, '2580');
+      await leaveAndReturn(tester, Duration.zero);
+      notifications.tap(ann.id);
+      await settleAsync(tester);
+      expect(key('screen-lock'), findsOneWidget);
+      expect(key('screen-person-${ann.id}'), findsNothing);
+      await enterPin(tester, '2580');
+      await settleAsync(tester);
+      expect(key('screen-person-${ann.id}'), findsOneWidget);
     });
 
     testWidgets('AC12: 200% text fits', (tester) async {

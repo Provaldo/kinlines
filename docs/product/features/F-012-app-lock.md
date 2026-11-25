@@ -1,6 +1,6 @@
 # F-012 — App lock
 
-- **Status:** In progress
+- **Status:** Done (2026-11-25)
 - **Milestone:** M8
 - **Personas:** P1, P2
 - **Related:** ADR-0020, ADR-0009 (encrypted DB), BR-LOCK-*, `engineering/security-privacy.md`, F-007 (notifications),
