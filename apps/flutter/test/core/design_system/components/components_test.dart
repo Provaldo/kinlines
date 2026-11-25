@@ -202,6 +202,64 @@ void main() {
     });
   });
 
+  group('PinPad (F-012)', () {
+    Widget pad({
+      required List<String> log,
+      bool enabled = true,
+      bool canSubmit = true,
+    }) => Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const PinDots(
+              testId: 'dots',
+              entered: 2,
+              semanticLabel: '2 digits',
+            ),
+            PinPad(
+              testId: 'pin',
+              enabled: enabled,
+              onDigit: log.add,
+              onDelete: () => log.add('del'),
+              onSubmit: canSubmit ? () => log.add('ok') : null,
+              submitLabel: 'OK',
+              deleteLabel: 'Delete digit',
+            ),
+          ],
+        ),
+      ),
+    );
+
+    for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+      testWidgets('meets a11y guidelines (${mode.name})', (tester) async {
+        usePhoneViewport(tester);
+        await tester.pumpApp(pad(log: []), themeMode: mode);
+        await expectMeetsA11yGuidelines(tester);
+      });
+    }
+
+    testWidgets('keys report digits, delete and OK', (tester) async {
+      final log = <String>[];
+      await tester.pumpApp(pad(log: log));
+      for (final k in ['pin-1', 'pin-0', 'pin-9', 'pin-delete', 'pin-ok']) {
+        await tester.tap(find.byKey(Key(k)));
+      }
+      expect(log, ['1', '0', '9', 'del', 'ok']);
+      expect(find.bySemanticsLabel('Delete digit'), findsOneWidget);
+      expect(find.bySemanticsLabel('2 digits'), findsOneWidget);
+    });
+
+    testWidgets('disabled pad and OK ignore taps', (tester) async {
+      final log = <String>[];
+      await tester.pumpApp(pad(log: log, enabled: false));
+      await tester.tap(find.byKey(const Key('pin-5')));
+      await tester.pumpApp(pad(log: log, canSubmit: false));
+      await tester.tap(find.byKey(const Key('pin-ok')));
+      expect(log, isEmpty);
+    });
+  });
+
   group('AppFilterChip', () {
     // Owner finding (2026-11-24): unselected chips were invisible in bottom
     // sheets (same fill as the sheet). They get an outline (>= 3:1).

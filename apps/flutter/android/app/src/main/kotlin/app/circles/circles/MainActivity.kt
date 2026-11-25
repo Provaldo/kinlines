@@ -5,11 +5,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.telephony.TelephonyManager
-import io.flutter.embedding.android.FlutterActivity
+import android.view.WindowManager
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity() {
+// FlutterFragmentActivity: local_auth's BiometricPrompt needs a FragmentActivity (ADR-0020).
+class MainActivity : FlutterFragmentActivity() {
     private var incoming: MethodChannel? = null
 
     /// A .vcf opened before Dart asked for it (cold start).
@@ -26,6 +28,11 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "simCountry" -> result.success(simCountry())
+                    // ADR-0020 / F-012: hide the content in recent apps.
+                    "setHideInRecents" -> {
+                        setHideInRecents(call.arguments == true)
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }
@@ -96,6 +103,18 @@ class MainActivity : FlutterActivity() {
             buffer.write(chunk, 0, n)
         }
         return buffer.toByteArray()
+    }
+
+    /// Android 13+: only the recent-apps preview is hidden (screenshots still
+    /// work). Older versions: FLAG_SECURE, which also blocks screenshots.
+    private fun setHideInRecents(hide: Boolean) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            setRecentsScreenshotEnabled(!hide)
+        } else if (hide) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
     }
 
     private fun simCountry(): String? {

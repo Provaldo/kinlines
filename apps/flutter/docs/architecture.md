@@ -11,7 +11,7 @@ lib/
 │  ├─ router/                       # go_router config, route names
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
-│  ├─ platform/                     # ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); Sharer (share_plus), CardScanner (mobile_scanner), IncomingCards (channel `app.circles/incoming`) - ADR-0019; device region (MethodChannel `app.circles/device`, ADR-0018)
+│  ├─ platform/                     # Authenticator (local_auth), PrivacyScreen, SecretStore (secure storage) - ADR-0020; ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); Sharer (share_plus), CardScanner (mobile_scanner), IncomingCards (channel `app.circles/incoming`) - ADR-0019; device region (MethodChannel `app.circles/device`, ADR-0018)
 │  ├─ l10n/                         # context.l10n extension + generated localizations (ARB source: /shared/i18n)
 │  ├─ logging/                      # AppLogger
 │  └─ utils/                        # Clock, Result, extensions
@@ -30,6 +30,7 @@ lib/
    ├─ upcoming/                      # Upcoming tab: dates + follow-ups (F-004, F-006)
    ├─ goals/
    ├─ reach_out/                     # (M5)
+   ├─ app_lock/                      # F-012 lock settings, PIN hash, AppLock controller, AppLockGate (in MaterialApp.router's builder), lock / set-PIN / Security screens
    └─ settings/                      # Settings tab (M1: entry to Circles)
 test/   mirrors lib/ (same paths, `_test.dart`)
 tool/         generate_tokens.dart (tokens.json → app_tokens.dart), check_rules.dart (ADR-0012)
@@ -51,7 +52,9 @@ Reads are reactive: repositories expose `Stream`s from drift `watch()` queries, 
 ## Startup
 `main_<flavor>.dart` → `bootstrap(flavor)` opens the encrypted database with `openAppDatabase()` (fails fast if
 the key or SQLCipher is broken), overrides `appDatabaseProvider` with it, then runs `App` (MaterialApp.router +
-theme + l10n). Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`).
+theme + l10n). `AppLockGate` (F-012) wraps the router in `MaterialApp.router`'s builder: before the first unlock
+the app isn't built; later locks keep it offstage. A custom back-button dispatcher stops Android back from popping
+pages hidden under the lock. Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`).
 
 ## Errors
 Repositories throw typed `AppException`s; controllers expose `AsyncValue`; the UI renders `AsyncValue.when` with

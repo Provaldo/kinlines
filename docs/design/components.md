@@ -15,6 +15,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `InteractionItem` | Timeline bubble: mine on the right, theirs on the left, with a "who reached out" label | mine, theirs, unknown; notes / no notes | `interaction-<id>` | ✅ |
 | `QuickActionBar` | Round 48 dp buttons with a text label under each (Call, SMS, Email, chat apps), scrolls sideways | only available actions are passed in | `qa-<kind>` | ✅ |
 | `QrCode` | A QR code, always dark on light in both themes, with a quiet zone; `fits()` checks BR-CARD-05 | — | `qr-<name>` | ✅ |
+| `PinPad` / `PinDots` | PIN keys 1–9, delete · 0 · OK, in 72 dp circles; dots for entered digits (at least 4, shake on error unless animations are off) | enabled, disabled (wait); OK disabled | `<testId>-<digit>`, `-delete`, `-ok`; dots `<testId>` | ✅ |
 | `EmptyState` | Illustration + message + CTA | — | `empty-<screen>` | ✅ |
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
 | `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
@@ -48,3 +49,9 @@ Receiving (F-015 part 2): People "+" `menu-scan-card` > `screen-scan-card` (`emp
 `empty-camera-denied` > `btn-open-settings`, `scan-status`); `screen-received-card` (`received-pick-<i>` for several
 cards, `card-received-match` > `btn-received-update`, `received-method-<i>`, `received-circle-<circleId>`,
 `field-received-met-where`, `btn-received-met-on`, `switch-received-follow-up`, `btn-received-add`).
+
+App lock (F-012): Settings `settings-security` > `screen-security` (`switch-app-lock`, `method-biometric`,
+`method-pin`, `security-biometric-fallback`, `security-lock-after` > `timeout-<seconds>`, `security-change-pin`,
+`switch-hide-recents`; after setting a PIN `choose-method-biometric` / `choose-method-pin`); `screen-set-pin`
+(`btn-close`); `screen-lock` (`btn-unlock-biometrics`, `btn-forgot-pin`); `screen-confirm-identity` (`btn-close`);
+PIN screens use `pin-<digit>`, `pin-delete`, `pin-ok`, `pin-dots`.

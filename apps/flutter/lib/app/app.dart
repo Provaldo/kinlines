@@ -5,15 +5,29 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
+import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:circles/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-class App extends ConsumerWidget {
+class App extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<App> createState() => _AppState();
+}
+
+class _AppState extends ConsumerState<App> {
+  // F-012: while locked, Android back leaves the app instead of popping the
+  // hidden pages under the lock screen.
+  late final _backButton = _LockAwareBackButtonDispatcher(
+    () => ref.read(appLockProvider).phase != LockPhase.unlocked,
+  );
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     // Keeps notifications in sync with the data (BR-REM-05).
     ref
@@ -38,7 +52,13 @@ class App extends ConsumerWidget {
     final flavor = ref.watch(flavorProvider);
 
     return MaterialApp.router(
-      routerConfig: router,
+      routerDelegate: router.routerDelegate,
+      routeInformationParser: router.routeInformationParser,
+      routeInformationProvider: router.routeInformationProvider,
+      backButtonDispatcher: _backButton,
+      // F-012: the lock screen covers the whole app (ADR-0020).
+      builder: (context, child) =>
+          AppLockGate(child: child ?? const SizedBox()),
       scrollBehavior: const AppScrollBehavior(),
       onGenerateTitle: (context) => context.l10n.app_title,
       theme: AppTheme.light(),
@@ -48,4 +68,14 @@ class App extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
     );
   }
+}
+
+class _LockAwareBackButtonDispatcher extends RootBackButtonDispatcher {
+  new(this._locked);
+
+  final bool Function() _locked;
+
+  @override
+  Future<bool> didPopRoute() =>
+      _locked() ? SynchronousFuture(false) : super.didPopRoute();
 }

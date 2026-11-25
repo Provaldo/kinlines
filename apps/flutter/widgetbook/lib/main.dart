@@ -400,6 +400,45 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'PinPad',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Lock screen pad',
+            builder: (_) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const PinDots(
+                  testId: 'pin-dots',
+                  entered: 3,
+                  semanticLabel: '3 digits entered',
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                PinPad(
+                  testId: 'pin',
+                  onDigit: (_) {},
+                  onDelete: () {},
+                  onSubmit: () {},
+                  submitLabel: 'OK',
+                  deleteLabel: 'Delete digit',
+                ),
+              ],
+            ),
+          ),
+          WidgetbookUseCase(
+            name: 'Disabled (wait)',
+            builder: (_) => PinPad(
+              testId: 'pin',
+              enabled: false,
+              onDigit: (_) {},
+              onDelete: () {},
+              onSubmit: null,
+              submitLabel: 'OK',
+              deleteLabel: 'Delete digit',
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'QrCode',
         useCases: [
           WidgetbookUseCase(

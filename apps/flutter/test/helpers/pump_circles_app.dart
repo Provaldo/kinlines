@@ -19,6 +19,7 @@ import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_app_lock.dart';
 import 'fake_card_scanner.dart';
 import 'fake_circles_repository.dart';
 import 'fake_contact_methods_repository.dart';
@@ -58,8 +59,16 @@ Future<void> pumpCirclesApp(
   String? deviceRegion = 'GR',
   FakeNotificationService? notifications,
 
+  /// App lock (F-012): off unless a repository says otherwise.
+  FakeLockRepository? lock,
+  FakeAuthenticator? authenticator,
+  FakePrivacyScreen? privacy,
+
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
+
+  /// A moving clock (wins over [now]).
+  Clock? clock,
   Flavor flavor = Flavor.prod,
 
   /// Most feature tests start on People; Reach out tests pass its path.
@@ -116,7 +125,15 @@ Future<void> pumpCirclesApp(
         notificationServiceProvider.overrideWithValue(
           notifications ?? FakeNotificationService(permitted: true),
         ),
-        if (now != null) clockProvider.overrideWithValue(Clock.fixed(now)),
+        ...appLockOverrides(
+          repository: lock,
+          authenticator: authenticator,
+          privacy: privacy,
+        ),
+        if (clock != null)
+          clockProvider.overrideWithValue(clock)
+        else if (now != null)
+          clockProvider.overrideWithValue(Clock.fixed(now)),
       ],
       child: const App(),
     ),

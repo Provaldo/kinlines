@@ -3,6 +3,8 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/route_names.dart';
+import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:circles/features/app_lock/presentation/lock_labels.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/people/data/fake_people_seed.dart';
 import 'package:circles/features/people/data/people_providers.dart';
@@ -20,6 +22,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final isDev = ref.watch(flavorProvider) == Flavor.dev;
+    final lock = ref.watch(appLockProvider);
     return TestId(
       'screen-settings',
       child: Scaffold(
@@ -69,6 +72,22 @@ class SettingsScreen extends ConsumerWidget {
                   subtitle: Text(l10n.settings_myCardsSubtitle),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.goNamed(RouteNames.myCards),
+                ),
+              ),
+              TestId(
+                'settings-security',
+                child: ListTile(
+                  leading: const Icon(Icons.lock_outline_rounded),
+                  title: Text(l10n.settings_security),
+                  subtitle: Text(
+                    securitySummary(
+                      lock.settings,
+                      l10n,
+                      biometricsAvailable: lock.biometricsAvailable,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.security),
                 ),
               ),
               TestId(
