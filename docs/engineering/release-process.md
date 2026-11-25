@@ -14,6 +14,20 @@ See `environments.md`. Only the `prod` flavor goes to the stores.
 | merge to `main` | same + Android release build (artifact) | iOS build → TestFlight (internal), optional |
 | tag `vX.Y.Z` | Android AAB → Play Console **internal** track | iOS → TestFlight → App Store review (manual promote) |
 
+## iOS on Codemagic
+Pipelines live in `/codemagic.yaml` (ADR-0005).
+
+| Workflow | Needs | What it does |
+|---|---|---|
+| `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point on every push to `main` that touches `apps/flutter`, or started by hand. Proves the Swift glue, plugins and the SQLCipher hook compile. |
+| `ios-testflight` (to add) | Apple Developer Program + App Store Connect API key in Codemagic, bundle ID decided (environments.md) | Signed build → TestFlight → the owner's iPhone. |
+
+One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/circles` repository (grant the
+Codemagic GitHub App access to it) → Codemagic finds `codemagic.yaml` → **Start new build** → workflow
+`ios-compile`, branch `main`. Free plan: 500 macOS M2 minutes a month; one compile build takes roughly 10–20.
+To let Claude start builds and read logs, create an API token (Codemagic → Teams / User settings →
+Integrations → Codemagic API) and give it to the session as the environment variable `CM_API_TOKEN` (never commit it).
+
 ## Promotion
 Internal (owner) → Closed testing (friends; Google Play requires 12 testers for 14 days for new personal accounts) →
 Production with a staged rollout (10% → 50% → 100%).

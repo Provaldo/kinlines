@@ -1,0 +1,38 @@
+# Codemagic pipelines (ADR-0005): iOS is built in the cloud because there is no Mac.
+# Setup and how to run: docs/engineering/release-process.md ("iOS on Codemagic").
+workflows:
+  ios-compile:
+    name: iOS compile check (unsigned)
+    # Proves the iOS side builds: Swift glue (SceneDelegate: incoming .vcf, privacy cover, backup files),
+    # plugins and the SQLCipher build hook. No Apple account or signing needed. Nothing is uploaded.
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      flutter: 3.50.1 # keep in step with .github/workflows/ci.yml
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+      cancel_previous_builds: true
+    when:
+      changeset:
+        includes:
+          - apps/flutter/**
+          - codemagic.yaml
+    working_directory: apps/flutter
+    scripts:
+      - name: Dependencies and generated code
+        script: |
+          flutter pub get
+          flutter gen-l10n
+          dart run build_runner build --delete-conflicting-outputs
+      - name: Build iOS (debug, no code signing)
+        # iOS has only the default scheme until flavors are set up with signing (environments.md),
+        # so the flavor is chosen by the entry point.
+        script: flutter build ios --debug --no-codesign -t lib/main_dev.dart
+    artifacts:
+      - build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log
