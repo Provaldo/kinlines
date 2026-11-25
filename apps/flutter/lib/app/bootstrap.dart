@@ -6,7 +6,9 @@ import 'package:circles/core/database/database_providers.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/core/notifications/local_notification_service.dart';
+import 'package:circles/features/reminders/data/drift_settings_repository.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/settings/presentation/language_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,8 +26,11 @@ Future<void> bootstrap(Flavor flavor) async {
   );
   AppLogger.info('bootstrap: database ready (flavor=${flavor.name})');
 
+  // ADR-0014: the picked language, so the first frame is already in it.
+  final language = await DriftSettingsRepository(db).watchLanguage().first;
+
   final notifications = LocalNotificationService();
-  final l10n = lookupAppLocalizations(appLocale());
+  final l10n = lookupAppLocalizations(appLocale(language));
   await notifications.init(
     channelName: l10n.notif_channelName,
     channelDescription: l10n.notif_channelDescription,
@@ -37,6 +42,7 @@ Future<void> bootstrap(Flavor flavor) async {
         flavorProvider.overrideWithValue(flavor),
         appDatabaseProvider.overrideWithValue(db),
         notificationServiceProvider.overrideWithValue(notifications),
+        initialLanguageProvider.overrideWithValue(language),
       ],
       child: const App(),
     ),

@@ -3125,5 +3125,26 @@
   "tour_sampleLeoMetWhere": "Tech meetup",
   "@tour_sampleLeoMetWhere": {
     "description": "Made-up sample data shown only during the tour: where we met. (F-014)"
+  },
+  "settings_language": "Language",
+  "@settings_language": {
+    "description": "Settings row and screen title: the app language (ADR-0014)."
+  },
+  "language_system": "Phone's language ({language})",
+  "@language_system": {
+    "description": "Language option that follows the phone; {language} is the language it gives, in its own name (ADR-0014).",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "language_en": "English",
+  "@language_en": {
+    "description": "The English language in its own name; never translate (ADR-0014)."
+  },
+  "language_el": "Ελληνικά",
+  "@language_el": {
+    "description": "The Greek language in its own name; never translate (ADR-0014)."
   }
 }

@@ -13,6 +13,7 @@ class DriftSettingsRepository implements SettingsRepository {
   static const _asked = 'reminder_permission_asked';
   static const _summary = 'reach_out_summary';
   static const _region = 'phone_region';
+  static const _language = 'app_language';
 
   @override
   Stream<ReminderSettings> watchReminderSettings() =>
@@ -33,6 +34,23 @@ class DriftSettingsRepository implements SettingsRepository {
       (_db.select(_db.appSettings)..where((s) => s.key.equals(_region)))
           .watchSingleOrNull()
           .map((row) => row?.value);
+
+  @override
+  Stream<String?> watchLanguage() =>
+      (_db.select(_db.appSettings)..where((s) => s.key.equals(_language)))
+          .watchSingleOrNull()
+          .map((row) => row?.value);
+
+  @override
+  Future<void> saveLanguage(String? languageCode) => languageCode == null
+      ? (_db.delete(
+          _db.appSettings,
+        )..where((s) => s.key.equals(_language))).go()
+      : _db
+            .into(_db.appSettings)
+            .insertOnConflictUpdate(
+              AppSettingsCompanion.insert(key: _language, value: languageCode),
+            );
 
   @override
   Future<void> savePhoneRegion(String? region) => region == null

@@ -11,3 +11,8 @@ Target: **WCAG 2.2 AA** on both platforms.
 - Respects "reduce motion".
 
 Enforcement: [ADR-0013](../adr/0013-accessibility.md) (token contrast tests, guideline matchers in widget tests, 2× text goldens).
+
+## Automated sweep (M9)
+`apps/flutter/test/a11y/a11y_sweep_test.dart` opens every main page with sample data, in English and Greek, light and
+dark, and runs the four guideline checks of ADR-0013 on each. A new top-level page goes into its list. Screen-reader
+QA stays manual (TalkBack per feature, VoiceOver via TestFlight).

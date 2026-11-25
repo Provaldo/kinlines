@@ -34,7 +34,17 @@ Option 1.
 - **English** at v1.
 - **Greek** before the public release (M9).
 
+## Implementation (2026-11-25, M9)
+- `shared/i18n/app_el.arb`: the full Greek translation, drafted for the owner's review (informal "εσύ" throughout;
+  confirmation words ΑΝΤΙΚΑΤΑΣΤΑΣΗ / ΔΙΑΓΡΑΦΗ, BR-BACKUP-04).
+- **Settings → Language:** the phone's language (default), English or Ελληνικά, saved as `app_language`. Language
+  names are shown in their own language. `bootstrap()` reads it before the first frame; reminders and the
+  notification channel use it too.
+- **Checks:** `test/core/l10n/arb_test.dart` fails when a translation misses a template key, has a stray one or drops a
+  placeholder. The long-string follow-up below is done with Greek itself: a widget test opens every main page in
+  Greek at 1× and 2× text and fails on any overflow.
+
 ## Consequences
 - Positive: adding a language means adding one file. Translations can be reused by a React Native port.
 - Negative: some discipline needed (descriptions, no concatenation). This is enforced in review and by the `/check` grep for string literals.
-- Follow-ups: widget test at a long-string locale (pseudo-locale or German-length strings) to catch overflow.
+- Follow-ups: ~~widget test at a long-string locale~~ (done with Greek, see Implementation).

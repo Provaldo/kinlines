@@ -11,6 +11,7 @@ import 'package:circles/features/app_lock/presentation/app_lock_controller.dart'
 import 'package:circles/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:circles/features/backup/data/backup_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/settings/presentation/language_controller.dart';
 import 'package:circles/features/tour/presentation/tour_controller.dart';
 import 'package:circles/features/tour/presentation/tour_gate.dart';
 import 'package:flutter/foundation.dart';
@@ -80,6 +81,8 @@ class _AppState extends ConsumerState<App> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       debugShowCheckedModeBanner: flavor == Flavor.dev,
+      // ADR-0014: the language picked in Settings, else the phone's.
+      locale: ref.watch(appLocaleSettingProvider),
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
     );
