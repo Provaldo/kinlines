@@ -10,18 +10,9 @@ workflows:
     environment:
       flutter: 3.50.1 # keep in step with .github/workflows/ci.yml
       xcode: latest
-    triggering:
-      events:
-        - push
-      branch_patterns:
-        - pattern: main
-          include: true
-      cancel_previous_builds: true
-    when:
-      changeset:
-        includes:
-          - apps/flutter/**
-          - codemagic.yaml
+    # Manual only (owner, 2026-11-25): free macOS minutes are kept for when they tell us something new.
+    # Run it from Codemagic (Start new build → main) when a PR touches native iOS code (ios/Runner/*.swift,
+    # Info.plist, plugins) and before every TestFlight upload. First run: build 1, 2026-11-25, green.
     working_directory: apps/flutter
     scripts:
       - name: Dependencies and generated code
