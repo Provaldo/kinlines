@@ -65,6 +65,14 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
   doubling up to 15 min, kept across restarts. Forgot PIN: confirm with the phone's screen lock, then a new PIN.
   Turning the lock off and changing the PIN or method ask first. "Hide content in recent apps". New `PinPad` /
   `PinDots` components; packages `local_auth`, `crypto` (ADR-0020).
+- F-013 Backup & data: Settings → Backup & data. **Back up now** makes a password-encrypted `.circlesbackup` file
+  (SQLCipher, password of 8+ characters, never stored) and hands it to the system's save screen or the share sheet;
+  "Last backup" is shown. **Restore from a backup** picks a file, asks its password, shows its date and counts, and
+  **merges** by default (newer changes win, nothing is duplicated, this phone's settings stay); **Replace** sits
+  apart and needs the word REPLACE typed. **Delete all data** (typed DELETE) erases everything, re-seeds a fresh
+  install and moves the database to a new key; it's also the way out of a forgotten PIN on a phone without a screen
+  lock. Back up, Replace and Delete all ask for the app lock first. New `AppPasswordField`, `AppButton`
+  `destructiveText`. No new packages (ADR-0021).
 
 ### Fixed
 - Unselected chips (e.g. Today / Tomorrow in the follow-up sheet) were invisible in bottom sheets; they now have an

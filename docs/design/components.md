@@ -5,8 +5,9 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 
 | Component | Purpose | Variants / states | Test id pattern | Status |
 |---|---|---|---|---|
-| `AppButton` | Primary/secondary/text actions | primary, secondary, text, destructive; loading, disabled | `btn-<action>` | ✅ |
+| `AppButton` | Primary/secondary/text actions | primary, secondary, text, destructive, destructiveText (error-colored text, F-013); loading, disabled | `btn-<action>` | ✅ |
 | `AppTextField` | Text input | single/multi-line, error, disabled | `field-<name>` | ✅ |
+| `AppPasswordField` | `AppTextField`'s password variant: hidden text, show / hide button, no suggestions (F-013) | hidden, shown, error | `field-<name>`, toggle `field-<name>-toggle` | ✅ |
 | `PersonAvatar` | Photo or initials with circle color ring, optional status dot (always paired with text) | sizes S/M/L | `avatar-<personId>` | ✅ |
 | `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ✅ |
 | `CircleChip` | Circle label / filter | selected, unselected | `circle-<circleId>` | ✅ |
@@ -55,3 +56,10 @@ App lock (F-012): Settings `settings-security` > `screen-security` (`switch-app-
 `switch-hide-recents`; after setting a PIN `choose-method-biometric` / `choose-method-pin`); `screen-set-pin`
 (`btn-close`); `screen-lock` (`btn-unlock-biometrics`, `btn-forgot-pin`); `screen-confirm-identity` (`btn-close`);
 PIN screens use `pin-<digit>`, `pin-delete`, `pin-ok`, `pin-dots`.
+
+Backup (F-013): Settings `settings-backup` > `screen-backup` (`backup-now`, `backup-restore`, `backup-delete-all`);
+`screen-backup-password` (`field-backup-password`, `field-backup-password-repeat`, `btn-create-backup`) > sheet
+`sheet-backup-ready` (`btn-backup-save`, `btn-backup-share`); `dialog-backup-password` (`field-restore-password`,
+`btn-restore-open`, `btn-restore-cancel`) > `screen-restore` (`btn-restore-merge`, `btn-restore-replace`);
+`screen-confirm-replace` / `screen-confirm-delete-all` (`field-confirm-word`, `btn-confirm-action`,
+`btn-confirm-cancel`, `btn-backup-first`, `btn-close`); lock screen's can't-reset dialog `btn-lock-delete-all`.

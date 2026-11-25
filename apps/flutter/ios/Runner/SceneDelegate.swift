@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UniformTypeIdentifiers
 
 class SceneDelegate: FlutterSceneDelegate {
   // F-015 / ADR-0019: a .vcf opened with Circles (cold start or while running).
@@ -123,5 +124,82 @@ final class PrivacyCover {
   private func hide() {
     cover?.removeFromSuperview()
     cover = nil
+  }
+}
+
+/// F-013 / ADR-0021: the `app.circles/files` channel (iOS side). The system
+/// document picker saves a backup where the user chooses (Files, iCloud
+/// Drive) or opens one; only that file is copied, nothing is sent anywhere.
+final class BackupFiles: NSObject, UIDocumentPickerDelegate {
+  static let shared = BackupFiles()
+
+  private var pendingResult: FlutterResult?
+  private var pickDir: URL?
+  private var saving = false
+
+  func attach(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "app.circles/files", binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard let self else { return result(nil) }
+      let args = call.arguments as? [String: Any]
+      switch call.method {
+      case "saveAs":
+        guard let path = args?["path"] as? String, self.pendingResult == nil else {
+          return result(FlutterError(code: "bad_args", message: nil, details: nil))
+        }
+        self.saving = true
+        self.present(UIDocumentPickerViewController(
+          forExporting: [URL(fileURLWithPath: path)], asCopy: true), result: result)
+      case "pick":
+        guard let dir = args?["dir"] as? String, self.pendingResult == nil else {
+          return result(FlutterError(code: "bad_args", message: nil, details: nil))
+        }
+        self.saving = false
+        self.pickDir = URL(fileURLWithPath: dir, isDirectory: true)
+        self.present(UIDocumentPickerViewController(
+          forOpeningContentTypes: [UTType.data], asCopy: true), result: result)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+  }
+
+  private func present(_ picker: UIDocumentPickerViewController, result: @escaping FlutterResult) {
+    let scene = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .first { $0.activationState == .foregroundActive }
+    guard let root = scene?.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+      return result(FlutterError(code: "no_window", message: nil, details: nil))
+    }
+    pendingResult = result
+    picker.delegate = self
+    var top = root
+    while let presented = top.presentedViewController { top = presented }
+    top.present(picker, animated: true)
+  }
+
+  func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    guard let result = pendingResult else { return }
+    pendingResult = nil
+    if saving {
+      result(true)
+      return
+    }
+    guard let url = urls.first, let dir = pickDir else { return result(nil) }
+    do {
+      try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+      let copy = dir.appendingPathComponent("picked-\(Int(Date().timeIntervalSince1970)).circlesbackup")
+      try? FileManager.default.removeItem(at: copy)
+      try FileManager.default.copyItem(at: url, to: copy)
+      result(copy.path)
+    } catch {
+      result(FlutterError(code: "open_failed", message: nil, details: nil))
+    }
+  }
+
+  func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+    guard let result = pendingResult else { return }
+    pendingResult = nil
+    result(saving ? false : nil)
   }
 }

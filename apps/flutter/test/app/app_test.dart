@@ -1,5 +1,6 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
+import 'package:circles/features/backup/data/backup_providers.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/a11y.dart';
+import '../helpers/fake_backup_service.dart';
 import '../helpers/fake_circles_repository.dart';
 import '../helpers/fake_people_repository.dart';
 
@@ -18,6 +20,7 @@ void main() {
           flavorProvider.overrideWithValue(Flavor.dev),
           circlesRepositoryProvider.overrideWithValue(FakeCirclesRepository()),
           peopleRepositoryProvider.overrideWithValue(FakePeopleRepository()),
+          backupServiceProvider.overrideWithValue(FakeBackupService()),
         ],
         child: const App(),
       ),

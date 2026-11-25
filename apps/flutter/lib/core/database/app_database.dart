@@ -143,6 +143,27 @@ class AppDatabase extends _$AppDatabase {
 
   /// BR-GOAL-07: default goals for the seeded circles that still exist.
   /// Uses raw SQL so it runs at any schema version during migration.
+  /// BR-DATA-02: every row and setting gone, then the seeded circles and
+  /// goals of a fresh install. Freed pages are overwritten (secure_delete)
+  /// and the file is rebuilt (VACUUM).
+  Future<void> resetToFreshInstall() async {
+    await customStatement('PRAGMA secure_delete = ON');
+    try {
+      await transaction(() async {
+        await customStatement('PRAGMA defer_foreign_keys = ON');
+        for (final table in allTables) {
+          await customStatement('DELETE FROM "${table.actualTableName}"');
+        }
+        await _seedDefaultCircles();
+        await _seedDefaultGoals();
+      });
+      await customStatement('VACUUM');
+    } finally {
+      await customStatement('PRAGMA secure_delete = OFF');
+    }
+    markTablesUpdated(allTables);
+  }
+
   Future<void> _seedDefaultGoals() async {
     final now = clock.now().toUtc().toIso8601String();
     final rows = await customSelect(

@@ -4,6 +4,7 @@ import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/backup/data/backup_providers.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
 import 'package:circles/features/contact_exchange/presentation/my_cards_controller.dart';
 import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
@@ -20,6 +21,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_app_lock.dart';
+import 'fake_backup_files.dart';
+import 'fake_backup_service.dart';
 import 'fake_card_scanner.dart';
 import 'fake_circles_repository.dart';
 import 'fake_contact_methods_repository.dart';
@@ -64,6 +67,10 @@ Future<void> pumpCirclesApp(
   FakeAuthenticator? authenticator,
   FakePrivacyScreen? privacy,
 
+  /// Backups (F-013).
+  FakeBackupService? backup,
+  FakeBackupFiles? backupFiles,
+
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
 
@@ -75,6 +82,8 @@ Future<void> pumpCirclesApp(
   String initialLocation = RoutePaths.people,
 }) async {
   final peopleRepo = people ?? FakePeopleRepository();
+  final files = backupFiles ?? FakeBackupFiles();
+  if (backupFiles == null) addTearDown(files.dispose);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -125,6 +134,8 @@ Future<void> pumpCirclesApp(
         notificationServiceProvider.overrideWithValue(
           notifications ?? FakeNotificationService(permitted: true),
         ),
+        backupServiceProvider.overrideWithValue(backup ?? FakeBackupService()),
+        backupFilesProvider.overrideWithValue(files),
         ...appLockOverrides(
           repository: lock,
           authenticator: authenticator,

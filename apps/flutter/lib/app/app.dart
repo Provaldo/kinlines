@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:circles/app/app_scroll_behavior.dart';
 import 'package:circles/app/flavor.dart';
 import 'package:circles/core/design_system/theme/app_theme.dart';
@@ -7,6 +9,7 @@ import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
 import 'package:circles/features/app_lock/presentation/app_lock_gate.dart';
+import 'package:circles/features/backup/data/backup_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +28,13 @@ class _AppState extends ConsumerState<App> {
   late final _backButton = _LockAwareBackButtonDispatcher(
     () => ref.read(appLockProvider).phase != LockPhase.unlocked,
   );
+
+  @override
+  void initState() {
+    super.initState();
+    // BR-BACKUP-02: no backup copy survives a killed app.
+    unawaited(ref.read(backupServiceProvider).cleanUp());
+  }
 
   @override
   Widget build(BuildContext context) {
