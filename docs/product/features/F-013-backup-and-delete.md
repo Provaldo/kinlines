@@ -1,6 +1,6 @@
 # F-013 — Backup, restore and delete all data
 
-- **Status:** Draft
+- **Status:** Approved (2026-11-25)
 - **Milestone:** M8
 - **Personas:** P1, P2
 - **Related:** ADR-0021, ADR-0003 (local-first), ADR-0009 (encrypted DB), ADR-0019 (no INTERNET, incoming files),
@@ -83,7 +83,7 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
 - Nothing about backups is stored anywhere except `last_backup_at`; the password is never stored.
 
 ## Business rules
-BR-BACKUP-01 … 07 (Draft), BR-DATA-02 (Draft, replaces the "delete all data" part of BR-DATA-01).
+BR-BACKUP-01 … 07 (Approved), BR-DATA-02 (Approved, replaces the "delete all data" part of BR-DATA-01).
 
 ## Acceptance criteria
 - [ ] **AC1** — Back up now with a matching ≥ 8-character password creates a `.circlesbackup` file that can be saved
@@ -120,7 +120,7 @@ BR-BACKUP-01 … 07 (Draft), BR-DATA-02 (Draft, replaces the "delete all data" p
   Replace and Delete on device, Android ↔ iPhone backup.
 
 ## Open questions
-1. **Settings in Replace:** proposed: Replace brings the backup's general settings (reminder time, Reach out summary,
-  phone region) but never the security / device ones. Merge keeps this phone's settings. OK?
-2. **Password rules:** 8 characters minimum, no complexity rules, no strength meter in v1. OK?
+1. ~~Settings in Replace?~~ Replace brings the backup's general settings (reminder time, Reach out summary, phone
+  region) but never the security / device ones; Merge keeps this phone's settings (owner, 2026-11-25).
+2. ~~Password rules?~~ 8 characters minimum, no complexity rules, no strength meter in v1 (owner, 2026-11-25).
 3. ~~Merge or replace?~~ Merge by default; replace behind a deliberate step (owner, 2026-11-25).

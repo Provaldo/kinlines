@@ -1,6 +1,6 @@
 # F-012 — App lock
 
-- **Status:** Draft
+- **Status:** Approved (2026-11-25)
 - **Milestone:** M8
 - **Personas:** P1, P2
 - **Related:** ADR-0020, ADR-0009 (encrypted DB), BR-LOCK-*, `engineering/security-privacy.md`, F-007 (notifications),
@@ -32,7 +32,7 @@ in Settings; the app **locks again after 1 minute in the background by default**
 - **Wrong PIN:** growing wait times after 5 wrong tries (BR-LOCK-04). No data is ever wiped automatically.
 - **Forgot PIN:** with *Fingerprint or face*, unlock with biometrics and set a new PIN. Otherwise "Forgot PIN?"
   verifies the phone's own screen lock (PIN / pattern / password) and then asks for a new PIN (BR-LOCK-05, open
-  question 1). If the phone has no screen lock, the only way out is **Delete all data** (F-013) from the lock
+  owner 2026-11-25). If the phone has no screen lock, the only way out is **Delete all data** (F-013) from the lock
   screen, behind its own confirmation.
 - **Asks again for sensitive actions** while the lock is on: turning the lock off, changing PIN or method, exporting
   a backup, replacing data from a backup, deleting all data (BR-LOCK-06).
@@ -67,7 +67,7 @@ in Settings; the app **locks again after 1 minute in the background by default**
 - None of these are exported in a backup (BR-BACKUP-05).
 
 ## Business rules
-BR-LOCK-01 … 07 (Draft).
+BR-LOCK-01 … 07 (Approved).
 
 ## Acceptance criteria
 - [ ] **AC1** — Given the lock is off, when I turn it on, I set a PIN (twice, matching, not trivial) and choose
@@ -103,7 +103,7 @@ BR-LOCK-01 … 07 (Draft).
   ID on the iPhone (TestFlight); recent-apps preview on both; notification and `.vcf` while locked.
 
 ## Open questions
-1. **Forgot PIN via the phone's screen lock** (proposed). Anyone who knows the phone's PIN can then get in, but that
-   person can usually also reset the phone. The alternative is "no recovery: delete all data". Owner?
+1. ~~Forgot PIN via the phone's screen lock?~~ Yes: verify with the phone's screen lock, then set a new PIN
+   (owner, 2026-11-25).
 2. ~~PIN on its own?~~ Yes (owner, 2026-11-25).
 3. ~~Lock after?~~ 1 minute default, a setting (owner, 2026-11-25).

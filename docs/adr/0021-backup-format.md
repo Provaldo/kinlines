@@ -1,6 +1,6 @@
 # ADR-0021 — Backup file format and saving / opening files
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-25
 - **Deciders:** Owner
 - **Scope:** Product + Flutter

@@ -24,5 +24,5 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0017](0017-opening-other-apps.md) | Opening the phone's apps for quick actions | Product + Flutter | Accepted |
 | [0018](0018-phone-number-region.md) | The country used for phone numbers | Product + Flutter | Accepted |
 | [0019](0019-contact-exchange.md) | Exchanging contact cards (QR, share sheet, incoming files) | Product + Flutter | Accepted |
-| [0020](0020-app-lock.md) | App lock: biometrics, PIN and hiding from recent apps | Product + Flutter | Proposed |
-| [0021](0021-backup-format.md) | Backup file format and saving / opening files | Product + Flutter | Proposed |
+| [0020](0020-app-lock.md) | App lock: biometrics, PIN and hiding from recent apps | Product + Flutter | Accepted |
+| [0021](0021-backup-format.md) | Backup file format and saving / opening files | Product + Flutter | Accepted |

@@ -1,6 +1,6 @@
 # ADR-0020 — App lock: biometrics, PIN and hiding from recent apps
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-25
 - **Deciders:** Owner
 - **Scope:** Product + Flutter
@@ -44,8 +44,7 @@ times (BR-LOCK-04).
   dialogs) and compares on `resumed` using the injected `clock`. A cold start always locks.
 
 ## Decision
-- **`local_auth`** for biometrics and for verifying the phone's screen lock ("Forgot PIN", if the owner accepts
-  F-012 open question 1). Source to be checked for network code before it's marked *in use*.
+- **`local_auth`** for biometrics and for verifying the phone's screen lock ("Forgot PIN", owner 2026-11-25). Source to be checked for network code before it's marked *in use*.
 - **PIN** as a salted PBKDF2-HMAC-SHA256 hash (random 16-byte salt, iteration count stored with the hash, tuned to
   ~250 ms on the Pixel 8 emulator) in `flutter_secure_storage`, using **`crypto`** as a direct dependency.
 - **Recent apps:** option 2, through the existing `app.circles/device` channel (`setHideInRecents(bool)`) and the
