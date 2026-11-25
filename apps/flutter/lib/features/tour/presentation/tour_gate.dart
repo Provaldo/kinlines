@@ -72,7 +72,10 @@ class _TourGateState extends ConsumerState<TourGate>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance
+      ..addObserver(this)
+      // The app starts covered (checking the setting): claim back right away.
+      ..addPostFrameCallback((_) => _reportBack());
   }
 
   @override
@@ -83,6 +86,20 @@ class _TourGateState extends ConsumerState<TourGate>
     super.dispose();
   }
 
+  /// What the real app last said about back (its navigators' notifications).
+  var _appCanPop = false;
+
+  /// Android 14+ only sends back to Flutter when Flutter says it can handle
+  /// it (predictive back); otherwise the system closes the app. While the
+  /// tour runs the gate always handles back (BR-TOUR-03); afterwards the real
+  /// app's last answer applies again.
+  void _reportBack() {
+    if (!mounted) return;
+    final touring = ref.read(tourProvider) != TourPhase.off;
+    NavigationNotification(canHandlePop: touring || _appCanPop)
+        .dispatch(context);
+  }
+
   /// BR-TOUR-03: back asks to skip; back again (or Continue) returns.
   @override
   Future<bool> didPopRoute() async {
@@ -91,6 +108,12 @@ class _TourGateState extends ConsumerState<TourGate>
     if (ref.read(appLockProvider).phase != LockPhase.unlocked) return false;
     setState(() => _confirmingSkip = !_confirmingSkip);
     return true;
+  }
+
+  /// The engine ignores back reports before the app is running; repeat it.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _reportBack();
   }
 
   /// Rotation, split screen, text size: the target moved.
@@ -230,8 +253,11 @@ class _TourGateState extends ConsumerState<TourGate>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(tourProvider, (_, phase) {
+    ref.listen(tourProvider, (previous, phase) {
       if (phase == TourPhase.off) _close();
+      if ((previous == TourPhase.off) != (phase == TourPhase.off)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _reportBack());
+      }
     });
     final phase = ref.watch(tourProvider);
     if (phase == TourPhase.running && _session == null && !_opening) {
@@ -246,27 +272,38 @@ class _TourGateState extends ConsumerState<TourGate>
       key: _stack,
       fit: StackFit.expand,
       children: [
-        Offstage(
-          offstage: touring,
-          child: TickerMode(enabled: !touring, child: widget.child),
+        NotificationListener<NavigationNotification>(
+          onNotification: (n) {
+            _appCanPop = n.canHandlePop;
+            // While touring, the gate decides (see [_reportBack]).
+            return ref.read(tourProvider) != TourPhase.off;
+          },
+          child: Offstage(
+            offstage: touring,
+            child: TickerMode(enabled: !touring, child: widget.child),
+          ),
         ),
         if (touring && s == null)
           ColoredBox(color: context.tokens.colors.background),
         if (s != null) ...[
           // BR-TOUR-02: the tour's pages, on the sandbox's providers.
-          UncontrolledProviderScope(
-            container: s.container,
-            child: ExcludeFocus(
-              child: ExcludeSemantics(
-                child: AbsorbPointer(
-                  child: KeyedSubtree(
-                    key: _pages,
-                    // No back button dispatcher: back is the gate's (Skip).
-                    child: Router<Object>(
-                      routerDelegate: s.router.routerDelegate,
-                      routeInformationParser: s.router.routeInformationParser,
-                      routeInformationProvider:
-                          s.router.routeInformationProvider,
+          // The tour's own navigators never decide what back does.
+          NotificationListener<NavigationNotification>(
+            onNotification: (_) => true,
+            child: UncontrolledProviderScope(
+              container: s.container,
+              child: ExcludeFocus(
+                child: ExcludeSemantics(
+                  child: AbsorbPointer(
+                    child: KeyedSubtree(
+                      key: _pages,
+                      // No back button dispatcher: back is the gate's (Skip).
+                      child: Router<Object>(
+                        routerDelegate: s.router.routerDelegate,
+                        routeInformationParser: s.router.routeInformationParser,
+                        routeInformationProvider:
+                            s.router.routeInformationProvider,
+                      ),
                     ),
                   ),
                 ),

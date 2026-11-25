@@ -3078,7 +3078,7 @@
   "@tour_doneTitle": {
     "description": "Tour step title (done). (F-014)"
   },
-  "tour_doneBody": "Take the tour again from here any time. The people you just saw were examples: your own list starts empty.",
+  "tour_doneBody": "Take the tour again from here any time. The people you just saw were only examples, not part of your data.",
   "@tour_doneBody": {
     "description": "Tour step text (done). (F-014)"
   },

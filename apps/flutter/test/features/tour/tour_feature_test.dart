@@ -1,4 +1,5 @@
 import 'package:circles/core/router/route_names.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -153,6 +154,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Skip the tour?'), findsNothing);
     expect(inTip('Who to reach out to'), findsOneWidget);
+  });
+
+  testWidgets('BR-TOUR-03: Android is told the app handles back during the '
+      'tour (predictive back would close the app otherwise)', (tester) async {
+    final handlesBack = <bool>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+          handlesBack.add(call.arguments as bool);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await pump(tester);
+    expect(inTip('Who to reach out to'), findsOneWidget);
+    expect(handlesBack.last, isTrue);
+
+    // Moving between the tour's pages never takes it away.
+    for (var i = 0; i < 4; i++) {
+      await tapKey(tester, 'btn-tour-next');
+      expect(handlesBack.last, isTrue, reason: 'step ${i + 2}');
+    }
+
+    await tapKey(tester, 'btn-tour-skip');
+    await tapKey(tester, 'btn-tour-skip-confirm');
+    // Back on Reach out (a tab root): back leaves the app again.
+    expect(handlesBack.last, isFalse);
   });
 
   testWidgets('AC1: a seen tour does not start again', (tester) async {

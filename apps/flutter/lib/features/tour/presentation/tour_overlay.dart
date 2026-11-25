@@ -41,7 +41,10 @@ class TourOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.tokens.colors;
-    final spotlight = hole == null ? null : spotlightShape(hole!);
+    final screen = Offset.zero & MediaQuery.sizeOf(context);
+    final spotlight = hole == null
+        ? null
+        : spotlightShape(hole!, within: screen);
     final below = spotlight == null || spotlight.center.dy < _midY(context);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
@@ -114,7 +117,7 @@ class TourOverlay extends StatelessWidget {
 /// (buttons), a rounded rectangle otherwise. Never fully transparent edges:
 /// a little room around the target.
 @visibleForTesting
-RRect spotlightShape(Rect target) {
+RRect spotlightShape(Rect target, {Rect? within}) {
   final ratio = target.width / math.max(target.height, 1);
   if (ratio > 0.7 &&
       ratio < 1.4 &&
@@ -125,10 +128,12 @@ RRect spotlightShape(Rect target) {
       Radius.circular(radius),
     );
   }
-  return RRect.fromRectAndRadius(
-    target.inflate(AppSpacing.sm),
-    const Radius.circular(AppRadius.lg),
-  );
+  var box = target.inflate(AppSpacing.sm);
+  // Full-width rows: keep the ring on screen.
+  if (within != null) {
+    box = box.intersect(within.deflate(AppSizes.outlineSelected));
+  }
+  return RRect.fromRectAndRadius(box, const Radius.circular(AppRadius.lg));
 }
 
 class _SpotlightPainter extends CustomPainter {

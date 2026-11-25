@@ -64,7 +64,7 @@ follow-up in 2; Maria "Mum" — family; Nikos — friends; Leo Martin — busine
 | 9 | Settings | Contact goals row | Contact goals | Decide how often you want to be in touch with each circle. |
 | 10 | Contact goals | Close friends row | One goal per circle | Each circle has its own goal. Turn it on or off with the switch, or tap the circle to choose how often, for example once a week. |
 | 11 | Settings | Reminders row | Reminders | Choose when reminders for birthdays, dates and follow-ups arrive. |
-| 12 | Settings | Take the tour row | You're all set | Take the tour again from here any time. The people you just saw were examples: your own list starts empty. |
+| 12 | Settings | Take the tour row | You're all set | Take the tour again from here any time. The people you just saw were only examples, not part of your data. |
 
 The last step has Done and no Skip. Texts live in `shared/i18n/app_en.arb` (`tour_*`); Greek comes with the M9
 l10n pass.
