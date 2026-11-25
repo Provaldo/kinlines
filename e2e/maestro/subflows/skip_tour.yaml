@@ -1,0 +1,8 @@
+# Shared step: a fresh install starts the onboarding tour (F-014); skip it.
+# Used with `runFlow: subflows/skip_tour.yaml` right after `launchApp: clearState: true`.
+appId: app.circles.dev
+---
+- tapOn:
+    id: btn-tour-skip
+- tapOn:
+    id: btn-tour-skip-confirm

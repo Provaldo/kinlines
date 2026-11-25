@@ -3,6 +3,7 @@ appId: app.circles.dev
 ---
 - launchApp:
     clearState: true
+- runFlow: subflows/skip_tour.yaml
 - tapOn:
     id: tab-settings
 - tapOn:

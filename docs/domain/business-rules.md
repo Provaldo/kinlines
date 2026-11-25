@@ -201,6 +201,16 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-LOCK-07** (Approved, F-012): "Hide content in recent apps" (on by default when the lock is turned on) replaces
   the app-switcher preview with a plain screen. On Android 13+ it doesn't block screenshots.
 
+## Onboarding tour
+- **BR-TOUR-01** (Approved, F-014): The tour starts by itself at app start while `tour_completed` isn't set; Done or
+  a confirmed Skip sets it. Settings → Take the tour replays it at any time. "Delete all data" clears it like every
+  setting (BR-DATA-02), so the tour shows again at the next start, as on a fresh install.
+- **BR-TOUR-02** (Approved, F-014, ADR-0022): The tour shows made-up sample people in a sandbox of its own (an
+  in-memory database, gone when the tour ends). It never reads or writes the user's data; the only write is
+  `tour_completed`.
+- **BR-TOUR-03** (Approved, F-014): During the tour only Next / Done and Skip respond. Skip and Android back ask
+  "Skip the tour?"; Continue tour (or back again) returns to the same step.
+
 ## Backup & restore
 - **BR-BACKUP-01** (Approved, F-013): A backup holds all database tables (soft-deleted rows included, so deletions can be
   merged) plus `backup_info`, encrypted with a key derived from the user's password (≥ 8 characters, entered twice,

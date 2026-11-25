@@ -29,6 +29,7 @@ class AppColors {
     required this.onErrorContainer,
     required this.onGradient,
     required this.scrim,
+    required this.tourScrim,
   });
 
   /// Page background. Near-black with a blue-violet tint, never pure black.
@@ -69,6 +70,9 @@ class AppColors {
   final Color onGradient;
   final Color scrim;
 
+  /// Dims the page around the onboarding tour spotlight (F-014): black at 60%. #RRGGBBAA.
+  final Color tourScrim;
+
   static const dark = AppColors(
     background: Color(0xFF12131C),
     surface: Color(0xFF1B1D2A),
@@ -88,6 +92,7 @@ class AppColors {
     onErrorContainer: Color(0xFFFFDAD6),
     onGradient: Color(0xFFFFFFFF),
     scrim: Color(0xFF000000),
+    tourScrim: Color(0x99000000),
   );
 
   static const light = AppColors(
@@ -109,6 +114,7 @@ class AppColors {
     onErrorContainer: Color(0xFF410002),
     onGradient: Color(0xFFFFFFFF),
     scrim: Color(0xFF000000),
+    tourScrim: Color(0x99000000),
   );
 
   AppColors lerp(AppColors other, double t) => AppColors(
@@ -134,6 +140,7 @@ class AppColors {
     onErrorContainer: Color.lerp(onErrorContainer, other.onErrorContainer, t)!,
     onGradient: Color.lerp(onGradient, other.onGradient, t)!,
     scrim: Color.lerp(scrim, other.scrim, t)!,
+    tourScrim: Color.lerp(tourScrim, other.tourScrim, t)!,
   );
 }
 
@@ -379,6 +386,12 @@ abstract final class AppSizes {
 
   /// Entered-digit dot on the PIN screens (F-012).
   static const double pinDot = 14;
+
+  /// Widest the onboarding tour tip bubble gets (F-014).
+  static const double tourTipMaxWidth = 360;
+
+  /// Height of the tour tip arrow pointing at the spotlight (F-014).
+  static const double tourArrow = 10;
 }
 
 abstract final class AppDurations {

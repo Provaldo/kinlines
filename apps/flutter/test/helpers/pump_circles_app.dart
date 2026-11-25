@@ -16,6 +16,7 @@ import 'package:circles/features/important_people/presentation/links_controller.
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/tour/data/tour_providers.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +40,7 @@ import 'fake_notification_service.dart';
 import 'fake_people_repository.dart';
 import 'fake_settings_repository.dart';
 import 'fake_sharer.dart';
+import 'fake_tour.dart';
 
 /// Pumps the whole app (router, theme, l10n) on fake repositories.
 Future<void> pumpCirclesApp(
@@ -70,6 +72,10 @@ Future<void> pumpCirclesApp(
   /// Backups (F-013).
   FakeBackupService? backup,
   FakeBackupFiles? backupFiles,
+
+  /// Onboarding tour (F-014): already seen unless a repository says otherwise.
+  FakeTourRepository? tour,
+  FakeTourData? tourData,
 
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
@@ -136,6 +142,8 @@ Future<void> pumpCirclesApp(
         ),
         backupServiceProvider.overrideWithValue(backup ?? FakeBackupService()),
         backupFilesProvider.overrideWithValue(files),
+        tourRepositoryProvider.overrideWithValue(tour ?? FakeTourRepository()),
+        tourDataProvider.overrideWithValue((tourData ?? FakeTourData()).call),
         ...appLockOverrides(
           repository: lock,
           authenticator: authenticator,
