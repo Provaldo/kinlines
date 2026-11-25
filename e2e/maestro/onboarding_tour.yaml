@@ -1,0 +1,38 @@
+# F-014 Onboarding tour: starts on a fresh install, Skip asks first, Next walks the steps, Done ends it,
+# Settings > Take the tour replays it. Ids: docs/design/components.md.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: tour-tip
+- tapOn:
+    id: btn-tour-skip
+- assertVisible:
+    id: dialog-tour-skip
+- tapOn:
+    id: btn-tour-continue
+- repeat:
+    while:
+      visible:
+        id: btn-tour-skip
+    commands:
+      - tapOn:
+          id: btn-tour-next
+# Last step: Done only.
+- tapOn:
+    id: btn-tour-next
+- assertNotVisible:
+    id: tour-tip
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-tour
+- tapOn:
+    id: settings-tour
+- assertVisible:
+    id: tour-tip
+- runFlow: subflows/skip_tour.yaml
+- assertVisible:
+    id: screen-settings

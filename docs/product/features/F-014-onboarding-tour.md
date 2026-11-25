@@ -1,9 +1,10 @@
 # F-014 — Onboarding tour
 
-- **Status:** Approved (owner, 2026-11-23)
+- **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25)
 - **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
-- **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013
+- **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013, ADR-0022,
+  BR-TOUR-01..03
 
 ## Problem / user story
 As a new user, I want a short guided tour of each page that points at the important buttons and explains them, so that
@@ -46,5 +47,27 @@ App setting `tour_completed` (true once Done or Skipped). No other storage; samp
 - [ ] **AC6** — The Contact goals step explains per-circle goals, on/off and frequency.
 - [ ] **AC7** — ADR-0013: TalkBack, 200% text, light/dark, Greek, reduced motion.
 
+## Steps (draft for owner review)
+12 steps, each on the real page with the sample data (Anna Berg — close friends, overdue, birthday in 5 days, a
+follow-up in 2; Maria "Mum" — family; Nikos — friends; Leo Martin — business, met at a tech meetup):
+
+| # | Page | Spotlight | Title | Text |
+|---|---|---|---|---|
+| 1 | Reach out | Anna's card | Who to reach out to | People whose contact goal is due show up here: overdue first, then today and coming up. |
+| 2 | Reach out | Log button | Talked to them? | Tap Log to note a call, message or meeting. Their goal starts over from there. |
+| 3 | People | Search | Find anyone | Search your people by name or nickname. |
+| 4 | People | Close friends chip | Your circles | Filter people by circle: close friends, family, business and more. You can rename circles or add your own in Settings. |
+| 5 | People | + button | Add people | Add someone by hand, import them from your phone's contacts, or scan their QR card. |
+| 6 | Anna's page | Contact goal row | Contact goal | How often you want to be in touch with this person. It follows their circle's goal unless you set one just for them. |
+| 7 | Anna's page | A fact | Remember the little things | Keep facts, important dates and follow-ups about each person in one place. Pin the ones that matter most. |
+| 8 | Upcoming | Anna's birthday | What's coming up | Birthdays, anniversaries, name days and follow-ups, in date order. Reminders let you know in time. |
+| 9 | Settings | Contact goals row | Contact goals | Decide how often you want to be in touch with each circle. |
+| 10 | Contact goals | Close friends row | One goal per circle | Each circle has its own goal. Turn it on or off with the switch, or tap the circle to choose how often, for example once a week. |
+| 11 | Settings | Reminders row | Reminders | Choose when reminders for birthdays, dates and follow-ups arrive. |
+| 12 | Settings | Take the tour row | You're all set | Take the tour again from here any time. The people you just saw were only examples, not part of your data. |
+
+The last step has Done and no Skip. Texts live in `shared/i18n/app_en.arb` (`tour_*`); Greek comes with the M9
+l10n pass.
+
 ## Open questions
-- Exact step list and texts: drafted when the tour is built, reviewed by the owner.
+- Step list and texts above: owner review.

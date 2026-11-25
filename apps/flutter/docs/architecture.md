@@ -32,6 +32,7 @@ lib/
    ├─ reach_out/                     # (M5)
    ├─ backup/                        # F-013 BackupEngine (SQLCipher ATTACH: export, merge, replace), BackupService, Backup & data / restore / typed-confirm screens
    ├─ app_lock/                      # F-012 lock settings, PIN hash, AppLock controller, AppLockGate (in MaterialApp.router's builder), lock / set-PIN / Security screens
+   ├─ tour/                          # F-014 onboarding tour: TourGate (sandbox ProviderContainer + second Router, ADR-0022), sample data, spotlight overlay, steps
    └─ settings/                      # Settings tab (M1: entry to Circles)
 test/   mirrors lib/ (same paths, `_test.dart`)
 tool/         generate_tokens.dart (tokens.json → app_tokens.dart), check_rules.dart (ADR-0012)
@@ -55,7 +56,9 @@ Reads are reactive: repositories expose `Stream`s from drift `watch()` queries, 
 the key or SQLCipher is broken), overrides `appDatabaseProvider` with it, then runs `App` (MaterialApp.router +
 theme + l10n). `AppLockGate` (F-012) wraps the router in `MaterialApp.router`'s builder: before the first unlock
 the app isn't built; later locks keep it offstage. A custom back-button dispatcher stops Android back from popping
-pages hidden under the lock. Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`).
+pages hidden under the lock. `TourGate` (F-014, ADR-0022) sits inside it: while the onboarding tour runs, the real
+app is offstage and a second `Router` shows the same pages from a sandbox `ProviderContainer` (in-memory database
+with sample data, no-op platform services). Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`).
 
 ## Errors
 Repositories throw typed `AppException`s; controllers expose `AsyncValue`; the UI renders `AsyncValue.when` with

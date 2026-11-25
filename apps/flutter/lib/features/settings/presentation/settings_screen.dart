@@ -12,6 +12,7 @@ import 'package:circles/features/people/data/fake_people_seed.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/settings/presentation/phone_region_controller.dart';
 import 'package:circles/features/settings/presentation/phone_region_screen.dart';
+import 'package:circles/features/tour/presentation/tour_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -121,6 +122,17 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.goNamed(RouteNames.phoneRegion),
+                ),
+              ),
+              // F-014 AC5: replays the tour (sample data, nothing changes).
+              TestId(
+                'settings-tour',
+                child: ListTile(
+                  leading: const Icon(Icons.tour_outlined),
+                  title: Text(l10n.settings_tour),
+                  subtitle: Text(l10n.settings_tourSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => ref.read(tourProvider.notifier).start(),
                 ),
               ),
               // Dev build only (environments.md): generated test data.

@@ -63,3 +63,9 @@ Backup (F-013): Settings `settings-backup` > `screen-backup` (`backup-now`, `bac
 `btn-restore-open`, `btn-restore-cancel`) > `screen-restore` (`btn-restore-merge`, `btn-restore-replace`);
 `screen-confirm-replace` / `screen-confirm-delete-all` (`field-confirm-word`, `btn-confirm-action`,
 `btn-confirm-cancel`, `btn-backup-first`, `btn-close`); lock screen's can't-reset dialog `btn-lock-delete-all`.
+
+Onboarding tour (F-014): tip `tour-tip` (`btn-tour-next` — Next / Done, `btn-tour-skip`), `tour-arrow` (present
+when the spotlight found its target); `dialog-tour-skip` (`btn-tour-skip-confirm`, `btn-tour-continue`); Settings
+`settings-tour`. The tour pages themselves are excluded from semantics, so their ids aren't visible to Maestro while
+the tour runs. The spotlight is drawn over the page (`tourScrim`, ring in `primary`); the tip uses `surfaceRaised`,
+at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.

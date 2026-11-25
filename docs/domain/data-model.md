@@ -75,7 +75,8 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 `key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM), `reminder_permission_asked` (the explainer was shown, AC7),
 `reach_out_summary` (F-009), `phone_region` (ISO country for phone numbers; absent = Automatic, F-010, ADR-0018),
 `app_lock_enabled`, `app_lock_method` (biometric | pin), `app_lock_timeout_seconds` (absent = 60), `hide_in_recents`
-(F-012, ADR-0020), `install_id` (UUID made on first start), `last_backup_at` (F-013, ADR-0021).
+(F-012, ADR-0020), `install_id` (UUID made on first start), `last_backup_at` (F-013, ADR-0021), `tour_completed`
+(the onboarding tour was finished or skipped, F-014; BR-TOUR-01).
 No schema change for M8. The PIN hash and lock counters live in secure storage, not in the database (ADR-0020).
 
 ### Backup file (F-013, ADR-0021)
