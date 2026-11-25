@@ -26,4 +26,9 @@ Meet someone → People "+" → Share my card (QR) **or** Scan a card → New co
 last one used that day), Met on = today, optional follow-up → Add → person page. Later the follow-up appears in
 Upcoming and Reach out.
 
+## Flow 6 — New phone (F-013)
+Old phone: Settings → Backup & data → Back up now → password → Save to device (Drive) or Share (email to myself).
+New phone: install Circles → Settings → Backup & data → Restore from a backup → pick the file → password → Merge
+into my data → reminders are scheduled again. Turn the app lock back on (it's never in the backup).
+
 _Flows are refined in each feature spec; wireframes are added once the visual direction is set._

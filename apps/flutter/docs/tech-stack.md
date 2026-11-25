@@ -20,7 +20,8 @@ Versions are pinned in `pubspec.yaml`; this table records *why*.
 | `qr` | QR code encoding for contact cards (pure Dart; drawn by the design system's `QrCode`). Source checked: no network code | 0019 | in use (F-015) |
 | `share_plus` | Share sheet for cards (`.vcf` + text). Source checked: no network code | 0019 | in use (F-015) |
 | `mobile_scanner` | Scanning cards (bundled ML Kit / Apple Vision). Its telemetry transport adds INTERNET; the app manifest removes it (ADR-0019 spike; `check_rules` guards it) | 0019 | in use (F-015) |
-| `local_auth` | Biometric app lock | — | planned (M7) |
+| `local_auth` | App lock: biometrics and the phone's screen lock (Flutter team). Source to be checked for network code | 0020 | planned (M8, F-012) |
+| `crypto` | HMAC for the PIN hash (PBKDF2); Dart team, already transitive | 0020 | planned (M8, F-012) |
 | `widgetbook` (in `widgetbook/` app only) | Component catalog | 0010 | in use |
 | ~~`widgetbook_annotation`, `widgetbook_generator`~~ | Not used: the generator sends usage telemetry (git identity hash, repo URL, use-case names) to Mixpanel at build time (ISSUE-005). Use cases are registered by hand. | 0010 | rejected |
 | `very_good_analysis` | Lints | 0012 | in use |
