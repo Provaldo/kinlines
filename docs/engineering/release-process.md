@@ -19,7 +19,7 @@ Pipelines live in `/codemagic.yaml` (ADR-0005).
 
 | Workflow | Needs | What it does |
 |---|---|---|
-| `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point on every push to `main` that touches `apps/flutter`, or started by hand. Proves the Swift glue, plugins and the SQLCipher hook compile. |
+| `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point, **started by hand** (Start new build → `main`) when a change touches native iOS code and before each TestFlight upload. Proves the Swift glue, plugins and the SQLCipher hook compile. First green run: 2026-11-25. Codemagic reports the result to GitHub (GitHub App). |
 | `ios-testflight` (to add) | Apple Developer Program + App Store Connect API key in Codemagic, bundle ID decided (environments.md) | Signed build → TestFlight → the owner's iPhone. |
 
 One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/circles` repository (grant the
