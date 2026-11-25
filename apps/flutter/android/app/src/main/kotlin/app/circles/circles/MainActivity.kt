@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Build
 import android.telephony.TelephonyManager
 import android.view.WindowManager
+import androidx.activity.result.contract.ActivityResultContracts
+import java.io.File
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -13,6 +15,52 @@ import io.flutter.plugin.common.MethodChannel
 // FlutterFragmentActivity: local_auth's BiometricPrompt needs a FragmentActivity (ADR-0020).
 class MainActivity : FlutterFragmentActivity() {
     private var incoming: MethodChannel? = null
+
+    // F-013 / ADR-0021: the system "save file" and "open file" screens
+    // (Storage Access Framework: no storage permission). Only the backup
+    // file the user chose is copied; nothing is logged or sent anywhere.
+    private var pendingSave: Pair<File, MethodChannel.Result>? = null
+    private var pendingPick: Pair<File, MethodChannel.Result>? = null
+
+    private val createDocument =
+        registerForActivityResult(
+            ActivityResultContracts.CreateDocument("application/octet-stream"),
+        ) { uri ->
+            val (file, result) = pendingSave ?: return@registerForActivityResult
+            pendingSave = null
+            if (uri == null) {
+                result.success(false)
+                return@registerForActivityResult
+            }
+            try {
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    file.inputStream().use { it.copyTo(out) }
+                }
+                result.success(true)
+            } catch (e: Exception) {
+                result.error("save_failed", e.javaClass.simpleName, null)
+            }
+        }
+
+    private val openDocument =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            val (dir, result) = pendingPick ?: return@registerForActivityResult
+            pendingPick = null
+            if (uri == null) {
+                result.success(null)
+                return@registerForActivityResult
+            }
+            try {
+                dir.mkdirs()
+                val copy = File(dir, "picked-${System.currentTimeMillis()}.circlesbackup")
+                contentResolver.openInputStream(uri)?.use { input ->
+                    copy.outputStream().use { input.copyTo(it) }
+                }
+                result.success(copy.path)
+            } catch (e: Exception) {
+                result.error("open_failed", e.javaClass.simpleName, null)
+            }
+        }
 
     /// A .vcf opened before Dart asked for it (cold start).
     private var pendingCard: String? = null
@@ -32,6 +80,33 @@ class MainActivity : FlutterFragmentActivity() {
                     "setHideInRecents" -> {
                         setHideInRecents(call.arguments == true)
                         result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
+        MethodChannel(messenger, "app.circles/files")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "saveAs" -> {
+                        val path = call.argument<String>("path")
+                        val name = call.argument<String>("name")
+                        if (path == null || name == null || pendingSave != null) {
+                            result.error("bad_args", null, null)
+                        } else {
+                            pendingSave = File(path) to result
+                            createDocument.launch(name)
+                        }
+                    }
+                    "pick" -> {
+                        val dir = call.argument<String>("dir")
+                        if (dir == null || pendingPick != null) {
+                            result.error("bad_args", null, null)
+                        } else {
+                            pendingPick = File(dir) to result
+                            // Backups have no registered type: show every file.
+                            openDocument.launch(arrayOf("*/*"))
+                        }
                     }
                     else -> result.notImplemented()
                 }

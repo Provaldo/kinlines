@@ -4,6 +4,7 @@ library;
 export 'components/app_button.dart';
 export 'components/app_card.dart';
 export 'components/app_filter_chip.dart';
+export 'components/app_password_field.dart';
 export 'components/app_snack_bar.dart';
 export 'components/app_text_field.dart';
 export 'components/circle_chip.dart';

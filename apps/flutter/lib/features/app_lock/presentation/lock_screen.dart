@@ -7,6 +7,7 @@ import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/app_lock/domain/lock_rules.dart';
 import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
 import 'package:circles/features/app_lock/presentation/pin_entry.dart';
+import 'package:circles/features/backup/presentation/backup_flows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -108,19 +109,31 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final navigator = Navigator.of(context);
     if (!await _ctrl.canVerifyWithPhone()) {
       if (!mounted) return;
-      await showDialog<void>(
+      final deleteAll = await showDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
           title: Text(l10n.lock_noRecoveryTitle),
-          content: Text(l10n.lock_noRecovery),
+          content: Text(l10n.lock_noRecoveryDelete),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialog).pop(),
-              child: Text(l10n.pin_ok),
+            AppButton(
+              testId: 'btn-lock-delete-all',
+              label: l10n.lock_deleteAll,
+              variant: AppButtonVariant.destructiveText,
+              onPressed: () => Navigator.of(dialog).pop(true),
+            ),
+            AppButton(
+              testId: 'btn-lock-no-recovery-ok',
+              label: l10n.pin_ok,
+              variant: AppButtonVariant.text,
+              onPressed: () => Navigator.of(dialog).pop(false),
             ),
           ],
         ),
       );
+      // BR-LOCK-05: the only way back in, behind its own confirmation.
+      if ((deleteAll ?? false) && mounted) {
+        await startDeleteAll(context, ref, fromLockScreen: true);
+      }
       return;
     }
     final outcome = await _ctrl.verifyWithPhone(l10n.lock_forgotReason);

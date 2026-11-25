@@ -2684,10 +2684,6 @@
   "@lock_noRecoveryTitle": {
     "description": "Dialog title (F-012)."
   },
-  "lock_noRecovery": "This phone has no screen lock, so Circles can't confirm it's you. The only way back in is to erase Circles' data: uninstall and reinstall the app.",
-  "@lock_noRecovery": {
-    "description": "Dialog text; F-013 will add Delete all data here (F-012)."
-  },
   "lock_lockedOut": "Too many tries. Use your PIN, or try again later.",
   "@lock_lockedOut": {
     "description": "Biometric lockout message (F-012)."
@@ -2695,5 +2691,251 @@
   "lock_close": "Close",
   "@lock_close": {
     "description": "Close button on the confirm screen (F-012)."
+  },
+  "settings_backup": "Backup & data",
+  "@settings_backup": {
+    "description": "Settings row (F-013)."
+  },
+  "settings_backupNever": "No backup yet",
+  "@settings_backupNever": {
+    "description": "Settings row subtitle (F-013)."
+  },
+  "settings_backupLast": "Last backup: {date}",
+  "@settings_backupLast": {
+    "description": "Settings row subtitle (F-013).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backup_title": "Backup & data",
+  "@backup_title": {
+    "description": "Screen title (F-013)."
+  },
+  "backup_now": "Back up now",
+  "@backup_now": {
+    "description": "Row (F-013)."
+  },
+  "backup_nowHelp": "An encrypted file you keep: on this phone, in Drive or in your email",
+  "@backup_nowHelp": {
+    "description": "Row help (F-013)."
+  },
+  "backup_restore": "Restore from a backup",
+  "@backup_restore": {
+    "description": "Row (F-013)."
+  },
+  "backup_restoreHelp": "Bring back people and notes from a backup file",
+  "@backup_restoreHelp": {
+    "description": "Row help (F-013)."
+  },
+  "backup_deleteAll": "Delete all data",
+  "@backup_deleteAll": {
+    "description": "Row (destructive) (F-013)."
+  },
+  "backup_deleteAllHelp": "Erase everything in Circles on this phone",
+  "@backup_deleteAllHelp": {
+    "description": "Row help (F-013)."
+  },
+  "backup_passwordTitle": "Set a backup password",
+  "@backup_passwordTitle": {
+    "description": "Screen title (F-013)."
+  },
+  "backup_password": "Password",
+  "@backup_password": {
+    "description": "Field label (F-013)."
+  },
+  "backup_passwordRepeat": "Repeat password",
+  "@backup_passwordRepeat": {
+    "description": "Field label (F-013)."
+  },
+  "backup_passwordHelp": "At least 8 characters",
+  "@backup_passwordHelp": {
+    "description": "Field help (F-013)."
+  },
+  "backup_passwordWarning": "This password can't be recovered. Without it the backup can't be opened.",
+  "@backup_passwordWarning": {
+    "description": "Warning (F-013)."
+  },
+  "backup_passwordTooShort": "Use at least 8 characters",
+  "@backup_passwordTooShort": {
+    "description": "Error (F-013)."
+  },
+  "backup_passwordMismatch": "The passwords don't match",
+  "@backup_passwordMismatch": {
+    "description": "Error (F-013)."
+  },
+  "backup_showPassword": "Show password",
+  "@backup_showPassword": {
+    "description": "Toggle label (F-013)."
+  },
+  "backup_hidePassword": "Hide password",
+  "@backup_hidePassword": {
+    "description": "Toggle label (F-013)."
+  },
+  "backup_create": "Create backup",
+  "@backup_create": {
+    "description": "Button (F-013)."
+  },
+  "backup_createFailed": "The backup couldn't be created",
+  "@backup_createFailed": {
+    "description": "Snackbar (F-013)."
+  },
+  "backup_readyTitle": "Your backup is ready",
+  "@backup_readyTitle": {
+    "description": "Sheet title (F-013)."
+  },
+  "backup_readyHelp": "Keep it somewhere other than this phone, like Drive or your email.",
+  "@backup_readyHelp": {
+    "description": "Sheet text (F-013)."
+  },
+  "backup_saveToDevice": "Save to device",
+  "@backup_saveToDevice": {
+    "description": "Sheet button (F-013)."
+  },
+  "backup_share": "Share",
+  "@backup_share": {
+    "description": "Sheet button (F-013)."
+  },
+  "backup_saved": "Backup saved",
+  "@backup_saved": {
+    "description": "Snackbar (F-013)."
+  },
+  "backup_enterPasswordTitle": "Enter the backup password",
+  "@backup_enterPasswordTitle": {
+    "description": "Dialog title (F-013)."
+  },
+  "backup_wrongPassword": "Wrong password or not a Circles backup",
+  "@backup_wrongPassword": {
+    "description": "Error (F-013)."
+  },
+  "backup_tooNew": "This backup was made with a newer version of Circles. Update the app to restore it.",
+  "@backup_tooNew": {
+    "description": "Error (F-013)."
+  },
+  "backup_open": "Open",
+  "@backup_open": {
+    "description": "Dialog button (F-013)."
+  },
+  "backup_cancel": "Cancel",
+  "@backup_cancel": {
+    "description": "Button (F-013)."
+  },
+  "restore_title": "Restore backup",
+  "@restore_title": {
+    "description": "Screen title (F-013)."
+  },
+  "restore_from": "Backup from {date}",
+  "@restore_from": {
+    "description": "Restore screen (F-013).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restore_counts": "{people} people · {interactions} interactions · {followUps} follow-ups",
+  "@restore_counts": {
+    "description": "Restore screen counts (F-013).",
+    "placeholders": {
+      "people": {
+        "type": "int"
+      },
+      "interactions": {
+        "type": "int"
+      },
+      "followUps": {
+        "type": "int"
+      }
+    }
+  },
+  "restore_mergeHelp": "Merging adds people and notes from the backup and keeps everything you have now. If something was changed in both places, the newer version is kept.",
+  "@restore_mergeHelp": {
+    "description": "Restore screen (F-013)."
+  },
+  "restore_merge": "Merge into my data",
+  "@restore_merge": {
+    "description": "Primary button (F-013)."
+  },
+  "restore_replace": "Replace my data instead…",
+  "@restore_replace": {
+    "description": "Low-emphasis button (BR-BACKUP-04) (F-013)."
+  },
+  "restore_done": "Restored: {added} added, {updated} updated",
+  "@restore_done": {
+    "description": "Snackbar after a restore (F-013).",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "restore_failed": "The backup couldn't be restored. Nothing was changed.",
+  "@restore_failed": {
+    "description": "Snackbar (F-013)."
+  },
+  "replace_title": "Replace all your data?",
+  "@replace_title": {
+    "description": "Confirm screen (F-013)."
+  },
+  "replace_body": "Everything now in Circles ({people} people, {interactions} interactions) will be permanently deleted and replaced by the backup. This can't be undone.",
+  "@replace_body": {
+    "description": "Confirm screen (F-013).",
+    "placeholders": {
+      "people": {
+        "type": "int"
+      },
+      "interactions": {
+        "type": "int"
+      }
+    }
+  },
+  "replace_word": "REPLACE",
+  "@replace_word": {
+    "description": "Word to type (BR-BACKUP-04); translate, e.g. Greek ΑΝΤΙΚΑΤΑΣΤΑΣΗ (F-013)."
+  },
+  "replace_action": "Replace",
+  "@replace_action": {
+    "description": "Destructive button (F-013)."
+  },
+  "confirm_typeWord": "Type {word} to confirm",
+  "@confirm_typeWord": {
+    "description": "Field label (F-013).",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "backup_first": "Back up my current data first",
+  "@backup_first": {
+    "description": "Link (F-013)."
+  },
+  "deleteAll_title": "Delete all data?",
+  "@deleteAll_title": {
+    "description": "Confirm screen (BR-DATA-02) (F-013)."
+  },
+  "deleteAll_body": "Everything in Circles will be erased from this phone: people, notes, dates, interactions, follow-ups, goals, your cards, settings and the app lock. This can't be undone.",
+  "@deleteAll_body": {
+    "description": "Confirm screen (F-013)."
+  },
+  "deleteAll_word": "DELETE",
+  "@deleteAll_word": {
+    "description": "Word to type (BR-DATA-02); translate, e.g. Greek ΔΙΑΓΡΑΦΗ (F-013)."
+  },
+  "deleteAll_action": "Delete everything",
+  "@deleteAll_action": {
+    "description": "Destructive button (F-013)."
+  },
+  "lock_deleteAll": "Delete all data",
+  "@lock_deleteAll": {
+    "description": "Button in the can't-reset dialog (BR-LOCK-05) (F-013)."
+  },
+  "lock_noRecoveryDelete": "This phone has no screen lock, so Circles can't confirm it's you. The only way back in is to delete all of Circles' data.",
+  "@lock_noRecoveryDelete": {
+    "description": "Dialog text (F-013)."
   }
 }

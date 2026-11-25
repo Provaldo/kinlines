@@ -45,4 +45,36 @@ void main() {
       ),
     );
   });
+
+  test(
+    'BR-DATA-02: rotate saves the new key as pending before the rekey',
+    () async {
+      final values = <String, String>{};
+      when(() => storage.read(key: any(named: 'key')))
+          .thenAnswer((i) async => values[i.namedArguments[#key] as String]);
+      when(
+        () => storage.write(
+          key: any(named: 'key'),
+          value: any(named: 'value'),
+        ),
+      ).thenAnswer((i) async {
+        values[i.namedArguments[#key] as String] =
+            i.namedArguments[#value] as String;
+      });
+      when(() => storage.delete(key: any(named: 'key'))).thenAnswer((i) async {
+        values.remove(i.namedArguments[#key] as String);
+      });
+      final old = await keyStore.getOrCreateKey();
+
+      String? pendingDuringRekey;
+      await keyStore.rotate((k) async {
+        pendingDuringRekey = values[DatabaseKeyStore.pendingKey];
+        expect(values[DatabaseKeyStore.storageKey], old);
+      });
+      final now = values[DatabaseKeyStore.storageKey]!;
+      expect(now, isNot(old));
+      expect(pendingDuringRekey, now);
+      expect(await keyStore.pending(), isNull);
+    },
+  );
 }

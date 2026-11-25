@@ -1,6 +1,6 @@
 # F-013 — Backup, restore and delete all data
 
-- **Status:** Approved (2026-11-25)
+- **Status:** In progress
 - **Milestone:** M8
 - **Personas:** P1, P2
 - **Related:** ADR-0021, ADR-0003 (local-first), ADR-0009 (encrypted DB), ADR-0019 (no INTERNET, incoming files),
@@ -25,8 +25,8 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
   - **Restore from a backup** — pick the file → enter its password → see what's in it → **Merge** or (behind a
     second, deliberate step) **Replace**.
   - **Delete all data.**
-- Opening a `.circlesbackup` file with Circles from a files app goes to the same restore flow (best effort on
-  Android, where "Open with" for unknown file types depends on the files app).
+- ~~Opening a `.circlesbackup` file with Circles from a files app~~ — postponed (2026-11-25): Android only offers
+  "Open with" for registered file types, and `.circlesbackup` has none; **Restore from a backup** covers it.
 - **Backup contents:** everything in the database: circles, people, contact methods, facts, important people,
   dates, interactions, follow-ups, goals, my cards, and settings except the security and device ones (BR-BACKUP-05).
 - **Password:** at least 8 characters, entered twice, with show/hide. "This password can't be recovered. Without it
@@ -77,7 +77,8 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
 ## Data
 - **Backup file** (ADR-0021): a SQLCipher database encrypted with a key derived from the backup password, extension
   `.circlesbackup`. It holds a copy of the app's tables at the current schema version plus a `backup_info` table:
-  `format_version`, `schema_version`, `created_at` (UTC), `app_version`, `install_id`, row counts.
+  `format_version`, `schema_version`, `created_at` (UTC), `install_id`, row counts. (No app version: reading it
+  needs a new package, and the schema version is what restoring depends on.)
 - `app_settings` new keys (no schema change): `install_id` (random UUID made on first start; tells whether a backup
   came from this install), `last_backup_at` (UTC).
 - Nothing about backups is stored anywhere except `last_backup_at`; the password is never stored.
