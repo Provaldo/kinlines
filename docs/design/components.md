@@ -32,7 +32,8 @@ Import (F-010): `screen-import-contacts`, `menu-import-contacts` (People +), `em
 `btn-allow-contacts`, `empty-contacts-blocked` → `btn-open-settings`, `field-import-search`, `import-contact-<phoneId>`,
 `import-circle` → `import-circle-<circleId>`, `btn-import`, `empty-contacts`, `empty-import-search`; Add person form
 `btn-import-from-phone`; person menu `menu-update-from-phone`. Settings: `settings-phone-region` →
-`screen-phone-region`, `region-auto`, `region-<ISO>` (ADR-0018).
+`screen-phone-region`, `region-auto`, `region-<ISO>` (ADR-0018). Settings: `settings-language` →
+`screen-language`, `language-system`, `language-<code>` (ADR-0014).
 
 Quick actions (F-011): person page `qa-<kind>` (`call`, `sms`, `email`, `whatsapp`, `viber`, `signal`, `telegram`,
 `instagram`, `messenger`, `facebook`, `linkedin`); Reach out card `qa-<kind>-<personId>`, `btn-reach-out-more-<personId>`;

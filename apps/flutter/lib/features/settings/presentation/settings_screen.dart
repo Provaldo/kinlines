@@ -10,6 +10,8 @@ import 'package:circles/features/backup/presentation/backup_screen.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/people/data/fake_people_seed.dart';
 import 'package:circles/features/people/data/people_providers.dart';
+import 'package:circles/features/settings/presentation/language_controller.dart';
+import 'package:circles/features/settings/presentation/language_screen.dart';
 import 'package:circles/features/settings/presentation/phone_region_controller.dart';
 import 'package:circles/features/settings/presentation/phone_region_screen.dart';
 import 'package:circles/features/tour/presentation/tour_controller.dart';
@@ -106,6 +108,21 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.goNamed(RouteNames.backup),
+                ),
+              ),
+              TestId(
+                'settings-language',
+                child: ListTile(
+                  leading: const Icon(Icons.translate_rounded),
+                  title: Text(l10n.settings_language),
+                  subtitle: Text(
+                    languageLabel(
+                      context,
+                      ref.watch(languageSettingProvider).value,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.language),
                 ),
               ),
               TestId(

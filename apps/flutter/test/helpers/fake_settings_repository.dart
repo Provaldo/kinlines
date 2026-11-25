@@ -19,6 +19,23 @@ class FakeSettingsRepository implements SettingsRepository {
 
   String? phoneRegion;
 
+  /// App language (ADR-0014); null = the phone's.
+  String? language;
+
+  @override
+  Stream<String?> watchLanguage() async* {
+    yield language;
+    await for (final _ in _changes.stream) {
+      yield language;
+    }
+  }
+
+  @override
+  Future<void> saveLanguage(String? languageCode) async {
+    language = languageCode;
+    _changes.add(null);
+  }
+
   @override
   Stream<String?> watchPhoneRegion() async* {
     yield phoneRegion;

@@ -18,6 +18,7 @@ import 'package:circles/features/reminders/data/drift_settings_repository.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/domain/settings_repository.dart';
+import 'package:circles/features/settings/presentation/language_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -79,9 +80,12 @@ String whenPhrase(ReminderOffset offset, int daysUntil, AppLocalizations l10n) {
   return l10n.when_inDays(daysUntil);
 }
 
-/// The app language for texts built outside the widget tree.
-Locale appLocale() {
-  final locale = WidgetsBinding.instance.platformDispatcher.locale;
+/// The app language for texts built outside the widget tree: [picked] (the
+/// Settings choice, ADR-0014), else the phone's if supported, else English.
+Locale appLocale([String? picked]) {
+  final locale = picked == null
+      ? WidgetsBinding.instance.platformDispatcher.locale
+      : Locale(picked);
   final supported = AppLocalizations.supportedLocales.any(
     (l) => l.languageCode == locale.languageCode,
   );
@@ -108,7 +112,8 @@ Future<int> reminderSync(Ref ref) async {
     now: ref.read(clockProvider).now(),
     summary: summary,
   );
-  final l10n = lookupAppLocalizations(appLocale());
+  final language = await ref.watch(languageSettingProvider.future);
+  final l10n = lookupAppLocalizations(appLocale(language));
   await ref.read(notificationServiceProvider).replaceAll([
     for (final r in planned) toNotification(r, l10n),
   ]);
