@@ -79,6 +79,12 @@ void main() {
       variant: AppButtonVariant.destructive,
       onPressed: () {},
     ),
+    'destructive text': AppButton(
+      testId: 'b8',
+      label: 'Replace my data instead…',
+      variant: AppButtonVariant.destructiveText,
+      onPressed: () {},
+    ),
   });
 
   goldens('circle_chip', {

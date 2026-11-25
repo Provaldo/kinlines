@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:circles/core/database/app_database.dart';
+import 'package:circles/core/database/database_providers.dart';
 import 'package:circles/core/database/encrypted_executor.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,5 +55,22 @@ void main() {
       () => applyEncryptionKey(raw, _wrongKey),
       throwsA(isA<SqliteException>()),
     );
+  });
+
+  test('BR-DATA-02: rekey moves the file to a new key', () async {
+    final db = AppDatabase(openEncryptedExecutor(file, _key));
+    await db.customStatement('CREATE TABLE t (v TEXT)');
+    await db.customStatement("INSERT INTO t VALUES ('kept')");
+    await rekeyDatabase(db, _wrongKey);
+    await db.close();
+
+    final reopened = AppDatabase(openEncryptedExecutor(file, _wrongKey));
+    final rows = await reopened.customSelect('SELECT v FROM t').get();
+    expect(rows.single.read<String>('v'), 'kept');
+    await reopened.close();
+
+    final old = AppDatabase(openEncryptedExecutor(file, _key));
+    await expectLater(old.customSelect('SELECT 1').get(), throwsA(anything));
+    await old.close();
   });
 }

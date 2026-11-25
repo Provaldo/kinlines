@@ -5,6 +5,8 @@ import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
 import 'package:circles/features/app_lock/presentation/lock_labels.dart';
+import 'package:circles/features/backup/data/backup_providers.dart';
+import 'package:circles/features/backup/presentation/backup_screen.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/people/data/fake_people_seed.dart';
 import 'package:circles/features/people/data/people_providers.dart';
@@ -88,6 +90,21 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.goNamed(RouteNames.security),
+                ),
+              ),
+              TestId(
+                'settings-backup',
+                child: ListTile(
+                  leading: const Icon(Icons.backup_outlined),
+                  title: Text(l10n.settings_backup),
+                  subtitle: Text(
+                    lastBackupLabel(
+                      context,
+                      ref.watch(lastBackupProvider).value,
+                    ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.goNamed(RouteNames.backup),
                 ),
               ),
               TestId(

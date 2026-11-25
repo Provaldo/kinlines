@@ -11,7 +11,7 @@ lib/
 │  ├─ router/                       # go_router config, route names
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
-│  ├─ platform/                     # Authenticator (local_auth), PrivacyScreen, SecretStore (secure storage) - ADR-0020; ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); Sharer (share_plus), CardScanner (mobile_scanner), IncomingCards (channel `app.circles/incoming`) - ADR-0019; device region (MethodChannel `app.circles/device`, ADR-0018)
+│  ├─ platform/                     # BackupFiles (channel `app.circles/files` + share_plus) - ADR-0021; Authenticator (local_auth), PrivacyScreen, SecretStore (secure storage) - ADR-0020; ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); Sharer (share_plus), CardScanner (mobile_scanner), IncomingCards (channel `app.circles/incoming`) - ADR-0019; device region (MethodChannel `app.circles/device`, ADR-0018)
 │  ├─ l10n/                         # context.l10n extension + generated localizations (ARB source: /shared/i18n)
 │  ├─ logging/                      # AppLogger
 │  └─ utils/                        # Clock, Result, extensions
@@ -30,6 +30,7 @@ lib/
    ├─ upcoming/                      # Upcoming tab: dates + follow-ups (F-004, F-006)
    ├─ goals/
    ├─ reach_out/                     # (M5)
+   ├─ backup/                        # F-013 BackupEngine (SQLCipher ATTACH: export, merge, replace), BackupService, Backup & data / restore / typed-confirm screens
    ├─ app_lock/                      # F-012 lock settings, PIN hash, AppLock controller, AppLockGate (in MaterialApp.router's builder), lock / set-PIN / Security screens
    └─ settings/                      # Settings tab (M1: entry to Circles)
 test/   mirrors lib/ (same paths, `_test.dart`)

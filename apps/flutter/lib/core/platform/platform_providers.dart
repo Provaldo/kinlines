@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/core/platform/authenticator.dart';
+import 'package:circles/core/platform/backup_files.dart';
 import 'package:circles/core/platform/card_scanner.dart';
 import 'package:circles/core/platform/contacts_source.dart';
 import 'package:circles/core/platform/flutter_contacts_source.dart';
@@ -41,6 +42,10 @@ IncomingCards incomingCards(Ref ref) => ChannelIncomingCards();
 /// Fingerprint / face / screen lock (ADR-0020). Overridden in tests.
 @Riverpod(keepAlive: true)
 Authenticator authenticator(Ref ref) => LocalAuthAuthenticator();
+
+/// Saving, sharing and picking backup files (ADR-0021). Overridden in tests.
+@Riverpod(keepAlive: true)
+BackupFiles backupFiles(Ref ref) => const ChannelBackupFiles();
 
 /// Hiding content in recent apps (ADR-0020). Overridden in tests.
 @Riverpod(keepAlive: true)

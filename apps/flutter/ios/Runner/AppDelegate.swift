@@ -22,5 +22,9 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CirclesDevice") {
       PrivacyCover.shared.attach(messenger: registrar.messenger())
     }
+    // F-013 / ADR-0021: saving and opening backup files (see SceneDelegate.swift).
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CirclesBackupFiles") {
+      BackupFiles.shared.attach(messenger: registrar.messenger())
+    }
   }
 }

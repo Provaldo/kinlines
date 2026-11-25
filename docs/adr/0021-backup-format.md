@@ -50,6 +50,21 @@ The database is already SQLCipher through `package:sqlite3` (ADR-0009).
   secure-storage entries, cancels all notifications, clears `app_settings`, and restarts into a freshly keyed,
   seeded database (crypto-erase: the old key is gone even if flash storage keeps old blocks).
 
+## Implementation notes (2026-11-25, F-013)
+- Export uses SQLCipher's `sqlcipher_export()` into a file ATTACHed with `KEY '<password>'` (SQLCipher's own KDF);
+  drift's background connection keeps the work off the UI thread.
+- Merge matches rows by `id` (goals by `owner_type, owner_id`, default circles by `default_key`), compares
+  `julianday(updated_at)`, and defers foreign keys to the commit. A backup from another install loses its F-010 phone
+  links; this phone's links and default card stay.
+- An older backup is upgraded by opening a temporary copy as an `AppDatabase` (normal migrations), then attached.
+- **Delete all data** resets in place instead of deleting the file and restarting: one transaction deletes every
+  row (with `secure_delete`), re-seeds the defaults, `VACUUM`s, then **`PRAGMA rekey`** moves the file to a new random
+  key; the old key is deleted. The new key is saved as *pending* first, and start-up tries it if the current key
+  fails, so an interruption can't lock the app out. Same crypto-erase effect, no app restart plumbing.
+- Interfaces: `BackupFiles` (save / share / pick) in `core/platform`, `BackupEngine` + `BackupService` in
+  `features/backup`. No new package.
+- "Open with Circles" for `.circlesbackup`: postponed (no registered MIME type on Android).
+
 ## Consequences
 - Positive: no new package; strong, standard encryption; restores reuse the migrations we already test.
 - Negative / trade-offs: the backup isn't human-readable (a CSV / vCard export is a separate, later feature); the

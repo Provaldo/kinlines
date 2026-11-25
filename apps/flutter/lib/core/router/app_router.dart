@@ -1,6 +1,7 @@
 import 'package:circles/app/home_shell.dart';
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/app_lock/presentation/security_screen.dart';
+import 'package:circles/features/backup/presentation/backup_screen.dart';
 import 'package:circles/features/circles/presentation/circles_screen.dart';
 import 'package:circles/features/contact_exchange/domain/my_card.dart';
 import 'package:circles/features/contact_exchange/presentation/card_editor_screen.dart';
@@ -190,6 +191,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.contactGoals,
                     path: RoutePaths.contactGoals,
                     builder: (context, state) => const ContactGoalsScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.backup,
+                    path: RoutePaths.backup,
+                    builder: (context, state) => const BackupScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.security,

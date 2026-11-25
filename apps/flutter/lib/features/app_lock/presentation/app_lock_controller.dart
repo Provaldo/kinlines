@@ -245,6 +245,20 @@ class AppLock extends _$AppLock {
     );
   }
 
+  /// BR-DATA-02: after "delete all data" (whose reset already cleared the
+  /// lock settings in `app_settings`): no PIN, no wrong-PIN state, unlocked,
+  /// nothing hidden.
+  Future<void> forgetAll() async {
+    await _repo.deletePin();
+    await _repo.saveAttempts(const PinAttempts());
+    await ref.read(privacyScreenProvider).setHidden(hidden: false);
+    state = state.copyWith(
+      phase: LockPhase.unlocked,
+      settings: const LockSettings(),
+      attempts: const PinAttempts(),
+    );
+  }
+
   /// Turns the lock off and forgets the PIN (after confirming, BR-LOCK-06).
   Future<void> disable() async {
     await _repo.deletePin();

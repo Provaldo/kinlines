@@ -16,6 +16,10 @@ enum AppButtonVariant {
 
   /// Destructive, irreversible actions (confirm first).
   destructive,
+
+  /// Text only in the error color: a destructive choice that must not look
+  /// like the main action (F-013 "Replace my data instead…").
+  destructiveText,
 }
 
 /// The only button in the app. Test id pattern: `btn-<action>`.
@@ -73,6 +77,11 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.text => TextButton(
         onPressed: callback,
         child: _content(context, c.primary),
+      ),
+      AppButtonVariant.destructiveText => TextButton(
+        onPressed: callback,
+        style: TextButton.styleFrom(foregroundColor: c.error),
+        child: _content(context, c.error),
       ),
       AppButtonVariant.destructive => FilledButton(
         onPressed: callback,
