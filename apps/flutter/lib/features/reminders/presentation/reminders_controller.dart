@@ -19,6 +19,7 @@ import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/domain/settings_repository.dart';
 import 'package:circles/features/settings/presentation/language_controller.dart';
+import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -41,31 +42,35 @@ Stream<ReminderSettings> reminderSettings(Ref ref) =>
 /// Payload of the daily summary: opens the Reach out tab (F-009 AC8).
 const reachOutPayload = 'reach-out';
 
-/// The notification texts (BR-REM-03: display name + event type only).
+/// Payload of the weekly planning reminder: opens the planning flow (F-016).
+const weeklyPlanPayload = 'weekly-plan';
+
+/// The notification texts (BR-REM-03: the event type only, never a name:
+/// Samsung shows the text on the lock screen despite `private`).
 ScheduledNotification toNotification(PlannedReminder r, AppLocalizations l10n) {
   final title = switch (r.subject) {
-    FollowUpReminder() => l10n.notif_followUp(r.personLabel),
+    FollowUpReminder() => l10n.notif_followUp,
     ReachOutSummary(:final count) => l10n.notif_reachOut(count),
-    DateReminder(:final kind, :final offset, :final daysUntil, :final label) =>
-      () {
-        final when = whenPhrase(offset, daysUntil, l10n);
-        return switch (kind) {
-          DateKind.birthday => l10n.notif_birthday(r.personLabel, when),
-          DateKind.anniversary => l10n.notif_anniversary(r.personLabel, when),
-          DateKind.nameDay => l10n.notif_nameDay(r.personLabel, when),
-          DateKind.custom => l10n.notif_custom(
-            r.personLabel,
-            label ?? l10n.dateKind_custom,
-            when,
-          ),
-        };
-      }(),
+    WeeklyPlanReminder() => l10n.notif_weeklyPlan,
+    DateReminder(:final kind, :final offset, :final daysUntil) => () {
+      final when = whenPhrase(offset, daysUntil, l10n);
+      return switch (kind) {
+        DateKind.birthday => l10n.notif_birthday(when),
+        DateKind.anniversary => l10n.notif_anniversary(when),
+        DateKind.nameDay => l10n.notif_nameDay(when),
+        DateKind.custom => l10n.notif_custom(when),
+      };
+    }(),
   };
   return ScheduledNotification(
     id: r.id,
     when: r.when,
     title: title,
-    payload: r.subject is ReachOutSummary ? reachOutPayload : r.personId,
+    payload: switch (r.subject) {
+      ReachOutSummary() => reachOutPayload,
+      WeeklyPlanReminder() => weeklyPlanPayload,
+      _ => r.personId,
+    },
   );
 }
 
@@ -103,6 +108,7 @@ Future<int> reminderSync(Ref ref) async {
   final followUps = await ref.watch(activeFollowUpsForRemindersProvider.future);
   final rules = await ref.watch(circleRulesProvider.future);
   final summary = await ref.watch(summaryCountsProvider.future);
+  final weeklyPlan = await ref.watch(weeklyPlanSettingsProvider.future);
 
   final planned = remindersFor(
     dates: dates,
@@ -111,6 +117,7 @@ Future<int> reminderSync(Ref ref) async {
     settings: settings,
     now: ref.read(clockProvider).now(),
     summary: summary,
+    weeklyPlan: weeklyPlan,
   );
   final language = await ref.watch(languageSettingProvider.future);
   final l10n = lookupAppLocalizations(appLocale(language));

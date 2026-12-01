@@ -47,11 +47,8 @@ class DateEditorSheet extends StatefulWidget {
     required List<ImportantDate> existing,
     ImportantDate? date,
     ReminderRules circleRules = const ReminderRules(),
-  }) => showModalBottomSheet<DateEditorResult>(
+  }) => showGuardedSheet<DateEditorResult>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    useRootNavigator: true,
     builder: (_) => DateEditorSheet(
       existing: existing,
       date: date,
@@ -127,13 +124,20 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedChangesGuard(
+    values: () =>
+        (_label.text, _day.text, _year.text, _month, _kind, _remind, _repeats),
+    listenable: Listenable.merge([_label, _day, _year]),
+    child: _sheet(context),
+  );
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final birthdayAllowed = canAddBirthday(_others);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetInsets(context),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,

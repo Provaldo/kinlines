@@ -44,6 +44,18 @@ class FakeInteractionsRepository implements InteractionsRepository {
   Stream<Map<String, DateTime>> watchLastContacted() => _watch(_last);
 
   @override
+  Stream<Set<String>> watchContactedBetween(DateTime from, DateTime to) =>
+      _watch(
+        () => {
+          for (final i in _items.values)
+            if (!_deleted.contains(i.id) &&
+                !i.occurredAt.isBefore(from.toUtc()) &&
+                i.occurredAt.isBefore(to.toUtc()))
+              i.personId,
+        },
+      );
+
+  @override
   Future<Interaction> create(String personId, InteractionDraft d) async {
     final i = Interaction(
       id: 'interaction-${_seq++}',

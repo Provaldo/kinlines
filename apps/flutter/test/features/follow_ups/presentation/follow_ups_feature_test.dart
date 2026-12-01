@@ -81,6 +81,26 @@ void main() {
     expect(find.textContaining('Ask about the exam'), findsOneWidget);
   });
 
+  testWidgets('phone check: swiping away a follow-up with topics asks '
+      'first; Discard closes it and saves nothing', (tester) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-add-follow-up');
+    await tester.enterText(field('field-follow-up-topics'), 'the exam');
+    await tester.pump();
+    await tester.fling(
+      find.byKey(const Key('sheet-drag-handle')),
+      const Offset(0, 600),
+      2000,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsOneWidget);
+    await tapKey(tester, 'btn-discard');
+    expect(find.byKey(const Key('btn-save-follow-up')), findsNothing);
+    expect(followUps.openOf(ann.id), isEmpty);
+  });
+
   testWidgets('AC2 the date picker offers no past days; topics optional', (
     tester,
   ) async {

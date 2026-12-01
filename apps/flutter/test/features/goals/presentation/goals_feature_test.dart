@@ -236,6 +236,8 @@ void main() {
       await expectMeetsA11yGuidelines(tester);
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
+      // Changed: closing asks first.
+      await tapKey(tester, 'btn-discard');
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tapKey(tester, 'tab-settings');
@@ -260,6 +262,8 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
+    // Changed: closing asks first.
+    await tapKey(tester, 'btn-discard');
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tapKey(tester, 'tab-settings');

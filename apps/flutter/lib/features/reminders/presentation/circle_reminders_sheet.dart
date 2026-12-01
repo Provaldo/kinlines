@@ -17,11 +17,8 @@ class CircleRemindersSheet extends ConsumerStatefulWidget {
   final Circle circle;
 
   static Future<void> show(BuildContext context, Circle circle) =>
-      showModalBottomSheet<void>(
+      showGuardedSheet<void>(
         context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        useRootNavigator: true,
         builder: (_) => CircleRemindersSheet(circle: circle),
       );
 
@@ -40,7 +37,10 @@ class _State extends ConsumerState<CircleRemindersSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      UnsavedChangesGuard(values: () => _rules, child: _sheet(context));
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final rows = [
@@ -53,12 +53,14 @@ class _State extends ConsumerState<CircleRemindersSheet> {
     return TestId(
       'circle-reminders-${widget.circle.id}',
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
+        padding:
+            sheetInsets(context) +
+            const EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              0,
+              AppSpacing.xl,
+              AppSpacing.xl,
+            ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

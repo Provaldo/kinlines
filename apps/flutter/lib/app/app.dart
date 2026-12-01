@@ -57,6 +57,8 @@ class _AppState extends ConsumerState<App> {
         if (next case AsyncData(:final value)) {
           if (value.personId == reachOutPayload) {
             router.goNamed(RouteNames.reachOut); // daily summary (F-009 AC8)
+          } else if (value.personId == weeklyPlanPayload) {
+            router.goNamed(RouteNames.weeklyPlan); // F-016 AC2
           } else {
             router.goNamed(
               RouteNames.person,

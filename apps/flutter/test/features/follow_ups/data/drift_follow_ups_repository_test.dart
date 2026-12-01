@@ -1,4 +1,5 @@
 import 'package:circles/core/database/app_database.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/follow_ups/data/drift_follow_ups_repository.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/interactions/data/drift_interactions_repository.dart';
@@ -129,6 +130,31 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       await people.delete(bob);
       await done;
+    },
+  );
+
+  test(
+    'F-016 AC5 stores time and origin; update changes time, keeps origin',
+    () async {
+      final f = await repo.create(
+        ann,
+        draft(16).copyWith(
+          dueTime: const DayTime(19, 0),
+          origin: FollowUpOrigin.weeklyPlan,
+        ),
+      );
+      final row = await (db.select(
+        db.followUps,
+      )..where((t) => t.id.equals(f.id))).getSingle();
+      expect(row.dueTime, '19:00');
+      expect(row.origin, 'weekly_plan');
+      expect(f.dueTime, const DayTime(19, 0));
+      expect(f.origin, FollowUpOrigin.weeklyPlan);
+
+      await repo.update(f.id, draft(17));
+      final after = (await repo.watchOpen(ann).first).single;
+      expect(after.dueTime, isNull);
+      expect(after.origin, FollowUpOrigin.weeklyPlan);
     },
   );
 }

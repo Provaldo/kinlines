@@ -70,7 +70,8 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
   reminders. (BR-REM-05)
 - [ ] **AC4** — Only the next 60 days are scheduled, at most 60 notifications (nearest first); re-synced on app start,
   after changes and at midnight. (BR-REM-05)
-- [ ] **AC5** — Notification text contains only the display name and the event type; never notes, facts or topics; the
+- [ ] **AC5** — Notification text contains only the event type and when, never a name (changed 2026-12-01, ISSUE-013),
+  notes, facts, topics or labels; the
   lock screen shows only "Circles" and hides the text (Android `visibility: private`: "Contents hidden"; iOS:
   previews hidden when locked, the system default). (BR-REM-03)
 - [ ] **AC6** — Tapping a notification opens the person's page.

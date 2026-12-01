@@ -1156,65 +1156,45 @@
   "@notif_channelDescription": {
     "description": "Android notification channel description."
   },
-  "notif_birthday": "{name}'s birthday {when}",
+  "notif_birthday": "A birthday {when}",
   "@notif_birthday": {
-    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_anniversary": "{name}'s anniversary {when}",
+  "notif_anniversary": "An anniversary {when}",
   "@notif_anniversary": {
-    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_nameDay": "{name}'s name day {when}",
+  "notif_nameDay": "A name day {when}",
   "@notif_nameDay": {
-    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03). Greek: γιορτή.",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_custom": "{name}: {label} {when}",
+  "notif_custom": "An important date {when}",
   "@notif_custom": {
-    "description": "Notification text for a custom date with its user-given label; {when} as above.",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_followUp": "Follow up with {name} today",
+  "notif_followUp": "A follow-up for today",
   "@notif_followUp": {
-    "description": "Notification text for a follow-up. Never the topics (BR-FU-05).",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
+    "description": "Notification text for a follow-up. No name, never the topics: it can show on the lock screen (BR-REM-03, BR-FU-05)."
   },
   "settings_reminders": "Reminders",
   "@settings_reminders": {
@@ -3146,5 +3126,236 @@
   "language_el": "Ελληνικά",
   "@language_el": {
     "description": "The Greek language in its own name; never translate (ADR-0014)."
+  },
+  "followUp_time": "Time",
+  "@followUp_time": {
+    "description": "Follow-up sheet: label of the optional time row (F-016)."
+  },
+  "followUp_addTime": "Add a time",
+  "@followUp_addTime": {
+    "description": "Chip that opens a time picker; without a time the daily reminder time is used (BR-PLAN-04)."
+  },
+  "followUp_noTime": "No time",
+  "@followUp_noTime": {
+    "description": "Chip that removes the follow-up's time."
+  },
+  "followUp_dayAtTime": "{day} · {time}",
+  "@followUp_dayAtTime": {
+    "description": "A follow-up's day with its time, e.g. 'Tue, Mar 9 · 19:00'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reachOut_thisWeek": "This week",
+  "@reachOut_thisWeek": {
+    "description": "Reach out section with the people planned this week (BR-REACH-03)."
+  },
+  "reachOut_planned": "Planned · {when}",
+  "@reachOut_planned": {
+    "description": "Reason on a Reach out card: planned for a day (and time).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "reachOut_plannedTopics": "Planned · {when}: {topics}",
+  "@reachOut_plannedTopics": {
+    "description": "Reason with the plan note (shown in the app only, BR-FU-05).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "topics": {
+        "type": "String"
+      }
+    }
+  },
+  "reachOut_editPlan": "Edit",
+  "@reachOut_editPlan": {
+    "description": "Button on a planned card: edit the planned follow-up."
+  },
+  "reachOut_editPlanTooltip": "Edit the plan with {name}",
+  "@reachOut_editPlanTooltip": {
+    "description": "Screen-reader label of the Edit button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reachOut_planLink": "Plan your week",
+  "@reachOut_planLink": {
+    "description": "Link at the end of the This week section; opens the planning flow."
+  },
+  "plan_cardTitle": "Plan your week",
+  "@plan_cardTitle": {
+    "description": "Card at the top of Reach out (BR-PLAN-05)."
+  },
+  "plan_cardBody": "Who would you like to connect with this week?",
+  "@plan_cardBody": {
+    "description": "Card text."
+  },
+  "plan_cardStart": "Plan",
+  "@plan_cardStart": {
+    "description": "Card button that opens the planning flow."
+  },
+  "plan_cardDismiss": "Not this week",
+  "@plan_cardDismiss": {
+    "description": "Card button that hides it until the next week."
+  },
+  "notif_weeklyPlan": "Plan your week: who would you like to connect with?",
+  "@notif_weeklyPlan": {
+    "description": "Weekly planning notification (BR-PLAN-01). No names."
+  },
+  "plan_title": "Plan your week",
+  "@plan_title": {
+    "description": "Planning screen title."
+  },
+  "plan_weekOf": "Week of {date}",
+  "@plan_weekOf": {
+    "description": "Subtitle: the plan week's Monday, e.g. 'Week of Mon, Mar 8'.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_lastWeek": "Still open",
+  "@plan_lastWeek": {
+    "description": "Heading of planned items still open from before."
+  },
+  "plan_lastWeekHelp": "Move them to this week or let them go.",
+  "@plan_lastWeekHelp": {
+    "description": "Help under the Still open heading."
+  },
+  "plan_move": "Move to this week",
+  "@plan_move": {
+    "description": "Button: plan this person again this week."
+  },
+  "plan_letGo": "Let it go",
+  "@plan_letGo": {
+    "description": "Button: dismiss the old planned item, without guilt."
+  },
+  "plan_letGoDone": "Let go",
+  "@plan_letGoDone": {
+    "description": "Shown on an item the user chose to let go."
+  },
+  "plan_connected": "Who you connected with last week",
+  "@plan_connected": {
+    "description": "Collapsed row; opened, lists names only, no counts (BR-PLAN-03)."
+  },
+  "plan_connectedNone": "Nothing logged last week.",
+  "@plan_connectedNone": {
+    "description": "Shown when nobody was logged last week."
+  },
+  "plan_suggestions": "Who's on your mind?",
+  "@plan_suggestions": {
+    "description": "Heading of the suggestions."
+  },
+  "plan_suggestionsEmpty": "No one stands out this week. Who's on your mind?",
+  "@plan_suggestionsEmpty": {
+    "description": "Shown when there are no suggestions."
+  },
+  "plan_search": "Add someone",
+  "@plan_search": {
+    "description": "Search field to add anyone to the plan."
+  },
+  "plan_thisWeek": "This week",
+  "@plan_thisWeek": {
+    "description": "Heading of the chosen people."
+  },
+  "plan_thisWeekEmpty": "Pick people above to plan your week.",
+  "@plan_thisWeekEmpty": {
+    "description": "Shown when nobody is chosen yet."
+  },
+  "plan_note": "Note (optional)",
+  "@plan_note": {
+    "description": "Note for a planned person, e.g. 'ask about the move'."
+  },
+  "plan_remove": "Remove {name} from the plan",
+  "@plan_remove": {
+    "description": "Screen-reader label of the remove button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_add": "Add {name} to the plan",
+  "@plan_add": {
+    "description": "Screen-reader label when tapping a suggestion.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_save": "Save plan",
+  "@plan_save": {
+    "description": "Save button."
+  },
+  "plan_saved": "Your week is planned",
+  "@plan_saved": {
+    "description": "Snackbar after saving."
+  },
+  "plan_reasonDate": "{what} · {day}",
+  "@plan_reasonDate": {
+    "description": "Suggestion reason: an important date, e.g. 'Birthday · Thu, Mar 11'.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_reasonFollowUp": "Follow-up · {day}",
+  "@plan_reasonFollowUp": {
+    "description": "Suggestion reason: an open follow-up.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "plan_reasonFavorite": "{weeks, plural, =1{Last talked 1 week ago} other{Last talked {weeks} weeks ago}}",
+  "@plan_reasonFavorite": {
+    "description": "Suggestion reason: a favorite not contacted for 30+ days.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "reminders_weeklyPlan": "Weekly planning",
+  "@reminders_weeklyPlan": {
+    "description": "Settings → Reminders switch (F-016)."
+  },
+  "reminders_weeklyPlanHelp": "A calm moment each week to choose who to connect with",
+  "@reminders_weeklyPlanHelp": {
+    "description": "Help under the switch."
+  },
+  "reminders_weeklyPlanDay": "Planning day",
+  "@reminders_weeklyPlanDay": {
+    "description": "Row: weekday of the weekly planning reminder."
+  },
+  "reminders_weeklyPlanTime": "Planning time",
+  "@reminders_weeklyPlanTime": {
+    "description": "Row: time of the weekly planning reminder."
+  },
+  "reachOut_thisWeekEmpty": "Nothing planned yet.",
+  "@reachOut_thisWeekEmpty": {
+    "description": "This week section on Reach out when nothing is planned (F-016); followed by the Plan your week link."
+  },
+  "plan_removeShort": "Remove",
+  "@plan_removeShort": {
+    "description": "Button on a chosen person: takes them off this week's plan (not a delete)."
   }
 }

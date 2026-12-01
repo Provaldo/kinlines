@@ -30,12 +30,14 @@ void main() {
     Map<String, (CommunicationGoal?, ContactStatus)> statuses = const {},
     List<(ImportantDate, Person)> dates = const [],
     List<(FollowUp, Person)> followUps = const [],
+    List<(FollowUp, Person)> planned = const [],
   }) => reachOut(
     people: people,
     statuses: statuses,
     dates: dates,
     followUps: followUps,
     today: today,
+    planned: planned,
   );
 
   group('BR-REACH-01 sections and order', () {
@@ -179,6 +181,70 @@ void main() {
       expect(counts, hasLength(7));
       expect(counts.values.toList(), [1, 1, 1, 2, 2, 2, 2]);
       expect(counts.keys.first, today);
+    });
+  });
+
+  group('BR-REACH-03 This week', () {
+    FollowUp planned(String id, String person, DateTime day) => FollowUp(
+      id: id,
+      personId: person,
+      dueDate: day,
+      origin: FollowUpOrigin.weeklyPlan,
+      createdAt: DateTime.utc(2026),
+    );
+
+    test('AC12 after Today, in plan order; planned people leave the goal '
+        'sections', () {
+      final ann = _p('Ann');
+      final bo = _p('Bo');
+      final cy = _p('Cy');
+      final bf = planned('b', 'Bo', DateTime.utc(2027, 3, 11));
+      final cf = planned('c', 'Cy', DateTime.utc(2027, 3, 12));
+      final r = run(
+        people: [ann, bo, cy],
+        statuses: {
+          'Ann': (_weekly, const ContactStatus.overdue(days: 3)),
+          'Cy': (_weekly, const ContactStatus.overdue(days: 9)),
+        },
+        followUps: [
+          (
+            FollowUp(
+              id: 'a',
+              personId: 'Ann',
+              dueDate: today,
+              createdAt: DateTime.utc(2026),
+            ),
+            ann,
+          ),
+        ],
+        planned: [(bf, bo), (cf, cy)],
+      );
+      expect(r.map((e) => (e.person.id, e.section)), [
+        ('Ann', ReachOutSection.today),
+        ('Bo', ReachOutSection.thisWeek),
+        ('Cy', ReachOutSection.thisWeek),
+      ]);
+      expect(r[2].reasons, [ReachOutReason.planned(cf)]);
+    });
+
+    test('someone with something today stays in Today only', () {
+      final ann = _p('Ann');
+      final r = run(
+        people: [ann],
+        followUps: [
+          (
+            FollowUp(
+              id: 'a',
+              personId: 'Ann',
+              dueDate: today,
+              createdAt: DateTime.utc(2026),
+            ),
+            ann,
+          ),
+        ],
+        planned: [(planned('p', 'Ann', DateTime.utc(2027, 3, 12)), ann)],
+      );
+      expect(r.single.section, ReachOutSection.today);
     });
   });
 }
