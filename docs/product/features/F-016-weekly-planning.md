@@ -1,6 +1,6 @@
 # F-016 — Weekly planning ("Plan your week")
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-12-01)
 - **Milestone:** M10
 - **Personas:** P1 (many people, wants to choose who to see), P3 (busy, needs one calm moment a week)
 - **Related:** BR-PLAN-01…05 (new), BR-FU-*, BR-REM-03/05/06, F-006 (follow-ups), F-007 (reminders), F-009 (reach out),
@@ -14,12 +14,14 @@ This is the "weekly ritual instead of constant logging" from the positioning: on
 
 ## Scope
 **In:**
-- **Weekly planning reminder:** a notification on the planning day and time (default **Sunday 17:00**): "Plan your
+- **Weekly planning reminder:** a notification on the planning day and time (default **Sunday 19:00**, on by default): "Plan your
   week: who would you like to connect with?" No names (BR-REM-03). Tap opens the planning flow.
 - **Planning flow** (one screen, `screen-weekly-plan`), three short steps on one scroll:
   1. **Last week** (only if last week's plan has open items): each open planned item with **Move to this week** or
-     **Let it go** (dismiss). Items done last week are listed in one warm line ("You connected with Maria and Nikos"),
-     no counts or percentages.
+     **Let it go** (dismiss).
+     Below it, a **collapsed** "Who you connected with last week" row (closed by default, an extra, not the focus):
+     opening it lists the people with an interaction logged last week, so the user can decide who to contact next.
+     Names only, no counts or percentages; tapping a name adds them to this week.
   2. **Suggestions:** people worth thinking about this week (BR-PLAN-02): important dates in the next 7 days, open
      follow-ups due in the next 7 days, people Overdue or Due by their goal, then favorites not contacted in 30+ days.
      At most 10, each with its reason ("Birthday Thursday", "Last talked 5 weeks ago"). A search field adds anyone.
@@ -30,6 +32,10 @@ This is the "weekly ritual instead of constant logging" from the positioning: on
   and behaves like any follow-up: profile, Upcoming, Reach out "Today", Done via logging (BR-REM-04).
 - **Timed reminders:** a follow-up with a time reminds at that time, not at the daily reminder time (BR-PLAN-04).
   Follow-ups without a time are unchanged.
+- **"This week" section on Reach out** (permanent): this week's open planned items from tomorrow to Sunday, by day
+  ("Tue 19:00 · Maria · ask about the move"), with Log and Edit; items due today are in Today as before. A person with
+  a plan this week is not repeated in Overdue / Due / Coming up (they already have a moment). Hidden when empty; a
+  "Plan your week" link at its end opens the flow. (BR-REACH-03)
 - **Entry points:** the notification; a **"Plan your week"** card at the top of Reach out from the planning day until
   the plan is saved or the card is dismissed (that week); Settings → Reminders → **Weekly planning**.
 - **Settings → Reminders → Weekly planning:** switch (on by default), day (Mon–Sun), time.
@@ -55,7 +61,7 @@ This is the "weekly ritual instead of constant logging" from the positioning: on
 - `FollowUp` gains **`due_time?`** (local `HH:MM`, NULL = daily reminder time) and **`origin`**
   (`manual` | `weekly_plan`, default `manual`; later `debrief` for M11). Existing rows → `manual`, no time.
 - **New app settings:** `weekly_plan_enabled` (default true), `weekly_plan_day` (1–7, ISO weekday, default 7 = Sunday),
-  `weekly_plan_time` (HH:MM, default 17:00), `weekly_plan_last_saved` (the week's Monday, `YYYY-MM-DD`),
+  `weekly_plan_time` (HH:MM, default 19:00), `weekly_plan_last_saved` (the week's Monday, `YYYY-MM-DD`),
   `weekly_plan_card_dismissed` (the week's Monday).
 - A week runs Monday–Sunday in local time. "This week's plan" = follow-ups with `origin = weekly_plan` whose
   `due_date` falls in the planned week.
@@ -65,8 +71,8 @@ This is the "weekly ritual instead of constant logging" from the positioning: on
 New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed reminders, weekly notification).
 
 ## Acceptance criteria
-- [ ] **AC1** — Given weekly planning on with Sunday 17:00, then a notification "Plan your week…" is scheduled every
-  Sunday at 17:00 within the reminder window; no names; off with its switch or the master switch. (BR-PLAN-01)
+- [ ] **AC1** — Given a fresh install (weekly planning on, Sunday 19:00), then a notification "Plan your week…" is
+  scheduled every Sunday at 19:00 within the reminder window; no names; off with its switch or the master switch. (BR-PLAN-01)
 - [ ] **AC2** — Tapping the notification opens the planning flow.
 - [ ] **AC3** — From the planning day until the plan is saved or the card is dismissed, Reach out shows the "Plan your
   week" card at the top; it is gone after either, until the next planning day. (BR-PLAN-05)
@@ -78,9 +84,13 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 - [ ] **AC6** — A follow-up with a time reminds at that time; without a time, at the daily reminder time; the circle
   follow-up rule still applies (BR-REM-06). (BR-PLAN-04)
 - [ ] **AC7** — Last week's open planned items offer Move to this week (new day in this week, same time and note) and
-  Let it go (dismissed). Done items appear in one line of names, with no counts. (BR-PLAN-03)
+  Let it go (dismissed). "Who you connected with last week" is collapsed by default; opened, it lists the people with an
+  interaction last week (names only, no counts), and tapping one adds them to this week. (BR-PLAN-03)
 - [ ] **AC8** — Opening the flow again in the same week shows already planned people as chosen; changes update them
   instead of adding duplicates. (BR-PLAN-03)
+- [ ] **AC12** — Reach out shows "This week" after Today with this week's open planned items from tomorrow on, by day
+  and time; a person planned this week doesn't also appear in Overdue / Due / Coming up; Log completes the item; the
+  section is hidden when empty. (BR-REACH-03)
 - [ ] **AC9** — The follow-up sheet (F-006) can add, change and remove a time.
 - [ ] **AC10** — Upgrading from schema v11 keeps every follow-up, with `origin = manual` and no time.
 - [ ] **AC11** — New screens meet ADR-0013 (light/dark, 200% text, TalkBack, Greek).
@@ -95,11 +105,8 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 - Device: Samsung A55 / Pixel 8 AVD: Sunday notification, timed follow-up reminder, tap opens the flow.
 - Manual QA: `docs/qa/F-016.md`.
 
-## Open questions (owner)
-1. **Default day and time:** Sunday 17:00 OK? On by default, or offered once (e.g. in the tour) and off until chosen?
-2. **Last week's line:** show who you connected with ("You connected with Maria and Nikos"), or nothing at all about
-   last week except the open items?
-3. **Suggestions:** is "favorites not contacted in 30+ days" a good fourth source, or keep it to dates, follow-ups and
-   goals?
-4. **Where it lives:** the Reach out card + notification only, or also a permanent "This week" section on Reach out
-   listing the plan?
+## Decisions (owner, 2026-12-01)
+1. Weekly planning is **on by default, Sunday 19:00**.
+2. Last week's connections are an **extra**: a collapsed row the user can open to help decide, not the main focus.
+3. "Favorites not contacted in 30+ days" is a suggestion source.
+4. Reach out gets a permanent **This week** section.
