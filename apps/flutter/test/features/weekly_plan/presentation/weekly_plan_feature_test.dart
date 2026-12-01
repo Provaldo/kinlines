@@ -51,7 +51,7 @@ void main() {
     return p;
   }
 
-  Future<void> pump(WidgetTester tester, {String? at}) async {
+  Future<void> pump(WidgetTester tester, {String? at, DateTime? nowAt}) async {
     usePhoneViewport(tester);
     await pumpCirclesApp(
       tester,
@@ -61,7 +61,7 @@ void main() {
       followUps: followUps,
       settings: settings,
       notifications: notifications,
-      now: now,
+      now: nowAt ?? now,
       initialLocation: at ?? RoutePaths.reachOut,
     );
     await settleAsync(tester);
@@ -96,6 +96,17 @@ void main() {
   );
 
   group('AC3 BR-PLAN-05 the Reach out card', () {
+    testWidgets('not on other days: This week shows "Nothing planned yet" '
+        'and its link opens the flow', (tester) async {
+      people.seed('Maria');
+      await pump(tester, nowAt: DateTime(2027, 3, 10, 12)); // a Wednesday
+      expect(find.byKey(const Key('card-plan-week')), findsNothing);
+      expect(find.byKey(const Key('section-thisWeek')), findsOneWidget);
+      expect(find.byKey(const Key('this-week-empty')), findsOneWidget);
+      await tapKey(tester, 'btn-reach-out-plan');
+      expect(find.byKey(const Key('screen-weekly-plan')), findsOneWidget);
+    });
+
     testWidgets('shows on a fresh install and opens the planning flow', (
       tester,
     ) async {

@@ -3369,5 +3369,9 @@
   "reminders_weeklyPlanTime": "Planning time",
   "@reminders_weeklyPlanTime": {
     "description": "Row: time of the weekly planning reminder."
+  },
+  "reachOut_thisWeekEmpty": "Nothing planned yet.",
+  "@reachOut_thisWeekEmpty": {
+    "description": "This week section on Reach out when nothing is planned (F-016); followed by the Plan your week link."
   }
 }

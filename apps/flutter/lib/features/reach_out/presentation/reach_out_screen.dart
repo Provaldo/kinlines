@@ -42,19 +42,24 @@ class ReachOutScreen extends ConsumerWidget {
     };
     final last = ref.watch(lastContactedMapProvider).value ?? const {};
     final showCard = ref.watch(showWeeklyPlanCardProvider).value ?? false;
+    // BR-REACH-03: This week stays visible while weekly planning is on.
+    final planOn =
+        ref.watch(weeklyPlanSettingsProvider).value?.enabled ?? false;
 
     return TestId(
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
         body: switch (entries) {
-          AsyncData(:final value) when value.isEmpty && !showCard => _Empty(),
+          AsyncData(:final value) when value.isEmpty && !showCard && !planOn =>
+            _Empty(),
           AsyncData(:final value) => ListView(
             padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
             children: [
               if (showCard) const _PlanCard(),
               for (final section in ReachOutSection.values)
-                if (value.any((e) => e.section == section)) ...[
+                if (value.any((e) => e.section == section) ||
+                    (section == ReachOutSection.thisWeek && planOn)) ...[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.lg,
@@ -74,6 +79,18 @@ class ReachOutScreen extends ConsumerWidget {
                       lastContacted: last[e.person.id],
                       today: today,
                     ),
+                  if (section == ReachOutSection.thisWeek &&
+                      !value.any((e) => e.section == section))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                      ),
+                      child: Text(
+                        l10n.reachOut_thisWeekEmpty,
+                        key: const Key('this-week-empty'),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
                   if (section == ReachOutSection.thisWeek)
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
@@ -92,6 +109,7 @@ class ReachOutScreen extends ConsumerWidget {
                       ),
                     ),
                 ],
+              if (value.isEmpty) _Empty(),
             ],
           ),
           AsyncError() => Center(child: Text(l10n.common_error)),

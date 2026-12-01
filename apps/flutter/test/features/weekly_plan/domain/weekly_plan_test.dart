@@ -96,16 +96,19 @@ void main() {
         showPlanCard(sunday, s.copyWith(cardDismissedWeek: _d(3, 8))),
         isFalse,
       );
-      // Saved on Sunday for the week of the 8th: hidden all that week.
-      expect(
-        showPlanCard(_d(3, 12), s.copyWith(lastSavedWeek: _d(3, 8))),
-        isFalse,
-      );
       // The next Sunday plans a new week.
       expect(
         showPlanCard(_d(3, 14), s.copyWith(lastSavedWeek: _d(3, 8))),
         isTrue,
       );
+    });
+
+    test('only on the planning day, even if the week was never planned', () {
+      expect(showPlanCard(wednesday, s), isFalse);
+      expect(showPlanCard(_d(3, 8), s), isFalse);
+      const wed = WeeklyPlanSettings(weekday: DateTime.wednesday);
+      expect(showPlanCard(wednesday, wed), isTrue);
+      expect(showPlanCard(sunday, wed), isFalse);
     });
 
     test('never when weekly planning is off', () {

@@ -68,9 +68,11 @@ List<DateTime> planDays(DateTime today, WeeklyPlanSettings s) {
   return [for (var d = today; !d.isAfter(end); d = _addDays(d, 1)) d];
 }
 
-/// BR-PLAN-05: show the "Plan your week" card on Reach out.
+/// BR-PLAN-05: show the "Plan your week" card on Reach out: only on the
+/// planning day itself, until the plan is saved or the card dismissed
+/// (owner 2026-12-01: don't overstimulate).
 bool showPlanCard(DateTime today, WeeklyPlanSettings s) {
-  if (!s.enabled) return false;
+  if (!s.enabled || today.weekday != s.weekday) return false;
   final week = planWeek(today, s);
   return s.lastSavedWeek != week && s.cardDismissedWeek != week;
 }

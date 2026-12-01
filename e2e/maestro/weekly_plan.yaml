@@ -1,5 +1,5 @@
-# F-016: the "Plan your week" card on a fresh install → plan someone → they show
-# under This week on Reach out and the card is gone.
+# F-016: Reach out → This week → "Plan your week" → plan someone → they show
+# under This week. (The card itself only appears on the planning day, Sunday.)
 appId: app.circles.dev
 ---
 - launchApp:
@@ -17,9 +17,9 @@ appId: app.circles.dev
 - tapOn:
     id: tab-reach-out
 - assertVisible:
-    id: card-plan-week
+    id: this-week-empty
 - tapOn:
-    id: btn-plan-card-start
+    id: btn-reach-out-plan
 - assertVisible:
     id: screen-weekly-plan
 - tapOn:
@@ -39,5 +39,3 @@ appId: app.circles.dev
 - assertVisible:
     id: section-thisWeek
 - assertVisible: ".*Ask about the move.*"
-- assertNotVisible:
-    id: card-plan-week

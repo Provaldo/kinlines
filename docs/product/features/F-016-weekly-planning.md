@@ -34,8 +34,9 @@ This is the "weekly ritual instead of constant logging" from the positioning: on
   Follow-ups without a time are unchanged.
 - **"This week" section on Reach out** (permanent): this week's open planned items from tomorrow to Sunday, by day
   ("Tue 19:00 · Maria · ask about the move"), with Log and Edit; items due today are in Today as before. A person with
-  a plan this week is not repeated in Overdue / Due / Coming up (they already have a moment). Hidden when empty; a
-  "Plan your week" link at its end opens the flow. (BR-REACH-03)
+  a plan this week is not repeated in Overdue / Due / Coming up (they already have a moment). While weekly planning
+  is on it stays visible when empty ("Nothing planned yet"); a "Plan your week" link at its end opens the flow, which
+  is how to plan on days without the card. (BR-REACH-03)
 - **Entry points:** the notification; a **"Plan your week"** card at the top of Reach out from the planning day until
   the plan is saved or the card is dismissed (that week); Settings → Reminders → **Weekly planning**.
 - **Settings → Reminders → Weekly planning:** switch (on by default), day (Mon–Sun), time.
@@ -74,8 +75,8 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 - [ ] **AC1** — Given a fresh install (weekly planning on, Sunday 19:00), then a notification "Plan your week…" is
   scheduled every Sunday at 19:00 within the reminder window; no names; off with its switch or the master switch. (BR-PLAN-01)
 - [ ] **AC2** — Tapping the notification opens the planning flow.
-- [ ] **AC3** — From the planning day until the plan is saved or the card is dismissed, Reach out shows the "Plan your
-  week" card at the top; it is gone after either, until the next planning day. (BR-PLAN-05)
+- [ ] **AC3** — On the planning day only, until the plan is saved or the card is dismissed, Reach out shows the "Plan
+  your week" card at the top; other days never show it. (BR-PLAN-05)
 - [ ] **AC4** — Suggestions list people with dates or follow-ups in the next 7 days, then Overdue/Due by goal, then
   favorites not contacted in 30+ days; each person once with the highest reason; at most 10; archived excluded.
   (BR-PLAN-02)
@@ -89,8 +90,9 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 - [ ] **AC8** — Opening the flow again in the same week shows already planned people as chosen; changes update them
   instead of adding duplicates. (BR-PLAN-03)
 - [ ] **AC12** — Reach out shows "This week" after Today with this week's open planned items from tomorrow on, by day
-  and time; a person planned this week doesn't also appear in Overdue / Due / Coming up; Log completes the item; the
-  section is hidden when empty. (BR-REACH-03)
+  and time; a person planned this week doesn't also appear in Overdue / Due / Coming up; Log completes the item; with
+  nothing planned it shows "Nothing planned yet" and the "Plan your week" link (hidden when planning is off).
+  (BR-REACH-03)
 - [ ] **AC9** — The follow-up sheet (F-006) can add, change and remove a time.
 - [ ] **AC10** — Upgrading from schema v11 keeps every follow-up, with `origin = manual` and no time.
 - [ ] **AC11** — New screens meet ADR-0013 (light/dark, 200% text, TalkBack, Greek).
@@ -108,9 +110,8 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 ## Implementation notes
 - The **plan week** (BR-PLAN-03): planning on a Saturday or Sunday plans the next Monday–Sunday; on a weekday, the
   current week. Day chips run from today to that week's Sunday (on Sunday: today + the 7 days of next week).
-- The card (BR-PLAN-05) shows whenever the plan week has no saved plan and wasn't dismissed. With the Sunday default
-  that means: from Sunday until the plan is saved, and on any later day of a week that was never planned (also right
-  after installing). Owner to confirm this reading of "from the planning day".
+- The card (BR-PLAN-05) shows **only on the planning day** (owner 2026-12-01: "let it just show up on Sunday", don't
+  overstimulate), until the plan is saved or dismissed.
 - Planned items are follow-ups (`origin = weekly_plan`, optional `due_time`); `diffPlan` turns the edited plan into
   creates / updates / dismissals. "Move" updates the old follow-up instead of creating a new one.
 - Test fakes keep weekly planning **off** so other features' tests don't see its card or notifications; F-016 tests
@@ -121,3 +122,4 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 2. Last week's connections are an **extra**: a collapsed row the user can open to help decide, not the main focus.
 3. "Favorites not contacted in 30+ days" is a suggestion source.
 4. Reach out gets a permanent **This week** section.
+5. The card shows **only on the planning day** (Sunday by default), not mid-week or right after install.

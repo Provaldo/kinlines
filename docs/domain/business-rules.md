@@ -113,7 +113,8 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   **Coming up** (DueSoon, by due day, then name). Empty sections are hidden.
 - **BR-REACH-03** (Approved, F-016): **This week** comes right after Today: open follow-ups with `origin = weekly_plan`
   due from tomorrow to this Sunday, by day, time (untimed last), then name. People in it are left out of Overdue, Due
-  today and Coming up. Hidden when empty.
+  today and Coming up. While weekly planning is on it stays visible when empty ("Nothing planned yet" + the
+  "Plan your week" link: the way into the flow on days without the card, BR-PLAN-05).
 - **BR-REACH-02** (Approved, F-009): A person appears once, in the first section that applies, listing every reason
   (e.g. "Birthday today" and "Overdue · 5 days").
 
@@ -156,9 +157,10 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   interaction in the previous Mon–Sun) is collapsed by default. No counts or ratios of planned vs done are shown.
 - **BR-PLAN-04** (Approved, F-016): A follow-up with `due_time` reminds at that local time on its day; without one, at the
   daily reminder time (BR-REM-01). BR-REM-06 still decides whether it reminds.
-- **BR-PLAN-05** (Approved, F-016): The "Plan your week" card shows on Reach out while the plan week (BR-PLAN-03: a
-  weekend planning day plans the next week, otherwise the current one) has no saved plan (`weekly_plan_last_saved`)
-  and the card wasn't dismissed for it (`weekly_plan_card_dismissed`), and weekly planning is on.
+- **BR-PLAN-05** (Approved, F-016): The "Plan your week" card shows on Reach out **only on the planning day** (owner
+  2026-12-01: don't overstimulate), while weekly planning is on, the plan week (BR-PLAN-03) has no saved plan
+  (`weekly_plan_last_saved`) and the card wasn't dismissed for it (`weekly_plan_card_dismissed`). On other days the
+  flow is reached from the This week section, Settings or the notification.
 
 ## Contacts
 - **BR-CONTACT-01** (Approved, F-010): Import copies first / last name, nickname, phone numbers, emails and birthday (as a
