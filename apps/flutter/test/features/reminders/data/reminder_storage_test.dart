@@ -1,4 +1,5 @@
 import 'package:circles/core/database/app_database.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/circles/data/drift_circles_repository.dart';
 import 'package:circles/features/dates/data/drift_dates_repository.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
@@ -8,6 +9,7 @@ import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/reminders/data/drift_settings_repository.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -129,6 +131,40 @@ void main() {
         a.id: '[{"n":1,"unit":"week"},{"n":2,"unit":"hour"}]',
         b.id: '[]',
       });
+    });
+  });
+
+  group('F-016 weekly planning settings', () {
+    test('defaults: on, Sunday 19:00, never saved', () async {
+      final repo = DriftSettingsRepository(db);
+      expect(
+        await repo.watchWeeklyPlanSettings().first,
+        const WeeklyPlanSettings(),
+      );
+    });
+
+    test('round trip, and clearing the week markers', () async {
+      final repo = DriftSettingsRepository(db);
+      final s = WeeklyPlanSettings(
+        enabled: false,
+        weekday: DateTime.saturday,
+        time: const DayTime(10, 15),
+        lastSavedWeek: DateTime.utc(2027, 3, 8),
+        cardDismissedWeek: DateTime.utc(2027, 3, 15),
+      );
+      await repo.saveWeeklyPlanSettings(s);
+      expect(await repo.watchWeeklyPlanSettings().first, s);
+      await repo.saveWeeklyPlanSettings(
+        s.copyWith(lastSavedWeek: null, cardDismissedWeek: null),
+      );
+      final after = await repo.watchWeeklyPlanSettings().first;
+      expect(after.lastSavedWeek, isNull);
+      expect(after.cardDismissedWeek, isNull);
+      // Reminder settings are unaffected.
+      expect(
+        await repo.watchReminderSettings().first,
+        const ReminderSettings(),
+      );
     });
   });
 }

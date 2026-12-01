@@ -69,12 +69,16 @@ String displayLabel(Person p) =>
 /// BR-PERSON-04: normalized words of first name, last name and nickname,
 /// stored as `search_key`.
 String searchKeyOf(Person p) =>
-    normalizeText([p.firstName, ?p.lastName, ?p.displayName].join(' '));
+    searchKeyFor(p.firstName, p.lastName, p.displayName);
+
+/// [searchKeyOf] from the raw name parts (also used by the v13 migration).
+String searchKeyFor(String first, String? last, String? nickname) =>
+    normalizeSearch([first, ?last, ?nickname].join(' '));
 
 /// BR-PERSON-04: every query word must match the start of a name word,
 /// ignoring case and accents. An empty query matches everyone.
 bool matchesSearch(Person p, String query) {
-  final words = normalizeText(query).split(' ').where((w) => w.isNotEmpty);
+  final words = normalizeSearch(query).split(' ').where((w) => w.isNotEmpty);
   if (words.isEmpty) return true;
   final nameWords = searchKeyOf(p).split(' ');
   return words.every((q) => nameWords.any((w) => w.startsWith(q)));

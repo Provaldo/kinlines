@@ -32,12 +32,8 @@ class CircleEditorSheet extends StatefulWidget {
     required Map<String, String> existingNames,
     Circle? circle,
     bool focusColor = false,
-  }) => showModalBottomSheet<CircleEditorResult>(
+  }) => showGuardedSheet<CircleEditorResult>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    // Cover the bottom navigation too: a modal sheet blocks the whole app.
-    useRootNavigator: true,
     builder: (_) => CircleEditorSheet(
       existingNames: existingNames,
       circle: circle,
@@ -118,7 +114,13 @@ class _CircleEditorSheetState extends State<CircleEditorSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedChangesGuard(
+    values: () => (_name.text, _color),
+    listenable: _name,
+    child: _sheet(context),
+  );
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final validation = _validation;
@@ -128,7 +130,7 @@ class _CircleEditorSheetState extends State<CircleEditorSheet> {
     };
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetInsets(context),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,

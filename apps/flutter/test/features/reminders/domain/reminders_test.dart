@@ -1,9 +1,11 @@
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Person _p(String name, {String circle = 'friends'}) => Person(
@@ -503,6 +505,70 @@ void main() {
         ),
         isEmpty,
       );
+    });
+  });
+
+  group('F-016 weekly planning', () {
+    test('AC6 BR-PLAN-04 a timed follow-up reminds at its own time', () {
+      final r = plan(
+        followUps: [
+          (
+            _f(
+              'f',
+              'Ann',
+              DateTime.utc(2027, 3, 3),
+            ).copyWith(dueTime: const DayTime(19, 30)),
+            ann,
+          ),
+        ],
+        now: march1,
+      );
+      expect(r.single.when, DateTime(2027, 3, 3, 19, 30));
+    });
+
+    test('AC6 the circle follow-up rule still applies to timed ones', () {
+      final r = plan(
+        followUps: [
+          (
+            _f(
+              'f',
+              'Ann',
+              DateTime.utc(2027, 3, 3),
+            ).copyWith(dueTime: const DayTime(19, 30)),
+            ann,
+          ),
+        ],
+        rules: {'friends': const ReminderRules(followUps: false)},
+        now: march1,
+      );
+      expect(r, isEmpty);
+    });
+
+    test('AC1 BR-PLAN-01 "Plan your week" every Sunday at 19:00, no names', () {
+      final r = remindersFor(
+        dates: const [],
+        followUps: const [],
+        circleRules: const {},
+        settings: _nine,
+        now: march1,
+        weeklyPlan: const WeeklyPlanSettings(),
+      );
+      expect(r.first.when, DateTime(2027, 3, 7, 19));
+      expect(r.first.subject, const ReminderSubject.weeklyPlan());
+      expect(r.first.personLabel, isEmpty);
+      expect(r, hasLength(8)); // Sundays 7 Mar – 25 Apr (60-day window)
+    });
+
+    test('AC1 none when the master switch is off', () {
+      final r = remindersFor(
+        dates: const [],
+        followUps: const [],
+        circleRules: const {},
+        settings: _nine.copyWith(enabled: false),
+        now: march1,
+        weeklyPlan: const WeeklyPlanSettings(),
+      );
+      expect(r, isEmpty);
     });
   });
 }

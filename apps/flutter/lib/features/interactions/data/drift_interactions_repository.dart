@@ -39,6 +39,20 @@ class DriftInteractionsRepository implements InteractionsRepository {
   }
 
   @override
+  Stream<Set<String>> watchContactedBetween(DateTime from, DateTime to) {
+    final query = _db.selectOnly(_items, distinct: true)
+      ..addColumns([_items.personId])
+      ..where(
+        _items.deletedAt.isNull() &
+            _items.occurredAt.isBiggerOrEqualValue(from.toUtc()) &
+            _items.occurredAt.isSmallerThanValue(to.toUtc()),
+      );
+    return query.watch().map(
+      (rows) => {for (final r in rows) r.read(_items.personId)!},
+    );
+  }
+
+  @override
   Future<Interaction> create(String personId, InteractionDraft draft) async {
     final now = _now;
     final row = await _db

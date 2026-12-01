@@ -17,6 +17,8 @@ class FakeFollowUpsRepository implements FollowUpsRepository {
 
   FollowUp byId(String id) => _items[id]!;
 
+  List<FollowUp> get all => _items.values.toList();
+
   List<FollowUp> openOf(String personId) =>
       [
         for (final f in _items.values)
@@ -72,6 +74,8 @@ class FakeFollowUpsRepository implements FollowUpsRepository {
       dueDate: d.dueDate,
       topics: d.topics,
       notify: d.notify,
+      dueTime: d.dueTime,
+      origin: d.origin,
       createdAt: DateTime.utc(2026).add(Duration(seconds: _seq)),
     );
     _items[f.id] = f;
@@ -85,6 +89,7 @@ class FakeFollowUpsRepository implements FollowUpsRepository {
       dueDate: d.dueDate,
       topics: d.topics,
       notify: d.notify,
+      dueTime: d.dueTime,
     );
     _changes.add(null);
   }

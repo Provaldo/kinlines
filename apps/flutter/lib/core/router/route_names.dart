@@ -1,6 +1,7 @@
 /// Route names and paths. Navigate by name: `context.goNamed(RouteNames.x)`.
 abstract final class RouteNames {
   static const reachOut = 'reach-out';
+  static const weeklyPlan = 'weekly-plan';
   static const people = 'people';
   static const personNew = 'person-new';
   static const person = 'person';
@@ -30,6 +31,9 @@ abstract final class RouteNames {
 abstract final class RoutePaths {
   /// Home (F-009).
   static const reachOut = '/reach-out';
+
+  /// Relative to [reachOut] (F-016).
+  static const weeklyPlan = 'plan';
   static const people = '/people';
 
   /// Relative to [people].

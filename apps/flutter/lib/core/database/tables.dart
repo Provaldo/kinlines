@@ -138,6 +138,12 @@ class FollowUps extends Table with BaseColumns {
   BoolColumn get notify => boolean().nullable()();
   TextColumn get completedByInteractionId =>
       text().nullable().references(Interactions, #id)();
+
+  /// Local `HH:MM`; null = the daily reminder time (F-016, BR-PLAN-04).
+  TextColumn get dueTime => text().nullable()();
+
+  /// manual | weekly_plan (F-016).
+  TextColumn get origin => text().withDefault(const Constant('manual'))();
 }
 
 /// `AppSetting` in data-model.md (F-007, ADR-0015): small key-value settings,

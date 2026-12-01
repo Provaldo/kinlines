@@ -5,3 +5,5 @@
 - Record each run at the bottom of the checklist: date, build, device, result.
 
 Devices: Android emulator (API 34+) + Android physical device; iPhone via TestFlight (milestone end / release).
+
+Phone polish pass: [`device-polish.md`](device-polish.md), a findings log for a whole-app walk on a real phone.

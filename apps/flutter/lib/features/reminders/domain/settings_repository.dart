@@ -1,4 +1,5 @@
 import 'package:circles/features/reminders/domain/reminders.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 
 /// App settings storage (ADR-0015: encrypted `app_settings` table).
 abstract interface class SettingsRepository {
@@ -20,4 +21,9 @@ abstract interface class SettingsRepository {
 
   /// null = the phone's language.
   Future<void> saveLanguage(String? languageCode);
+
+  /// Weekly planning settings (F-016; defaults when never saved). Reactive.
+  Stream<WeeklyPlanSettings> watchWeeklyPlanSettings();
+
+  Future<void> saveWeeklyPlanSettings(WeeklyPlanSettings settings);
 }

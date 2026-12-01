@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/domain/settings_repository.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 
 class FakeSettingsRepository implements SettingsRepository {
   new([this.settings = const ReminderSettings()]);
@@ -18,6 +19,25 @@ class FakeSettingsRepository implements SettingsRepository {
   }
 
   String? phoneRegion;
+
+  /// Weekly planning (F-016). Off here so tests of other features don't
+  /// see its card or notifications; F-016 tests turn it on (the app's
+  /// default is on, see the repository test).
+  WeeklyPlanSettings weeklyPlan = const WeeklyPlanSettings(enabled: false);
+
+  @override
+  Stream<WeeklyPlanSettings> watchWeeklyPlanSettings() async* {
+    yield weeklyPlan;
+    await for (final _ in _changes.stream) {
+      yield weeklyPlan;
+    }
+  }
+
+  @override
+  Future<void> saveWeeklyPlanSettings(WeeklyPlanSettings s) async {
+    weeklyPlan = s;
+    _changes.add(null);
+  }
 
   /// App language (ADR-0014); null = the phone's.
   String? language;

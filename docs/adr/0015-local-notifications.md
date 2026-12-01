@@ -41,3 +41,8 @@ Option 1, with these rules:
   more platform setup (Android manifest receivers, iOS AppDelegate) that only a device run verifies.
 - Follow-ups: add the three packages to tech-stack.md; `NotificationService` interface in `core/notifications`
   (ARCHITECTURE: platform code behind an interface, faked in tests); QA on a real Android phone and via TestFlight.
+
+## Update 2026-12-01
+On a Samsung A55, `visibility: private` still showed the text on the lock screen (the phone's default is "show
+content"), and the plugin has no public version. Owner decision: notification texts carry no names at all, only the
+event type and when (BR-REM-03, ISSUE-013).

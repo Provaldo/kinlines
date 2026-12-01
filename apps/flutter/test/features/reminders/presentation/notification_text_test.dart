@@ -33,18 +33,18 @@ void main() {
 
   const d = ReminderUnit.day;
 
-  test('BR-REM-03 texts: name + type (custom: its label) + when', () {
+  test('BR-REM-03 texts: type + when, never the name or label', () {
     expect(
       text(DateKind.nameDay, ReminderOffset.onTheDay, 0),
-      "Ann's name day today",
+      'A name day today',
     );
     expect(
       text(DateKind.anniversary, ReminderOffset.oneWeek, 7),
-      "Ann's anniversary in 1 week",
+      'An anniversary in 1 week',
     );
     expect(
       text(DateKind.birthday, const ReminderOffset(n: 3, unit: d), 3),
-      "Ann's birthday in 3 days",
+      'A birthday in 3 days',
     );
     expect(
       text(
@@ -53,7 +53,7 @@ void main() {
         1,
         label: 'Exam',
       ),
-      'Ann: Exam tomorrow',
+      'An important date tomorrow',
     );
   });
 
@@ -64,7 +64,7 @@ void main() {
         const ReminderOffset(n: 2, unit: ReminderUnit.hour),
         1,
       ),
-      "Ann's birthday tomorrow",
+      'A birthday tomorrow',
     );
     expect(
       text(
@@ -72,7 +72,7 @@ void main() {
         const ReminderOffset(n: 2, unit: ReminderUnit.month),
         59,
       ),
-      "Ann's birthday in 2 months",
+      'A birthday in 2 months',
     );
     expect(
       text(
@@ -80,7 +80,7 @@ void main() {
         const ReminderOffset(n: 2, unit: ReminderUnit.week),
         14,
       ),
-      "Ann's birthday in 2 weeks",
+      'A birthday in 2 weeks',
     );
   });
 
@@ -97,5 +97,7 @@ void main() {
       l10n,
     );
     expect((n.id, n.payload), (42, 'p'));
+    expect(n.title, 'A follow-up for today');
+    expect(n.title, isNot(contains('Ann')));
   });
 }

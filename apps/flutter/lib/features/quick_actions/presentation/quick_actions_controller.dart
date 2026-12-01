@@ -1,4 +1,5 @@
 import 'package:circles/core/platform/platform_providers.dart';
+import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
 import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:circles/features/people/domain/person.dart';
@@ -54,7 +55,13 @@ class PendingAction {
 @Riverpod(keepAlive: true)
 class QuickActionsController extends _$QuickActionsController {
   PendingAction? _pending;
+  DateTime? _launchedAt;
   var _left = false;
+
+  /// How long a launch waits for Circles to really go to the background.
+  /// Some apps (Viber when it's already running) pass through a short
+  /// "resumed" before their screen shows (ISSUE-011).
+  static const leaveWindow = Duration(seconds: 30);
 
   @override
   void build() {}
@@ -72,6 +79,7 @@ class QuickActionsController extends _$QuickActionsController {
       messenger: messenger,
     );
     _left = false;
+    _launchedAt = ref.read(clockProvider).now();
     final opened = await ref.read(launcherProvider).open(uri);
     if (!opened) _pending = null;
     return opened;
@@ -83,9 +91,18 @@ class QuickActionsController extends _$QuickActionsController {
   }
 
   /// Back in Circles: the action to ask about, once (AC5). Null if the user
-  /// never left the app.
+  /// never left the app; a launch that hasn't left yet keeps waiting for
+  /// [leaveWindow] (ISSUE-011).
   PendingAction? takeReturned() {
-    final pending = _left ? _pending : null;
+    if (!_left) {
+      final at = _launchedAt;
+      final waiting =
+          at != null &&
+          ref.read(clockProvider).now().difference(at) < leaveWindow;
+      if (!waiting) _pending = null;
+      return null;
+    }
+    final pending = _pending;
     _pending = null;
     _left = false;
     return pending;

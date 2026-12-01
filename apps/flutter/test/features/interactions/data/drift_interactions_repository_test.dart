@@ -107,4 +107,20 @@ void main() {
     await repo.undoDelete(i.id);
     expect(await repo.watchTimeline(ann).first, hasLength(1));
   });
+
+  test('F-016 people contacted in [from, to)', () async {
+    await repo.create(ann, draft(DateTime.utc(2027, 3, 1, 9)));
+    await repo.create(bob, draft(DateTime.utc(2027, 3, 8)));
+    final deleted = await repo.create(bob, draft(DateTime.utc(2027, 3, 2)));
+    await repo.delete(deleted.id);
+    expect(
+      await repo
+          .watchContactedBetween(
+            DateTime.utc(2027, 3),
+            DateTime.utc(2027, 3, 8),
+          )
+          .first,
+      {ann},
+    );
+  });
 }

@@ -162,7 +162,7 @@ class DriftPeopleRepository implements PeopleRepository {
   }
 
   static Iterable<String> _searchWords(String search) =>
-      normalizeText(search).split(' ').where((w) => w.isNotEmpty);
+      normalizeSearch(search).split(' ').where((w) => w.isNotEmpty);
 
   static String _escapeLike(String s) =>
       s.replaceAllMapped(RegExp(r'[\\%_]'), (m) => '\\${m[0]}');

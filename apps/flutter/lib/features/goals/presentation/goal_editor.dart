@@ -131,11 +131,8 @@ class CircleGoalSheet extends StatefulWidget {
     BuildContext context, {
     required String title,
     required CommunicationGoal goal,
-  }) => showModalBottomSheet<CommunicationGoal>(
+  }) => showGuardedSheet<CommunicationGoal>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    useRootNavigator: true,
     builder: (_) => CircleGoalSheet(title: title, goal: goal),
   );
 
@@ -147,15 +144,20 @@ class _CircleGoalSheetState extends State<CircleGoalSheet> {
   late CommunicationGoal _goal = widget.goal.copyWith(enabled: true);
 
   @override
-  Widget build(BuildContext context) => TestId(
+  Widget build(BuildContext context) =>
+      UnsavedChangesGuard(values: () => _goal, child: _sheet(context));
+
+  Widget _sheet(BuildContext context) => TestId(
     'sheet-circle-goal',
     child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
-        0,
-        AppSpacing.xl,
-        AppSpacing.xl,
-      ),
+      padding:
+          sheetInsets(context) +
+          const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            0,
+            AppSpacing.xl,
+            AppSpacing.xl,
+          ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,

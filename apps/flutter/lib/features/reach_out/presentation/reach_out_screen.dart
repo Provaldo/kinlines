@@ -9,6 +9,7 @@ import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
+import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
 import 'package:circles/features/goals/presentation/goal_presentation.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
@@ -19,6 +20,7 @@ import 'package:circles/features/quick_actions/presentation/quick_actions_contro
 import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
 import 'package:circles/features/reach_out/domain/reach_out.dart';
 import 'package:circles/features/reach_out/presentation/reach_out_controller.dart';
+import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,43 +41,91 @@ class ReachOutScreen extends ConsumerWidget {
         c.circle.id: c.circle,
     };
     final last = ref.watch(lastContactedMapProvider).value ?? const {};
+    final showCard = ref.watch(showWeeklyPlanCardProvider).value ?? false;
+    // BR-REACH-03: This week stays visible while weekly planning is on.
+    final planOn =
+        ref.watch(weeklyPlanSettingsProvider).value?.enabled ?? false;
 
     return TestId(
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
-        body: switch (entries) {
-          AsyncData(:final value) when value.isEmpty => _Empty(),
-          AsyncData(:final value) => ListView(
-            padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-            children: [
-              for (final section in ReachOutSection.values)
-                if (value.any((e) => e.section == section)) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.lg,
-                      AppSpacing.lg,
-                      AppSpacing.lg,
-                      AppSpacing.sm,
-                    ),
-                    child: SectionHeader(
-                      _sectionTitle(context, section),
-                      key: Key('section-${section.name}'),
-                    ),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Pinned above the list so it never scrolls away (phone check);
+            // the Sunday card says the same, so not both.
+            if (planOn && !showCard)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
                   ),
-                  for (final e in value.where((e) => e.section == section))
-                    _Card(
-                      entry: e,
-                      circle: circles[e.person.circleId],
-                      lastContacted: last[e.person.id],
-                      today: today,
-                    ),
-                ],
-            ],
-          ),
-          AsyncError() => Center(child: Text(l10n.common_error)),
-          _ => const Center(child: CircularProgressIndicator()),
-        },
+                  child: AppButton(
+                    testId: 'btn-reach-out-plan',
+                    label: l10n.reachOut_planLink,
+                    icon: Icons.event_note_rounded,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => context.goNamed(RouteNames.weeklyPlan),
+                  ),
+                ),
+              ),
+            Expanded(
+              child: switch (entries) {
+                AsyncData(:final value)
+                    when value.isEmpty && !showCard && !planOn =>
+                  _Empty(),
+                AsyncData(:final value) => ListView(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                  children: [
+                    if (showCard) const _PlanCard(),
+                    for (final section in ReachOutSection.values)
+                      if (value.any((e) => e.section == section) ||
+                          (section == ReachOutSection.thisWeek && planOn)) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                            AppSpacing.sm,
+                          ),
+                          child: SectionHeader(
+                            _sectionTitle(context, section),
+                            key: Key('section-${section.name}'),
+                          ),
+                        ),
+                        for (final e in value.where(
+                          (e) => e.section == section,
+                        ))
+                          _Card(
+                            entry: e,
+                            circle: circles[e.person.circleId],
+                            lastContacted: last[e.person.id],
+                            today: today,
+                          ),
+                        if (section == ReachOutSection.thisWeek &&
+                            !value.any((e) => e.section == section))
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.lg,
+                            ),
+                            child: Text(
+                              l10n.reachOut_thisWeekEmpty,
+                              key: const Key('this-week-empty'),
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                      ],
+                    if (value.isEmpty) _Empty(),
+                  ],
+                ),
+                AsyncError() => Center(child: Text(l10n.common_error)),
+                _ => const Center(child: CircularProgressIndicator()),
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -83,6 +133,7 @@ class ReachOutScreen extends ConsumerWidget {
   static String _sectionTitle(BuildContext context, ReachOutSection s) =>
       switch (s) {
         ReachOutSection.today => context.l10n.reachOut_today,
+        ReachOutSection.thisWeek => context.l10n.reachOut_thisWeek,
         ReachOutSection.overdue => context.l10n.reachOut_overdue,
         ReachOutSection.dueToday => context.l10n.reachOut_dueToday,
         ReachOutSection.comingUp => context.l10n.reachOut_comingUp,
@@ -163,8 +214,24 @@ class _Card extends ConsumerWidget {
             context.statusText(status)!,
             badgeOf(status),
           ),
+          PlannedReason(:final followUp) => (
+            Icons.event_note_rounded,
+            followUp.topics == null || followUp.topics!.isEmpty
+                ? l10n.reachOut_planned(
+                    context.followUpWhenText(followUp, today),
+                  )
+                : l10n.reachOut_plannedTopics(
+                    context.followUpWhenText(followUp, today),
+                    followUp.topics!,
+                  ),
+            null,
+          ),
         },
     ];
+    final plannedItem = [
+      for (final r in entry.reasons)
+        if (r case PlannedReason(:final followUp)) followUp,
+    ].firstOrNull;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -263,6 +330,19 @@ class _Card extends ConsumerWidget {
                     variant: AppButtonVariant.text,
                     onPressed: () => showQuickActionsSheet(context, person),
                   ),
+                if (plannedItem != null)
+                  AppButton(
+                    testId: 'btn-reach-out-edit-plan-${person.id}',
+                    label: l10n.reachOut_editPlan,
+                    semanticLabel: l10n.reachOut_editPlanTooltip(name),
+                    icon: Icons.edit_outlined,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => FollowUpSheet.show(
+                      context,
+                      personId: person.id,
+                      followUp: plannedItem,
+                    ),
+                  ),
                 AppButton(
                   testId: 'btn-reach-out-log-${person.id}',
                   label: l10n.reachOut_log,
@@ -294,6 +374,65 @@ class _Card extends ConsumerWidget {
       personId: entry.person.id,
       message: l10n.log_saved,
       actionLabel: l10n.followUps_add,
+    );
+  }
+}
+
+/// "Plan your week" at the top of Reach out (F-016, BR-PLAN-05).
+class _PlanCard extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        0,
+      ),
+      child: AppCard(
+        testId: 'card-plan-week',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.event_note_rounded),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(l10n.plan_cardTitle, style: text.titleMedium),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l10n.plan_cardBody, style: text.bodyMedium),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: AppSpacing.sm,
+              children: [
+                AppButton(
+                  testId: 'btn-plan-card-dismiss',
+                  label: l10n.plan_cardDismiss,
+                  variant: AppButtonVariant.text,
+                  onPressed: () => ref
+                      .read(weeklyPlanControllerProvider.notifier)
+                      .dismissCard(),
+                ),
+                AppButton(
+                  testId: 'btn-plan-card-start',
+                  label: l10n.plan_cardStart,
+                  variant: AppButtonVariant.secondary,
+                  onPressed: () => context.goNamed(RouteNames.weeklyPlan),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

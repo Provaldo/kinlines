@@ -112,11 +112,8 @@ class PersonGoalSheet extends ConsumerStatefulWidget {
     required Circle? circle,
     required CommunicationGoal? personOverride,
     required CommunicationGoal? circleGoal,
-  }) => showModalBottomSheet<void>(
+  }) => showGuardedSheet<void>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    useRootNavigator: true,
     builder: (_) => PersonGoalSheet(
       person: person,
       circle: circle,
@@ -154,7 +151,12 @@ class _PersonGoalSheetState extends ConsumerState<PersonGoalSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedChangesGuard(
+    values: () => (_choice, _custom),
+    child: _sheet(context),
+  );
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final circleName = widget.circle == null
@@ -168,12 +170,14 @@ class _PersonGoalSheetState extends ConsumerState<PersonGoalSheet> {
     return TestId(
       'sheet-person-goal',
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
+        padding:
+            sheetInsets(context) +
+            const EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              0,
+              AppSpacing.xl,
+              AppSpacing.xl,
+            ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

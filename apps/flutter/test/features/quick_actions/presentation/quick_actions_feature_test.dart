@@ -233,6 +233,22 @@ void main() {
     expect(find.byKey(const Key('sheet-log-this')), findsNothing);
   });
 
+  testWidgets('ISSUE-011 a short return before the app opens (Viber already '
+      'running) still asks once the user comes back', (tester) async {
+    final ann = seedAnn();
+    methods.seed(ann, ContactKind.viber, '');
+    await pump(tester);
+    await openPerson(tester, ann);
+    await tapKey(tester, 'qa-viber');
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settleAsync(tester);
+    expect(find.byKey(const Key('sheet-log-this')), findsNothing);
+    await leaveAndComeBack(tester);
+    expect(find.text('Log this message with Ann?'), findsOneWidget);
+  });
+
   testWidgets('Edit opens the log sheet with the medium chosen', (
     tester,
   ) async {
