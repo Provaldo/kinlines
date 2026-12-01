@@ -96,6 +96,20 @@ void main() {
   );
 
   group('AC3 BR-PLAN-05 the Reach out card', () {
+    testWidgets('phone check: "Plan your week" stays pinned above a long '
+        'list', (tester) async {
+      for (var i = 0; i < 20; i++) {
+        people.seed('Person $i');
+      }
+      await pump(tester, nowAt: DateTime(2027, 3, 10, 12)); // a Wednesday
+      await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('btn-reach-out-plan')).hitTestable(),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('not on other days: This week shows "Nothing planned yet" '
         'and its link opens the flow', (tester) async {
       people.seed('Maria');

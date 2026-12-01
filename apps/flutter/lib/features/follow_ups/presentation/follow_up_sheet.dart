@@ -130,7 +130,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
     final isQuick = quick.containsValue(_day);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetInsets(context),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,

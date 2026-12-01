@@ -35,7 +35,7 @@ This is the "weekly ritual instead of constant logging" from the positioning: on
 - **"This week" section on Reach out** (permanent): this week's open planned items from tomorrow to Sunday, by day
   ("Tue 19:00 · Maria · ask about the move"), with Log and Edit; items due today are in Today as before. A person with
   a plan this week is not repeated in Overdue / Due / Coming up (they already have a moment). While weekly planning
-  is on it stays visible when empty ("Nothing planned yet"); a "Plan your week" link at its end opens the flow, which
+  is on it stays visible when empty ("Nothing planned yet"); a "Plan your week" link pinned above the list opens the flow, which
   is how to plan on days without the card. (BR-REACH-03)
 - **Entry points:** the notification; a **"Plan your week"** card at the top of Reach out from the planning day until
   the plan is saved or the card is dismissed (that week); Settings → Reminders → **Weekly planning**.

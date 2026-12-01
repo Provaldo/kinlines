@@ -1156,65 +1156,45 @@
   "@notif_channelDescription": {
     "description": "Android notification channel description."
   },
-  "notif_birthday": "{name}'s birthday {when}",
+  "notif_birthday": "A birthday {when}",
   "@notif_birthday": {
-    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_anniversary": "{name}'s anniversary {when}",
+  "notif_anniversary": "An anniversary {when}",
   "@notif_anniversary": {
-    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03).",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_nameDay": "{name}'s name day {when}",
+  "notif_nameDay": "A name day {when}",
   "@notif_nameDay": {
-    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". Only the name and the event type (BR-REM-03). Greek: γιορτή.",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_custom": "{name}: {label} {when}",
+  "notif_custom": "An important date {when}",
   "@notif_custom": {
-    "description": "Notification text for a custom date with its user-given label; {when} as above.",
+    "description": "Notification text; {when} is a phrase like \"today\", \"tomorrow\", \"in 3 days\". No name or label: it can show on the lock screen (BR-REM-03).",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      },
       "when": {
         "type": "String"
       }
     }
   },
-  "notif_followUp": "Follow up with {name} today",
+  "notif_followUp": "A follow-up for today",
   "@notif_followUp": {
-    "description": "Notification text for a follow-up. Never the topics (BR-FU-05).",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
+    "description": "Notification text for a follow-up. No name, never the topics: it can show on the lock screen (BR-REM-03, BR-FU-05)."
   },
   "settings_reminders": "Reminders",
   "@settings_reminders": {

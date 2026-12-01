@@ -133,7 +133,7 @@ class _DateEditorSheetState extends State<DateEditorSheet> {
     final birthdayAllowed = canAddBirthday(_others);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetInsets(context),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,

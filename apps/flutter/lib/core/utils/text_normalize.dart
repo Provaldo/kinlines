@@ -18,6 +18,14 @@ String normalizeText(String input) {
 
 final _spaces = RegExp(r'\s+');
 
+/// [normalizeText] for search (BR-PERSON-04): symbols and punctuation become
+/// word breaks, so "'Αλέξανδρος" or "Anne-Marie" are found by "αλεξανδρος"
+/// and "marie".
+String normalizeSearch(String input) =>
+    normalizeText(input.replaceAll(_notWord, ' '));
+
+final _notWord = RegExp(r'[^\p{L}\p{N}\p{M}]+', unicode: true);
+
 const _fold = <String, String>{
   // Latin
   'à': 'a', 'á': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'å': 'a', 'ā': 'a',

@@ -128,7 +128,7 @@ class _LinkEditorSheetState extends ConsumerState<LinkEditorSheet> {
               .toList();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetInsets(context),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.xl,

@@ -80,6 +80,33 @@ void main() {
     expect(find.byKey(Key('interaction-${logged.id}')), findsOneWidget);
   });
 
+  testWidgets('phone check: closing a log with changes asks first; an '
+      'untouched one closes at once', (tester) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+
+    await tapKey(tester, 'btn-log-interaction');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('btn-save-interaction')), findsNothing);
+
+    await tapKey(tester, 'btn-log-interaction');
+    await tester.enterText(field('field-interaction-notes'), 'Talked about');
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsOneWidget);
+    await tapKey(tester, 'btn-keep-editing');
+    expect(find.byKey(const Key('btn-save-interaction')), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'btn-discard');
+    expect(find.byKey(const Key('btn-save-interaction')), findsNothing);
+    expect(interactions.of(ann.id), isEmpty);
+  });
+
   testWidgets('AC2 an earlier time can be picked; the future cannot', (
     tester,
   ) async {

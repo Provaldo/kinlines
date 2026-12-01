@@ -76,8 +76,8 @@ void main() {
     await pump(tester);
 
     expect(scheduled(), [
-      (DateTime(2027, 3, 13, 9), "Ann's birthday in 1 week"),
-      (DateTime(2027, 3, 20, 9), "Ann's birthday today"),
+      (DateTime(2027, 3, 13, 9), 'A birthday in 1 week'),
+      (DateTime(2027, 3, 20, 9), 'A birthday today'),
     ]);
     expect(notifications.scheduled.map((n) => n.payload).toSet(), {ann.id});
     expect(
@@ -93,9 +93,7 @@ void main() {
       FollowUpDraft(dueDate: DateTime.utc(2027, 3, 12), topics: 'the exam'),
     );
     await pump(tester);
-    expect(scheduled(), [
-      (DateTime(2027, 3, 12, 9), 'Follow up with Ann today'),
-    ]);
+    expect(scheduled(), [(DateTime(2027, 3, 12, 9), 'A follow-up for today')]);
   });
 
   testWidgets('AC3 archiving a person and changing the time re-schedule', (
@@ -229,7 +227,7 @@ void main() {
     final rules = circles.byId('business')!.reminderRules;
     expect(rules.offsetsFor(DateKind.birthday), isEmpty);
     expect(rules.followUpsOn, isFalse);
-    expect(scheduled(), [(DateTime(2027, 3, 14, 9), "Bo's anniversary today")]);
+    expect(scheduled(), [(DateTime(2027, 3, 14, 9), 'An anniversary today')]);
 
     await tapKey(tester, 'circle-menu-business');
     await tester.tap(find.text('Reminders').last);
@@ -272,7 +270,7 @@ void main() {
     await tapKey(tester, 'btn-save-date');
 
     expect(dates.of(bo.id).single.reminders, [ReminderOffset.onTheDay]);
-    expect(scheduled(), [(DateTime(2027, 3, 12, 9), "Bo's birthday today")]);
+    expect(scheduled(), [(DateTime(2027, 3, 12, 9), 'A birthday today')]);
   });
 
   for (final dark in [false, true]) {
@@ -384,7 +382,7 @@ void main() {
       ]);
       expect(
         scheduled(),
-        contains((DateTime(2027, 3, 17, 9), "Ann's birthday in 3 days")),
+        contains((DateTime(2027, 3, 17, 9), 'A birthday in 3 days')),
       );
     });
 

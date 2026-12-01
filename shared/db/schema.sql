@@ -191,3 +191,6 @@ CREATE TABLE my_cards (
 
 ALTER TABLE follow_ups ADD COLUMN due_time TEXT;                        -- local HH:MM, NULL = daily reminder time (BR-PLAN-04)
 ALTER TABLE follow_ups ADD COLUMN origin   TEXT NOT NULL DEFAULT 'manual';  -- manual | weekly_plan (BR-PLAN-03)
+
+-- Version 13 (ISSUE-012) ------------------------------------------------------
+-- No table change: people.search_key is recomputed (symbols become word breaks, BR-PERSON-04).

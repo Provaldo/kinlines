@@ -22,7 +22,8 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-PERSON-03** (Approved, F-001/F-002): Lists are sorted by display label, ignoring case and accents (Unicode NFD, marks removed,
   lowercase), then by last name, then by creation time. Latin sorts before Greek.
 - **BR-PERSON-04** (Approved, F-001/F-002): Search matches the start of any word in first name, last name or nickname, after the same
-  normalization (case- and accent-insensitive; "ελενη" finds "Ελένη"). Archived and deleted people are excluded
+  normalization (case- and accent-insensitive; "ελενη" finds "Ελένη"); symbols and punctuation are word breaks
+  ("αλεξανδρος" finds "'Αλέξανδρος", "marie" finds "Anne-Marie"; ISSUE-012). Archived and deleted people are excluded
   unless the "Archived" filter is active.
 - **BR-PERSON-05** (Approved, F-001/F-002): Archiving sets `archived_at`; archived people are hidden from lists, search, statuses
   and Reach out (BR-GOAL-06) but keep all their data. Unarchiving clears it.
@@ -113,8 +114,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   **Coming up** (DueSoon, by due day, then name). Empty sections are hidden.
 - **BR-REACH-03** (Approved, F-016): **This week** comes right after Today: open follow-ups with `origin = weekly_plan`
   due from tomorrow to this Sunday, by day, time (untimed last), then name. People in it are left out of Overdue, Due
-  today and Coming up. While weekly planning is on it stays visible when empty ("Nothing planned yet" + the
-  "Plan your week" link: the way into the flow on days without the card, BR-PLAN-05).
+  today and Coming up. While weekly planning is on it stays visible when empty ("Nothing planned yet"), and a
+  "Plan your week" link is pinned above the list (it doesn't scroll away; hidden while the card shows): the way into
+  the flow on days without the card, BR-PLAN-05.
 - **BR-REACH-02** (Approved, F-009): A person appears once, in the first section that applies, listing every reason
   (e.g. "Birthday today" and "Overdue · 5 days").
 
@@ -123,7 +125,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   the daily reminder time (default 09:00 local). Defaults when a date is created: birthday and anniversary `[7, 0]`;
   name day and custom `[0]`. Follow-ups with `notify` remind on their day at the reminder time.
 - **BR-REM-02** (Approved, F-007): Feb 29 dates are celebrated on Feb 28 in non-leap years.
-- **BR-REM-03** (Approved, F-007): Notifications never include sensitive fact contents. They show only the name and the type of event.
+- **BR-REM-03** (Approved, F-007; changed 2026-12-01): Notifications never include a name, fact contents, topics or
+  labels: only the type of event and when ("A birthday tomorrow", "A follow-up for today"), because some phones show
+  the text on the lock screen (ISSUE-013). Tapping opens the person.
 - **BR-REM-04** (Approved, F-007): Logging an interaction with a person completes their open follow-ups that are due today or
   earlier, after the user confirms.
 - **BR-REM-06** (Approved, F-007): Which reminder applies: the item's explicit setting (a date's `reminder_offsets_days`, a

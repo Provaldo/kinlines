@@ -87,7 +87,18 @@ void main() {
     expect(await names(search: 'pap'), isEmpty);
     expect(await names(search: 'παπ'), ['Ελένη']);
     expect(await names(search: 'λενη'), isEmpty);
-    expect(await names(search: '%'), isEmpty, reason: 'LIKE wildcards escaped');
+    expect(
+      await names(search: 'x%_'),
+      isEmpty,
+      reason: 'symbols split words; no LIKE wildcard',
+    );
+  });
+
+  test('ISSUE-012 symbols in a name or the query are word breaks', () async {
+    await add("'Αλέξανδρος", last: 'Anne-Marie');
+    expect(await names(search: 'αλεξανδρος'), ["'Αλέξανδρος"]);
+    expect(await names(search: "'αλεξ"), ["'Αλέξανδρος"]);
+    expect(await names(search: 'marie'), ["'Αλέξανδρος"]);
   });
 
   test('AC6 circle filter, combined with search', () async {

@@ -45,26 +45,22 @@ const reachOutPayload = 'reach-out';
 /// Payload of the weekly planning reminder: opens the planning flow (F-016).
 const weeklyPlanPayload = 'weekly-plan';
 
-/// The notification texts (BR-REM-03: display name + event type only).
+/// The notification texts (BR-REM-03: the event type only, never a name:
+/// Samsung shows the text on the lock screen despite `private`).
 ScheduledNotification toNotification(PlannedReminder r, AppLocalizations l10n) {
   final title = switch (r.subject) {
-    FollowUpReminder() => l10n.notif_followUp(r.personLabel),
+    FollowUpReminder() => l10n.notif_followUp,
     ReachOutSummary(:final count) => l10n.notif_reachOut(count),
     WeeklyPlanReminder() => l10n.notif_weeklyPlan,
-    DateReminder(:final kind, :final offset, :final daysUntil, :final label) =>
-      () {
-        final when = whenPhrase(offset, daysUntil, l10n);
-        return switch (kind) {
-          DateKind.birthday => l10n.notif_birthday(r.personLabel, when),
-          DateKind.anniversary => l10n.notif_anniversary(r.personLabel, when),
-          DateKind.nameDay => l10n.notif_nameDay(r.personLabel, when),
-          DateKind.custom => l10n.notif_custom(
-            r.personLabel,
-            label ?? l10n.dateKind_custom,
-            when,
-          ),
-        };
-      }(),
+    DateReminder(:final kind, :final offset, :final daysUntil) => () {
+      final when = whenPhrase(offset, daysUntil, l10n);
+      return switch (kind) {
+        DateKind.birthday => l10n.notif_birthday(when),
+        DateKind.anniversary => l10n.notif_anniversary(when),
+        DateKind.nameDay => l10n.notif_nameDay(when),
+        DateKind.custom => l10n.notif_custom(when),
+      };
+    }(),
   };
   return ScheduledNotification(
     id: r.id,

@@ -50,71 +50,82 @@ class ReachOutScreen extends ConsumerWidget {
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
-        body: switch (entries) {
-          AsyncData(:final value) when value.isEmpty && !showCard && !planOn =>
-            _Empty(),
-          AsyncData(:final value) => ListView(
-            padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
-            children: [
-              if (showCard) const _PlanCard(),
-              for (final section in ReachOutSection.values)
-                if (value.any((e) => e.section == section) ||
-                    (section == ReachOutSection.thisWeek && planOn)) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.lg,
-                      AppSpacing.lg,
-                      AppSpacing.lg,
-                      AppSpacing.sm,
-                    ),
-                    child: SectionHeader(
-                      _sectionTitle(context, section),
-                      key: Key('section-${section.name}'),
-                    ),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Pinned above the list so it never scrolls away (phone check);
+            // the Sunday card says the same, so not both.
+            if (planOn && !showCard)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.sm,
                   ),
-                  for (final e in value.where((e) => e.section == section))
-                    _Card(
-                      entry: e,
-                      circle: circles[e.person.circleId],
-                      lastContacted: last[e.person.id],
-                      today: today,
-                    ),
-                  if (section == ReachOutSection.thisWeek &&
-                      !value.any((e) => e.section == section))
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.lg,
-                      ),
-                      child: Text(
-                        l10n.reachOut_thisWeekEmpty,
-                        key: const Key('this-week-empty'),
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ),
-                  if (section == ReachOutSection.thisWeek)
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.lg,
+                  child: AppButton(
+                    testId: 'btn-reach-out-plan',
+                    label: l10n.reachOut_planLink,
+                    icon: Icons.event_note_rounded,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => context.goNamed(RouteNames.weeklyPlan),
+                  ),
+                ),
+              ),
+            Expanded(
+              child: switch (entries) {
+                AsyncData(:final value)
+                    when value.isEmpty && !showCard && !planOn =>
+                  _Empty(),
+                AsyncData(:final value) => ListView(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                  children: [
+                    if (showCard) const _PlanCard(),
+                    for (final section in ReachOutSection.values)
+                      if (value.any((e) => e.section == section) ||
+                          (section == ReachOutSection.thisWeek && planOn)) ...[
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                            AppSpacing.sm,
+                          ),
+                          child: SectionHeader(
+                            _sectionTitle(context, section),
+                            key: Key('section-${section.name}'),
+                          ),
                         ),
-                        child: AppButton(
-                          testId: 'btn-reach-out-plan',
-                          label: l10n.reachOut_planLink,
-                          icon: Icons.event_note_rounded,
-                          variant: AppButtonVariant.text,
-                          onPressed: () =>
-                              context.goNamed(RouteNames.weeklyPlan),
-                        ),
-                      ),
-                    ),
-                ],
-              if (value.isEmpty) _Empty(),
-            ],
-          ),
-          AsyncError() => Center(child: Text(l10n.common_error)),
-          _ => const Center(child: CircularProgressIndicator()),
-        },
+                        for (final e in value.where(
+                          (e) => e.section == section,
+                        ))
+                          _Card(
+                            entry: e,
+                            circle: circles[e.person.circleId],
+                            lastContacted: last[e.person.id],
+                            today: today,
+                          ),
+                        if (section == ReachOutSection.thisWeek &&
+                            !value.any((e) => e.section == section))
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.lg,
+                            ),
+                            child: Text(
+                              l10n.reachOut_thisWeekEmpty,
+                              key: const Key('this-week-empty'),
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                      ],
+                    if (value.isEmpty) _Empty(),
+                  ],
+                ),
+                AsyncError() => Center(child: Text(l10n.common_error)),
+                _ => const Center(child: CircularProgressIndicator()),
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -284,7 +284,7 @@ class _ContactList extends ConsumerWidget {
   /// number contains its digits.
   static List<_Searchable> _filter(List<_Searchable> all, String query) {
     if (query.isEmpty) return all;
-    final words = normalizeText(query).split(' ').where((w) => w.isNotEmpty);
+    final words = normalizeSearch(query).split(' ').where((w) => w.isNotEmpty);
     final digits = query.replaceAll(RegExp('[^0-9]'), '');
     return [
       for (final s in all)
@@ -309,7 +309,7 @@ final FutureProvider<List<_Searchable>> _searchableProvider =
         for (final c in contacts)
           (
             contact: c,
-            key: normalizeText(c.displayName),
+            key: normalizeSearch(c.displayName),
             digits: (c.firstNumber ?? '').replaceAll(RegExp('[^0-9]'), ''),
           ),
       ];

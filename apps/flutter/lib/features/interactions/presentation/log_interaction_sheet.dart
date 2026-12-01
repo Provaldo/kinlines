@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/utils/clock_provider.dart';
@@ -39,6 +41,8 @@ class LogInteractionSheet extends ConsumerStatefulWidget {
     isScrollControlled: true,
     useSafeArea: true,
     useRootNavigator: true,
+    // No swipe-to-close: it skipped "Discard changes?" (phone check).
+    enableDrag: false,
     builder: (_) => LogInteractionSheet(
       personId: personId,
       interaction: interaction,
@@ -58,6 +62,23 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
   /// UTC; null = now.
   late DateTime? _when = widget.interaction?.occurredAt;
   String? _error;
+
+  /// Something would be lost by closing: an edit, or a log offered by
+  /// "Log this?" (F-011) that isn't saved yet.
+  bool get _dirty {
+    final i = widget.interaction;
+    return widget.initialMedium != null ||
+        _medium != i?.medium ||
+        _who != (i?.initiatedBy ?? Initiator.unknown) ||
+        _when != i?.occurredAt ||
+        _notes.text != (i?.notes ?? '');
+  }
+
+  Future<void> _confirmClose() async {
+    if (await askDiscardChanges(context) && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
 
   @override
   void dispose() {
@@ -139,115 +160,125 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                widget.interaction == null
-                    ? l10n.log_title
-                    : l10n.log_editTitle,
-                style: text.titleLarge,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Text(l10n.log_how, style: text.titleSmall),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final m in Medium.values)
-                  AppFilterChip(
-                    testId: 'medium-${m.name}',
-                    label: context.mediumLabel(m),
-                    icon: m.icon,
-                    selected: m == _medium,
-                    onTap: () => setState(() => _medium = m),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            TestId(
-              'log-when',
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.schedule_rounded),
-                title: Text(l10n.log_when),
-                subtitle: Text(
-                  _when == null ? l10n.log_now : context.whenText(_when!),
-                ),
-                trailing: const Icon(Icons.edit_calendar_outlined),
-                onTap: _pickWhen,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(l10n.who_title, style: text.titleSmall),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final (who, label) in [
-                  (Initiator.me, l10n.who_me),
-                  (Initiator.them, l10n.who_them),
-                  (Initiator.unknown, l10n.who_unknown),
-                ])
-                  AppFilterChip(
-                    testId: 'who-${who.name}',
-                    label: label,
-                    selected: who == _who,
-                    onTap: () => setState(() => _who = who),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            AppTextField(
-              testId: 'field-interaction-notes',
-              label: l10n.log_notes,
-              controller: _notes,
-              multiline: true,
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: AppSpacing.sm),
+    return ListenableBuilder(
+      listenable: _notes, // typing changes _dirty
+      builder: (context, child) => PopScope(
+        canPop: !_dirty,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) unawaited(_confirmClose());
+        },
+        child: child!,
+      ),
+      child: Padding(
+        padding: sheetInsets(context),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            0,
+            AppSpacing.xl,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
               Semantics(
-                liveRegion: true,
+                header: true,
                 child: Text(
-                  _error!,
-                  style: text.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  widget.interaction == null
+                      ? l10n.log_title
+                      : l10n.log_editTitle,
+                  style: text.titleLarge,
                 ),
               ),
-            ],
-            const SizedBox(height: AppSpacing.lg),
-            AppButton(
-              testId: 'btn-save-interaction',
-              label: l10n.common_save,
-              expand: true,
-              onPressed: _medium == null ? null : _save,
-            ),
-            if (widget.interaction != null) ...[
+              const SizedBox(height: AppSpacing.lg),
+              Text(l10n.log_how, style: text.titleSmall),
               const SizedBox(height: AppSpacing.sm),
-              AppButton(
-                testId: 'btn-delete-interaction',
-                label: l10n.common_delete,
-                variant: AppButtonVariant.text,
-                expand: true,
-                onPressed: () =>
-                    Navigator.of(context).pop(LogSheetResult.deleted),
+              Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  for (final m in Medium.values)
+                    AppFilterChip(
+                      testId: 'medium-${m.name}',
+                      label: context.mediumLabel(m),
+                      icon: m.icon,
+                      selected: m == _medium,
+                      onTap: () => setState(() => _medium = m),
+                    ),
+                ],
               ),
+              const SizedBox(height: AppSpacing.md),
+              TestId(
+                'log-when',
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.schedule_rounded),
+                  title: Text(l10n.log_when),
+                  subtitle: Text(
+                    _when == null ? l10n.log_now : context.whenText(_when!),
+                  ),
+                  trailing: const Icon(Icons.edit_calendar_outlined),
+                  onTap: _pickWhen,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(l10n.who_title, style: text.titleSmall),
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  for (final (who, label) in [
+                    (Initiator.me, l10n.who_me),
+                    (Initiator.them, l10n.who_them),
+                    (Initiator.unknown, l10n.who_unknown),
+                  ])
+                    AppFilterChip(
+                      testId: 'who-${who.name}',
+                      label: label,
+                      selected: who == _who,
+                      onTap: () => setState(() => _who = who),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppTextField(
+                testId: 'field-interaction-notes',
+                label: l10n.log_notes,
+                controller: _notes,
+                multiline: true,
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _error!,
+                    style: text.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              AppButton(
+                testId: 'btn-save-interaction',
+                label: l10n.common_save,
+                expand: true,
+                onPressed: _medium == null ? null : _save,
+              ),
+              if (widget.interaction != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                AppButton(
+                  testId: 'btn-delete-interaction',
+                  label: l10n.common_delete,
+                  variant: AppButtonVariant.text,
+                  expand: true,
+                  onPressed: () =>
+                      Navigator.of(context).pop(LogSheetResult.deleted),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

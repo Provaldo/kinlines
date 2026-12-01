@@ -70,6 +70,8 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 ### FollowUp
 `id`, `person_id`, `due_date` (local day `YYYY-MM-DD`, F-006 decision), `topics?` (what to talk about),
 `status` (open | done | dismissed), `completed_by_interaction_id?`, `notify?` (NULL = circle rule), timestamps.
+Schema v13 changes no table: it recomputes `people.search_key` (symbols are word breaks, ISSUE-012).
+
 F-016 (schema v12): `due_time?` (local `HH:MM`, NULL = daily reminder time), `origin` (manual | weekly_plan;
 default manual).
 

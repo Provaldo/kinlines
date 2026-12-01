@@ -4,6 +4,7 @@ import 'package:circles/core/database/app_database.steps.dart';
 import 'package:circles/core/database/tables.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/goals/domain/goal_rules.dart';
+import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
@@ -34,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -139,6 +140,27 @@ class AppDatabase extends _$AppDatabase {
       from11To12: (m, schema) async {
         await m.addColumn(schema.followUps, schema.followUps.dueTime);
         await m.addColumn(schema.followUps, schema.followUps.origin);
+      },
+      // No schema change: symbols now split search words (ISSUE-012).
+      from12To13: (m, schema) async {
+        final rows = await customSelect(
+          'SELECT id, first_name, last_name, display_name FROM people',
+        ).get();
+        for (final r in rows) {
+          await customUpdate(
+            'UPDATE people SET search_key = ? WHERE id = ?',
+            variables: [
+              Variable.withString(
+                searchKeyFor(
+                  r.read<String>('first_name'),
+                  r.readNullable<String>('last_name'),
+                  r.readNullable<String>('display_name'),
+                ),
+              ),
+              Variable.withString(r.read<String>('id')),
+            ],
+          );
+        }
       },
     ),
     beforeOpen: (details) async {

@@ -201,28 +201,7 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
   }
 
   Future<void> _confirmDiscard() async {
-    final l10n = context.l10n;
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.form_discardTitle),
-        actions: [
-          AppButton(
-            testId: 'btn-keep-editing',
-            label: l10n.form_keepEditing,
-            variant: AppButtonVariant.text,
-            onPressed: () => Navigator.of(context).pop(false),
-          ),
-          AppButton(
-            testId: 'btn-discard',
-            label: l10n.form_discard,
-            variant: AppButtonVariant.destructive,
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
-        ],
-      ),
-    );
-    if ((discard ?? false) && mounted) {
+    if (await askDiscardChanges(context) && mounted) {
       setState(() => _leaving = true);
       context.pop();
     }

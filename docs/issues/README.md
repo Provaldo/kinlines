@@ -15,3 +15,7 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-008](ISSUE-008-riverpod-read-future-of-paused-provider.md) | `ref.read(provider.future)` hangs when nothing listens (Riverpod 3) | state | Resolved |
 | [ISSUE-009](ISSUE-009-flutter-deep-linking-routes-opened-files.md) | Opening a file showed "Page Not Found" (Flutter deep linking) | android / ios | Resolved |
 | [ISSUE-010](ISSUE-010-form-replaced-by-spinner-on-reload.md) | "Save plan" saved but the screen stayed open (spinner on reload) | flutter / riverpod | Resolved |
+| [ISSUE-011](ISSUE-011-log-prompt-lost-on-quick-return.md) | "Log this?" lost when Viber was already running (short resume) | android / lifecycle | Resolved |
+| [ISSUE-012](ISSUE-012-search-misses-names-with-symbols.md) | Search missed names starting with a symbol ("'Αλέξανδρος") | search / database | Resolved |
+| [ISSUE-013](ISSUE-013-lock-screen-shows-reminder-text.md) | Lock screen showed reminder text with a name (Samsung) | notifications / privacy | Resolved |
+| [ISSUE-014](ISSUE-014-sheet-buttons-under-navigation-bar.md) | Save in bottom sheets under the navigation buttons | ui / android | Resolved |
