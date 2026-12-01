@@ -53,12 +53,14 @@ class _State extends ConsumerState<CircleRemindersSheet> {
     return TestId(
       'circle-reminders-${widget.circle.id}',
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
+        padding:
+            sheetInsets(context) +
+            const EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              0,
+              AppSpacing.xl,
+              AppSpacing.xl,
+            ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

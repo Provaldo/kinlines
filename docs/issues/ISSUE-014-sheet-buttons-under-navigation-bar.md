@@ -13,8 +13,8 @@ sheets padded the bottom by the keyboard (`viewInsets`) only, which is 0 when th
 gesture navigation (a thin bar), so it barely showed.
 
 ## Fix
-`sheetInsets(context)` in the design system: the larger of the keyboard and the navigation bar. Used by all six
-editor sheets.
+`sheetInsets(context)` in the design system: the larger of the keyboard and the navigation bar. Used by all nine
+editor sheets (incl. the goal and circle reminder sheets, found on the second phone check).
 
 ## Prevention
 New sheets use `sheetInsets`. Phone checks use 3-button navigation at least once.

@@ -168,12 +168,14 @@ class _PersonGoalSheetState extends ConsumerState<PersonGoalSheet> {
     return TestId(
       'sheet-person-goal',
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.xl,
-          0,
-          AppSpacing.xl,
-          AppSpacing.xl,
-        ),
+        padding:
+            sheetInsets(context) +
+            const EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              0,
+              AppSpacing.xl,
+              AppSpacing.xl,
+            ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

@@ -36,13 +36,9 @@ class LogInteractionSheet extends ConsumerStatefulWidget {
     required String personId,
     Interaction? interaction,
     Medium? initialMedium,
-  }) => showModalBottomSheet<LogSheetResult>(
+  }) => showGuardedSheet<LogSheetResult>(
+    // Swipe down asks "Discard changes?" when something was entered.
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    useRootNavigator: true,
-    // No swipe-to-close: it skipped "Discard changes?" (phone check).
-    enableDrag: false,
     builder: (_) => LogInteractionSheet(
       personId: personId,
       interaction: interaction,

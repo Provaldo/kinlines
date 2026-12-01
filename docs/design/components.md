@@ -84,5 +84,5 @@ at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.
 ## Bottom sheets
 - Content padding at the bottom: `sheetInsets(context)` (keyboard or navigation bar, whichever is taller; ISSUE-014).
 - A sheet that holds typed input asks "Discard changes?" (`askDiscardChanges`, `btn-keep-editing` / `btn-discard`)
-  before closing with changes; such sheets turn off swipe-to-close, because the swipe skips the question (log sheet,
-  phone check 2026-12-01).
+  before closing with changes. Open it with `showGuardedSheet`: it keeps swipe-to-close (handle `sheet-drag-handle`)
+  but sends the swipe through `PopScope`, which Flutter's own swipe skips (log sheet, owner 2026-12-01).
