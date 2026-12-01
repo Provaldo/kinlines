@@ -17,7 +17,8 @@ A private, local-first app that:
 7. **Exchanges contact cards** directly, phone to phone (QR code, share sheet), and records where and when you met
    (F-015).
 
-Positioning (owner, 2026-11-24): **personal first**, with professional networking (P2) as a co-primary use.
+Positioning (owner, 2026-12-01): **friends first, "remember, don't track"**; professional networking (P2) is
+secondary. Details, differentiators and what we don't do: [positioning.md](positioning.md).
 
 ## Goals
 - G1: Daily use takes under 1 minute ("who should I reach out to today?" → tap → done → log).
@@ -31,9 +32,12 @@ Positioning (owner, 2026-11-24): **personal first**, with professional networkin
   exchange is in scope: F-015.)
 - Reading message history from WhatsApp/SMS/social apps (not possible on iOS; privacy-hostile).
 - Cloud sync and multi-device (planned later, see roadmap).
-- AI features (could be considered later, only with an ADR and explicit privacy design).
+- Cloud AI. AI runs **on the device only** (owner, 2026-12-01), only after the M11 spike and its ADR, and it only
+  proposes: the user confirms everything it extracts.
 
 ## Principles
-- **Respectful, not gamified guilt.** Nudges are gentle; "overdue" is information, not shame.
+- **Remember, don't track.** The app helps you pay attention to people's lives; it never scores them or you.
+- **Respectful, not gamified guilt.** Nudges are gentle; "overdue" is information, not shame. No streaks.
+- **The words are yours.** The app never writes messages for you.
 - **Fast capture.** Writing a note right after a conversation must be quicker than forgetting it.
 - **Privacy first.** Sensitive data stays on device by default.

@@ -22,3 +22,4 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-013](F-013-backup-and-delete.md) | Backup, restore and delete all data | In progress |
 | [F-014](F-014-onboarding-tour.md) | Onboarding tour | In progress |
 | [F-015](F-015-contact-exchange.md) | My card and contact exchange | Done |
+| [F-016](F-016-weekly-planning.md) | Weekly planning ("Plan your week") | Draft |

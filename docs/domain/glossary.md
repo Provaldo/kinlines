@@ -12,6 +12,7 @@ Use these words consistently in docs, code, UI copy and tests.
 | **Interaction** | A logged communication: when, through which medium, optional notes. | `Interaction` |
 | **Medium** | Channel of communication: call, video call, message, social media, email, in person, other. | `Medium` |
 | **Follow-up** | A planned future contact with optional topics to talk about. | `FollowUp` |
+| **Weekly plan** | The people the user chose to connect with in a week (Mon–Sun); stored as follow-ups with `origin = weekly_plan` (F-016). | `WeeklyPlan` |
 | **Communication goal** | Desired contact frequency and preferred media, set per circle and optionally overridden per person. | `CommunicationGoal` |
 | **Cadence** | The frequency part of a goal, e.g. "2 per week", "1 per month". | `Cadence` |
 | **Due / Overdue** | Status derived from the goal and the last interaction (see BR-GOAL-*). | `ContactStatus` |

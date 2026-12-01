@@ -70,6 +70,8 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 ### FollowUp
 `id`, `person_id`, `due_date` (local day `YYYY-MM-DD`, F-006 decision), `topics?` (what to talk about),
 `status` (open | done | dismissed), `completed_by_interaction_id?`, `notify?` (NULL = circle rule), timestamps.
+Draft (F-016, schema v12): `due_time?` (local `HH:MM`, NULL = daily reminder time), `origin` (manual | weekly_plan;
+default manual).
 
 ### AppSetting (F-007, ADR-0015)
 `key` (primary key), `value` (text). Keys: `reminders_enabled`, `reminder_time` (HH:MM), `reminder_permission_asked` (the explainer was shown, AC7),
@@ -77,7 +79,9 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 `app_language` (language code picked in Settings; absent = the phone's language, ADR-0014),
 `app_lock_enabled`, `app_lock_method` (biometric | pin), `app_lock_timeout_seconds` (absent = 60), `hide_in_recents`
 (F-012, ADR-0020), `install_id` (UUID made on first start), `last_backup_at` (F-013, ADR-0021), `tour_completed`
-(the onboarding tour was finished or skipped, F-014; BR-TOUR-01).
+(the onboarding tour was finished or skipped, F-014; BR-TOUR-01). Draft (F-016): `weekly_plan_enabled`,
+`weekly_plan_day` (ISO weekday 1–7), `weekly_plan_time` (HH:MM), `weekly_plan_last_saved`, `weekly_plan_card_dismissed`
+(each the week's Monday).
 No schema change for M8. The PIN hash and lock counters live in secure storage, not in the database (ADR-0020).
 
 ### Backup file (F-013, ADR-0021)

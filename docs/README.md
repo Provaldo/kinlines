@@ -6,7 +6,7 @@ Framework-specific "how" lives in `apps/<framework>/docs/`.
 ## Map
 | Folder | Purpose | Key files |
 |---|---|---|
-| `product/` | Why the app exists, for whom, what it does | [vision](product/vision.md), [personas](product/personas.md), [roadmap](product/roadmap.md), [features/](product/features/README.md) |
+| `product/` | Why the app exists, for whom, what it does | [vision](product/vision.md), [personas](product/personas.md), [positioning](product/positioning.md), [roadmap](product/roadmap.md), [features/](product/features/README.md) |
 | `domain/` | The model of the problem, independent of UI or code | [glossary](domain/glossary.md), [data-model](domain/data-model.md), [business-rules](domain/business-rules.md) |
 | `design/` | UX/UI principles, flows, component inventory, a11y | [principles](design/principles.md), [ux-flows](design/ux-flows.md), [components](design/components.md), [accessibility](design/accessibility.md), [reference-app](design/reference-app.md) |
 | `engineering/` | How we work: setup, workflow, testing, release, security | [setup](engineering/setup.md), [workflow](engineering/workflow.md), [testing-strategy](engineering/testing-strategy.md), [release-process](engineering/release-process.md), [security-privacy](engineering/security-privacy.md), [environments](engineering/environments.md) |

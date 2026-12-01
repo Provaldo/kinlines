@@ -81,7 +81,8 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 
 ## Follow-ups
 - **BR-FU-01** (Approved, F-006): A follow-up has a due **day** (local, today or later when created), optional topics (trimmed,
-  empty → null) and `notify` (NULL = circle rule, BR-REM-06).
+  empty → null) and `notify` (NULL = circle rule, BR-REM-06). Draft (F-016): an optional `due_time` (HH:MM) and an
+  `origin` (manual | weekly_plan).
 - **BR-FU-02** (Approved, F-006): An open follow-up whose day is before today is **overdue** by (today − day) days.
 - **BR-FU-03** (Approved, F-006): Upcoming shows open follow-ups of non-archived, non-deleted people: overdue ones first (oldest
   first, section "Overdue"), then within the 60-day window together with dates (BR-DATE-05); on the same day,
@@ -137,6 +138,22 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   60 days (at most 60, nearest first) and re-syncs on app start, after any change to dates, follow-ups, people or
   reminder settings, and at local midnight. Nothing is scheduled for archived/deleted people, done/dismissed
   follow-ups, reminders turned off per item, or when the master switch is off.
+
+## Weekly planning
+- **BR-PLAN-01** (Draft, F-016): When `weekly_plan_enabled` and the master reminder switch are on, one notification
+  "Plan your week" is scheduled on each `weekly_plan_day` at `weekly_plan_time` within the reminder window. No names
+  (BR-REM-03). It counts toward the cap (BR-REM-05).
+- **BR-PLAN-02** (Draft, F-016): Suggestions for the coming 7 days, each person once under their first reason, in this
+  order: important date in the next 7 days, open follow-up due in the next 7 days (or overdue), contact status
+  Overdue then Due (BR-GOAL-*), favorite with no interaction in 30+ days. People already planned this week are shown
+  as chosen. At most 10; archived and deleted people excluded.
+- **BR-PLAN-03** (Draft, F-016): A week runs Monday–Sunday, local time. Planning creates or updates follow-ups with
+  `origin = weekly_plan` (one per person per week; re-planning updates it). Last week's open planned items can be moved
+  (new day this week, same time and topics) or let go (dismissed). No counts or ratios of planned vs done are shown.
+- **BR-PLAN-04** (Draft, F-016): A follow-up with `due_time` reminds at that local time on its day; without one, at the
+  daily reminder time (BR-REM-01). BR-REM-06 still decides whether it reminds.
+- **BR-PLAN-05** (Draft, F-016): The "Plan your week" card shows on Reach out from the planning day of the week until
+  the plan is saved (`weekly_plan_last_saved`) or the card is dismissed (`weekly_plan_card_dismissed`) for that week.
 
 ## Contacts
 - **BR-CONTACT-01** (Approved, F-010): Import copies first / last name, nickname, phone numbers, emails and birthday (as a
