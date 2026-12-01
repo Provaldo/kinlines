@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
@@ -17,6 +18,20 @@ extension FollowUpTextsX on BuildContext {
     if (diff == 1) return l10n.followUp_tomorrow;
     return DateFormat.MMMEd(Localizations.localeOf(this).toLanguageTag())
         .format(day);
+  }
+
+  /// A time of day in the user's 12/24-hour format.
+  String dayTimeText(DayTime t) =>
+      MaterialLocalizations.of(this).formatTimeOfDay(
+        TimeOfDay(hour: t.hour, minute: t.minute),
+        alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(this),
+      );
+
+  /// [followUpDayText] plus the follow-up's time when it has one (F-016).
+  String followUpWhenText(FollowUp f, DateTime today) {
+    final day = followUpDayText(f.dueDate, today);
+    final time = f.dueTime;
+    return time == null ? day : l10n.followUp_dayAtTime(day, dayTimeText(time));
   }
 
   /// Overdue is shown with an icon + text, never color alone (ADR-0013).

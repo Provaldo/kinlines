@@ -34,7 +34,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -134,6 +134,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.myCards);
         await m.addColumn(schema.people, schema.people.metWhere);
         await m.addColumn(schema.people, schema.people.metOn);
+      },
+      // v12: follow-up time + origin (F-016 weekly planning).
+      from11To12: (m, schema) async {
+        await m.addColumn(schema.followUps, schema.followUps.dueTime);
+        await m.addColumn(schema.followUps, schema.followUps.origin);
       },
     ),
     beforeOpen: (details) async {

@@ -5,6 +5,7 @@ import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:circles/features/reminders/domain/reminder_rules.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'reminders.freezed.dart';
@@ -48,6 +49,9 @@ sealed class ReminderSubject with _$ReminderSubject {
 
   /// "N people to reach out to" (BR-REM-07); opens Reach out.
   const factory reachOut({required int count}) = ReachOutSummary;
+
+  /// "Plan your week" (BR-PLAN-01); opens the planning flow.
+  const factory weeklyPlan() = WeeklyPlanReminder;
 }
 
 /// One notification to schedule.
@@ -106,6 +110,9 @@ List<PlannedReminder> remindersFor({
 
   /// Day → people Overdue or Due today that day (BR-REM-07).
   Map<DateTime, int> summary = const {},
+
+  /// Weekly planning (BR-PLAN-01); null = off.
+  WeeklyPlanSettings? weeklyPlan,
 }) {
   if (!settings.enabled) return const [];
   final today = DateTime.utc(now.year, now.month, now.day);
@@ -162,7 +169,8 @@ List<PlannedReminder> remindersFor({
     if (!f.isOpen || !followUpNotifies(f, circleRules[person.circleId])) {
       continue;
     }
-    final when = at(f.dueDate);
+    // BR-PLAN-04: a follow-up's own time, else the daily reminder time.
+    final when = f.dueTime?.on(f.dueDate) ?? at(f.dueDate);
     if (!inWindow(when)) continue;
     result.add(
       PlannedReminder(
@@ -174,6 +182,20 @@ List<PlannedReminder> remindersFor({
         subject: const ReminderSubject.followUp(),
       ),
     );
+  }
+  if (weeklyPlan != null) {
+    for (final when in planReminderTimes(weeklyPlan, now, windowEndLocal)) {
+      result.add(
+        PlannedReminder(
+          id: _stableId('weekly-plan:${when.toIso8601String()}'),
+          sourceId: 'weekly-plan',
+          personId: '',
+          personLabel: '',
+          when: when,
+          subject: const ReminderSubject.weeklyPlan(),
+        ),
+      );
+    }
   }
   result.sort((a, b) => a.when.compareTo(b.when));
   final kept = result.take(maxScheduledReminders).toList();

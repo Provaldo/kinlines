@@ -186,3 +186,8 @@ CREATE TABLE my_cards (
   is_default  INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0, 1)),
   sort_order  INTEGER NOT NULL
 );
+
+-- Version 12 (F-016) ---------------------------------------------------------
+
+ALTER TABLE follow_ups ADD COLUMN due_time TEXT;                        -- local HH:MM, NULL = daily reminder time (BR-PLAN-04)
+ALTER TABLE follow_ups ADD COLUMN origin   TEXT NOT NULL DEFAULT 'manual';  -- manual | weekly_plan (BR-PLAN-03)

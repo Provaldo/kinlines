@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v10.dart' as v10;
+import 'generated/schema_v11.dart' as v11;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
@@ -341,6 +342,34 @@ void main() {
     expect(ann.metWhere, isNull);
     expect(ann.metOn, isNull);
     expect(await db.select(db.myCards).get(), isEmpty);
+    await db.close();
+  });
+
+  test('v11 -> v12 keeps follow-ups as manual, no time (F-016)', () async {
+    final schema = await verifier.schemaAt(11);
+    final v11db = v11.DatabaseAtV11(schema.newConnection());
+    await v11db.customStatement(
+      'INSERT INTO circles (id, created_at, updated_at, color_token, '
+      "sort_order) VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+    );
+    await v11db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+    );
+    await v11db.customStatement(
+      'INSERT INTO follow_ups (id, created_at, updated_at, person_id, '
+      "due_date, topics) VALUES ('f1', '$_t', '$_t', 'p1', '2026-02-03', "
+      "'the exam')",
+    );
+    await v11db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 12);
+    final f = await db.select(db.followUps).getSingle();
+    expect(f.dueDate, '2026-02-03');
+    expect(f.topics, 'the exam');
+    expect(f.dueTime, isNull);
+    expect(f.origin, 'manual');
     await db.close();
   });
 }

@@ -1,9 +1,13 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/app_router.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
+import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Whether the OS lets Circles show notifications (re-checked on open).
@@ -24,6 +28,16 @@ class ReminderSettingsScreen extends ConsumerWidget {
     final permitted = ref.watch(_permittedProvider).value ?? true;
     final controller = ref.read(remindersControllerProvider.notifier);
     final time = TimeOfDay(hour: settings.hour, minute: settings.minute);
+    final plan =
+        ref.watch(weeklyPlanSettingsProvider).value ??
+        const WeeklyPlanSettings();
+    final planOn = settings.enabled && plan.enabled;
+    final planTime = TimeOfDay(hour: plan.time.hour, minute: plan.time.minute);
+    final planController = ref.read(weeklyPlanControllerProvider.notifier);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    // 2027-03-01 is a Monday: weekday names for 1..7 in the app language.
+    String weekdayName(int d) =>
+        DateFormat.EEEE(locale).format(DateTime(2027, 3, d));
 
     return TestId(
       'screen-reminder-settings',
@@ -69,6 +83,75 @@ class ReminderSettingsScreen extends ConsumerWidget {
                   );
                   if (picked != null) {
                     await controller.setTime(picked.hour, picked.minute);
+                  }
+                },
+              ),
+            ),
+            // F-016: weekly planning.
+            TestId(
+              'switch-weekly-plan',
+              child: SwitchListTile(
+                title: Text(l10n.reminders_weeklyPlan),
+                subtitle: Text(l10n.reminders_weeklyPlanHelp),
+                value: planOn,
+                onChanged: settings.enabled
+                    ? (v) =>
+                          planController.saveSettings(plan.copyWith(enabled: v))
+                    : null,
+              ),
+            ),
+            TestId(
+              'weekly-plan-day',
+              child: ListTile(
+                enabled: planOn,
+                leading: const Icon(Icons.event_note_rounded),
+                title: Text(l10n.reminders_weeklyPlanDay),
+                subtitle: Text(weekdayName(plan.weekday)),
+                onTap: () async {
+                  final picked = await showDialog<int>(
+                    context: context,
+                    builder: (dialog) => SimpleDialog(
+                      title: Text(l10n.reminders_weeklyPlanDay),
+                      children: [
+                        for (var d = 1; d <= 7; d++)
+                          TestId(
+                            'weekly-plan-day-$d',
+                            child: ListTile(
+                              title: Text(weekdayName(d)),
+                              selected: d == plan.weekday,
+                              trailing: d == plan.weekday
+                                  ? const Icon(Icons.check_rounded)
+                                  : null,
+                              onTap: () => Navigator.of(dialog).pop(d),
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                  if (picked != null) {
+                    await planController.saveSettings(
+                      plan.copyWith(weekday: picked),
+                    );
+                  }
+                },
+              ),
+            ),
+            TestId(
+              'weekly-plan-time',
+              child: ListTile(
+                enabled: planOn,
+                leading: const Icon(Icons.schedule_rounded),
+                title: Text(l10n.reminders_weeklyPlanTime),
+                subtitle: Text(planTime.format(context)),
+                onTap: () async {
+                  final picked = await showTimePicker(
+                    context: context,
+                    initialTime: planTime,
+                  );
+                  if (picked != null) {
+                    await planController.saveSettings(
+                      plan.copyWith(time: DayTime(picked.hour, picked.minute)),
+                    );
                   }
                 },
               ),

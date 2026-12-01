@@ -156,8 +156,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   interaction in the previous Mon–Sun) is collapsed by default. No counts or ratios of planned vs done are shown.
 - **BR-PLAN-04** (Approved, F-016): A follow-up with `due_time` reminds at that local time on its day; without one, at the
   daily reminder time (BR-REM-01). BR-REM-06 still decides whether it reminds.
-- **BR-PLAN-05** (Approved, F-016): The "Plan your week" card shows on Reach out from the planning day of the week until
-  the plan is saved (`weekly_plan_last_saved`) or the card is dismissed (`weekly_plan_card_dismissed`) for that week.
+- **BR-PLAN-05** (Approved, F-016): The "Plan your week" card shows on Reach out while the plan week (BR-PLAN-03: a
+  weekend planning day plans the next week, otherwise the current one) has no saved plan (`weekly_plan_last_saved`)
+  and the card wasn't dismissed for it (`weekly_plan_card_dismissed`), and weekly planning is on.
 
 ## Contacts
 - **BR-CONTACT-01** (Approved, F-010): Import copies first / last name, nickname, phone numbers, emails and birthday (as a

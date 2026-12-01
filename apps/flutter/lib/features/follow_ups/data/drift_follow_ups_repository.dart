@@ -1,4 +1,5 @@
 import 'package:circles/core/database/app_database.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_ups_repository.dart';
 import 'package:circles/features/people/domain/person.dart';
@@ -75,6 +76,8 @@ class DriftFollowUpsRepository implements FollowUpsRepository {
             dueDate: _day(draft.dueDate),
             topics: Value(draft.topics),
             notify: Value(draft.notify),
+            dueTime: Value(draft.dueTime?.format()),
+            origin: Value(draft.origin.key),
             createdAt: now,
             updatedAt: now,
           ),
@@ -89,6 +92,7 @@ class DriftFollowUpsRepository implements FollowUpsRepository {
       dueDate: Value(_day(draft.dueDate)),
       topics: Value(draft.topics),
       notify: Value(draft.notify),
+      dueTime: Value(draft.dueTime?.format()),
     ),
   );
 
@@ -127,6 +131,8 @@ class DriftFollowUpsRepository implements FollowUpsRepository {
     status: FollowUpStatus.fromName(r.status),
     notify: r.notify,
     completedByInteractionId: r.completedByInteractionId,
+    dueTime: DayTime.tryParse(r.dueTime),
+    origin: FollowUpOrigin.fromKey(r.origin),
     createdAt: r.createdAt.toUtc(),
   );
 

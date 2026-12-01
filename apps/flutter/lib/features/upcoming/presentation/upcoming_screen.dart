@@ -108,7 +108,7 @@ class _AgendaRow extends ConsumerWidget {
         followUp.personId,
         'upcoming-follow-up-${followUp.id}',
         [context.l10n.followUp_label, ?followUp.topics].join(' · '),
-        context.followUpDayText(followUp.dueDate, today),
+        context.followUpWhenText(followUp, today),
         null,
       ),
     };

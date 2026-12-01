@@ -1,0 +1,43 @@
+# F-016: the "Plan your week" card on a fresh install → plan someone → they show
+# under This week on Reach out and the card is gone.
+appId: app.circles.dev
+---
+- launchApp:
+    clearState: true
+- runFlow: subflows/skip_tour.yaml
+- tapOn:
+    id: tab-people
+- tapOn:
+    id: btn-empty-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Nikos"
+- tapOn:
+    id: btn-save-person
+- tapOn:
+    id: tab-reach-out
+- assertVisible:
+    id: card-plan-week
+- tapOn:
+    id: btn-plan-card-start
+- assertVisible:
+    id: screen-weekly-plan
+- tapOn:
+    id: field-plan-search
+- inputText: "Nik"
+- tapOn:
+    id: "plan-search-.*"
+- tapOn:
+    id: "field-plan-note-.*"
+- inputText: "Ask about the move"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: btn-save-weekly-plan
+- tapOn:
+    id: btn-save-weekly-plan
+- assertVisible:
+    id: section-thisWeek
+- assertVisible: ".*Ask about the move.*"
+- assertNotVisible:
+    id: card-plan-week

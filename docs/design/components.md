@@ -58,6 +58,16 @@ App lock (F-012): Settings `settings-security` > `screen-security` (`switch-app-
 (`btn-close`); `screen-lock` (`btn-unlock-biometrics`, `btn-forgot-pin`); `screen-confirm-identity` (`btn-close`);
 PIN screens use `pin-<digit>`, `pin-delete`, `pin-ok`, `pin-dots`.
 
+Weekly planning (F-016): Reach out `card-plan-week` (`btn-plan-card-start`, `btn-plan-card-dismiss`), section
+`section-thisWeek`, `btn-reach-out-plan`, planned card `btn-reach-out-edit-plan-<personId>`; `screen-weekly-plan`
+(`section-plan-carry` with `plan-carry-<followUpId>`, `btn-plan-move-<followUpId>`, `btn-plan-let-go-<followUpId>`,
+`btn-plan-undo-<followUpId>`; `plan-connected` > `plan-connected-<personId>`; `section-plan-suggestions` with
+`plan-suggestion-<personId>`; `field-plan-search` > `plan-search-<personId>`; `section-plan-week` with
+`plan-choice-<personId>`, `plan-day-<personId>-<isoWeekday>`, `plan-time-<personId>`, `plan-time-clear-<personId>`,
+`field-plan-note-<personId>`, `btn-plan-remove-<personId>`; `btn-save-weekly-plan`). Follow-up sheet
+`follow-up-time`, `follow-up-time-clear`. Settings → Reminders `switch-weekly-plan`, `weekly-plan-day` >
+`weekly-plan-day-<1..7>`, `weekly-plan-time`.
+
 Backup (F-013): Settings `settings-backup` > `screen-backup` (`backup-now`, `backup-restore`, `backup-delete-all`);
 `screen-backup-password` (`field-backup-password`, `field-backup-password-repeat`, `btn-create-backup`) > sheet
 `sheet-backup-ready` (`btn-backup-save`, `btn-backup-share`); `dialog-backup-password` (`field-restore-password`,

@@ -11,7 +11,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'reach_out.freezed.dart';
 
 /// Sections of the Reach out tab, in display order (BR-REACH-01).
-enum ReachOutSection { today, overdue, dueToday, comingUp }
+enum ReachOutSection { today, thisWeek, overdue, dueToday, comingUp }
 
 /// Why someone is on the list (BR-REACH-02).
 @freezed
@@ -21,6 +21,9 @@ sealed class ReachOutReason with _$ReachOutReason {
 
   /// A follow-up due today or earlier.
   const factory followUp(FollowUp followUp) = FollowUpReason;
+
+  /// Planned this week (F-016, BR-REACH-03).
+  const factory planned(FollowUp followUp) = PlannedReason;
 
   /// Their contact goal is due soon, due today or overdue.
   const factory goal(ContactStatus status, CommunicationGoal goal) = GoalReason;
@@ -44,6 +47,10 @@ List<ReachOutEntry> reachOut({
   required List<(ImportantDate, Person)> dates,
   required List<(FollowUp, Person)> followUps,
   required DateTime today,
+
+  /// BR-REACH-03: this week's planned items from tomorrow on, in display
+  /// order (`thisWeekItems`).
+  List<(FollowUp, Person)> planned = const [],
 }) {
   final todayReasons = <String, List<ReachOutReason>>{};
   for (final (d, p) in dates) {
@@ -57,8 +64,27 @@ List<ReachOutEntry> reachOut({
     }
   }
 
+  final plannedOrder = <String, int>{};
+  final plannedReasons = <String, List<ReachOutReason>>{};
+  for (final (f, p) in planned) {
+    plannedOrder.putIfAbsent(p.id, () => plannedOrder.length);
+    (plannedReasons[p.id] ??= []).add(ReachOutReason.planned(f));
+  }
+
   final entries = <(ReachOutEntry, double)>[];
   for (final p in people) {
+    // BR-REACH-03: planned this week (and nothing today) → This week only.
+    if (!todayReasons.containsKey(p.id) && plannedReasons.containsKey(p.id)) {
+      entries.add((
+        ReachOutEntry(
+          person: p,
+          section: ReachOutSection.thisWeek,
+          reasons: plannedReasons[p.id]!,
+        ),
+        plannedOrder[p.id]!.toDouble(),
+      ));
+      continue;
+    }
     final (goal, status) =
         statuses[p.id] ?? (null, const ContactStatus.noGoal());
     final goalSection = switch (status) {
@@ -93,7 +119,7 @@ List<ReachOutEntry> reachOut({
     final bySection = a.$1.section.index.compareTo(b.$1.section.index);
     if (bySection != 0) return bySection;
     final byRank = a.$2.compareTo(b.$2);
-    if (byRank != 0) return byRank;
+    if (byRank != 0 || a.$1.section == ReachOutSection.thisWeek) return byRank;
     return normalizeText(displayLabel(a.$1.person))
         .compareTo(normalizeText(displayLabel(b.$1.person)));
   });

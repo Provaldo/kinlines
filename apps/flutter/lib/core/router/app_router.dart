@@ -23,6 +23,7 @@ import 'package:circles/features/settings/presentation/language_screen.dart';
 import 'package:circles/features/settings/presentation/phone_region_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
+import 'package:circles/features/weekly_plan/presentation/weekly_plan_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -56,6 +57,13 @@ GoRouter appRouter(Ref ref) {
                 name: RouteNames.reachOut,
                 path: RoutePaths.reachOut,
                 builder: (context, state) => const ReachOutScreen(),
+                routes: [
+                  GoRoute(
+                    name: RouteNames.weeklyPlan,
+                    path: RoutePaths.weeklyPlan,
+                    builder: (context, state) => const WeeklyPlanScreen(),
+                  ),
+                ],
               ),
             ],
           ),

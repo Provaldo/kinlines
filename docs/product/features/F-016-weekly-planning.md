@@ -1,6 +1,6 @@
 # F-016 — Weekly planning ("Plan your week")
 
-- **Status:** Approved (owner, 2026-12-01)
+- **Status:** In progress (built 2026-12-01; device check pending)
 - **Milestone:** M10
 - **Personas:** P1 (many people, wants to choose who to see), P3 (busy, needs one calm moment a week)
 - **Related:** BR-PLAN-01…05 (new), BR-FU-*, BR-REM-03/05/06, F-006 (follow-ups), F-007 (reminders), F-009 (reach out),
@@ -104,6 +104,17 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 - E2E: `e2e/maestro/weekly_plan.yaml` (card → choose a person → day + time → saved → profile shows it).
 - Device: Samsung A55 / Pixel 8 AVD: Sunday notification, timed follow-up reminder, tap opens the flow.
 - Manual QA: `docs/qa/F-016.md`.
+
+## Implementation notes
+- The **plan week** (BR-PLAN-03): planning on a Saturday or Sunday plans the next Monday–Sunday; on a weekday, the
+  current week. Day chips run from today to that week's Sunday (on Sunday: today + the 7 days of next week).
+- The card (BR-PLAN-05) shows whenever the plan week has no saved plan and wasn't dismissed. With the Sunday default
+  that means: from Sunday until the plan is saved, and on any later day of a week that was never planned (also right
+  after installing). Owner to confirm this reading of "from the planning day".
+- Planned items are follow-ups (`origin = weekly_plan`, optional `due_time`); `diffPlan` turns the edited plan into
+  creates / updates / dismissals. "Move" updates the old follow-up instead of creating a new one.
+- Test fakes keep weekly planning **off** so other features' tests don't see its card or notifications; F-016 tests
+  and the settings repository test use the real default (on).
 
 ## Decisions (owner, 2026-12-01)
 1. Weekly planning is **on by default, Sunday 19:00**.

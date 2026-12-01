@@ -81,7 +81,7 @@ class _FollowUpCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.followUpDayText(followUp.dueDate, today),
+                  context.followUpWhenText(followUp, today),
                   style: text.titleSmall?.copyWith(
                     color: overdue ? colors.error : null,
                   ),

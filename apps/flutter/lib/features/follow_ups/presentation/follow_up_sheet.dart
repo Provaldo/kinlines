@@ -2,6 +2,7 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
@@ -50,6 +51,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
       widget.followUp?.dueDate ??
       quickDay(QuickDay.inAWeek, ref.read(todayProvider));
   late bool? _notify = widget.followUp?.notify;
+  late DayTime? _time = widget.followUp?.dueTime;
   String? _error;
 
   @override
@@ -74,10 +76,26 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
     }
   }
 
+  Future<void> _pickTime() async {
+    final initial = _time ?? const DayTime(19, 0);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: initial.hour, minute: initial.minute),
+    );
+    if (picked != null) {
+      setState(() => _time = DayTime(picked.hour, picked.minute));
+    }
+  }
+
   Future<void> _save() async {
     final today = ref.read(todayProvider);
     final validation = validateFollowUp(
-      FollowUpDraft(dueDate: _day, topics: _topics.text, notify: _notify),
+      FollowUpDraft(
+        dueDate: _day,
+        topics: _topics.text,
+        notify: _notify,
+        dueTime: _time,
+      ),
       today: today,
       originalDueDate: widget.followUp?.dueDate,
     );
@@ -162,6 +180,30 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
                   selected: !isQuick,
                   onTap: _pickDate,
                 ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Text(l10n.followUp_time, style: text.titleSmall),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                AppFilterChip(
+                  testId: 'follow-up-time',
+                  label: _time == null
+                      ? l10n.followUp_addTime
+                      : context.dayTimeText(_time!),
+                  icon: Icons.schedule_rounded,
+                  selected: _time != null,
+                  onTap: _pickTime,
+                ),
+                if (_time != null)
+                  AppFilterChip(
+                    testId: 'follow-up-time-clear',
+                    label: l10n.followUp_noTime,
+                    selected: false,
+                    onTap: () => setState(() => _time = null),
+                  ),
               ],
             ),
             const SizedBox(height: AppSpacing.lg),

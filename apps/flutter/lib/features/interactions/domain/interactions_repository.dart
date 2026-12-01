@@ -10,6 +10,10 @@ abstract interface class InteractionsRepository {
   /// non-deleted interaction. Reactive.
   Stream<Map<String, DateTime>> watchLastContacted();
 
+  /// Ids of people with a non-deleted interaction whose `occurred_at` is in
+  /// [[from], [to]) (UTC instants). Reactive. F-016 "last week".
+  Stream<Set<String>> watchContactedBetween(DateTime from, DateTime to);
+
   Future<Interaction> create(String personId, InteractionDraft draft);
 
   Future<void> update(String id, InteractionDraft draft);
