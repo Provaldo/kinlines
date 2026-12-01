@@ -59,23 +59,6 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
   late DateTime? _when = widget.interaction?.occurredAt;
   String? _error;
 
-  /// Something would be lost by closing: an edit, or a log offered by
-  /// "Log this?" (F-011) that isn't saved yet.
-  bool get _dirty {
-    final i = widget.interaction;
-    return widget.initialMedium != null ||
-        _medium != i?.medium ||
-        _who != (i?.initiatedBy ?? Initiator.unknown) ||
-        _when != i?.occurredAt ||
-        _notes.text != (i?.notes ?? '');
-  }
-
-  Future<void> _confirmClose() async {
-    if (await askDiscardChanges(context) && mounted) {
-      Navigator.of(context).pop();
-    }
-  }
-
   @override
   void dispose() {
     _notes.dispose();
@@ -156,15 +139,11 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
 
-    return ListenableBuilder(
-      listenable: _notes, // typing changes _dirty
-      builder: (context, child) => PopScope(
-        canPop: !_dirty,
-        onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) unawaited(_confirmClose());
-        },
-        child: child!,
-      ),
+    return UnsavedChangesGuard(
+      values: () => (_medium, _who, _when, _notes.text),
+      listenable: _notes,
+      // A log offered by "Log this?" (F-011) isn't saved yet.
+      startChanged: widget.initialMedium != null,
       child: Padding(
         padding: sheetInsets(context),
         child: SingleChildScrollView(

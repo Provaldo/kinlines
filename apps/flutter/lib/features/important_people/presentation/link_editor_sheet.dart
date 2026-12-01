@@ -34,11 +34,8 @@ class LinkEditorSheet extends ConsumerStatefulWidget {
     required String viewerId,
     ImportantPersonEntry? entry,
     String? entryTargetName,
-  }) => showModalBottomSheet<bool>(
+  }) => showGuardedSheet<bool>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    useRootNavigator: true,
     builder: (_) => LinkEditorSheet(
       viewerId: viewerId,
       entry: entry,
@@ -108,7 +105,13 @@ class _LinkEditorSheetState extends ConsumerState<LinkEditorSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedChangesGuard(
+    values: () => (_notes.text, _relation, _personId, _personName, _freeName),
+    listenable: _notes,
+    child: _sheet(context),
+  );
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final hasTarget = _personId != null || _freeName != null;

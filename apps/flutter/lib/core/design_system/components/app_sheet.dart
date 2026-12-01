@@ -143,3 +143,52 @@ class _GuardedDrag extends StatelessWidget {
     );
   }
 }
+
+/// Asks "Discard changes?" before an editor closes with changes (back, a tap
+/// outside, or a swipe in a [showGuardedSheet]). [values] is a snapshot of
+/// what the user can edit (a record); it's compared with its first value.
+/// [listenable] rebuilds on typing (text controllers).
+class UnsavedChangesGuard extends StatefulWidget {
+  const new({
+    required this.values,
+    required this.child,
+    this.listenable,
+    this.startChanged = false,
+    super.key,
+  });
+
+  final Object? Function() values;
+  final Listenable? listenable;
+
+  /// Treat as changed from the start (e.g. a log offered by "Log this?").
+  final bool startChanged;
+  final Widget child;
+
+  @override
+  State<UnsavedChangesGuard> createState() => _UnsavedChangesGuardState();
+}
+
+class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
+  late final Object? _initial = widget.values();
+
+  bool get _changed => widget.startChanged || widget.values() != _initial;
+
+  Future<void> _confirm() async {
+    if (await askDiscardChanges(context) && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.listenable ?? Listenable.merge(const []),
+    builder: (context, child) => PopScope(
+      canPop: !_changed,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_confirm());
+      },
+      child: child!,
+    ),
+    child: widget.child,
+  );
+}

@@ -84,5 +84,7 @@ at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.
 ## Bottom sheets
 - Content padding at the bottom: `sheetInsets(context)` (keyboard or navigation bar, whichever is taller; ISSUE-014).
 - A sheet that holds typed input asks "Discard changes?" (`askDiscardChanges`, `btn-keep-editing` / `btn-discard`)
-  before closing with changes. Open it with `showGuardedSheet`: it keeps swipe-to-close (handle `sheet-drag-handle`)
-  but sends the swipe through `PopScope`, which Flutter's own swipe skips (log sheet, owner 2026-12-01).
+  before closing with changes: wrap its content in `UnsavedChangesGuard(values: () => (…editable fields…))` and open
+  it with `showGuardedSheet`, which keeps swipe-to-close (handle `sheet-drag-handle`) but sends the swipe through
+  `PopScope` (Flutter's own swipe skips it). All editor sheets do this: log, follow-up, date, fact, circle, important
+  person, circle goal, person goal, circle reminders (owner 2026-12-01).

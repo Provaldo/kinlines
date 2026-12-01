@@ -25,11 +25,8 @@ class FollowUpSheet extends ConsumerStatefulWidget {
     BuildContext context, {
     required String personId,
     FollowUp? followUp,
-  }) => showModalBottomSheet<bool>(
+  }) => showGuardedSheet<bool>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    useRootNavigator: true,
     builder: (_) => FollowUpSheet(personId: personId, followUp: followUp),
   );
 
@@ -122,7 +119,13 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedChangesGuard(
+    values: () => (_topics.text, _day, _notify, _time),
+    listenable: _topics,
+    child: _sheet(context),
+  );
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final today = ref.watch(todayProvider);

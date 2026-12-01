@@ -29,11 +29,8 @@ class FactEditorSheet extends StatefulWidget {
   final Fact? fact;
 
   static Future<FactEditorResult?> show(BuildContext context, {Fact? fact}) =>
-      showModalBottomSheet<FactEditorResult>(
+      showGuardedSheet<FactEditorResult>(
         context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        useRootNavigator: true,
         builder: (_) => FactEditorSheet(fact: fact),
       );
 
@@ -76,7 +73,13 @@ class _FactEditorSheetState extends State<FactEditorSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UnsavedChangesGuard(
+    values: () => (_title.text, _body.text, _type, _pinned, _sensitive),
+    listenable: Listenable.merge([_title, _body]),
+    child: _sheet(context),
+  );
+
+  Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final validation = validateFact(_draft);
