@@ -688,5 +688,6 @@
   "reminders_weeklyPlanHelp": "Μια ήρεμη στιγμή κάθε εβδομάδα για να διαλέξεις με ποιους θα τα πεις",
   "reminders_weeklyPlanDay": "Μέρα πλάνου",
   "reminders_weeklyPlanTime": "Ώρα πλάνου",
-  "reachOut_thisWeekEmpty": "Τίποτα στο πλάνο ακόμα."
+  "reachOut_thisWeekEmpty": "Τίποτα στο πλάνο ακόμα.",
+  "plan_removeShort": "Αφαίρεση"
 }

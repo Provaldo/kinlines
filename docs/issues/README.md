@@ -14,3 +14,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-007](ISSUE-007-section-header-overflow-at-200-percent.md) | Section headers overflow at 200% text on a phone | ui / a11y | Resolved |
 | [ISSUE-008](ISSUE-008-riverpod-read-future-of-paused-provider.md) | `ref.read(provider.future)` hangs when nothing listens (Riverpod 3) | state | Resolved |
 | [ISSUE-009](ISSUE-009-flutter-deep-linking-routes-opened-files.md) | Opening a file showed "Page Not Found" (Flutter deep linking) | android / ios | Resolved |
+| [ISSUE-010](ISSUE-010-form-replaced-by-spinner-on-reload.md) | "Save plan" saved but the screen stayed open (spinner on reload) | flutter / riverpod | Resolved |

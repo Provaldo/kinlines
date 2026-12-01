@@ -2,6 +2,9 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/core/utils/day_time.dart';
+import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/circles/presentation/circle_presentation.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
@@ -33,7 +36,7 @@ class WeeklyPlanScreen extends ConsumerWidget {
         body: switch (view) {
           // Built once from the first snapshot: later data changes (e.g. our
           // own save) must not reset what the user is editing.
-          AsyncData(:final value) => _PlanForm(view: value),
+          AsyncValue(:final value?) => _PlanForm(view: value),
           AsyncError() => Center(child: Text(l10n.common_error)),
           _ => const Center(child: CircularProgressIndicator()),
         },
@@ -134,6 +137,7 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
   Future<void> _save() async {
     setState(() => _saving = true);
     final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
     final l10n = context.l10n;
     await ref
         .read(weeklyPlanControllerProvider.notifier)
@@ -146,8 +150,8 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
           moved: _moved,
           letGo: _letGo,
         );
-    if (!mounted) return;
-    context.pop();
+    // Close even if this widget was rebuilt meanwhile (device check).
+    router.pop();
     messenger.showSnackBar(appSnackBar(message: l10n.plan_saved));
   }
 
@@ -379,7 +383,7 @@ class _Row extends StatelessWidget {
 }
 
 /// A person to add to (or remove from) the plan.
-class _PickRow extends StatelessWidget {
+class _PickRow extends ConsumerWidget {
   const new({
     required this.testId,
     required this.person,
@@ -395,9 +399,15 @@ class _PickRow extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
     final name = displayLabel(person);
+    final circle = [
+      for (final c
+          in ref.watch(circlesProvider).value ?? const <CircleWithCount>[])
+        if (c.circle.id == person.circleId) c.circle,
+    ].firstOrNull;
+    final hue = circle == null ? null : accentOf(circle.color);
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
@@ -412,7 +422,7 @@ class _PickRow extends StatelessWidget {
           onTap: onTap,
           child: Row(
             children: [
-              PersonAvatar(testId: '$testId-avatar', name: name),
+              PersonAvatar(testId: '$testId-avatar', name: name, hue: hue),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -485,7 +495,7 @@ class _ChoiceCard extends StatelessWidget {
                 Expanded(child: Text(name, style: text.titleMedium)),
                 AppButton(
                   testId: 'btn-plan-remove-$id',
-                  label: l10n.common_delete,
+                  label: l10n.plan_removeShort,
                   semanticLabel: l10n.plan_remove(name),
                   icon: Icons.close_rounded,
                   variant: AppButtonVariant.text,

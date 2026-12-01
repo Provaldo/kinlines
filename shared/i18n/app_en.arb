@@ -3373,5 +3373,9 @@
   "reachOut_thisWeekEmpty": "Nothing planned yet.",
   "@reachOut_thisWeekEmpty": {
     "description": "This week section on Reach out when nothing is planned (F-016); followed by the Plan your week link."
+  },
+  "plan_removeShort": "Remove",
+  "@plan_removeShort": {
+    "description": "Button on a chosen person: takes them off this week's plan (not a delete)."
   }
 }
