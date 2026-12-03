@@ -1,0 +1,75 @@
+# F-022 — Gift ideas
+
+- **Status:** Approved (owner, 2026-12-03)
+- **Milestone:** M10 (phone polish pass, finding #23)
+- **Personas:** P1 (birthdays of close friends and family)
+- **Related:** F-003 (facts: `like` facts are the person's interests), F-004 (birthdays), BR-DATA-01, BR-FU-05
+  (privacy pattern); new BR-GIFT-01..04 (Draft)
+
+## Problem / user story
+As P1, when an idea for someone's present comes to mind I want to note it on their profile, tick it off once I've given
+it (so I don't give it twice), and when I'm stuck, see ideas I've noted for anyone, the ones that fit this person's
+interests first.
+
+## Scope
+**In:**
+- A **Gift ideas** section on the profile (after facts): open ideas first (newest first), each with a **Given**
+  checkbox. Ticking it moves the idea to **Given** (collapsed, with the day it was ticked); unticking brings it back.
+- Add: a text field (one line, up to 200 characters) + Add. Edit and delete (with Undo) from the idea's menu.
+- **Suggestions while adding** (owner, 2026-12-03): the field opens a **dropdown with every idea in the pool**
+  (scrollable, no cap):
+  - the pool = every gift idea noted for **anyone** (open or given), one per distinct text, except ideas this person
+    already has;
+  - **order:** first the ones that **match this person's interests** (their `like` and `hope` facts share a word with
+    the idea, after the same normalising as search: accents, case, symbols) under "Fits their interests", then all the
+    others under "Other ideas"; newest first in each group;
+  - typing filters the list by the text so far; an empty pool shows no dropdown;
+  - tapping a suggestion fills the field (the user can still change it before Add). It **copies** the text; the other
+    person's idea stays theirs.
+  - Matching is simple word overlap on the phone, no AI and nothing leaves the device.
+- Given ideas count as history: "Given 2026-05-12" (from the tick day).
+- The birthday row in Upcoming shows a count hint, e.g. "2 gift ideas" (count only, never the text).
+- Backup and restore include gift ideas; delete all data removes them.
+
+**Out:** prices, links, photos, shops; linking an idea to a specific birthday; gift ideas in notifications (never: they're
+private, BR-GIFT-04); AI suggestions (later, M11 might help).
+
+## UX
+- Section `section-gift-ideas`, field `field-gift-idea`, `btn-add-gift-idea`, dropdown `gift-suggestions` with rows `gift-suggestion-<n>`,
+  idea rows `gift-idea-<id>` with checkbox `gift-given-<id>` and menu `gift-menu-<id>`, history toggle
+  `btn-gift-history`.
+- The group headers ("Fits their interests" with an icon, "Other ideas") make clear why some come first. At 200% text
+  the dropdown scrolls and never covers the Add button.
+- Empty state: "No gift ideas yet. Note one whenever it comes to mind."
+
+## Data
+New table `gift_ideas` (schema v15 or v16, whichever comes first): `id`, `person_id`, `text`, `given_on?` (local
+day), `created_at`, `updated_at`, `deleted_at?`.
+
+## Business rules (Approved, owner 2026-12-03)
+- **BR-GIFT-01**: A gift idea has a non-empty trimmed text (≤ 200); `given_on` NULL = open, else given on that day.
+- **BR-GIFT-02**: The profile lists open ideas newest first, then Given (collapsed) by given day, newest first.
+- **BR-GIFT-03**: Suggestions for person P: all non-deleted ideas of other people, de-duplicated by normalised text,
+  minus texts P already has; filtered by the typed text (normalised "contains"); the ones sharing a word (≥ 3 letters)
+  with P's `like` or `hope` facts first, then the rest; newest first in each group; no cap.
+- **BR-GIFT-04**: Gift ideas are private: never in notifications, logs or search outside the profile.
+
+## Acceptance criteria
+- [ ] **AC1** — Add "Hiking boots" → it shows under Gift ideas; ticking Given moves it to the history with today's day;
+  unticking brings it back. (BR-GIFT-01/02)
+- [ ] **AC2** — Ann likes "hiking"; Bob has the idea "Hiking boots", Cleo has "Board game". Adding for Ann opens a
+  dropdown with "Hiking boots" under "Fits their interests" and "Board game" under "Other ideas". With 30 ideas in the
+  pool, all 30 can be scrolled to. (BR-GIFT-03)
+- [ ] **AC3** — Typing "bo" shows only ideas containing "bo" (accents ignored). Tapping one fills the field; Bob's idea
+  is unchanged. (BR-GIFT-03)
+- [ ] **AC4** — Delete has Undo; backup round-trip keeps ideas and given days. (BR-DATA-01)
+- [ ] **AC5** — Nothing about gift ideas appears in notifications or logs. (BR-GIFT-04)
+- [ ] **AC6** — ADR-0013: TalkBack, 200% text, light/dark, Greek.
+
+## Test plan
+- Unit: validation, ordering, suggestion ranking (normalising, the 3-letter rule, de-duplication, no cap).
+- Repository + migration data test. Widget: add / tick / untick / history / suggestions; a11y + 200%.
+
+## Decisions (owner, 2026-12-03)
+- Interests = `like` + `hope` facts. A dropdown with all the ideas (no cap). Upcoming birthdays show only the count of
+  gift ideas.
