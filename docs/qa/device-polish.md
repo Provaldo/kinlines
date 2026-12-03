@@ -40,3 +40,4 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 23 | 2026-12-03 | Profile | Gift ideas: a list with a "given" checkbox (history), and when adding one, suggestions from ideas noted for anyone (some may fit this person too) | feature | Open: spec |
 | 24 | 2026-12-03 | Tour | "Θυμήσου τα μικρά" doesn't make sense in Greek | wording | Fixed: "Θυμήσου τις λεπτομέρειες" |
 | 25 | 2026-12-03 | Reconnect sheet | "Remind me" options are unclear: say what "Όπως ο κύκλος" / Yes / No mean, e.g. "at 18:00" | wording | Fixed: chips say "Όπως ο κύκλος Φίλοι: στις 18:00" / "Ναι, στις 18:00" / "Χωρίς υπενθύμιση" + a help line |
+| 26 | 2026-12-03 | Reconnect sheet | With a time set, "Όπως ο κύκλος" showed that time, not "the circle's time" | wording | Fixed: circles have no time of their own (only on / off); the help line now says which time applies and why |

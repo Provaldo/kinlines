@@ -3434,12 +3434,21 @@
   "@followUp_remindNo": {
     "description": "Remind me chip: no reminder for this one."
   },
-  "followUp_remindHelp": "Reminders come on the day, at the time you set or at your daily reminder time.",
-  "@followUp_remindHelp": {
-    "description": "Under the Remind me chips."
-  },
   "followUp_remindAllOff": "Reminders are off in Settings, so none will come.",
   "@followUp_remindAllOff": {
     "description": "Under the Remind me chips when the master switch is off."
+  },
+  "followUp_remindHelpTimed": "This reconnect has a time, so its reminder comes then. Circles only decide on or off, not the time.",
+  "@followUp_remindHelpTimed": {
+    "description": "Under Remind me when the reconnect has a time (polish #26)."
+  },
+  "followUp_remindHelpDaily": "Without a time, the reminder comes at your daily reminder time ({time}). Circles only decide on or off.",
+  "@followUp_remindHelpDaily": {
+    "description": "Under Remind me when the reconnect has no time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

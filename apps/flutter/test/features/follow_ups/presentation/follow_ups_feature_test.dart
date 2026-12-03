@@ -133,6 +133,10 @@ void main() {
     expect(find.text('Yes, at 9:00 AM'), findsOneWidget);
     expect(find.text('No reminder'), findsOneWidget);
     expect(find.byKey(const Key('follow-up-remind-help')), findsOneWidget);
+    expect(
+      find.textContaining('daily reminder time (9:00 AM)'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('AC2 the date picker offers no past days; topics optional', (

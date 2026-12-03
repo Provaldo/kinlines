@@ -11,6 +11,7 @@ import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -270,9 +271,13 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              (ref.watch(reminderSettingsProvider).value?.enabled ?? true)
-                  ? l10n.followUp_remindHelp
-                  : l10n.followUp_remindAllOff,
+              switch (ref.watch(reminderSettingsProvider).value) {
+                ReminderSettings(enabled: false) => l10n.followUp_remindAllOff,
+                _ when _time != null => l10n.followUp_remindHelpTimed,
+                final s => l10n.followUp_remindHelpDaily(
+                  context.dayTimeText(DayTime(s?.hour ?? 9, s?.minute ?? 0)),
+                ),
+              },
               key: const Key('follow-up-remind-help'),
               style: text.bodySmall,
             ),
