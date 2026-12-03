@@ -39,7 +39,7 @@ through and the next conversation picks up the thread.
 ## Data
 - `FollowUp` (data-model.md): `id`, `person_id`, **`due_date`** (local day `YYYY-MM-DD`; **change proposed:** a day,
   not a timestamp, decided), `topics?`, `status` (open | done | dismissed), `completed_by_interaction_id?`,
-  `notify?` (NULL = circle rule, the default; true / false explicit), timestamps.
+  `notify` (Yes / No, default Yes; changed 2026-12-03, BR-REM-06), timestamps.
 - Schema v6: `follow_ups` (F-007 adds its settings tables in v7).
 
 ## Business rules

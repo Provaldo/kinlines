@@ -68,7 +68,6 @@ void main() {
           DateKind.birthday: <ReminderOffset>[],
           DateKind.nameDay: [ReminderOffset(n: 3, unit: ReminderUnit.day)],
         },
-        followUps: false,
       );
       await repo.setReminderRules(business.id, rules);
       final read = (await repo.watchCircles().first).firstWhere(

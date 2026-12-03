@@ -171,7 +171,7 @@ void main() {
         (StatusBadgeKind.onTrack, 'On track'),
         (StatusBadgeKind.dueSoon, 'Due soon'),
         (StatusBadgeKind.due, 'Due today'),
-        (StatusBadgeKind.overdue, 'Overdue'),
+        (StatusBadgeKind.overdue, 'Waiting'),
       ]) {
         final badge = find.byKey(Key('status-${k.testName}'));
         expect(
@@ -198,7 +198,7 @@ void main() {
         ),
       );
       expect(find.text('ML'), findsOneWidget);
-      expect(find.bySemanticsLabel('Maria Lopez, Overdue'), findsOneWidget);
+      expect(find.bySemanticsLabel('Maria Lopez, Waiting'), findsOneWidget);
     });
   });
 

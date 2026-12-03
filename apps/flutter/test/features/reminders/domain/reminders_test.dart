@@ -32,13 +32,14 @@ ImportantDate _d(
 const ReminderOffset _d0 = ReminderOffset.onTheDay;
 const ReminderOffset _w1 = ReminderOffset.oneWeek;
 
-FollowUp _f(String id, String person, DateTime day, {bool? notify}) => FollowUp(
-  id: id,
-  personId: person,
-  dueDate: day,
-  notify: notify,
-  createdAt: DateTime.utc(2026),
-);
+FollowUp _f(String id, String person, DateTime day, {bool notify = true}) =>
+    FollowUp(
+      id: id,
+      personId: person,
+      dueDate: day,
+      notify: notify,
+      createdAt: DateTime.utc(2026),
+    );
 
 const _nine = ReminderSettings();
 
@@ -151,7 +152,6 @@ void main() {
     final business = _p('Bo', circle: 'business');
     const businessRules = ReminderRules(
       dateOffsets: {DateKind.birthday: [], DateKind.nameDay: []},
-      followUps: false,
     );
     final rules = {'business': businessRules};
 
@@ -196,11 +196,14 @@ void main() {
       expect(r, isEmpty);
     });
 
-    test('AC14 circle follow-ups off; an explicit On still reminds', () {
+    test('BR-REM-06 each follow-up decides: No is silent, Yes reminds', () {
       final r = plan(
         followUps: [
-          (_f('silent', 'Bo', DateTime.utc(2027, 3, 3)), business),
-          (_f('loud', 'Bo', DateTime.utc(2027, 3, 4), notify: true), business),
+          (
+            _f('silent', 'Bo', DateTime.utc(2027, 3, 3), notify: false),
+            business,
+          ),
+          (_f('loud', 'Bo', DateTime.utc(2027, 3, 4)), business),
         ],
         rules: rules,
         now: march1,
@@ -297,7 +300,6 @@ void main() {
           DateKind.birthday: [],
           DateKind.custom: [_d0, ReminderOffset(n: 2, unit: ReminderUnit.hour)],
         },
-        followUps: false,
       );
       expect(ReminderRules.fromJsonString(rules.toJsonString()), rules);
       expect(ReminderRules.fromJsonString(null), const ReminderRules());
@@ -526,7 +528,7 @@ void main() {
       expect(r.single.when, DateTime(2027, 3, 3, 19, 30));
     });
 
-    test('AC6 the circle follow-up rule still applies to timed ones', () {
+    test('AC6 No applies to timed ones too', () {
       final r = plan(
         followUps: [
           (
@@ -534,11 +536,11 @@ void main() {
               'f',
               'Ann',
               DateTime.utc(2027, 3, 3),
+              notify: false,
             ).copyWith(dueTime: const DayTime(19, 30)),
             ann,
           ),
         ],
-        rules: {'friends': const ReminderRules(followUps: false)},
         now: march1,
       );
       expect(r, isEmpty);

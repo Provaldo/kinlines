@@ -31,11 +31,12 @@ void main() {
 
   tearDown(() => db.close());
 
-  FollowUpDraft draft(int day, {String? topics, bool? notify}) => FollowUpDraft(
-    dueDate: DateTime.utc(2027, 3, day),
-    topics: topics,
-    notify: notify,
-  );
+  FollowUpDraft draft(int day, {String? topics, bool notify = true}) =>
+      FollowUpDraft(
+        dueDate: DateTime.utc(2027, 3, day),
+        topics: topics,
+        notify: notify,
+      );
 
   test('AC1 stores the day as YYYY-MM-DD, topics and notify', () async {
     final f = await repo.create(
@@ -52,9 +53,9 @@ void main() {
     expect((await repo.watchOpen(ann).first).single, f);
   });
 
-  test('notify null means "circle rule"', () async {
+  test('BR-REM-06 notify is Yes by default', () async {
     final f = await repo.create(ann, draft(17));
-    expect(f.notify, isNull);
+    expect(f.notify, isTrue);
   });
 
   test('open follow-ups of a person, earliest first', () async {
@@ -110,7 +111,7 @@ void main() {
 
   test('update changes day, topics and notify', () async {
     final f = await repo.create(ann, draft(12));
-    await repo.update(f.id, draft(15, topics: 'Gift idea', notify: true));
+    await repo.update(f.id, draft(15, topics: 'Gift idea'));
     final updated = (await repo.watchOpen(ann).first).single;
     expect(
       (updated.dueDate, updated.topics, updated.notify),

@@ -124,7 +124,7 @@ void main() {
     await pump(tester);
     await tapKey(tester, 'person-${ben.id}');
     expect(goalLine('Follows Close Friends · 1 per week'), findsOneWidget);
-    expect(goalLine('Overdue · 3 days'), findsOneWidget);
+    expect(goalLine('Waiting · 3 days'), findsOneWidget);
 
     await contacted(ben.id, 0); // any medium counts (BR-GOAL-05)
     await settleAsync(tester);
@@ -159,7 +159,7 @@ void main() {
       const CommunicationGoal(count: 1, period: CadencePeriod.week),
     );
     expect(goalLine('Custom · 1 per week'), findsOneWidget);
-    expect(goalLine('Overdue · 3 days'), findsOneWidget);
+    expect(goalLine('Waiting · 3 days'), findsOneWidget);
 
     await tapKey(tester, 'person-goal');
     await tapKey(tester, 'goal-choice-none');
@@ -190,7 +190,7 @@ void main() {
       PersonDraft.fromPerson(p).copyWith(circleId: 'close_friends'),
     );
     await settleAsync(tester);
-    expect(goalLine('Overdue · 3 days'), findsOneWidget);
+    expect(goalLine('Waiting · 3 days'), findsOneWidget);
   });
 
   testWidgets('AC8 list badges: Overdue / Due today; archived people none', (

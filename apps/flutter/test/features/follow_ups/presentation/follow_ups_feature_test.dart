@@ -1,3 +1,4 @@
+import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -71,7 +72,7 @@ void main() {
 
     final f = followUps.openOf(ann.id).single;
     expect(f.dueDate, day(17));
-    expect(f.notify, isNull, reason: 'Circle default');
+    expect(f.notify, isTrue, reason: 'Yes by default');
     expect(find.text('Ask about the exam'), findsOneWidget);
 
     await tester.pageBack();
@@ -99,6 +100,42 @@ void main() {
     await tapKey(tester, 'btn-discard');
     expect(find.byKey(const Key('btn-save-follow-up')), findsNothing);
     expect(followUps.openOf(ann.id), isEmpty);
+  });
+
+  testWidgets('polish #19: "+" on Reach out → pick someone → add a '
+      'reconnect', (tester) async {
+    final ann = people.seed('Ann');
+    await pumpCirclesApp(
+      tester,
+      people: people,
+      followUps: followUps,
+      interactions: interactions,
+      dates: dates,
+      now: now,
+      initialLocation: RoutePaths.reachOut,
+    );
+    await tapKey(tester, 'btn-reach-out-add');
+    await tapKey(tester, 'picker-${ann.id}');
+    await tapKey(tester, 'btn-save-follow-up');
+    expect(followUps.openOf(ann.id), hasLength(1));
+    expect(find.text('Reconnect added'), findsOneWidget);
+    expect(find.byKey(const Key('screen-reach-out')), findsOneWidget);
+  });
+
+  testWidgets('polish #25 #27: Remind me is Yes (with when) / No, Yes by '
+      'default', (tester) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-add-follow-up');
+    expect(find.byKey(const Key('follow-up-remind-circle')), findsNothing);
+    expect(find.text('Yes, at 9:00 AM'), findsOneWidget);
+    expect(find.text('No reminder'), findsOneWidget);
+    expect(find.byKey(const Key('follow-up-remind-help')), findsOneWidget);
+    expect(
+      find.textContaining('daily reminder time (9:00 AM)'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('AC2 the date picker offers no past days; topics optional', (
@@ -129,16 +166,16 @@ void main() {
 
     await tapKey(tester, 'tab-upcoming');
     double y(Finder f) => tester.getTopLeft(f).dy;
-    expect(y(find.text('Overdue')), lessThan(y(find.text('Today').first)));
+    expect(y(find.text('Waiting')), lessThan(y(find.text('Today').first)));
     expect(
       y(find.byKey(Key('upcoming-follow-up-${overdue.id}'))),
       lessThan(y(find.byKey(Key('upcoming-follow-up-${todayOne.id}')))),
     );
-    expect(find.text('Overdue · 3 days'), findsOneWidget);
+    expect(find.text('Waiting · 3 days'), findsOneWidget);
 
     await tapKey(tester, 'tab-people');
     await tapKey(tester, 'person-${ann.id}');
-    expect(find.text('Overdue · 3 days'), findsOneWidget);
+    expect(find.text('Waiting · 3 days'), findsOneWidget);
     expect(find.byIcon(Icons.running_with_errors_rounded), findsOneWidget);
   });
 
@@ -174,7 +211,7 @@ void main() {
     await tapKey(tester, 'btn-log-interaction');
     await tapKey(tester, 'medium-call');
     await saveInteraction(tester);
-    expect(find.text('Mark 2 follow-ups as done?'), findsOneWidget);
+    expect(find.text('Mark 2 reconnects as done?'), findsOneWidget);
     await tapKey(tester, 'btn-complete-yes');
 
     final logged = interactions.of(ann.id).single;
@@ -218,13 +255,13 @@ void main() {
     await pump(tester);
     await tapKey(tester, 'btn-add-person');
     await tapKey(tester, 'menu-add-follow-up');
-    expect(find.text('Follow up with…'), findsOneWidget);
+    expect(find.text('Reconnect with…'), findsOneWidget);
     await tapKey(tester, 'picker-${ann.id}');
     await tapKey(tester, 'follow-up-day-today');
     await tapKey(tester, 'btn-save-follow-up');
 
     expect(followUps.openOf(ann.id).single.dueDate, day(10));
-    expect(find.text('Follow-up added'), findsOneWidget);
+    expect(find.text('Reconnect added'), findsOneWidget);
     expect(interactions.of(ann.id), isEmpty);
   });
 

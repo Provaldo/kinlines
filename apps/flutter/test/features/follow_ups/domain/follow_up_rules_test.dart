@@ -68,8 +68,8 @@ void main() {
       );
     });
 
-    test('notify defaults to "circle rule" (null)', () {
-      expect(FollowUpDraft(dueDate: _today).notify, isNull);
+    test('BR-REM-06 notify defaults to Yes', () {
+      expect(FollowUpDraft(dueDate: _today).notify, isTrue);
     });
   });
 

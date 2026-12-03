@@ -129,7 +129,7 @@ class DriftFollowUpsRepository implements FollowUpsRepository {
     dueDate: _parseDay(r.dueDate),
     topics: r.topics,
     status: FollowUpStatus.fromName(r.status),
-    notify: r.notify,
+    notify: r.notify ?? true, // v14 filled them; never null again
     completedByInteractionId: r.completedByInteractionId,
     dueTime: DayTime.tryParse(r.dueTime),
     origin: FollowUpOrigin.fromKey(r.origin),
