@@ -1,6 +1,6 @@
 # F-021 — Upcoming v2: "act now" vs "plan ahead", same look, calendar first
 
-- **Status:** Draft (for owner review; revised 2026-12-03 after the owner's notes)
+- **Status:** Approved (owner, 2026-12-03)
 - **Milestone:** M10 (phone polish pass, findings #20 and #30)
 - **Personas:** P1, P2
 - **Related:** F-004 (Upcoming), F-006 (follow-ups, BR-FU-03, BR-FU-06), F-009 (Reach out), F-016 (weekly planning),
@@ -63,7 +63,7 @@ because that's the tab people open first; the planner itself lives on Upcoming.
 ## Data
 One app setting: `upcoming_view` (`calendar` | `list`, default `calendar`). Nothing else.
 
-## Business rules (Draft)
+## Business rules (Approved, owner 2026-12-03)
 - **BR-UP-01** (changes BR-FU-03): the Upcoming list shows open reconnects and dates from **tomorrow** up to day 59,
   grouped This week / Later, one row per person per day; on a day, reconnects before dates, then by name.
 - **BR-UP-02**: the calendar shows, for any month, each day's dates (yearly repeats) and open reconnects from today on;

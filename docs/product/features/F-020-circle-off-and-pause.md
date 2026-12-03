@@ -1,6 +1,6 @@
 # F-020 — Turn a circle off, pause a circle
 
-- **Status:** Draft (for owner review)
+- **Status:** Approved (owner, 2026-12-03)
 - **Milestone:** M10 (phone polish pass, finding #17)
 - **Personas:** P1 (a circle that matters less for a while, e.g. "Work" while on leave), P2
 - **Related:** F-002 (circles), F-007 (reminders), F-008 (goals), F-009 (Reach out), BR-CIRCLE-01, BR-GOAL-02,
@@ -51,7 +51,7 @@ Today a circle can only be deleted. The owner asked for two separate things (202
 - `paused_at?` (timestamp; NULL = not paused).
 People keep their `circle_id` (BR-CIRCLE-01 stays true in storage; only the display changes).
 
-## Business rules (Draft)
+## Business rules (Approved, owner 2026-12-03)
 - **BR-CIRCLE-08**: An off circle is hidden from every circle list and picker except Settings → Circles; its people
   show without a circle and its goal doesn't apply; date reminders and reconnects are unchanged. Turning it on
   restores all of it. At least one circle stays on.

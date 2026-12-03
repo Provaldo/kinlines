@@ -1,7 +1,7 @@
 # F-014 — Onboarding tour
 
-- **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25). **Change 1 (tour v2): Draft for owner
-  review, 2026-12-03**
+- **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25). **Change 1 (tour v2): Approved
+  (owner, 2026-12-03)**
 - **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
 - **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013, ADR-0022,
@@ -73,7 +73,7 @@ l10n pass.
 ## Open questions
 - Step list and texts above: owner review.
 
-## Change 1 — Tour v2 (Draft, phone polish #18, 2026-12-03)
+## Change 1 — Tour v2 (Approved, phone polish #18, 2026-12-03)
 
 **Why:** on the phone the 12-step tour was "too much at once, nothing sticks". The owner wants: 1) the app's goal,
 2) a map of the 4 tabs and what each is for, 3) then each tab's key parts, each replayable on its own.

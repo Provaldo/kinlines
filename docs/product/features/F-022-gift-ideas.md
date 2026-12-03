@@ -1,6 +1,6 @@
 # F-022 — Gift ideas
 
-- **Status:** Draft (for owner review)
+- **Status:** Approved (owner, 2026-12-03)
 - **Milestone:** M10 (phone polish pass, finding #23)
 - **Personas:** P1 (birthdays of close friends and family)
 - **Related:** F-003 (facts: `like` facts are the person's interests), F-004 (birthdays), BR-DATA-01, BR-FU-05
@@ -46,7 +46,7 @@ private, BR-GIFT-04); AI suggestions (later, M11 might help).
 New table `gift_ideas` (schema v15 or v16, whichever comes first): `id`, `person_id`, `text`, `given_on?` (local
 day), `created_at`, `updated_at`, `deleted_at?`.
 
-## Business rules (Draft)
+## Business rules (Approved, owner 2026-12-03)
 - **BR-GIFT-01**: A gift idea has a non-empty trimmed text (≤ 200); `given_on` NULL = open, else given on that day.
 - **BR-GIFT-02**: The profile lists open ideas newest first, then Given (collapsed) by given day, newest first.
 - **BR-GIFT-03**: Suggestions for person P: all non-deleted ideas of other people, de-duplicated by normalised text,
