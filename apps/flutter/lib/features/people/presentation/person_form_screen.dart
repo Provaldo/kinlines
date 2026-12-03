@@ -253,144 +253,166 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
           ),
           body: !ready
               ? const Center(child: CircularProgressIndicator())
-              : SingleChildScrollView(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (_isNew) ...[
-                        AppButton(
-                          testId: 'btn-import-from-phone',
-                          label: l10n.form_importFromPhone,
-                          icon: Icons.contacts_outlined,
-                          variant: AppButtonVariant.secondary,
-                          onPressed: _importFromPhone,
-                        ),
-                        if (_birthday != null) ...[
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            l10n.form_birthdayFromPhone,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
-                        const SizedBox(height: AppSpacing.lg),
-                      ],
-                      AppTextField(
-                        testId: 'field-first-name',
-                        label: l10n.form_firstName,
-                        controller: _first,
-                        autofocus: _isNew,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.next,
-                        errorText: errorFor(PersonField.firstName),
-                        onChanged: changed,
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      AppTextField(
-                        testId: 'field-last-name',
-                        label: l10n.form_lastName,
-                        controller: _last,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.next,
-                        errorText: errorFor(PersonField.lastName),
-                        onChanged: changed,
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      AppTextField(
-                        testId: 'field-nickname',
-                        label: l10n.form_nickname,
-                        helperText: l10n.form_nicknameHelper,
-                        controller: _nick,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.next,
-                        errorText: errorFor(PersonField.displayName),
-                        onChanged: changed,
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      Text(
-                        l10n.form_circle,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Wrap(
-                        spacing: AppSpacing.sm,
-                        children: [
-                          for (final c in circles)
-                            CircleChip(
-                              testId: 'form-circle-${c.id}',
-                              label: context.circleName(c),
-                              hue: accentOf(c.color),
-                              selected: c.id == _circleId,
-                              onTap: () => setState(() => _circleId = c.id),
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_isNew) ...[
+                              AppButton(
+                                testId: 'btn-import-from-phone',
+                                label: l10n.form_importFromPhone,
+                                icon: Icons.contacts_outlined,
+                                variant: AppButtonVariant.secondary,
+                                onPressed: _importFromPhone,
+                              ),
+                              if (_birthday != null) ...[
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  l10n.form_birthdayFromPhone,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                              const SizedBox(height: AppSpacing.lg),
+                            ],
+                            AppTextField(
+                              testId: 'field-first-name',
+                              label: l10n.form_firstName,
+                              controller: _first,
+                              autofocus: _isNew,
+                              textCapitalization: TextCapitalization.words,
+                              textInputAction: TextInputAction.next,
+                              errorText: errorFor(PersonField.firstName),
+                              onChanged: changed,
                             ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      // F-015: where and when we met.
-                      AppTextField(
-                        testId: 'field-met-where',
-                        label: l10n.form_metWhere,
-                        controller: _metWhere,
-                        maxLength: maxMetWhereLength,
-                        textInputAction: TextInputAction.next,
-                        errorText: errorFor(PersonField.metWhere),
-                        onChanged: changed,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          AppButton(
-                            testId: 'btn-met-on',
-                            label: _metOn == null
-                                ? l10n.form_metOn
-                                : context.storedDateText(
-                                    StoredDate(
-                                      _metOn!.month,
-                                      _metOn!.day,
-                                      year: _metOn!.year,
+                            const SizedBox(height: AppSpacing.md),
+                            AppTextField(
+                              testId: 'field-last-name',
+                              label: l10n.form_lastName,
+                              controller: _last,
+                              textCapitalization: TextCapitalization.words,
+                              textInputAction: TextInputAction.next,
+                              errorText: errorFor(PersonField.lastName),
+                              onChanged: changed,
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            AppTextField(
+                              testId: 'field-nickname',
+                              label: l10n.form_nickname,
+                              helperText: l10n.form_nicknameHelper,
+                              controller: _nick,
+                              textCapitalization: TextCapitalization.words,
+                              textInputAction: TextInputAction.next,
+                              errorText: errorFor(PersonField.displayName),
+                              onChanged: changed,
+                            ),
+                            const SizedBox(height: AppSpacing.xl),
+                            Text(
+                              l10n.form_circle,
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Wrap(
+                              spacing: AppSpacing.sm,
+                              children: [
+                                for (final c in circles)
+                                  CircleChip(
+                                    testId: 'form-circle-${c.id}',
+                                    label: context.circleName(c),
+                                    hue: accentOf(c.color),
+                                    selected: c.id == _circleId,
+                                    onTap: () =>
+                                        setState(() => _circleId = c.id),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: AppSpacing.xl),
+                            // F-015: where and when we met.
+                            AppTextField(
+                              testId: 'field-met-where',
+                              label: l10n.form_metWhere,
+                              controller: _metWhere,
+                              maxLength: maxMetWhereLength,
+                              textInputAction: TextInputAction.next,
+                              errorText: errorFor(PersonField.metWhere),
+                              onChanged: changed,
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Wrap(
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                AppButton(
+                                  testId: 'btn-met-on',
+                                  label: _metOn == null
+                                      ? l10n.form_metOn
+                                      : context.storedDateText(
+                                          StoredDate(
+                                            _metOn!.month,
+                                            _metOn!.day,
+                                            year: _metOn!.year,
+                                          ),
+                                        ),
+                                  icon: Icons.event_outlined,
+                                  variant: AppButtonVariant.secondary,
+                                  onPressed: _pickMetOn,
+                                ),
+                                if (_metOn != null)
+                                  TestId(
+                                    'btn-clear-met-on',
+                                    child: IconButton(
+                                      tooltip: l10n.form_metOnClear,
+                                      icon: const Icon(Icons.close_rounded),
+                                      onPressed: () =>
+                                          setState(() => _metOn = null),
                                     ),
                                   ),
-                            icon: Icons.event_outlined,
-                            variant: AppButtonVariant.secondary,
-                            onPressed: _pickMetOn,
-                          ),
-                          if (_metOn != null)
-                            TestId(
-                              'btn-clear-met-on',
-                              child: IconButton(
-                                tooltip: l10n.form_metOnClear,
-                                icon: const Icon(Icons.close_rounded),
-                                onPressed: () => setState(() => _metOn = null),
-                              ),
+                              ],
                             ),
-                        ],
+                            const SizedBox(height: AppSpacing.xl),
+                            ContactMethodsEditor(
+                              rows: _rows,
+                              onChanged: () => setState(() => _touched = true),
+                            ),
+                            const SizedBox(height: AppSpacing.xl),
+                            AppTextField(
+                              testId: 'field-notes',
+                              label: l10n.form_notes,
+                              controller: _notes,
+                              multiline: true,
+                              errorText: errorFor(PersonField.notes),
+                              onChanged: changed,
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: AppSpacing.xl),
-                      ContactMethodsEditor(
-                        rows: _rows,
-                        onChanged: () => setState(() => _touched = true),
+                    ),
+                    // Polish #21: Save stays in sight below the form (and
+                    // above the keyboard and the navigation bar).
+                    SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.lg,
+                          AppSpacing.sm,
+                          AppSpacing.lg,
+                          AppSpacing.sm,
+                        ),
+                        child: AppButton(
+                          testId: 'btn-save-person',
+                          label: l10n.common_save,
+                          expand: true,
+                          onPressed:
+                              validation is PersonValid && rowsValid(_rows)
+                              ? _save
+                              : null,
+                        ),
                       ),
-                      const SizedBox(height: AppSpacing.xl),
-                      AppTextField(
-                        testId: 'field-notes',
-                        label: l10n.form_notes,
-                        controller: _notes,
-                        multiline: true,
-                        errorText: errorFor(PersonField.notes),
-                        onChanged: changed,
-                      ),
-                      const SizedBox(height: AppSpacing.xl),
-                      AppButton(
-                        testId: 'btn-save-person',
-                        label: l10n.common_save,
-                        expand: true,
-                        onPressed: validation is PersonValid && rowsValid(_rows)
-                            ? _save
-                            : null,
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
         ),
       ),

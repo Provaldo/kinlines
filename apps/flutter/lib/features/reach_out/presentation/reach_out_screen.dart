@@ -50,6 +50,14 @@ class ReachOutScreen extends ConsumerWidget {
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
+        floatingActionButton: TestId(
+          'btn-reach-out-add',
+          child: FloatingActionButton(
+            tooltip: l10n.followUps_add,
+            onPressed: () => context.goNamed(RouteNames.reachOutAdd),
+            child: const Icon(Icons.add_rounded),
+          ),
+        ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -77,7 +85,10 @@ class ReachOutScreen extends ConsumerWidget {
                     when value.isEmpty && !showCard && !planOn =>
                   _Empty(),
                 AsyncData(:final value) => ListView(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                  // Room for the "+" button over the last card.
+                  padding: const EdgeInsets.only(
+                    bottom: AppSpacing.xxxl + AppSizes.touchTarget,
+                  ),
                   children: [
                     if (showCard) const _PlanCard(),
                     for (final section in ReachOutSection.values)

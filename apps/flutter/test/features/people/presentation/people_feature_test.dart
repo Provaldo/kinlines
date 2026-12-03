@@ -55,6 +55,15 @@ void main() {
     expect(find.byKey(Key('screen-person-${ann.id}')), findsOneWidget);
   });
 
+  testWidgets('polish #21: Save is in sight without scrolling', (tester) async {
+    await pumpCirclesApp(tester, people: people);
+    await openAddForm(tester);
+    expect(
+      find.byKey(const Key('btn-save-person')).hitTestable(),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('AC2 first name is required; names are saved trimmed', (
     tester,
   ) async {

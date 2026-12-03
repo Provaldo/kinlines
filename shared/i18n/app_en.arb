@@ -3395,5 +3395,51 @@
   "common_gotIt": "Got it",
   "@common_gotIt": {
     "description": "Closes an explanation dialog."
+  },
+  "followUp_remindLikeCircle": "Like {circle}: {state}",
+  "@followUp_remindLikeCircle": {
+    "description": "Reconnect sheet, Remind me chip: follow the person's circle; {state} is what that means now (polish #25).",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "followUp_remindAt": "at {time}",
+  "@followUp_remindAt": {
+    "description": "What a reminder setting means: a reminder at this time on the day.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "followUp_remindNone": "no reminder",
+  "@followUp_remindNone": {
+    "description": "What a reminder setting means: none."
+  },
+  "followUp_remindYesAt": "Yes, at {time}",
+  "@followUp_remindYesAt": {
+    "description": "Remind me chip: a reminder at this time on the day.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "followUp_remindNo": "No reminder",
+  "@followUp_remindNo": {
+    "description": "Remind me chip: no reminder for this one."
+  },
+  "followUp_remindHelp": "Reminders come on the day, at the time you set or at your daily reminder time.",
+  "@followUp_remindHelp": {
+    "description": "Under the Remind me chips."
+  },
+  "followUp_remindAllOff": "Reminders are off in Settings, so none will come.",
+  "@followUp_remindAllOff": {
+    "description": "Under the Remind me chips when the master switch is off."
   }
 }

@@ -1,3 +1,4 @@
+import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -99,6 +100,39 @@ void main() {
     await tapKey(tester, 'btn-discard');
     expect(find.byKey(const Key('btn-save-follow-up')), findsNothing);
     expect(followUps.openOf(ann.id), isEmpty);
+  });
+
+  testWidgets('polish #19: "+" on Reach out → pick someone → add a '
+      'reconnect', (tester) async {
+    final ann = people.seed('Ann');
+    await pumpCirclesApp(
+      tester,
+      people: people,
+      followUps: followUps,
+      interactions: interactions,
+      dates: dates,
+      now: now,
+      initialLocation: RoutePaths.reachOut,
+    );
+    await tapKey(tester, 'btn-reach-out-add');
+    await tapKey(tester, 'picker-${ann.id}');
+    await tapKey(tester, 'btn-save-follow-up');
+    expect(followUps.openOf(ann.id), hasLength(1));
+    expect(find.text('Reconnect added'), findsOneWidget);
+    expect(find.byKey(const Key('screen-reach-out')), findsOneWidget);
+  });
+
+  testWidgets('polish #25: Remind me says what each choice means', (
+    tester,
+  ) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'person-${ann.id}');
+    await tapKey(tester, 'btn-add-follow-up');
+    expect(find.textContaining(': at 9:00 AM'), findsOneWidget);
+    expect(find.text('Yes, at 9:00 AM'), findsOneWidget);
+    expect(find.text('No reminder'), findsOneWidget);
+    expect(find.byKey(const Key('follow-up-remind-help')), findsOneWidget);
   });
 
   testWidgets('AC2 the date picker offers no past days; topics optional', (

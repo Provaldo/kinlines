@@ -33,3 +33,10 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 16 | 2026-12-03 | Settings | A wall of text: show only group titles, each with an info button that explains it | layout | Fixed: titles + (i) with the details and current state |
 | 17 | 2026-12-03 | Circles | Can only delete a circle; want to turn one off and back on later | feature | Open |
 | 18 | 2026-12-03 | Tour (F-014) | Too much at once, nothing sticks. Wanted: 1) the app's goal, 2) a map of the 4 tabs and what each is for, 3) then each tab's key parts; each tab's part can be replayed alone | feature | Open |
+| 19 | 2026-12-03 | Reach out | No quick way to add a reconnect: a floating "+" above the tab bar | feature | Fixed: "+" (`btn-reach-out-add`) → pick someone → reconnect sheet |
+| 20 | 2026-12-03 | Upcoming | Switch between the list and a month calendar; days with items get dots (one per item, coloured by kind: reconnects, birthdays, name days, other dates) | feature | Open: spec |
+| 21 | 2026-12-03 | Person form | Save is at the bottom, out of sight: pin it | layout | Fixed: Save pinned under the form, above the keyboard |
+| 22 | 2026-12-03 | Settings | Themes to choose from (also to learn which users prefer, counted on the phone, F-017) | feature | Waits for the owner's brand colours |
+| 23 | 2026-12-03 | Profile | Gift ideas: a list with a "given" checkbox (history), and when adding one, suggestions from ideas noted for anyone (some may fit this person too) | feature | Open: spec |
+| 24 | 2026-12-03 | Tour | "Θυμήσου τα μικρά" doesn't make sense in Greek | wording | Fixed: "Θυμήσου τις λεπτομέρειες" |
+| 25 | 2026-12-03 | Reconnect sheet | "Remind me" options are unclear: say what "Όπως ο κύκλος" / Yes / No mean, e.g. "at 18:00" | wording | Fixed: chips say "Όπως ο κύκλος Φίλοι: στις 18:00" / "Ναι, στις 18:00" / "Χωρίς υπενθύμιση" + a help line |
