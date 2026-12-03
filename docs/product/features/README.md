@@ -20,6 +20,9 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-011](F-011-quick-actions.md) | Quick actions and "log this?" | Done |
 | [F-012](F-012-app-lock.md) | App lock (biometrics or PIN) | Done |
 | [F-013](F-013-backup-and-delete.md) | Backup, restore and delete all data | In progress |
-| [F-014](F-014-onboarding-tour.md) | Onboarding tour | In progress |
+| [F-014](F-014-onboarding-tour.md) | Onboarding tour (change 1, tour v2: Draft) | In progress |
 | [F-015](F-015-contact-exchange.md) | My card and contact exchange | Done |
 | [F-016](F-016-weekly-planning.md) | Weekly planning ("Plan your week") | In progress |
+| [F-020](F-020-circle-off-and-pause.md) | Turn a circle off, pause a circle | Draft |
+| [F-021](F-021-upcoming-v2.md) | Upcoming v2: one job per tab, same look, calendar view | Draft |
+| [F-022](F-022-gift-ideas.md) | Gift ideas | Draft |
