@@ -3409,5 +3409,55 @@
         "type": "String"
       }
     }
+  },
+  "followUp_reschedule": "Reschedule",
+  "@followUp_reschedule": {
+    "description": "Moves a reconnect to another day (BR-FU-06)."
+  },
+  "reschedule_title": "Reschedule to…",
+  "@reschedule_title": {
+    "description": "Title of the Reschedule sheet."
+  },
+  "reschedule_weekend": "This weekend",
+  "@reschedule_weekend": {
+    "description": "Reschedule option: the coming Saturday (or Sunday on a Saturday)."
+  },
+  "reschedule_nextWeekend": "Next weekend",
+  "@reschedule_nextWeekend": {
+    "description": "Reschedule option on a Sunday: the next Saturday."
+  },
+  "reschedule_nextWeek": "Next week",
+  "@reschedule_nextWeek": {
+    "description": "Reschedule option: the next Monday."
+  },
+  "reschedule_pick": "Pick a day…",
+  "@reschedule_pick": {
+    "description": "Reschedule option: opens a date picker, then an optional time."
+  },
+  "reschedule_timeHelp": "Add a time? (optional)",
+  "@reschedule_timeHelp": {
+    "description": "Time picker title after picking a day to reschedule to."
+  },
+  "reschedule_skipTime": "Skip",
+  "@reschedule_skipTime": {
+    "description": "Time picker cancel button: keep the time as it was."
+  },
+  "reschedule_moved": "Moved to {day}",
+  "@reschedule_moved": {
+    "description": "Snackbar after rescheduling; {day} is e.g. 'Tomorrow' or 'Sat, Dec 6 · 7:00 PM'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reschedule_tooltip": "Reschedule the reconnect with {name}",
+  "@reschedule_tooltip": {
+    "description": "Screen-reader label of a Reach out card's Reschedule button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -22,6 +22,8 @@ through and the next conversation picks up the thread.
 - **Completing on contact** (BR-REM-04): when the user logs an interaction with someone who has follow-ups due today
   or earlier, a dialog asks "Mark N follow-ups as done?" (Yes / Not now). Yes stores which interaction completed them.
 - Done / dismissed follow-ups disappear from lists; Undo right after.
+- **Reschedule** (phone polish #12, 2026-12-03): move a follow-up in one step (BR-FU-06) from the profile card's menu,
+  a Reach out card and an Upcoming row.
 
 **Out (later):**
 - Recurring follow-ups (goals in M5 cover cadence).
@@ -33,6 +35,11 @@ through and the next conversation picks up the thread.
 - **On the profile:** a card per open follow-up: day ("Today", "Tomorrow", "Fri 14 Mar", "Overdue · 3 days"), topics,
   buttons Done (`btn-follow-up-done`) and a menu (Edit, Dismiss). Overdue shows an icon + the word "Overdue" (not
   color alone).
+- **Reschedule sheet** (`sheet-reschedule`): title "Reschedule to…", then one row per option with its day
+  (`reschedule-tomorrow`, `reschedule-weekend`, `reschedule-next-week`, `reschedule-pick`). Choosing one saves at once,
+  closes, and shows "Moved to Fri, Dec 5" with Undo. Opened from the profile card menu (Reschedule), a Reach out card
+  with a reconnect (`btn-reach-out-reschedule-<personId>`, the earliest one) and an Upcoming reconnect row
+  (`btn-reschedule-<followUpId>`).
 - **After logging:** the log sheet's success leads to the BR-REM-04 dialog (if any due), then a small "Add follow-up?"
   snackbar action.
 
@@ -61,6 +68,11 @@ New (Draft): BR-FU-01…05. Existing: BR-REM-04 (completing on contact), BR-DATA
   dates, then by name. Archived/deleted people excluded. (BR-FU-03)
 - [x] **AC9** — Topics never appear in notifications or logs. (BR-REM-03)
 - [x] **AC10** — New screens meet ADR-0013 (light/dark, 200% text, overdue not by color alone, Greek).
+- [x] **AC11** — Given an open follow-up, when the user picks Reschedule → Tomorrow / This weekend / Next week, then it
+  moves to that day, keeps its topics, time and Remind me, stops being overdue, and Undo puts it back. (BR-FU-06)
+- [x] **AC12** — Reschedule → Pick a day → a day (today or later) → an optional time saves both. (BR-FU-06)
+- [x] **AC13** — Reschedule is available on the profile card, on Reach out cards with a reconnect and on Upcoming
+  reconnect rows. (BR-FU-06)
 
 ## Test plan
 - Unit (clock pinned): validation, overdue days, Upcoming merge/order with dates, which follow-ups BR-REM-04 offers.

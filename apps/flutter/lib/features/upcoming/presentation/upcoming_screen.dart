@@ -7,6 +7,7 @@ import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
+import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -151,27 +152,50 @@ class _AgendaRow extends ConsumerWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (overdue) ...[
-                        Icon(
-                          Icons.running_with_errors_rounded,
-                          size: AppSizes.iconSm,
-                          color: Theme.of(context).colorScheme.error,
+              // Flexible: at 200% text the day wraps instead of pushing the
+              // Reschedule button off the row (ADR-0013).
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (overdue) ...[
+                          Icon(
+                            Icons.running_with_errors_rounded,
+                            size: AppSizes.iconSm,
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                          const SizedBox(width: AppSpacing.xxs),
+                        ],
+                        Flexible(
+                          child: Text(
+                            trailingTop,
+                            style: text.titleSmall,
+                            textAlign: TextAlign.end,
+                          ),
                         ),
-                        const SizedBox(width: AppSpacing.xxs),
                       ],
-                      Text(trailingTop, style: text.titleSmall),
-                    ],
-                  ),
-                  if (trailingBottom != null)
-                    Text(trailingBottom, style: text.bodySmall),
-                ],
+                    ),
+                    if (trailingBottom != null)
+                      Text(
+                        trailingBottom,
+                        style: text.bodySmall,
+                        textAlign: TextAlign.end,
+                      ),
+                  ],
+                ),
               ),
+              if (entry case AgendaFollowUp(:final followUp))
+                TestId(
+                  'btn-reschedule-${followUp.id}',
+                  child: IconButton(
+                    tooltip: context.l10n.followUp_reschedule,
+                    icon: const Icon(Icons.update_rounded),
+                    onPressed: () => rescheduleFollowUp(context, ref, followUp),
+                  ),
+                ),
             ],
           ),
         ),

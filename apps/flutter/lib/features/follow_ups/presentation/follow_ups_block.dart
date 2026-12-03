@@ -6,10 +6,11 @@ import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Action { edit, dismiss }
+enum _Action { reschedule, edit, dismiss }
 
 /// "Follow-ups" at the top of a person page (F-006): open ones, earliest
 /// (overdue) first, with Done / Edit / Dismiss.
@@ -102,6 +103,11 @@ class _FollowUpCard extends ConsumerWidget {
             child: PopupMenuButton<_Action>(
               tooltip: l10n.person_moreOptions,
               onSelected: (a) => switch (a) {
+                _Action.reschedule => rescheduleFollowUp(
+                  context,
+                  ref,
+                  followUp,
+                ),
                 _Action.edit => FollowUpSheet.show(
                   context,
                   personId: followUp.personId,
@@ -110,6 +116,11 @@ class _FollowUpCard extends ConsumerWidget {
                 _Action.dismiss => _setStatus(context, ref, done: false),
               },
               itemBuilder: (_) => [
+                PopupMenuItem(
+                  key: Key('follow-up-reschedule-$id'),
+                  value: _Action.reschedule,
+                  child: Text(l10n.followUp_reschedule),
+                ),
                 PopupMenuItem(
                   value: _Action.edit,
                   child: Text(l10n.person_edit),

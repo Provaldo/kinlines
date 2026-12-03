@@ -7,9 +7,11 @@ import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
+import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
+import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
 import 'package:circles/features/goals/presentation/goal_presentation.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
@@ -243,6 +245,18 @@ class _Card extends ConsumerWidget {
       for (final r in entry.reasons)
         if (r case PlannedReason(:final followUp)) followUp,
     ].firstOrNull;
+    // BR-FU-06: Reschedule moves the earliest reconnect on the card.
+    final firstFollowUp =
+        [
+          for (final r in entry.reasons)
+            if (r
+                case FollowUpReason(:final followUp) ||
+                    PlannedReason(:final followUp))
+              followUp,
+        ].fold<FollowUp?>(
+          null,
+          (a, b) => a == null || b.dueDate.isBefore(a.dueDate) ? b : a,
+        );
 
     return Padding(
       // Room between cards (polish #13).
@@ -354,6 +368,16 @@ class _Card extends ConsumerWidget {
                       personId: person.id,
                       followUp: plannedItem,
                     ),
+                  ),
+                if (firstFollowUp != null)
+                  AppButton(
+                    testId: 'btn-reach-out-reschedule-${person.id}',
+                    label: l10n.followUp_reschedule,
+                    semanticLabel: l10n.reschedule_tooltip(name),
+                    icon: Icons.update_rounded,
+                    variant: AppButtonVariant.text,
+                    onPressed: () =>
+                        rescheduleFollowUp(context, ref, firstFollowUp),
                   ),
                 AppButton(
                   testId: 'btn-reach-out-log-${person.id}',

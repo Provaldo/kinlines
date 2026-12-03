@@ -93,4 +93,8 @@ at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.
 Each entry shows only its title, an info button `settings-<entry>-info` (opens `settings-<entry>-info-dialog` with what
 the group holds and, where useful, "Now: …"; closed by `settings-<entry>-info-close`) and a chevron (polish #16).
 Reach out "+" (polish #19): `btn-reach-out-add` → the person picker (`picker-<personId>`) → the reconnect sheet.
-Reconnect sheet "Remind me": `follow-up-remind-circle|on|off` show what they mean now; `follow-up-remind-help` below.
+Reconnect sheet "Remind me": `follow-up-remind-on|off` show what they mean now; `follow-up-remind-help` below.
+Reschedule (BR-FU-06, polish #12): `sheet-reschedule` with `reschedule-tomorrow|weekend|next-week|pick`; opened from the
+profile card menu `follow-up-reschedule-<followUpId>`, a Reach out card `btn-reach-out-reschedule-<personId>` and an
+Upcoming reconnect row `btn-reschedule-<followUpId>`. Pick a day → date picker → optional time picker (Skip keeps the
+time). A plain list sheet (no input to lose), so not guarded.

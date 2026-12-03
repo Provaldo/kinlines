@@ -148,4 +148,48 @@ void main() {
       expect((entries.first as AgendaFollowUp).daysUntil, -9);
     });
   });
+
+  group('BR-FU-06 reschedule options', () {
+    List<(RescheduleOption, int)> on(int d) => [
+      for (final (o, day) in rescheduleOptions(DateTime.utc(2027, 3, d)))
+        (o, day.day),
+    ];
+
+    test('Wednesday: tomorrow, Saturday, Monday', () {
+      expect(on(10), [
+        (RescheduleOption.tomorrow, 11),
+        (RescheduleOption.weekend, 13),
+        (RescheduleOption.nextWeek, 15),
+      ]);
+    });
+
+    test('Friday: the weekend is tomorrow, so it is left out', () {
+      expect(on(12), [
+        (RescheduleOption.tomorrow, 13),
+        (RescheduleOption.nextWeek, 15),
+      ]);
+    });
+
+    test('Saturday: the weekend is Sunday = tomorrow, left out', () {
+      expect(on(13), [
+        (RescheduleOption.tomorrow, 14),
+        (RescheduleOption.nextWeek, 15),
+      ]);
+    });
+
+    test('Sunday: next Saturday; next week is tomorrow, left out', () {
+      expect(on(14), [
+        (RescheduleOption.tomorrow, 15),
+        (RescheduleOption.weekend, 20),
+      ]);
+    });
+
+    test('Monday: next week is the Monday after', () {
+      expect(on(15), [
+        (RescheduleOption.tomorrow, 16),
+        (RescheduleOption.weekend, 20),
+        (RescheduleOption.nextWeek, 22),
+      ]);
+    });
+  });
 }
