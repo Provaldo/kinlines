@@ -239,7 +239,7 @@
   "@status_due": {
     "description": "Contact status: it is time to reach out to this person."
   },
-  "status_overdue": "Overdue",
+  "status_overdue": "Waiting",
   "@status_overdue": {
     "description": "Contact status: the reach-out goal for this person has passed. Keep the tone calm, not alarming."
   },
@@ -1030,19 +1030,19 @@
   "@picker_title": {
     "description": "Title of the person picker before logging an interaction."
   },
-  "followUps_title": "Follow-ups",
+  "followUps_title": "Reconnects",
   "@followUps_title": {
     "description": "Section heading on a person page: planned next contacts."
   },
-  "followUps_add": "Add follow-up",
+  "followUps_add": "Add a reconnect",
   "@followUps_add": {
     "description": "Button / menu item that opens the follow-up sheet."
   },
-  "followUp_sheetTitle": "Follow up",
+  "followUp_sheetTitle": "Reconnect",
   "@followUp_sheetTitle": {
     "description": "Title of the sheet that adds a follow-up."
   },
-  "followUp_editTitle": "Edit follow-up",
+  "followUp_editTitle": "Edit reconnect",
   "@followUp_editTitle": {
     "description": "Title of the sheet that edits a follow-up."
   },
@@ -1098,15 +1098,15 @@
   "@followUp_dismiss": {
     "description": "Menu item: drop the follow-up without doing it."
   },
-  "followUp_doneSnack": "Follow-up done",
+  "followUp_doneSnack": "Reconnect done",
   "@followUp_doneSnack": {
     "description": "Snackbar after marking a follow-up done."
   },
-  "followUp_dismissedSnack": "Follow-up dismissed",
+  "followUp_dismissedSnack": "Reconnect dismissed",
   "@followUp_dismissedSnack": {
     "description": "Snackbar after dismissing a follow-up."
   },
-  "followUp_overdue": "{days, plural, =1{Overdue · 1 day} other{Overdue · {days} days}}",
+  "followUp_overdue": "{days, plural, =1{Waiting · 1 day} other{Waiting · {days} days}}",
   "@followUp_overdue": {
     "description": "Follow-up whose day has passed.",
     "placeholders": {
@@ -1115,11 +1115,11 @@
       }
     }
   },
-  "followUp_label": "Follow up",
+  "followUp_label": "Reconnect",
   "@followUp_label": {
     "description": "Label of a follow-up row in Upcoming, e.g. \"Follow up · ask about the exam\"."
   },
-  "followUp_completeTitle": "{count, plural, =1{Mark the follow-up as done?} other{Mark {count} follow-ups as done?}}",
+  "followUp_completeTitle": "{count, plural, =1{Mark the reconnect as done?} other{Mark {count} reconnects as done?}}",
   "@followUp_completeTitle": {
     "description": "Dialog after logging an interaction with someone who has due follow-ups.",
     "placeholders": {
@@ -1136,15 +1136,15 @@
   "@followUp_completeNo": {
     "description": "Dialog button."
   },
-  "upcoming_overdue": "Overdue",
+  "upcoming_overdue": "Waiting",
   "@upcoming_overdue": {
     "description": "Upcoming tab section for follow-ups whose day has passed."
   },
-  "picker_titleFollowUp": "Follow up with…",
+  "picker_titleFollowUp": "Reconnect with…",
   "@picker_titleFollowUp": {
     "description": "Title of the person picker before adding a follow-up."
   },
-  "followUp_added": "Follow-up added",
+  "followUp_added": "Reconnect added",
   "@followUp_added": {
     "description": "Snackbar after adding a follow-up from the People tab."
   },
@@ -1152,7 +1152,7 @@
   "@notif_channelName": {
     "description": "Android notification channel name (system settings)."
   },
-  "notif_channelDescription": "Birthdays, important dates and follow-ups",
+  "notif_channelDescription": "Birthdays, important dates and reconnects",
   "@notif_channelDescription": {
     "description": "Android notification channel description."
   },
@@ -1192,7 +1192,7 @@
       }
     }
   },
-  "notif_followUp": "A follow-up for today",
+  "notif_followUp": "A reconnect for today",
   "@notif_followUp": {
     "description": "Notification text for a follow-up. No name, never the topics: it can show on the lock screen (BR-REM-03, BR-FU-05)."
   },
@@ -1200,7 +1200,7 @@
   "@settings_reminders": {
     "description": "Settings entry."
   },
-  "settings_remindersSubtitle": "Birthdays, dates and follow-ups",
+  "settings_remindersSubtitle": "Birthdays, dates and reconnects",
   "@settings_remindersSubtitle": {
     "description": "Secondary text under the Reminders settings entry."
   },
@@ -1236,7 +1236,7 @@
   "@permission_title": {
     "description": "Title of the dialog shown before the system permission prompt."
   },
-  "permission_body": "Circles can remind you of birthdays and follow-ups. Reminders stay on your phone.",
+  "permission_body": "Circles can remind you of birthdays and reconnects. Reminders stay on your phone.",
   "@permission_body": {
     "description": "Explains why notifications are needed."
   },
@@ -1297,7 +1297,7 @@
   "@circleReminders_other": {
     "description": "Row label."
   },
-  "circleReminders_followUps": "Follow-ups",
+  "circleReminders_followUps": "Reconnects",
   "@circleReminders_followUps": {
     "description": "Row label."
   },
@@ -1620,7 +1620,7 @@
       }
     }
   },
-  "status_overdueDays": "{days, plural, =1{Overdue · 1 day} other{Overdue · {days} days}}",
+  "status_overdueDays": "{days, plural, =1{Waiting · 1 day} other{Waiting · {days} days}}",
   "@status_overdueDays": {
     "description": "Contact status text.",
     "placeholders": {
@@ -1641,7 +1641,7 @@
   "@reachOut_today": {
     "description": "Section: dates and follow-ups today."
   },
-  "reachOut_overdue": "Overdue",
+  "reachOut_overdue": "Waiting",
   "@reachOut_overdue": {
     "description": "Section."
   },
@@ -1666,7 +1666,7 @@
       }
     }
   },
-  "reachOut_followUp": "Follow-up: {topics}",
+  "reachOut_followUp": "Reconnect: {topics}",
   "@reachOut_followUp": {
     "description": "Reason on a card; topics are shown only inside the app.",
     "placeholders": {
@@ -1675,11 +1675,11 @@
       }
     }
   },
-  "reachOut_followUpNoTopics": "Follow-up",
+  "reachOut_followUpNoTopics": "Reconnect",
   "@reachOut_followUpNoTopics": {
     "description": "Reason on a card when the follow-up has no topics."
   },
-  "reachOut_followUpOverdue": "{days, plural, =1{Follow-up · 1 day overdue} other{Follow-up · {days} days overdue}}",
+  "reachOut_followUpOverdue": "{days, plural, =1{Reconnect · waiting 1 day} other{Reconnect · waiting {days} days}}",
   "@reachOut_followUpOverdue": {
     "description": "Reason for an overdue follow-up.",
     "placeholders": {
@@ -2399,7 +2399,7 @@
       }
     }
   },
-  "received_followUp": "Add a follow-up next",
+  "received_followUp": "Add a reconnect next",
   "@received_followUp": {
     "description": "Switch: open the follow-up sheet after adding (F-006)."
   },
@@ -2814,7 +2814,7 @@
       }
     }
   },
-  "restore_counts": "{people} people · {interactions} interactions · {followUps} follow-ups",
+  "restore_counts": "{people} people · {interactions} interactions · {followUps} reconnects",
   "@restore_counts": {
     "description": "Restore screen counts (F-013).",
     "placeholders": {
@@ -2898,7 +2898,7 @@
   "@deleteAll_title": {
     "description": "Confirm screen (BR-DATA-02) (F-013)."
   },
-  "deleteAll_body": "Everything in Circles will be erased from this phone: people, notes, dates, interactions, follow-ups, goals, your cards, settings and the app lock. This can't be undone.",
+  "deleteAll_body": "Everything in Circles will be erased from this phone: people, notes, dates, interactions, reconnects, goals, your cards, settings and the app lock. This can't be undone.",
   "@deleteAll_body": {
     "description": "Confirm screen (F-013)."
   },
@@ -2970,7 +2970,7 @@
   "@tour_reachOutTitle": {
     "description": "Tour step title (reachOut). (F-014)"
   },
-  "tour_reachOutBody": "People whose contact goal is due show up here: overdue first, then today and coming up.",
+  "tour_reachOutBody": "People whose contact goal has come up show here: those waiting longest first, then today and coming up.",
   "@tour_reachOutBody": {
     "description": "Tour step text (reachOut). (F-014)"
   },
@@ -3018,7 +3018,7 @@
   "@tour_factsTitle": {
     "description": "Tour step title (facts). (F-014)"
   },
-  "tour_factsBody": "Keep facts, important dates and follow-ups about each person in one place. Pin the ones that matter most.",
+  "tour_factsBody": "Keep facts, important dates and reconnects about each person in one place. Pin the ones that matter most.",
   "@tour_factsBody": {
     "description": "Tour step text (facts). (F-014)"
   },
@@ -3026,7 +3026,7 @@
   "@tour_upcomingTitle": {
     "description": "Tour step title (upcoming). (F-014)"
   },
-  "tour_upcomingBody": "Birthdays, anniversaries, name days and follow-ups, in date order. Reminders let you know in time.",
+  "tour_upcomingBody": "Birthdays, anniversaries, name days and reconnects, in date order. Reminders let you know in time.",
   "@tour_upcomingBody": {
     "description": "Tour step text (upcoming). (F-014)"
   },
@@ -3050,7 +3050,7 @@
   "@tour_remindersTitle": {
     "description": "Tour step title (reminders). (F-014)"
   },
-  "tour_remindersBody": "Choose when reminders for birthdays, dates and follow-ups arrive.",
+  "tour_remindersBody": "Choose when reminders for birthdays, dates and reconnects arrive.",
   "@tour_remindersBody": {
     "description": "Tour step text (reminders). (F-014)"
   },
@@ -3316,7 +3316,7 @@
       }
     }
   },
-  "plan_reasonFollowUp": "Follow-up · {day}",
+  "plan_reasonFollowUp": "Reconnect · {day}",
   "@plan_reasonFollowUp": {
     "description": "Suggestion reason: an open follow-up.",
     "placeholders": {
@@ -3357,5 +3357,43 @@
   "plan_removeShort": "Remove",
   "@plan_removeShort": {
     "description": "Button on a chosen person: takes them off this week's plan (not a delete)."
+  },
+  "settings_info": "About {title}",
+  "@settings_info": {
+    "description": "Info button next to a Settings title (polish #16); read by screen readers.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "settings_infoNow": "Now: {value}",
+  "@settings_infoNow": {
+    "description": "Second line in a Settings info dialog: the current state.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settings_securityInfo": "Lock Circles with your fingerprint, face or a PIN, and choose when it locks again.",
+  "@settings_securityInfo": {
+    "description": "Settings info dialog text."
+  },
+  "settings_backupInfo": "Save an encrypted copy of everything to a file you keep, or restore one.",
+  "@settings_backupInfo": {
+    "description": "Settings info dialog text."
+  },
+  "settings_languageInfo": "The language Circles uses.",
+  "@settings_languageInfo": {
+    "description": "Settings info dialog text."
+  },
+  "settings_phoneRegionInfo": "Used to understand phone numbers saved without a country code.",
+  "@settings_phoneRegionInfo": {
+    "description": "Settings info dialog text."
+  },
+  "common_gotIt": "Got it",
+  "@common_gotIt": {
+    "description": "Closes an explanation dialog."
   }
 }

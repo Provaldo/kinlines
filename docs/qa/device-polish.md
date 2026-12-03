@@ -23,4 +23,13 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 4 | 2026-12-01 | All editor sheets | Save under the navigation buttons | layout | Fixed (ISSUE-014) |
 | 5 | 2026-12-01 | Reach out | "Plan your week" scrolled away with a long list | UX | Fixed: pinned above the list |
 | 6 | 2026-12-01 | Lock screen | Reminder text with a name before unlocking | privacy | Fixed (ISSUE-013): no names |
-| 7 | 2026-12-01 | Various | Wording, spacing, sections that should collapse (owner, details to collect) | polish | Open: this pass |
+| 7 | 2026-12-01 | Various | Wording, spacing, sections that should collapse (owner, details to collect) | polish | Split into rows 10+ |
+| 10 | 2026-12-03 | Everywhere (Greek) | "Εκκρεμότητα" sounds formal, like a task; wanted a warm word about wanting to reconnect ("Επανασύνδεση"), maybe also as the Reach out tab name | wording | Fixed: Επανασύνδεση (EL tab + items); EN item "Reconnect", tab stays "Reach out" |
+| 11 | 2026-12-03 | Reach out, Upcoming, profile | "Καθυστερεί · N μέρες" sounds like blame; prefer "Σε αναμονή" (it's fine not to do it at once: find a good moment, not a deadline) | wording | Fixed: "Σε αναμονή" / "Waiting" |
+| 12 | 2026-12-03 | Follow-ups | No quick way to move an overdue follow-up: add "Reschedule" to a later day / time | feature | Open |
+| 13 | 2026-12-03 | Reach out | Feels crowded: more space between cards and sections | layout | Fixed: more space between cards, reasons and sections |
+| 14 | 2026-12-03 | Reach out cards | "More" is a text button, "Log" a filled one: make both text buttons | layout | Fixed: Log is a text button like More |
+| 15 | 2026-12-03 | App shell | Switch tabs by swiping left / right too, not only the bottom bar | feature | Open |
+| 16 | 2026-12-03 | Settings | A wall of text: show only group titles, each with an info button that explains it | layout | Fixed: titles + (i) with the details and current state |
+| 17 | 2026-12-03 | Circles | Can only delete a circle; want to turn one off and back on later | feature | Open |
+| 18 | 2026-12-03 | Tour (F-014) | Too much at once, nothing sticks. Wanted: 1) the app's goal, 2) a map of the 4 tabs and what each is for, 3) then each tab's key parts; each tab's part can be replayed alone | feature | Open |

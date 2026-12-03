@@ -97,7 +97,7 @@ void main() {
       l10n,
     );
     expect((n.id, n.payload), (42, 'p'));
-    expect(n.title, 'A follow-up for today');
+    expect(n.title, 'A reconnect for today');
     expect(n.title, isNot(contains('Ann')));
   });
 }

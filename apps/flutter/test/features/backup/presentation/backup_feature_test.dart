@@ -179,7 +179,7 @@ void main() {
       expect(key('screen-restore'), findsOneWidget);
       expect(find.textContaining('Backup from Nov 20, 2026'), findsOneWidget);
       expect(
-        find.text('312 people · 1204 interactions · 87 follow-ups'),
+        find.text('312 people · 1204 interactions · 87 reconnects'),
         findsOneWidget,
       );
       await expectMeetsA11yGuidelines(tester);

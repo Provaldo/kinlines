@@ -88,3 +88,7 @@ at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.
   it with `showGuardedSheet`, which keeps swipe-to-close (handle `sheet-drag-handle`) but sends the swipe through
   `PopScope` (Flutter's own swipe skips it). All editor sheets do this: log, follow-up, date, fact, circle, important
   person, circle goal, person goal, circle reminders (owner 2026-12-01).
+
+## Settings
+Each entry shows only its title, an info button `settings-<entry>-info` (opens `settings-<entry>-info-dialog` with what
+the group holds and, where useful, "Now: …"; closed by `settings-<entry>-info-close`) and a chevron (polish #16).

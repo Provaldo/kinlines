@@ -94,8 +94,10 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    // The test phone is English: "Phone's language (English)".
-    expect(find.text("Phone's language (English)"), findsOneWidget);
+    // The test phone is English: "Phone's language (English)", under (i).
+    await tapKey(tester, 'settings-language-info');
+    expect(find.text("Now: Phone's language (English)"), findsOneWidget);
+    await tapKey(tester, 'settings-language-info-close');
 
     await tapKey(tester, 'settings-language');
     await tapKey(tester, 'language-el');

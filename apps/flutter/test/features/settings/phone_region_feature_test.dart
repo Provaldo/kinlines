@@ -73,7 +73,9 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    expect(find.text('Automatic (United States)'), findsOneWidget);
+    await tapKey(tester, 'settings-phone-region-info');
+    expect(find.text('Now: Automatic (United States)'), findsOneWidget);
+    await tapKey(tester, 'settings-phone-region-info-close');
     await tapKey(tester, 'settings-phone-region');
     expect(find.byKey(const Key('screen-phone-region')), findsOneWidget);
     expect(find.text('Automatic (United States)'), findsOneWidget);
@@ -97,7 +99,9 @@ void main() {
     expect(settings.phoneRegion, 'GR');
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Greece'), findsOneWidget);
+    await tapKey(tester, 'settings-phone-region-info');
+    expect(find.text('Now: Greece'), findsOneWidget);
+    await tapKey(tester, 'settings-phone-region-info-close');
 
     await importMaria(tester);
     final saved = methods.of(people.byName('Maria')!.id);
@@ -117,7 +121,8 @@ void main() {
 
   testWidgets('no country detected: "Automatic"', (tester) async {
     await pump(tester, device: null);
-    expect(find.text('Automatic'), findsOneWidget);
+    await tapKey(tester, 'settings-phone-region-info');
+    expect(find.text('Now: Automatic'), findsOneWidget);
   });
 
   for (final dark in [false, true]) {

@@ -39,118 +39,88 @@ class SettingsScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TestId(
-                'settings-circles',
-                child: ListTile(
-                  leading: const Icon(Icons.bubble_chart_outlined),
-                  title: Text(l10n.settings_circles),
-                  subtitle: Text(l10n.settings_circlesSubtitle),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.circles),
-                ),
+              // Polish #16: titles only; the details are behind (i).
+              _Row(
+                id: 'settings-circles',
+                icon: Icons.bubble_chart_outlined,
+                title: l10n.settings_circles,
+                info: l10n.settings_circlesSubtitle,
+                onTap: () => context.goNamed(RouteNames.circles),
               ),
-              TestId(
-                'settings-goals',
-                child: ListTile(
-                  leading: const Icon(Icons.track_changes_rounded),
-                  title: Text(l10n.settings_goals),
-                  subtitle: Text(l10n.settings_goalsSubtitle),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.contactGoals),
-                ),
+              _Row(
+                id: 'settings-goals',
+                icon: Icons.track_changes_rounded,
+                title: l10n.settings_goals,
+                info: l10n.settings_goalsSubtitle,
+                onTap: () => context.goNamed(RouteNames.contactGoals),
               ),
-              TestId(
-                'settings-reminders',
-                child: ListTile(
-                  leading: const Icon(Icons.notifications_outlined),
-                  title: Text(l10n.settings_reminders),
-                  subtitle: Text(l10n.settings_remindersSubtitle),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.reminderSettings),
-                ),
+              _Row(
+                id: 'settings-reminders',
+                icon: Icons.notifications_outlined,
+                title: l10n.settings_reminders,
+                info: l10n.settings_remindersSubtitle,
+                onTap: () => context.goNamed(RouteNames.reminderSettings),
               ),
-              TestId(
-                'settings-my-cards',
-                child: ListTile(
-                  leading: const Icon(Icons.badge_outlined),
-                  title: Text(l10n.settings_myCards),
-                  subtitle: Text(l10n.settings_myCardsSubtitle),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.myCards),
-                ),
+              _Row(
+                id: 'settings-my-cards',
+                icon: Icons.badge_outlined,
+                title: l10n.settings_myCards,
+                info: l10n.settings_myCardsSubtitle,
+                onTap: () => context.goNamed(RouteNames.myCards),
               ),
-              TestId(
-                'settings-security',
-                child: ListTile(
-                  leading: const Icon(Icons.lock_outline_rounded),
-                  title: Text(l10n.settings_security),
-                  subtitle: Text(
-                    securitySummary(
-                      lock.settings,
-                      l10n,
-                      biometricsAvailable: lock.biometricsAvailable,
-                    ),
-                  ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.security),
+              _Row(
+                id: 'settings-security',
+                icon: Icons.lock_outline_rounded,
+                title: l10n.settings_security,
+                info: l10n.settings_securityInfo,
+                now: securitySummary(
+                  lock.settings,
+                  l10n,
+                  biometricsAvailable: lock.biometricsAvailable,
                 ),
+                onTap: () => context.goNamed(RouteNames.security),
               ),
-              TestId(
-                'settings-backup',
-                child: ListTile(
-                  leading: const Icon(Icons.backup_outlined),
-                  title: Text(l10n.settings_backup),
-                  subtitle: Text(
-                    lastBackupLabel(
-                      context,
-                      ref.watch(lastBackupProvider).value,
-                    ),
-                  ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.backup),
+              _Row(
+                id: 'settings-backup',
+                icon: Icons.backup_outlined,
+                title: l10n.settings_backup,
+                info: l10n.settings_backupInfo,
+                now: lastBackupLabel(
+                  context,
+                  ref.watch(lastBackupProvider).value,
                 ),
+                onTap: () => context.goNamed(RouteNames.backup),
               ),
-              TestId(
-                'settings-language',
-                child: ListTile(
-                  leading: const Icon(Icons.translate_rounded),
-                  title: Text(l10n.settings_language),
-                  subtitle: Text(
-                    languageLabel(
-                      context,
-                      ref.watch(languageSettingProvider).value,
-                    ),
-                  ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.language),
+              _Row(
+                id: 'settings-language',
+                icon: Icons.translate_rounded,
+                title: l10n.settings_language,
+                info: l10n.settings_languageInfo,
+                now: languageLabel(
+                  context,
+                  ref.watch(languageSettingProvider).value,
                 ),
+                onTap: () => context.goNamed(RouteNames.language),
               ),
-              TestId(
-                'settings-phone-region',
-                child: ListTile(
-                  leading: const Icon(Icons.public_rounded),
-                  title: Text(l10n.settings_phoneRegion),
-                  subtitle: Text(
-                    phoneRegionLabel(
-                      context,
-                      picked: ref.watch(phoneRegionSettingProvider).value,
-                      device: ref.watch(deviceRegionProvider).value,
-                    ),
-                  ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.goNamed(RouteNames.phoneRegion),
+              _Row(
+                id: 'settings-phone-region',
+                icon: Icons.public_rounded,
+                title: l10n.settings_phoneRegion,
+                info: l10n.settings_phoneRegionInfo,
+                now: phoneRegionLabel(
+                  context,
+                  picked: ref.watch(phoneRegionSettingProvider).value,
+                  device: ref.watch(deviceRegionProvider).value,
                 ),
+                onTap: () => context.goNamed(RouteNames.phoneRegion),
               ),
               // F-014 AC5: replays the tour (sample data, nothing changes).
-              TestId(
-                'settings-tour',
-                child: ListTile(
-                  leading: const Icon(Icons.tour_outlined),
-                  title: Text(l10n.settings_tour),
-                  subtitle: Text(l10n.settings_tourSubtitle),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => ref.read(tourProvider.notifier).start(),
-                ),
+              _Row(
+                id: 'settings-tour',
+                icon: Icons.tour_outlined,
+                title: l10n.settings_tour,
+                info: l10n.settings_tourSubtitle,
+                onTap: () => ref.read(tourProvider.notifier).start(),
               ),
               // Dev build only (environments.md): generated test data.
               if (isDev) ...[
@@ -191,4 +161,79 @@ class SettingsScreen extends ConsumerWidget {
     );
     messenger.showSnackBar(appSnackBar(message: l10n.dev_seeded(count)));
   }
+}
+
+/// A Settings entry: icon, title, an info button that explains the group
+/// (and its current state), and a chevron (polish #16).
+class _Row extends StatelessWidget {
+  const new({
+    required this.id,
+    required this.icon,
+    required this.title,
+    required this.info,
+    required this.onTap,
+    this.now,
+  });
+
+  final String id;
+  final IconData icon;
+  final String title;
+  final String info;
+  final String? now;
+  final VoidCallback onTap;
+
+  Future<void> _explain(BuildContext context) => showDialog<void>(
+    context: context,
+    builder: (dialog) => AlertDialog(
+      key: Key('$id-info-dialog'),
+      title: Text(title),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(info),
+          if (now != null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              dialog.l10n.settings_infoNow(now!),
+              style: Theme.of(dialog).textTheme.bodySmall,
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        AppButton(
+          testId: '$id-info-close',
+          label: dialog.l10n.common_gotIt,
+          variant: AppButtonVariant.text,
+          onPressed: () => Navigator.of(dialog).pop(),
+        ),
+      ],
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => TestId(
+    id,
+    child: ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      // (i) at the end of the row, so a tap on the title opens the page.
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TestId(
+            '$id-info',
+            child: IconButton(
+              icon: const Icon(Icons.info_outline_rounded),
+              tooltip: context.l10n.settings_info(title),
+              onPressed: () => _explain(context),
+            ),
+          ),
+          const Icon(Icons.chevron_right_rounded),
+        ],
+      ),
+      onTap: onTap,
+    ),
+  );
 }

@@ -93,7 +93,7 @@ void main() {
       FollowUpDraft(dueDate: DateTime.utc(2027, 3, 12), topics: 'the exam'),
     );
     await pump(tester);
-    expect(scheduled(), [(DateTime(2027, 3, 12, 9), 'A follow-up for today')]);
+    expect(scheduled(), [(DateTime(2027, 3, 12, 9), 'A reconnect for today')]);
   });
 
   testWidgets('AC3 archiving a person and changing the time re-schedule', (
