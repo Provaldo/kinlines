@@ -16,20 +16,34 @@ import 'package:material_ui/material_ui.dart';
 /// Bottom sheet to add or edit a follow-up (F-006). Saves itself and pops
 /// `true`.
 class FollowUpSheet extends ConsumerStatefulWidget {
-  const new({required this.personId, this.followUp, super.key});
+  const new({
+    required this.personId,
+    this.followUp,
+    this.initialDay,
+    super.key,
+  });
 
   final String personId;
 
   /// `null` to add one.
   final FollowUp? followUp;
 
+  /// The day a new one starts on (the day picked on Upcoming's calendar,
+  /// F-021); "In a week" when null or in the past.
+  final DateTime? initialDay;
+
   static Future<bool?> show(
     BuildContext context, {
     required String personId,
     FollowUp? followUp,
+    DateTime? initialDay,
   }) => showGuardedSheet<bool>(
     context: context,
-    builder: (_) => FollowUpSheet(personId: personId, followUp: followUp),
+    builder: (_) => FollowUpSheet(
+      personId: personId,
+      followUp: followUp,
+      initialDay: initialDay,
+    ),
   );
 
   /// Opens the sheet on the root navigator (when the caller's page may be
@@ -46,9 +60,16 @@ class FollowUpSheet extends ConsumerStatefulWidget {
 
 class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
   late final _topics = TextEditingController(text: widget.followUp?.topics);
-  late DateTime _day =
-      widget.followUp?.dueDate ??
-      quickDay(QuickDay.inAWeek, ref.read(todayProvider));
+  late DateTime _day = widget.followUp?.dueDate ?? _startDay();
+
+  DateTime _startDay() {
+    final today = ref.read(todayProvider);
+    final day = widget.initialDay;
+    return day == null || day.isBefore(today)
+        ? quickDay(QuickDay.inAWeek, today)
+        : day;
+  }
+
   late bool _notify = widget.followUp?.notify ?? true;
   late DayTime? _time = widget.followUp?.dueTime;
   String? _error;

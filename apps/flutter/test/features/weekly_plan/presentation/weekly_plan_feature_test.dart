@@ -76,7 +76,7 @@ void main() {
   }
 
   Future<void> openPlan(WidgetTester tester) async {
-    await tapKey(tester, 'btn-plan-card-start');
+    await tapKey(tester, 'btn-plan-nudge-open');
     expect(find.byKey(const Key('screen-weekly-plan')), findsOneWidget);
   }
 
@@ -95,29 +95,16 @@ void main() {
     ),
   );
 
-  group('AC3 BR-PLAN-05 the Reach out card', () {
-    testWidgets('phone check: "Plan your week" stays pinned above a long '
-        'list', (tester) async {
-      for (var i = 0; i < 20; i++) {
-        people.seed('Person $i');
-      }
-      await pump(tester, nowAt: DateTime(2027, 3, 10, 12)); // a Wednesday
-      await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
-      await tester.pumpAndSettle();
-      expect(
-        find.byKey(const Key('btn-reach-out-plan')).hitTestable(),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('not on other days: This week shows "Nothing planned yet" '
-        'and its link opens the flow', (tester) async {
+  group('AC3 BR-PLAN-05 / BR-UP-04 the planning-day nudge', () {
+    testWidgets('F-021: other days, Reach out has no plan link, nudge or '
+        'This week; Upcoming has "Plan your week"', (tester) async {
       people.seed('Maria');
       await pump(tester, nowAt: DateTime(2027, 3, 10, 12)); // a Wednesday
-      expect(find.byKey(const Key('card-plan-week')), findsNothing);
-      expect(find.byKey(const Key('section-thisWeek')), findsOneWidget);
-      expect(find.byKey(const Key('this-week-empty')), findsOneWidget);
-      await tapKey(tester, 'btn-reach-out-plan');
+      expect(find.byKey(const Key('reach-out-plan-nudge')), findsNothing);
+      expect(find.byKey(const Key('btn-reach-out-plan')), findsNothing);
+      expect(find.byKey(const Key('section-thisWeek')), findsNothing);
+      await tapKey(tester, 'tab-upcoming');
+      await tapKey(tester, 'btn-upcoming-plan');
       expect(find.byKey(const Key('screen-weekly-plan')), findsOneWidget);
     });
 
@@ -125,16 +112,14 @@ void main() {
       tester,
     ) async {
       await pump(tester);
-      expect(find.byKey(const Key('card-plan-week')), findsOneWidget);
+      expect(find.byKey(const Key('reach-out-plan-nudge')), findsOneWidget);
       await openPlan(tester);
     });
 
-    testWidgets('"Not this week" hides it until the next plan week', (
-      tester,
-    ) async {
+    testWidgets('✕ hides it until the next plan week', (tester) async {
       await pump(tester);
-      await tapKey(tester, 'btn-plan-card-dismiss');
-      expect(find.byKey(const Key('card-plan-week')), findsNothing);
+      await tapKey(tester, 'btn-plan-nudge-dismiss');
+      expect(find.byKey(const Key('reach-out-plan-nudge')), findsNothing);
       expect(settings.weeklyPlan.cardDismissedWeek, day(8));
     });
 
@@ -143,17 +128,17 @@ void main() {
     ) async {
       settings.weeklyPlan = WeeklyPlanSettings(lastSavedWeek: day(8));
       await pump(tester);
-      expect(find.byKey(const Key('card-plan-week')), findsNothing);
+      expect(find.byKey(const Key('reach-out-plan-nudge')), findsNothing);
       await settings.saveWeeklyPlanSettings(
         const WeeklyPlanSettings(enabled: false),
       );
       await settleAsync(tester);
-      expect(find.byKey(const Key('card-plan-week')), findsNothing);
+      expect(find.byKey(const Key('reach-out-plan-nudge')), findsNothing);
     });
   });
 
   testWidgets('AC5 AC12 plan Maria for Tuesday 19:00 with a note → a timed '
-      'follow-up, shown under This week on Reach out', (tester) async {
+      'follow-up, shown on Upcoming as Planned (F-021)', (tester) async {
     final maria = quietFavorite('Maria');
     await pump(tester);
     await openPlan(tester);
@@ -180,12 +165,17 @@ void main() {
     expect(f.topics, 'ask about the move');
     expect(settings.weeklyPlan.lastSavedWeek, day(8));
 
-    // Back on Reach out: card gone, Maria under This week.
+    // Back on Upcoming (planning lives there); Maria is planned for Tuesday.
     expect(find.text('Your week is planned'), findsOneWidget);
-    expect(find.byKey(const Key('card-plan-week')), findsNothing);
-    expect(find.byKey(const Key('section-thisWeek')), findsOneWidget);
-    expect(find.byKey(Key('reach-out-${maria.id}')), findsOneWidget);
+    expect(find.byKey(const Key('screen-upcoming')), findsOneWidget);
+    await tapKey(tester, 'btn-upcoming-view');
+    expect(find.byKey(Key('upcoming-follow-up-${f.id}')), findsOneWidget);
+    expect(find.textContaining('Planned'), findsOneWidget);
     expect(find.textContaining('ask about the move'), findsOneWidget);
+    // Not on Reach out until her day; the nudge is gone.
+    await tapKey(tester, 'tab-reach-out');
+    expect(find.byKey(const Key('reach-out-plan-nudge')), findsNothing);
+    expect(find.byKey(Key('reach-out-${maria.id}')), findsNothing);
   });
 
   testWidgets('AC4 suggestions with their reason: a birthday this week, a '
@@ -204,7 +194,7 @@ void main() {
       ),
     );
     final cy = people.seed('Cy');
-    await pump(tester, at: '${RoutePaths.reachOut}/${RoutePaths.weeklyPlan}');
+    await pump(tester, at: '${RoutePaths.upcoming}/${RoutePaths.weeklyPlan}');
 
     expect(find.byKey(Key('plan-suggestion-${ann.id}')), findsOneWidget);
     expect(find.textContaining('Birthday'), findsOneWidget);
@@ -262,7 +252,7 @@ void main() {
     final a = await planned(ann.id, day(9));
     final b = await planned(bo.id, day(10));
     settings.weeklyPlan = WeeklyPlanSettings(lastSavedWeek: day(8));
-    await pump(tester, at: '${RoutePaths.reachOut}/${RoutePaths.weeklyPlan}');
+    await pump(tester, at: '${RoutePaths.upcoming}/${RoutePaths.weeklyPlan}');
 
     expect(find.byKey(Key('plan-choice-${ann.id}')), findsOneWidget);
     expect(find.byKey(Key('plan-choice-${bo.id}')), findsOneWidget);
@@ -323,8 +313,10 @@ void main() {
       ),
       isTrue,
     );
-    await tapKey(tester, 'reach-out-menu-${ann.id}');
-    await tapKey(tester, 'btn-reach-out-edit-plan-${ann.id}');
+    await tapKey(tester, 'tab-upcoming');
+    await tapKey(tester, 'btn-upcoming-view');
+    await tapKey(tester, 'upcoming-menu-${ann.id}-2027-03-09');
+    await tapKey(tester, 'upcoming-edit-${followUps.all.single.id}');
     await tapKey(tester, 'follow-up-time-clear');
     await tapKey(tester, 'btn-save-follow-up');
     expect(followUps.all.single.dueTime, isNull);

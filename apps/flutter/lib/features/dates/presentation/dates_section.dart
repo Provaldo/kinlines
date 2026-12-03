@@ -75,7 +75,12 @@ class DatesSection extends ConsumerWidget {
             label: l10n.dates_add,
             icon: Icons.add_rounded,
             variant: AppButtonVariant.text,
-            onPressed: () => _edit(context, ref, dates, null),
+            onPressed: () => editImportantDate(
+              context,
+              ref,
+              personId: personId,
+              dates: dates,
+            ),
           ),
         ),
         if (dates.isEmpty)
@@ -93,7 +98,13 @@ class DatesSection extends ConsumerWidget {
               leading: Icon(d.kind.icon),
               title: Text(context.dateTitle(d)),
               subtitle: Text(_subtitle(context, d, today)),
-              onTap: () => _edit(context, ref, dates, d),
+              onTap: () => editImportantDate(
+                context,
+                ref,
+                personId: personId,
+                dates: dates,
+                date: d,
+              ),
             ),
           ),
       ],
@@ -112,46 +123,48 @@ class DatesSection extends ConsumerWidget {
       ],
     ].join(' · ');
   }
+}
 
-  Future<void> _edit(
-    BuildContext context,
-    WidgetRef ref,
-    List<ImportantDate> dates,
-    ImportantDate? date,
-  ) async {
-    final controller = ref.read(datesControllerProvider.notifier);
-    final messenger = ScaffoldMessenger.of(context);
-    final l10n = context.l10n;
-    final circleId = ref.read(personProvider(personId)).value?.circleId;
-    final result = await DateEditorSheet.show(
-      context,
-      existing: dates,
-      date: date,
-      circleRules:
-          ref.read(circleRulesProvider).value?[circleId] ??
-          const ReminderRules(),
-    );
-    switch (result) {
-      case DateSaved(:final draft) when date == null:
-        await controller.create(personId, draft);
-        await maybeExplainReminderPermission(ref);
-      case DateSaved(:final draft):
-        await controller.update(date!.id, draft);
-        await maybeExplainReminderPermission(ref);
-      case DateDeleted():
-        await controller.delete(date!.id);
-        messenger
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            appSnackBar(
-              message: l10n.date_deleted,
-              actionLabel: l10n.common_undo,
-              actionId: 'btn-undo',
-              onAction: () => controller.undoDelete(date.id),
-            ),
-          );
-      case null:
-        break;
-    }
+/// Add ([date] null) or edit one of [personId]'s dates in the date sheet, then
+/// save, delete with Undo (F-004). Also used by Upcoming (F-021).
+Future<void> editImportantDate(
+  BuildContext context,
+  WidgetRef ref, {
+  required String personId,
+  required List<ImportantDate> dates,
+  ImportantDate? date,
+}) async {
+  final controller = ref.read(datesControllerProvider.notifier);
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = context.l10n;
+  final circleId = ref.read(personProvider(personId)).value?.circleId;
+  final result = await DateEditorSheet.show(
+    context,
+    existing: dates,
+    date: date,
+    circleRules:
+        ref.read(circleRulesProvider).value?[circleId] ?? const ReminderRules(),
+  );
+  switch (result) {
+    case DateSaved(:final draft) when date == null:
+      await controller.create(personId, draft);
+      await maybeExplainReminderPermission(ref);
+    case DateSaved(:final draft):
+      await controller.update(date!.id, draft);
+      await maybeExplainReminderPermission(ref);
+    case DateDeleted():
+      await controller.delete(date!.id);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          appSnackBar(
+            message: l10n.date_deleted,
+            actionLabel: l10n.common_undo,
+            actionId: 'btn-undo',
+            onAction: () => controller.undoDelete(date.id),
+          ),
+        );
+    case null:
+      break;
   }
 }

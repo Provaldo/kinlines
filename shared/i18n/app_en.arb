@@ -1124,10 +1124,6 @@
   "@followUp_completeNo": {
     "description": "Dialog button."
   },
-  "upcoming_overdue": "Waiting",
-  "@upcoming_overdue": {
-    "description": "Upcoming tab section for follow-ups whose day has passed."
-  },
   "picker_titleFollowUp": "Reconnect with…",
   "@picker_titleFollowUp": {
     "description": "Title of the person picker before adding a follow-up."
@@ -1244,17 +1240,9 @@
   "@remind_circleDefault": {
     "description": "Reminder choice: use the circle setting."
   },
-  "remind_off": "Off",
-  "@remind_off": {
-    "description": "Reminder choice."
-  },
   "remind_onDay": "On the day",
   "@remind_onDay": {
     "description": "Reminder choice."
-  },
-  "remind_on": "On",
-  "@remind_on": {
-    "description": "Reminder choice (follow-ups)."
   },
   "circles_reminders": "Reminders",
   "@circles_reminders": {
@@ -2068,10 +2056,6 @@
         "type": "String"
       }
     }
-  },
-  "qa_more": "More",
-  "@qa_more": {
-    "description": "Reach out card button opening the other quick actions."
   },
   "qa_sheetTitle": "Reach {name}",
   "@qa_sheetTitle": {
@@ -3135,59 +3119,9 @@
       }
     }
   },
-  "reachOut_thisWeek": "This week",
-  "@reachOut_thisWeek": {
-    "description": "Reach out section with the people planned this week (BR-REACH-03)."
-  },
-  "reachOut_planned": "Planned · {when}",
-  "@reachOut_planned": {
-    "description": "Reason on a Reach out card: planned for a day (and time).",
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "reachOut_plannedTopics": "Planned · {when}: {topics}",
-  "@reachOut_plannedTopics": {
-    "description": "Reason with the plan note (shown in the app only, BR-FU-05).",
-    "placeholders": {
-      "when": {
-        "type": "String"
-      },
-      "topics": {
-        "type": "String"
-      }
-    }
-  },
-  "reachOut_editPlan": "Edit",
-  "@reachOut_editPlan": {
-    "description": "Button on a planned card: edit the planned follow-up."
-  },
-  "reachOut_editPlanTooltip": "Edit the plan with {name}",
-  "@reachOut_editPlanTooltip": {
-    "description": "Screen-reader label of the Edit button.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "reachOut_planLink": "Plan your week",
   "@reachOut_planLink": {
     "description": "Link at the end of the This week section; opens the planning flow."
-  },
-  "plan_cardTitle": "Plan your week",
-  "@plan_cardTitle": {
-    "description": "Card at the top of Reach out (BR-PLAN-05)."
-  },
-  "plan_cardBody": "Who would you like to connect with this week?",
-  "@plan_cardBody": {
-    "description": "Card text."
-  },
-  "plan_cardStart": "Plan",
-  "@plan_cardStart": {
-    "description": "Card button that opens the planning flow."
   },
   "plan_cardDismiss": "Not this week",
   "@plan_cardDismiss": {
@@ -3334,10 +3268,6 @@
   "@reminders_weeklyPlanTime": {
     "description": "Row: time of the weekly planning reminder."
   },
-  "reachOut_thisWeekEmpty": "Nothing planned yet.",
-  "@reachOut_thisWeekEmpty": {
-    "description": "This week section on Reach out when nothing is planned (F-016); followed by the Plan your week link."
-  },
   "plan_removeShort": "Remove",
   "@plan_removeShort": {
     "description": "Button on a chosen person: takes them off this week's plan (not a delete)."
@@ -3451,21 +3381,131 @@
       }
     }
   },
-  "reschedule_tooltip": "Reschedule the reconnect with {name}",
-  "@reschedule_tooltip": {
-    "description": "Screen-reader label of a Reach out card's Reschedule button.",
+  "reachOut_moreWays": "Other ways to reach them",
+  "@reachOut_moreWays": {
+    "description": "Reach out card ⋮ menu: opens every way to contact the person."
+  },
+  "upcoming_viewCalendar": "Calendar",
+  "@upcoming_viewCalendar": {
+    "description": "Upcoming app bar: switch to the month calendar (F-021)."
+  },
+  "upcoming_viewList": "List",
+  "@upcoming_viewList": {
+    "description": "Upcoming app bar: switch to the list (F-021)."
+  },
+  "upcoming_monthPrev": "Previous month",
+  "@upcoming_monthPrev": {
+    "description": "Calendar: go to the previous month."
+  },
+  "upcoming_monthNext": "Next month",
+  "@upcoming_monthNext": {
+    "description": "Calendar: go to the next month."
+  },
+  "upcoming_dayEmpty": "Nothing on this day",
+  "@upcoming_dayEmpty": {
+    "description": "Calendar: the picked day has no items."
+  },
+  "upcoming_legendReconnect": "Reconnects",
+  "@upcoming_legendReconnect": {
+    "description": "Calendar legend: dot colour for reconnects."
+  },
+  "upcoming_legendBirthday": "Birthdays",
+  "@upcoming_legendBirthday": {
+    "description": "Calendar legend: dot colour for birthdays."
+  },
+  "upcoming_legendNameDay": "Name days",
+  "@upcoming_legendNameDay": {
+    "description": "Calendar legend: dot colour for name days."
+  },
+  "upcoming_legendOther": "Other dates",
+  "@upcoming_legendOther": {
+    "description": "Calendar legend: dot colour for anniversaries and other dates."
+  },
+  "upcoming_planned": "Planned",
+  "@upcoming_planned": {
+    "description": "Marks a reconnect from the weekly plan (icon + text)."
+  },
+  "upcoming_openProfile": "Open profile",
+  "@upcoming_openProfile": {
+    "description": "Upcoming row ⋮ menu: open the person's page."
+  },
+  "reachOut_planNudge": "It's your planning day",
+  "@reachOut_planNudge": {
+    "description": "Reach out one-line nudge on the planning day (BR-UP-04)."
+  },
+  "upcoming_moreDots": "{count}+",
+  "@upcoming_moreDots": {
+    "description": "Calendar day: more items than dots, e.g. '3+'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcoming_menuTooltip": "Options for {name}",
+  "@upcoming_menuTooltip": {
+    "description": "Upcoming row ⋮ menu tooltip.",
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "reachOut_editPlanMenu": "Edit the plan",
-  "@reachOut_editPlanMenu": {
-    "description": "Reach out card ⋮ menu: edit this week's planned reconnect."
+  "upcoming_editWhat": "Edit: {what}",
+  "@upcoming_editWhat": {
+    "description": "Upcoming row ⋮ menu when a row has several items: edit this one.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
   },
-  "reachOut_moreWays": "Other ways to reach them",
-  "@reachOut_moreWays": {
-    "description": "Reach out card ⋮ menu: opens every way to contact the person."
+  "upcoming_dayItems": "{day}: {items}",
+  "@upcoming_dayItems": {
+    "description": "Screen reader text of a calendar day, e.g. 'Friday 12 December: 1 birthday, 2 reconnects'.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "upcoming_countReconnects": "{count, plural, =1{1 reconnect} other{{count} reconnects}}",
+  "@upcoming_countReconnects": {
+    "description": "Calendar day screen reader count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcoming_countBirthdays": "{count, plural, =1{1 birthday} other{{count} birthdays}}",
+  "@upcoming_countBirthdays": {
+    "description": "Calendar day screen reader count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcoming_countNameDays": "{count, plural, =1{1 name day} other{{count} name days}}",
+  "@upcoming_countNameDays": {
+    "description": "Calendar day screen reader count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upcoming_countOther": "{count, plural, =1{1 other date} other{{count} other dates}}",
+  "@upcoming_countOther": {
+    "description": "Calendar day screen reader count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

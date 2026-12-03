@@ -392,6 +392,9 @@ abstract final class AppSizes {
 
   /// Height of the tour tip arrow pointing at the spotlight (F-014).
   static const double tourArrow = 10;
+
+  /// A dot on an Upcoming calendar day, one per item (F-021).
+  static const double calendarDot = 6;
 }
 
 abstract final class AppDurations {

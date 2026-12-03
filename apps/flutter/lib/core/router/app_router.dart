@@ -57,20 +57,6 @@ GoRouter appRouter(Ref ref) {
                 name: RouteNames.reachOut,
                 path: RoutePaths.reachOut,
                 builder: (context, state) => const ReachOutScreen(),
-                routes: [
-                  GoRoute(
-                    name: RouteNames.weeklyPlan,
-                    path: RoutePaths.weeklyPlan,
-                    builder: (context, state) => const WeeklyPlanScreen(),
-                  ),
-                  // Polish #19: "+" on Reach out → pick someone → reconnect.
-                  GoRoute(
-                    name: RouteNames.reachOutAdd,
-                    path: RoutePaths.reachOutAdd,
-                    builder: (context, state) =>
-                        const PersonPickerScreen(forFollowUp: true),
-                  ),
-                ],
               ),
             ],
           ),
@@ -161,6 +147,25 @@ GoRouter appRouter(Ref ref) {
                 name: RouteNames.upcoming,
                 path: RoutePaths.upcoming,
                 builder: (context, state) => const UpcomingScreen(),
+                // F-021: planning lives on Upcoming ("plan ahead").
+                routes: [
+                  GoRoute(
+                    name: RouteNames.weeklyPlan,
+                    path: RoutePaths.weeklyPlan,
+                    builder: (context, state) => const WeeklyPlanScreen(),
+                  ),
+                  // "+" → pick someone → reconnect, on the calendar's day.
+                  GoRoute(
+                    name: RouteNames.upcomingAdd,
+                    path: RoutePaths.upcomingAdd,
+                    builder: (context, state) => PersonPickerScreen(
+                      forFollowUp: true,
+                      initialDay: parseDayParam(
+                        state.uri.queryParameters['day'],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

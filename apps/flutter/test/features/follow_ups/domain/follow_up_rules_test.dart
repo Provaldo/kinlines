@@ -110,42 +110,43 @@ void main() {
     });
   });
 
-  group('BR-FU-03 agenda (Upcoming)', () {
-    test('overdue first (oldest first), then by day; follow-ups before '
-        'dates on the same day, then by name', () {
-      final dateToday = upcoming([
-        (
-          const ImportantDate(
-            id: 'd1',
-            personId: 'a',
-            kind: DateKind.birthday,
-            date: StoredDate(3, 10),
+  group('BR-UP-01 agenda (Upcoming list)', () {
+    test('from tomorrow (today and waiting are on Reach out), by day; '
+        'follow-ups before dates on the same day, then by name', () {
+      final dates = upcoming([
+        for (final (id, person, day) in [
+          ('d1', 'a', 10), // today: out
+          ('d2', 'e', 12),
+        ])
+          (
+            ImportantDate(
+              id: id,
+              personId: person,
+              kind: DateKind.birthday,
+              date: StoredDate(3, day),
+            ),
+            person == 'a' ? 'Ann' : 'Eve',
           ),
-          'Ann',
-        ),
       ], _today);
       final entries = agenda(
-        dates: dateToday,
+        dates: dates,
         followUps: [
-          (_f(DateTime.utc(2027, 3, 8)), 'Zoe'), // overdue 2
-          (_f(DateTime.utc(2027, 3)), 'Bob'), // overdue 9
-          (_f(_today), 'Cleo'), // today
-          (_f(DateTime.utc(2027, 3, 12)), 'Dan'), // this week
+          (_f(DateTime.utc(2027, 3, 8)), 'Zoe'), // waiting: out
+          (_f(_today), 'Cleo'), // today: out
+          (_f(DateTime.utc(2027, 3, 12)), 'Dan'),
+          (_f(DateTime.utc(2027, 3, 11)), 'Bob'),
+          (_f(DateTime.utc(2027, 3, 20)), 'Gus'),
           (_f(DateTime.utc(2027, 5, 30)), 'Far'), // > 60 days: out
-          (_f(DateTime.utc(2027, 3, 2), status: FollowUpStatus.done), 'Done'),
         ],
         today: _today,
       );
-      expect(entries.map((e) => e.label), ['Bob', 'Zoe', 'Cleo', 'Ann', 'Dan']);
+      expect(entries.map((e) => e.label), ['Bob', 'Dan', 'Eve', 'Gus']);
       expect(entries.map((e) => e.group), [
-        AgendaGroup.overdue,
-        AgendaGroup.overdue,
-        AgendaGroup.today,
-        AgendaGroup.today,
         AgendaGroup.thisWeek,
+        AgendaGroup.thisWeek,
+        AgendaGroup.thisWeek,
+        AgendaGroup.later,
       ]);
-      expect(entries.first, isA<AgendaFollowUp>());
-      expect((entries.first as AgendaFollowUp).daysUntil, -9);
     });
   });
 

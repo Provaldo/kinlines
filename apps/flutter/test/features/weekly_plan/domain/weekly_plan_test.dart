@@ -273,28 +273,6 @@ void main() {
     });
   });
 
-  group('BR-REACH-03 this week', () {
-    test('from tomorrow to the week end, by day, time (untimed last), '
-        'name', () {
-      final ann = _p('Ann');
-      final bo = _p('Bo');
-      final cy = _p('Cy');
-      final items = [
-        (_f('1', 'Cy', _d(3, 9)), cy),
-        (_f('2', 'Bo', _d(3, 9), time: const DayTime(19, 0)), bo),
-        (_f('3', 'Ann', _d(3, 8)), ann),
-        (_f('today', 'Ann', sunday), ann),
-        (_f('later', 'Ann', _d(3, 15)), ann),
-        (_f('m', 'Bo', _d(3, 8), origin: FollowUpOrigin.manual), bo),
-      ];
-      expect(thisWeekItems(items, sunday, s).map((e) => e.$1.id), [
-        '3',
-        '2',
-        '1',
-      ]);
-    });
-  });
-
   group('BR-PLAN-01 reminder times', () {
     test('every planning day at the time, after now, before until', () {
       final times = planReminderTimes(

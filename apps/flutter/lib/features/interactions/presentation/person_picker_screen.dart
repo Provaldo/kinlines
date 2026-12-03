@@ -18,10 +18,13 @@ import 'package:material_ui/material_ui.dart';
 /// "Who did you talk to?" before logging from the People tab (F-005 AC3/4).
 /// Test id: `screen-person-picker`.
 class PersonPickerScreen extends ConsumerStatefulWidget {
-  const new({this.forFollowUp = false, super.key});
+  const new({this.forFollowUp = false, this.initialDay, super.key});
 
   /// Picks the person for a follow-up instead of an interaction (F-006).
   final bool forFollowUp;
+
+  /// The new reconnect's day (from Upcoming's calendar, F-021).
+  final DateTime? initialDay;
 
   @override
   ConsumerState<PersonPickerScreen> createState() => _PickerState();
@@ -35,7 +38,11 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
     final root = ref.read(rootNavigatorKeyProvider);
     final l10n = context.l10n;
     if (widget.forFollowUp) {
-      final saved = await FollowUpSheet.show(context, personId: person.id);
+      final saved = await FollowUpSheet.show(
+        context,
+        personId: person.id,
+        initialDay: widget.initialDay,
+      );
       if (saved != true || !mounted) return;
       context.pop();
       messenger.showSnackBar(appSnackBar(message: l10n.followUp_added));

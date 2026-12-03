@@ -90,7 +90,7 @@ void main() {
         const s = RoutePaths.settings;
         final pages = [
           RoutePaths.reachOut,
-          '${RoutePaths.reachOut}/${RoutePaths.weeklyPlan}',
+          '${RoutePaths.upcoming}/${RoutePaths.weeklyPlan}',
           RoutePaths.people,
           person,
           '$person/${RoutePaths.personEdit}',

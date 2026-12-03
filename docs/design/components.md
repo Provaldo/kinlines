@@ -58,8 +58,9 @@ App lock (F-012): Settings `settings-security` > `screen-security` (`switch-app-
 (`btn-close`); `screen-lock` (`btn-unlock-biometrics`, `btn-forgot-pin`); `screen-confirm-identity` (`btn-close`);
 PIN screens use `pin-<digit>`, `pin-delete`, `pin-ok`, `pin-dots`.
 
-Weekly planning (F-016): Reach out `card-plan-week` (`btn-plan-card-start`, `btn-plan-card-dismiss`), section
-`section-thisWeek` (`this-week-empty`), `btn-reach-out-plan` (pinned above the list), planned card (in ⋮) `btn-reach-out-edit-plan-<personId>`; `screen-weekly-plan`
+Weekly planning (F-016, moved to Upcoming by F-021): Reach out's planning-day nudge `reach-out-plan-nudge`
+(`btn-plan-nudge-open`, `btn-plan-nudge-dismiss`); Upcoming `btn-upcoming-plan` (pinned above both views); planned
+reconnects are edited from Upcoming rows (⋮ `upcoming-edit-<followUpId>`); `screen-weekly-plan`
 (`section-plan-carry` with `plan-carry-<followUpId>`, `btn-plan-move-<followUpId>`, `btn-plan-let-go-<followUpId>`,
 `btn-plan-undo-<followUpId>`; `plan-connected` > `plan-connected-<personId>`; `section-plan-suggestions` with
 `plan-suggestion-<personId>`; `field-plan-search` > `plan-search-<personId>`; `section-plan-week` with
@@ -92,9 +93,23 @@ at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.
 ## Settings
 Each entry shows only its title, an info button `settings-<entry>-info` (opens `settings-<entry>-info-dialog` with what
 the group holds and, where useful, "Now: …"; closed by `settings-<entry>-info-close`) and a chevron (polish #16).
-Reach out "+" (polish #19): `btn-reach-out-add` → the person picker (`picker-<personId>`) → the reconnect sheet.
+Upcoming "+" (polish #19, moved by F-021): `btn-upcoming-add` → the person picker (`picker-<personId>`) → the reconnect
+sheet, starting on the day selected on the calendar.
 Reconnect sheet "Remind me": `follow-up-remind-on|off` show what they mean now; `follow-up-remind-help` below.
 Reschedule (BR-FU-06, polish #12): `sheet-reschedule` with `reschedule-tomorrow|weekend|next-week|pick`; opened from the
 profile card menu `follow-up-reschedule-<followUpId>`, a Reach out card's ⋮ `btn-reach-out-reschedule-<personId>` and an
-Upcoming reconnect row `btn-reschedule-<followUpId>`. Pick a day → date picker → optional time picker (Skip keeps the
+Upcoming row's ⋮ `upcoming-reschedule-<followUpId>`. Pick a day → date picker → optional time picker (Skip keeps the
 time). A plain list sheet (no input to lose), so not guarded.
+
+## Upcoming (F-021)
+`screen-upcoming`: app bar toggle `btn-upcoming-view` (calendar ↔ list, remembered), `btn-upcoming-plan`, FAB
+`btn-upcoming-add`, the view inside `upcoming-content`.
+Calendar `upcoming-calendar`: pinned month header with `btn-month-today`, `btn-month-prev`, `btn-month-next`; day cells
+`day-YYYY-MM-DD` (one dot per item, at most 3 then "3+"; TalkBack reads "Friday, March 19: 3 reconnects, 1 birthday");
+legend `upcoming-legend`; the selected day's rows `upcoming-day-list` or `upcoming-day-empty`.
+Dot colours reuse the accent hues: reconnects sky, birthdays rose, name days violet, other dates amber; size
+`AppSizes.calendarDot`.
+Rows (`UpcomingRowCard`, list and calendar): `upcoming-<personId>-<YYYY-MM-DD>`, the same header as Reach out cards
+(`PersonRowHeader`, avatar `…-avatar`), one line per item (`upcoming-<dateId>`, `upcoming-follow-up-<followUpId>`), ⋮
+`upcoming-menu-<personId>-<day>` with `upcoming-reschedule-<followUpId>`, `upcoming-edit-<itemId>`,
+`upcoming-open-<day>`.

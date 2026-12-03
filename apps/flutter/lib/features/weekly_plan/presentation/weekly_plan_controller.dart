@@ -16,21 +16,12 @@ part 'weekly_plan_controller.g.dart';
 Stream<WeeklyPlanSettings> weeklyPlanSettings(Ref ref) =>
     ref.watch(settingsRepositoryProvider).watchWeeklyPlanSettings();
 
-/// BR-PLAN-05: whether Reach out shows the "Plan your week" card.
+/// BR-PLAN-05 / BR-UP-04: whether Reach out shows the planning-day nudge.
 @riverpod
 Future<bool> showWeeklyPlanCard(Ref ref) async => showPlanCard(
   ref.watch(todayProvider),
   await ref.watch(weeklyPlanSettingsProvider.future),
 );
-
-/// BR-REACH-03: this week's planned items for Reach out.
-@riverpod
-Future<List<(FollowUp, Person)>> thisWeekPlanned(Ref ref) async =>
-    thisWeekItems(
-      await ref.watch(activeFollowUpsForRemindersProvider.future),
-      ref.watch(todayProvider),
-      await ref.watch(weeklyPlanSettingsProvider.future),
-    );
 
 /// Everything the planning screen shows, computed once per change.
 typedef WeeklyPlanView = ({
