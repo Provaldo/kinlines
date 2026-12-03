@@ -381,6 +381,7 @@ void main() {
         now: now,
         initialLocation: RoutePaths.reachOut,
       );
+      await tapKey(tester, 'reach-out-menu-${ann.id}');
       await tapKey(tester, 'btn-reach-out-reschedule-${ann.id}');
       await tapKey(tester, 'reschedule-tomorrow');
       expect(followUps.byId(f.id).dueDate, day(11));

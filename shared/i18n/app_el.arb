@@ -698,14 +698,16 @@
   "followUp_remindAllOff": "Οι υπενθυμίσεις είναι κλειστές στις Ρυθμίσεις, οπότε δεν θα έρθει καμία.",
   "followUp_remindHelpTimed": "Αυτή η επανασύνδεση έχει ώρα, οπότε η υπενθύμιση έρχεται τότε.",
   "followUp_remindHelpDaily": "Χωρίς ώρα, η υπενθύμιση έρχεται στην καθημερινή ώρα υπενθυμίσεων ({time}).",
-  "followUp_reschedule": "Μετάθεση",
-  "reschedule_title": "Μετάθεση για…",
+  "followUp_reschedule": "Αναβολή",
+  "reschedule_title": "Αναβολή για…",
   "reschedule_weekend": "Αυτό το Σαββατοκύριακο",
   "reschedule_nextWeekend": "Το επόμενο Σαββατοκύριακο",
   "reschedule_nextWeek": "Την επόμενη εβδομάδα",
   "reschedule_pick": "Επιλογή μέρας…",
   "reschedule_timeHelp": "Θες να βάλεις ώρα; (προαιρετικά)",
   "reschedule_skipTime": "Παράλειψη",
-  "reschedule_moved": "Μετατέθηκε για {day}",
-  "reschedule_tooltip": "Μετάθεση επανασύνδεσης με {name}"
+  "reschedule_moved": "Αναβλήθηκε για {day}",
+  "reschedule_tooltip": "Αναβολή επανασύνδεσης με {name}",
+  "reachOut_editPlanMenu": "Αλλαγή πλάνου",
+  "reachOut_moreWays": "Άλλοι τρόποι επικοινωνίας"
 }

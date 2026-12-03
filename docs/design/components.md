@@ -36,7 +36,7 @@ Import (F-010): `screen-import-contacts`, `menu-import-contacts` (People +), `em
 `screen-language`, `language-system`, `language-<code>` (ADR-0014).
 
 Quick actions (F-011): person page `qa-<kind>` (`call`, `sms`, `email`, `whatsapp`, `viber`, `signal`, `telegram`,
-`instagram`, `messenger`, `facebook`, `linkedin`); Reach out card `qa-<kind>-<personId>`, `btn-reach-out-more-<personId>`;
+`instagram`, `messenger`, `facebook`, `linkedin`); Reach out card `qa-<kind>-<personId>`, ⋮ `reach-out-menu-<personId>` → `btn-reach-out-more-<personId>` (polish #29);
 `sheet-quick-actions` (long-press on a People row / More) with `qa-<kind>` rows and `btn-qa-add-contact`;
 `sheet-log-this` with `btn-log-this`, `btn-log-this-edit`, `btn-log-this-not-now`.
 
@@ -59,7 +59,7 @@ App lock (F-012): Settings `settings-security` > `screen-security` (`switch-app-
 PIN screens use `pin-<digit>`, `pin-delete`, `pin-ok`, `pin-dots`.
 
 Weekly planning (F-016): Reach out `card-plan-week` (`btn-plan-card-start`, `btn-plan-card-dismiss`), section
-`section-thisWeek` (`this-week-empty`), `btn-reach-out-plan` (pinned above the list), planned card `btn-reach-out-edit-plan-<personId>`; `screen-weekly-plan`
+`section-thisWeek` (`this-week-empty`), `btn-reach-out-plan` (pinned above the list), planned card (in ⋮) `btn-reach-out-edit-plan-<personId>`; `screen-weekly-plan`
 (`section-plan-carry` with `plan-carry-<followUpId>`, `btn-plan-move-<followUpId>`, `btn-plan-let-go-<followUpId>`,
 `btn-plan-undo-<followUpId>`; `plan-connected` > `plan-connected-<personId>`; `section-plan-suggestions` with
 `plan-suggestion-<personId>`; `field-plan-search` > `plan-search-<personId>`; `section-plan-week` with
@@ -95,6 +95,6 @@ the group holds and, where useful, "Now: …"; closed by `settings-<entry>-info-
 Reach out "+" (polish #19): `btn-reach-out-add` → the person picker (`picker-<personId>`) → the reconnect sheet.
 Reconnect sheet "Remind me": `follow-up-remind-on|off` show what they mean now; `follow-up-remind-help` below.
 Reschedule (BR-FU-06, polish #12): `sheet-reschedule` with `reschedule-tomorrow|weekend|next-week|pick`; opened from the
-profile card menu `follow-up-reschedule-<followUpId>`, a Reach out card `btn-reach-out-reschedule-<personId>` and an
+profile card menu `follow-up-reschedule-<followUpId>`, a Reach out card's ⋮ `btn-reach-out-reschedule-<personId>` and an
 Upcoming reconnect row `btn-reschedule-<followUpId>`. Pick a day → date picker → optional time picker (Skip keeps the
 time). A plain list sheet (no input to lose), so not guarded.

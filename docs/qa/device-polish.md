@@ -42,3 +42,6 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 25 | 2026-12-03 | Reconnect sheet | "Remind me" options are unclear: say what "Όπως ο κύκλος" / Yes / No mean, e.g. "at 18:00" | wording | Fixed: chips say "Όπως ο κύκλος Φίλοι: στις 18:00" / "Ναι, στις 18:00" / "Χωρίς υπενθύμιση" + a help line |
 | 26 | 2026-12-03 | Reconnect sheet | With a time set, "Όπως ο κύκλος" showed that time, not "the circle's time" | wording | Fixed: circles have no time of their own (only on / off); the help line now says which time applies and why |
 | 27 | 2026-12-03 | Reconnect sheet / circle reminders | Simplify: reconnect reminders are just Yes / No (default Yes); drop the circle setting for reconnects, keep it for dates | UX | Fixed: schema v14 keeps existing behaviour |
+| 28 | 2026-12-03 | Reschedule (Greek) | "Μετάθεση" → "Αναβολή", like reminder / alarm apps | wording | Fixed (EN stays "Reschedule") |
+| 29 | 2026-12-03 | Reach out cards | Too many buttons wrap onto a second row; "More" should be a ⋮ menu at the top right, like the profile's cards | UX | Fixed: ⋮ holds Αναβολή, Αλλαγή πλάνου, Άλλοι τρόποι επικοινωνίας; the row keeps the preferred ways + Καταγραφή |
+| 30 | 2026-12-03 | Upcoming vs Reach out | Same reconnect shows in two styles on two tabs; why both tabs? | UX | Open: owner decision |

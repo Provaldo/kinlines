@@ -37,7 +37,7 @@ through and the next conversation picks up the thread.
   color alone).
 - **Reschedule sheet** (`sheet-reschedule`): title "Reschedule to…", then one row per option with its day
   (`reschedule-tomorrow`, `reschedule-weekend`, `reschedule-next-week`, `reschedule-pick`). Choosing one saves at once,
-  closes, and shows "Moved to Fri, Dec 5" with Undo. Opened from the profile card menu (Reschedule), a Reach out card
+  closes, and shows "Moved to Fri, Dec 5" with Undo. Opened from the profile card menu (Reschedule), a Reach out card's ⋮
   with a reconnect (`btn-reach-out-reschedule-<personId>`, the earliest one) and an Upcoming reconnect row
   (`btn-reschedule-<followUpId>`).
 - **After logging:** the log sheet's success leads to the BR-REM-04 dialog (if any due), then a small "Add follow-up?"

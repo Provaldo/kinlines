@@ -3459,5 +3459,13 @@
         "type": "String"
       }
     }
+  },
+  "reachOut_editPlanMenu": "Edit the plan",
+  "@reachOut_editPlanMenu": {
+    "description": "Reach out card ⋮ menu: edit this week's planned reconnect."
+  },
+  "reachOut_moreWays": "Other ways to reach them",
+  "@reachOut_moreWays": {
+    "description": "Reach out card ⋮ menu: opens every way to contact the person."
   }
 }

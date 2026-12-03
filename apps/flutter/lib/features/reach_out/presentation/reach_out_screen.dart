@@ -175,6 +175,8 @@ class _Empty extends ConsumerWidget {
   }
 }
 
+enum _CardAction { reschedule, editPlan, moreWays }
+
 class _Card extends ConsumerWidget {
   const new({
     required this.entry,
@@ -258,6 +260,12 @@ class _Card extends ConsumerWidget {
           (a, b) => a == null || b.dueDate.isBefore(a.dueDate) ? b : a,
         );
 
+    final menu = [
+      if (firstFollowUp != null) _CardAction.reschedule,
+      if (plannedItem != null) _CardAction.editPlan,
+      if (actions.length > preferred.length) _CardAction.moreWays,
+    ];
+
     return Padding(
       // Room between cards (polish #13).
       padding: const EdgeInsets.symmetric(
@@ -297,6 +305,52 @@ class _Card extends ConsumerWidget {
                     ],
                   ),
                 ),
+                // Polish #29: the less used actions live in ⋮ so the
+                // buttons fit on one row.
+                if (menu.isNotEmpty)
+                  TestId(
+                    'reach-out-menu-${person.id}',
+                    child: PopupMenuButton<_CardAction>(
+                      tooltip: l10n.qa_sheetTitle(name),
+                      onSelected: (a) => switch (a) {
+                        _CardAction.reschedule => rescheduleFollowUp(
+                          context,
+                          ref,
+                          firstFollowUp!,
+                        ),
+                        _CardAction.editPlan => FollowUpSheet.show(
+                          context,
+                          personId: person.id,
+                          followUp: plannedItem,
+                        ),
+                        _CardAction.moreWays => showQuickActionsSheet(
+                          context,
+                          person,
+                        ),
+                      },
+                      itemBuilder: (_) => [
+                        for (final a in menu)
+                          PopupMenuItem(
+                            key: Key(switch (a) {
+                              _CardAction.reschedule =>
+                                'btn-reach-out-reschedule-${person.id}',
+                              _CardAction.editPlan =>
+                                'btn-reach-out-edit-plan-${person.id}',
+                              _CardAction.moreWays =>
+                                'btn-reach-out-more-${person.id}',
+                            }),
+                            value: a,
+                            child: Text(switch (a) {
+                              _CardAction.reschedule =>
+                                l10n.followUp_reschedule,
+                              _CardAction.editPlan =>
+                                l10n.reachOut_editPlanMenu,
+                              _CardAction.moreWays => l10n.reachOut_moreWays,
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: AppSpacing.md),
@@ -346,38 +400,6 @@ class _Card extends ConsumerWidget {
                     icon: a.kind.icon,
                     variant: AppButtonVariant.text,
                     onPressed: () => runQuickAction(context, ref, a, person),
-                  ),
-                if (actions.length > preferred.length)
-                  AppButton(
-                    testId: 'btn-reach-out-more-${person.id}',
-                    label: l10n.qa_more,
-                    semanticLabel: l10n.qa_sheetTitle(name),
-                    icon: Icons.more_horiz_rounded,
-                    variant: AppButtonVariant.text,
-                    onPressed: () => showQuickActionsSheet(context, person),
-                  ),
-                if (plannedItem != null)
-                  AppButton(
-                    testId: 'btn-reach-out-edit-plan-${person.id}',
-                    label: l10n.reachOut_editPlan,
-                    semanticLabel: l10n.reachOut_editPlanTooltip(name),
-                    icon: Icons.edit_outlined,
-                    variant: AppButtonVariant.text,
-                    onPressed: () => FollowUpSheet.show(
-                      context,
-                      personId: person.id,
-                      followUp: plannedItem,
-                    ),
-                  ),
-                if (firstFollowUp != null)
-                  AppButton(
-                    testId: 'btn-reach-out-reschedule-${person.id}',
-                    label: l10n.followUp_reschedule,
-                    semanticLabel: l10n.reschedule_tooltip(name),
-                    icon: Icons.update_rounded,
-                    variant: AppButtonVariant.text,
-                    onPressed: () =>
-                        rescheduleFollowUp(context, ref, firstFollowUp),
                   ),
                 AppButton(
                   testId: 'btn-reach-out-log-${person.id}',
