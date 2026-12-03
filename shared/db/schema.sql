@@ -114,7 +114,7 @@ CREATE TABLE follow_ups (
   due_date                    TEXT NOT NULL,                 -- local day YYYY-MM-DD (BR-FU-01)
   topics                      TEXT,                          -- private (BR-FU-05)
   status                      TEXT NOT NULL DEFAULT 'open',  -- open | done | dismissed
-  notify                      INTEGER CHECK (notify IN (0, 1)),  -- NULL = circle rule (BR-REM-06)
+  notify                      INTEGER CHECK (notify IN (0, 1)),  -- Yes / No, default Yes; NULL only before v14 (BR-REM-06)
   completed_by_interaction_id TEXT REFERENCES interactions (id)  -- BR-REM-04
 );
 
@@ -194,3 +194,7 @@ ALTER TABLE follow_ups ADD COLUMN origin   TEXT NOT NULL DEFAULT 'manual';  -- m
 
 -- Version 13 (ISSUE-012) ------------------------------------------------------
 -- No table change: people.search_key is recomputed (symbols become word breaks, BR-PERSON-04).
+
+-- Version 14 (owner 2026-12-03) ---------------------------------------------
+-- No table change: follow_ups.notify NULL ("like the circle") becomes the circle's choice (1 when it had none);
+-- circles.reminder_rules drops the "follow_up" key. Circles keep their date rules (BR-REM-06).

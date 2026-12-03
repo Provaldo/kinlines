@@ -85,8 +85,8 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
 - [ ] **AC12** — Given a date with an explicit "Remind me" choice, then it wins over its circle's rule; "Circle default"
   follows the circle. Moving the person to another circle re-schedules with the new circle's rule. (BR-REM-06)
 - [ ] **AC13** — "Reset to defaults" on a circle restores the app defaults for that circle.
-- [ ] **AC14** — Given a circle with Follow-ups Off, then follow-ups of its people set to "Circle default" don't notify;
-  a follow-up explicitly set to On still does. (BR-REM-06)
+- [ ] **AC14** — ~~Circle rule for follow-ups~~ (removed 2026-12-03): each follow-up's "Remind me" is Yes / No, Yes by
+  default; circles keep their date rules only. (BR-REM-06)
 
 ## Test plan
 - Unit (pure, clock pinned): `remindersFor(dates, followUps, circleRules, settings, now)` → exact list (times, texts,

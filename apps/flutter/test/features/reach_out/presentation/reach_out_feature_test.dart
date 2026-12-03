@@ -125,7 +125,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: card, matching: find.text('Overdue · 3 days')),
+      find.descendant(of: card, matching: find.text('Waiting · 3 days')),
       findsOneWidget,
     );
   });

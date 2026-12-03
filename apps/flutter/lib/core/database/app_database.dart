@@ -35,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -161,6 +161,45 @@ class AppDatabase extends _$AppDatabase {
             ],
           );
         }
+      },
+      // No schema change: follow-up reminders are a plain Yes / No (owner
+      // 2026-12-03). "Like the circle" (NULL) becomes the circle's choice,
+      // and circles drop their follow-up rule (they keep the date rules).
+      from13To14: (m, schema) async {
+        final circleRules = await customSelect(
+          'SELECT id, reminder_rules FROM circles',
+        ).get();
+        final off = <String>{};
+        for (final c in circleRules) {
+          final raw = c.readNullable<String>('reminder_rules');
+          if (raw == null || raw.isEmpty) continue;
+          final map = jsonDecode(raw) as Map<String, dynamic>;
+          if (map['follow_up'] == false) off.add(c.read<String>('id'));
+          if (map.remove('follow_up') == null) continue;
+          await customUpdate(
+            'UPDATE circles SET reminder_rules = ? WHERE id = ?',
+            variables: [
+              Variable<String>(map.isEmpty ? null : jsonEncode(map)),
+              Variable.withString(c.read<String>('id')),
+            ],
+          );
+        }
+        final open = await customSelect(
+          'SELECT f.id, p.circle_id FROM follow_ups f '
+          'JOIN people p ON p.id = f.person_id WHERE f.notify IS NULL',
+        ).get();
+        for (final r in open) {
+          await customUpdate(
+            'UPDATE follow_ups SET notify = ? WHERE id = ?',
+            variables: [
+              Variable.withBool(!off.contains(r.read<String>('circle_id'))),
+              Variable.withString(r.read<String>('id')),
+            ],
+          );
+        }
+        await customStatement(
+          'UPDATE follow_ups SET notify = 1 WHERE notify IS NULL',
+        );
       },
     ),
     beforeOpen: (details) async {

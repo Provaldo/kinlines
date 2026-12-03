@@ -50,6 +50,14 @@ class ReachOutScreen extends ConsumerWidget {
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
+        floatingActionButton: TestId(
+          'btn-reach-out-add',
+          child: FloatingActionButton(
+            tooltip: l10n.followUps_add,
+            onPressed: () => context.goNamed(RouteNames.reachOutAdd),
+            child: const Icon(Icons.add_rounded),
+          ),
+        ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -77,7 +85,10 @@ class ReachOutScreen extends ConsumerWidget {
                     when value.isEmpty && !showCard && !planOn =>
                   _Empty(),
                 AsyncData(:final value) => ListView(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
+                  // Room for the "+" button over the last card.
+                  padding: const EdgeInsets.only(
+                    bottom: AppSpacing.xxxl + AppSizes.touchTarget,
+                  ),
                   children: [
                     if (showCard) const _PlanCard(),
                     for (final section in ReachOutSection.values)
@@ -86,9 +97,9 @@ class ReachOutScreen extends ConsumerWidget {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(
                             AppSpacing.lg,
+                            AppSpacing.xl,
                             AppSpacing.lg,
-                            AppSpacing.lg,
-                            AppSpacing.sm,
+                            AppSpacing.xs,
                           ),
                           child: SectionHeader(
                             _sectionTitle(context, section),
@@ -234,9 +245,10 @@ class _Card extends ConsumerWidget {
     ].firstOrNull;
 
     return Padding(
+      // Room between cards (polish #13).
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
-        vertical: AppSpacing.xs,
+        vertical: AppSpacing.sm,
       ),
       child: AppCard(
         testId: 'reach-out-${person.id}',
@@ -273,10 +285,10 @@ class _Card extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             for (final (icon, label, badge) in reasons)
               Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                 child: badge != null
                     ? Row(
                         children: [
@@ -348,7 +360,8 @@ class _Card extends ConsumerWidget {
                   label: l10n.reachOut_log,
                   semanticLabel: l10n.reachOut_logTooltip(name),
                   icon: Icons.add_comment_outlined,
-                  variant: AppButtonVariant.secondary,
+                  // Same style as the other card actions (polish #14).
+                  variant: AppButtonVariant.text,
                   onPressed: () => _log(context, ref),
                 ),
               ],

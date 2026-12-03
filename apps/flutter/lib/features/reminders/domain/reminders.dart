@@ -166,7 +166,8 @@ List<PlannedReminder> remindersFor({
     }
   }
   for (final (f, person) in followUps) {
-    if (!f.isOpen || !followUpNotifies(f, circleRules[person.circleId])) {
+    // BR-REM-06: each follow-up's own Yes / No (owner 2026-12-03).
+    if (!f.isOpen || !f.notify) {
       continue;
     }
     // BR-PLAN-04: a follow-up's own time, else the daily reminder time.

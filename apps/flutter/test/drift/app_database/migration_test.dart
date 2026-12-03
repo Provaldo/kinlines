@@ -10,6 +10,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v10.dart' as v10;
 import 'generated/schema_v11.dart' as v11;
 import 'generated/schema_v12.dart' as v12;
+import 'generated/schema_v13.dart' as v13;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
@@ -394,6 +395,43 @@ void main() {
     final p = await db.select(db.people).getSingle();
     expect(p.searchKey, 'αλεξανδροσ anne marie');
     expect(p.firstName, "'Αλέξανδρος");
+    await db.close();
+  });
+
+  test('v13 -> v14 follow-ups "like the circle" become Yes / No; circles '
+      'keep only date rules (owner 2026-12-03)', () async {
+    final schema = await verifier.schemaAt(13);
+    final v13db = v13.DatabaseAtV13(schema.newConnection());
+    await v13db.customStatement(
+      'INSERT INTO circles (id, created_at, updated_at, color_token, '
+      "sort_order, reminder_rules) VALUES ('quiet', '$_t', '$_t', 'sky', 0, "
+      "'{\"birthday\":[],\"follow_up\":false}'), "
+      "('loud', '$_t', '$_t', 'sky', 1, NULL)",
+    );
+    await v13db.customStatement(
+      'INSERT INTO people (id, created_at, updated_at, circle_id, first_name) '
+      "VALUES ('p1', '$_t', '$_t', 'quiet', 'Ann'), "
+      "('p2', '$_t', '$_t', 'loud', 'Bo')",
+    );
+    await v13db.customStatement(
+      'INSERT INTO follow_ups (id, created_at, updated_at, person_id, '
+      'due_date, notify) VALUES '
+      "('f1', '$_t', '$_t', 'p1', '2026-02-03', NULL), "
+      "('f2', '$_t', '$_t', 'p2', '2026-02-03', NULL), "
+      "('f3', '$_t', '$_t', 'p1', '2026-02-03', 1)",
+    );
+    await v13db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 14);
+    final notify = {
+      for (final f in await db.select(db.followUps).get()) f.id: f.notify,
+    };
+    expect(notify, {'f1': false, 'f2': true, 'f3': true});
+    final quiet = await (db.select(
+      db.circles,
+    )..where((c) => c.id.equals('quiet'))).getSingle();
+    expect(quiet.reminderRules, '{"birthday":[]}');
     await db.close();
   });
 }

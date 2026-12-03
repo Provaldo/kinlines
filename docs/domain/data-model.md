@@ -24,8 +24,8 @@ erDiagram
 `color_token` is an accent hue name (`rose`, `sky`, …). An untouched default circle has `name = NULL` and is shown by
 its localized `default_key`; renaming sets `name` (BR-CIRCLE-07).
 Seeded defaults (F-002): close_friends, friends, family, romantic, flirts, business, acquaintances.
-`reminder_rules?` (F-007): JSON map date kind → offsets in days plus `follow_up` (bool), e.g.
-`{"birthday": [], "custom": [0], "follow_up": false}`;
+`reminder_rules?` (F-007): JSON map date kind → offsets in days, e.g.
+`{"birthday": [], "custom": [0]}` (a `follow_up` key existed until schema v14);
 missing kinds / NULL = app defaults (BR-REM-06).
 
 ### Person
@@ -69,7 +69,10 @@ Index on (`person_id`, `occurred_at`) for timelines and last-contacted.
 
 ### FollowUp
 `id`, `person_id`, `due_date` (local day `YYYY-MM-DD`, F-006 decision), `topics?` (what to talk about),
-`status` (open | done | dismissed), `completed_by_interaction_id?`, `notify?` (NULL = circle rule), timestamps.
+`status` (open | done | dismissed), `completed_by_interaction_id?`, `notify` (Yes / No, default Yes; NULL only before schema v14), timestamps.
+Schema v14 changes no table: follow-ups' NULL `notify` ("like the circle") becomes the circle's choice, and
+`circles.reminder_rules` drops `follow_up` (BR-REM-06, owner 2026-12-03).
+
 Schema v13 changes no table: it recomputes `people.search_key` (symbols are word breaks, ISSUE-012).
 
 F-016 (schema v12): `due_time?` (local `HH:MM`, NULL = daily reminder time), `origin` (manual | weekly_plan;

@@ -278,9 +278,14 @@ void main() {
       await tapKey(tester, 'settings-security');
     }
 
-    testWidgets('row shows the state', (tester) async {
+    testWidgets('the (i) on the row explains it and shows the state', (
+      tester,
+    ) async {
       await pump(tester, initialLocation: RoutePaths.settings);
-      expect(find.text('App lock off'), findsOneWidget);
+      expect(find.text('App lock off'), findsNothing, reason: 'titles only');
+      await tapKey(tester, 'settings-security-info');
+      expect(find.text('Now: App lock off'), findsOneWidget);
+      await tapKey(tester, 'settings-security-info-close');
     });
 
     testWidgets('AC1/AC2: turning it on: PIN twice, PIN only without '
@@ -322,7 +327,8 @@ void main() {
 
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('PIN only · 1 minute'), findsOneWidget);
+      await tapKey(tester, 'settings-security-info');
+      expect(find.text('Now: PIN only · 1 minute'), findsOneWidget);
     });
 
     testWidgets('AC1: with biometrics the user picks the method', (

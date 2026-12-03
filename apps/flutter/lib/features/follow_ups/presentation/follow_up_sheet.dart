@@ -7,7 +7,9 @@ import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
+import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,7 +49,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
   late DateTime _day =
       widget.followUp?.dueDate ??
       quickDay(QuickDay.inAWeek, ref.read(todayProvider));
-  late bool? _notify = widget.followUp?.notify;
+  late bool _notify = widget.followUp?.notify ?? true;
   late DayTime? _time = widget.followUp?.dueTime;
   String? _error;
 
@@ -124,6 +126,19 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
     listenable: _topics,
     child: _sheet(context),
   );
+
+  /// Remind me: Yes (with when) / No (polish #25, #27).
+  List<(bool, String, String)> _remindChoices(BuildContext context) {
+    final l10n = context.l10n;
+    final settings = ref.watch(reminderSettingsProvider).value;
+    final at = context.dayTimeText(
+      _time ?? DayTime(settings?.hour ?? 9, settings?.minute ?? 0),
+    );
+    return [
+      (true, l10n.followUp_remindYesAt(at), 'on'),
+      (false, l10n.followUp_remindNo, 'off'),
+    ];
+  }
 
   Widget _sheet(BuildContext context) {
     final l10n = context.l10n;
@@ -219,14 +234,12 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
             const SizedBox(height: AppSpacing.lg),
             Text(l10n.followUp_remind, style: text.titleSmall),
             const SizedBox(height: AppSpacing.sm),
+            // Polish #25: each choice says what it means ("at 18:00").
             Wrap(
               spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
               children: [
-                for (final (value, label, id) in [
-                  (null, l10n.followUp_remindCircle, 'circle'),
-                  (true, l10n.followUp_remindOn, 'on'),
-                  (false, l10n.followUp_remindOff, 'off'),
-                ])
+                for (final (value, label, id) in _remindChoices(context))
                   AppFilterChip(
                     testId: 'follow-up-remind-$id',
                     label: label,
@@ -234,6 +247,18 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
                     onTap: () => setState(() => _notify = value),
                   ),
               ],
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              switch (ref.watch(reminderSettingsProvider).value) {
+                ReminderSettings(enabled: false) => l10n.followUp_remindAllOff,
+                _ when _time != null => l10n.followUp_remindHelpTimed,
+                final s => l10n.followUp_remindHelpDaily(
+                  context.dayTimeText(DayTime(s?.hour ?? 9, s?.minute ?? 0)),
+                ),
+              },
+              key: const Key('follow-up-remind-help'),
+              style: text.bodySmall,
             ),
             if (_error != null) ...[
               const SizedBox(height: AppSpacing.sm),

@@ -63,6 +63,13 @@ GoRouter appRouter(Ref ref) {
                     path: RoutePaths.weeklyPlan,
                     builder: (context, state) => const WeeklyPlanScreen(),
                   ),
+                  // Polish #19: "+" on Reach out → pick someone → reconnect.
+                  GoRoute(
+                    name: RouteNames.reachOutAdd,
+                    path: RoutePaths.reachOutAdd,
+                    builder: (context, state) =>
+                        const PersonPickerScreen(forFollowUp: true),
+                  ),
                 ],
               ),
             ],

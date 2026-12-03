@@ -2,6 +2,7 @@
 abstract final class RouteNames {
   static const reachOut = 'reach-out';
   static const weeklyPlan = 'weekly-plan';
+  static const reachOutAdd = 'reach-out-add';
   static const people = 'people';
   static const personNew = 'person-new';
   static const person = 'person';
@@ -34,6 +35,7 @@ abstract final class RoutePaths {
 
   /// Relative to [reachOut] (F-016).
   static const weeklyPlan = 'plan';
+  static const reachOutAdd = 'add';
   static const people = '/people';
 
   /// Relative to [people].

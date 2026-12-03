@@ -82,7 +82,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 
 ## Follow-ups
 - **BR-FU-01** (Approved, F-006): A follow-up has a due **day** (local, today or later when created), optional topics (trimmed,
-  empty → null) and `notify` (NULL = circle rule, BR-REM-06). Approved (F-016): an optional `due_time` (HH:MM) and an
+  empty → null) and `notify` (Yes / No, default Yes, BR-REM-06). Approved (F-016): an optional `due_time` (HH:MM) and an
   `origin` (manual | weekly_plan).
 - **BR-FU-02** (Approved, F-006): An open follow-up whose day is before today is **overdue** by (today − day) days.
 - **BR-FU-03** (Approved, F-006): Upcoming shows open follow-ups of non-archived, non-deleted people: overdue ones first (oldest
@@ -130,9 +130,10 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   the text on the lock screen (ISSUE-013). Tapping opens the person.
 - **BR-REM-04** (Approved, F-007): Logging an interaction with a person completes their open follow-ups that are due today or
   earlier, after the user confirms.
-- **BR-REM-06** (Approved, F-007): Which reminder applies: the item's explicit setting (a date's `reminder_offsets_days`, a
-  follow-up's `notify`) if set; otherwise its person's circle rule for that kind (`circles.reminder_rules`, incl.
-  `follow_up`); otherwise the app default (BR-REM-01; follow-ups on). `[]` / false means no reminder.
+- **BR-REM-06** (Approved, F-007; changed 2026-12-03): Dates: the date's explicit `reminder_offsets_days` if set;
+  otherwise its person's circle rule for that kind (`circles.reminder_rules`); otherwise the app default (BR-REM-01).
+  `[]` means no reminder. Follow-ups: only their own `notify` (Yes / No, Yes by default); circles have no follow-up rule
+  (owner: one choice made when creating it is simpler; schema v14 turned "like the circle" into the circle's answer).
 - **BR-REM-08** (Approved, F-007 change 1): A reminder is `n` (0–9) `unit` (hour | day | week | month) before a date.
   Days, weeks and months fire at the daily reminder time on the date minus that many calendar days / weeks / months
   (clamped to the month's last day). Hours fire at 00:00 local on the date minus `n` hours. At most 5 per date, no
