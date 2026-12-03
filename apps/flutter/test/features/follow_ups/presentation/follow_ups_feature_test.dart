@@ -72,7 +72,7 @@ void main() {
 
     final f = followUps.openOf(ann.id).single;
     expect(f.dueDate, day(17));
-    expect(f.notify, isNull, reason: 'Circle default');
+    expect(f.notify, isTrue, reason: 'Yes by default');
     expect(find.text('Ask about the exam'), findsOneWidget);
 
     await tester.pageBack();
@@ -122,14 +122,13 @@ void main() {
     expect(find.byKey(const Key('screen-reach-out')), findsOneWidget);
   });
 
-  testWidgets('polish #25: Remind me says what each choice means', (
-    tester,
-  ) async {
+  testWidgets('polish #25 #27: Remind me is Yes (with when) / No, Yes by '
+      'default', (tester) async {
     final ann = people.seed('Ann');
     await pump(tester);
     await tapKey(tester, 'person-${ann.id}');
     await tapKey(tester, 'btn-add-follow-up');
-    expect(find.textContaining(': at 9:00 AM'), findsOneWidget);
+    expect(find.byKey(const Key('follow-up-remind-circle')), findsNothing);
     expect(find.text('Yes, at 9:00 AM'), findsOneWidget);
     expect(find.text('No reminder'), findsOneWidget);
     expect(find.byKey(const Key('follow-up-remind-help')), findsOneWidget);

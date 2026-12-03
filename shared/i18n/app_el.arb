@@ -237,9 +237,6 @@
   "followUp_pickDate": "Διάλεξε ημερομηνία",
   "followUp_topics": "Τι να συζητήσετε (προαιρετικά)",
   "followUp_remind": "Υπενθύμιση",
-  "followUp_remindCircle": "Όπως ο κύκλος",
-  "followUp_remindOn": "Ναι",
-  "followUp_remindOff": "Όχι",
   "followUp_errorPast": "Διάλεξε σήμερα ή κάποια επόμενη μέρα",
   "followUp_done": "Έγινε",
   "followUp_dismiss": "Παράλειψη",
@@ -284,7 +281,6 @@
   "circleReminders_anniversaries": "Επέτειοι",
   "circleReminders_nameDays": "Γιορτές",
   "circleReminders_other": "Άλλες ημερομηνίες",
-  "circleReminders_followUps": "Επανασυνδέσεις",
   "circleReminders_reset": "Επαναφορά προεπιλογών",
   "when_today": "σήμερα",
   "when_tomorrow": "αύριο",
@@ -697,12 +693,9 @@
   "settings_languageInfo": "Η γλώσσα του Circles.",
   "settings_phoneRegionInfo": "Χρησιμοποιείται για να καταλαβαίνει αριθμούς τηλεφώνου χωρίς κωδικό χώρας.",
   "common_gotIt": "Εντάξει",
-  "followUp_remindLikeCircle": "Όπως ο κύκλος {circle}: {state}",
-  "followUp_remindAt": "στις {time}",
-  "followUp_remindNone": "χωρίς υπενθύμιση",
   "followUp_remindYesAt": "Ναι, στις {time}",
   "followUp_remindNo": "Χωρίς υπενθύμιση",
   "followUp_remindAllOff": "Οι υπενθυμίσεις είναι κλειστές στις Ρυθμίσεις, οπότε δεν θα έρθει καμία.",
-  "followUp_remindHelpTimed": "Αυτή η επανασύνδεση έχει ώρα, οπότε η υπενθύμιση έρχεται τότε. Ο κύκλος ορίζει μόνο αν θα έρθει, όχι την ώρα.",
-  "followUp_remindHelpDaily": "Χωρίς ώρα, η υπενθύμιση έρχεται στην καθημερινή ώρα υπενθυμίσεων ({time}). Ο κύκλος ορίζει μόνο αν θα έρθει."
+  "followUp_remindHelpTimed": "Αυτή η επανασύνδεση έχει ώρα, οπότε η υπενθύμιση έρχεται τότε.",
+  "followUp_remindHelpDaily": "Χωρίς ώρα, η υπενθύμιση έρχεται στην καθημερινή ώρα υπενθυμίσεων ({time})."
 }

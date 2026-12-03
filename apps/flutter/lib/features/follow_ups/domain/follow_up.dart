@@ -42,8 +42,8 @@ abstract class FollowUp with _$FollowUp {
     /// Private (BR-FU-05).
     String? topics,
 
-    /// Null = follow the circle rule (BR-REM-06).
-    bool? notify,
+    /// Remind on the day (BR-REM-06): Yes by default.
+    @Default(true) bool notify,
     String? completedByInteractionId,
 
     /// Null = the daily reminder time (BR-PLAN-04).
@@ -62,7 +62,7 @@ abstract class FollowUpDraft with _$FollowUpDraft {
   const factory({
     required DateTime dueDate,
     String? topics,
-    bool? notify,
+    @Default(true) bool notify,
     DayTime? dueTime,
 
     /// Only used when creating; an update keeps the origin.

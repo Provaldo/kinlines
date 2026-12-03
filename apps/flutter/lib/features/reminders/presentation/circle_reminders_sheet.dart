@@ -88,25 +88,6 @@ class _State extends ConsumerState<CircleRemindersSheet> {
                 ),
               ),
             ],
-            const SizedBox(height: AppSpacing.lg),
-            Text(l10n.circleReminders_followUps, style: text.titleSmall),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final (on, label, id) in [
-                  (true, l10n.remind_on, 'on'),
-                  (false, l10n.remind_off, 'off'),
-                ])
-                  AppFilterChip(
-                    testId: 'rule-follow-up-$id',
-                    label: label,
-                    selected: _rules.followUpsOn == on,
-                    onTap: () =>
-                        setState(() => _rules = _rules.copyWith(followUps: on)),
-                  ),
-              ],
-            ),
             const SizedBox(height: AppSpacing.xl),
             AppButton(
               testId: 'btn-save-circle-reminders',

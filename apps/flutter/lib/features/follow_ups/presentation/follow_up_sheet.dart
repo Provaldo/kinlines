@@ -3,14 +3,10 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/people/presentation/people_controller.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/presentation/reminder_settings_screen.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
@@ -53,7 +49,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
   late DateTime _day =
       widget.followUp?.dueDate ??
       quickDay(QuickDay.inAWeek, ref.read(todayProvider));
-  late bool? _notify = widget.followUp?.notify;
+  late bool _notify = widget.followUp?.notify ?? true;
   late DayTime? _time = widget.followUp?.dueTime;
   String? _error;
 
@@ -131,31 +127,14 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
     child: _sheet(context),
   );
 
-  /// The Remind me chips, each with what it means now.
-  List<(bool?, String, String)> _remindChoices(BuildContext context) {
+  /// Remind me: Yes (with when) / No (polish #25, #27).
+  List<(bool, String, String)> _remindChoices(BuildContext context) {
     final l10n = context.l10n;
     final settings = ref.watch(reminderSettingsProvider).value;
     final at = context.dayTimeText(
       _time ?? DayTime(settings?.hour ?? 9, settings?.minute ?? 0),
     );
-    final circleId = ref.watch(personProvider(widget.personId)).value?.circleId;
-    final circle = [
-      for (final c
-          in ref.watch(circlesProvider).value ?? const <CircleWithCount>[])
-        if (c.circle.id == circleId) c.circle,
-    ].firstOrNull;
-    final circleOn = circle?.reminderRules.followUpsOn ?? true;
-    final state = circleOn
-        ? l10n.followUp_remindAt(at)
-        : l10n.followUp_remindNone;
     return [
-      (
-        null,
-        circle == null
-            ? '${l10n.followUp_remindCircle}: $state'
-            : l10n.followUp_remindLikeCircle(context.circleName(circle), state),
-        'circle',
-      ),
       (true, l10n.followUp_remindYesAt(at), 'on'),
       (false, l10n.followUp_remindNo, 'off'),
     ];
