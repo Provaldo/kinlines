@@ -83,7 +83,7 @@ l10n pass.
 - **Part B — The map** (4 steps, the spotlight on each bottom tab) + a closing step. Parts A and B run on first launch
   (6 steps, under a minute).
 - **Part C — Each tab's tour** (2–3 steps): runs the **first time** the user opens that tab (or a person page) after
-  the map, with the same Next / Skip. *(Open question 1.)*
+  the map, with the same Next / Skip (owner, 2026-12-03).
 - **Replay:** Settings → Take the tour opens a short list: Whole tour · Welcome and map · Reach out · People · A person's
   page · Upcoming · Settings (`tour-part-<id>`).
 - Same overlay, sample data sandbox (ADR-0022), Skip confirmation and a11y as today (BR-TOUR-02/03).
@@ -95,7 +95,7 @@ l10n pass.
 | A | 1 | — | Welcome to Circles / Καλώς ήρθες | Stay close to the people who matter. Circles remembers the details and nudges you at the right moment, so you can just be there. / Μείνε κοντά στους ανθρώπους που μετράνε. Το Circles θυμάται τις λεπτομέρειες και σου θυμίζει την κατάλληλη στιγμή, ώστε εσύ απλώς να είσαι εκεί. |
 | B | 2 | Reach out tab | Reach out / Επανασύνδεση | Today: who to get in touch with, and why. / Σήμερα: με ποιον να έρθεις σε επαφή και γιατί. |
 | B | 3 | People tab | People / Άτομα | Everyone you care about, by circle, with what you know about them. / Όλοι όσοι νοιάζεσαι, ανά κύκλο, μαζί με όσα ξέρεις γι' αυτούς. |
-| B | 4 | Upcoming tab | Upcoming / Προσεχώς | What's coming: birthdays, name days and planned reconnects. / Τι έρχεται: γενέθλια, γιορτές και προγραμματισμένες επανασυνδέσεις. |
+| B | 4 | Upcoming tab | Upcoming / Προσεχώς | Your calendar and plans: birthdays, name days, reconnects, planning your week. / Το ημερολόγιο και τα σχέδιά σου: γενέθλια, γιορτές, επανασυνδέσεις, πλάνο εβδομάδας. |
 | B | 5 | Settings tab | Settings / Ρυθμίσεις | Circles, contact goals, reminders and your data. / Κύκλοι, στόχοι επικοινωνίας, υπενθυμίσεις και τα δεδομένα σου. |
 | B | 6 | — | That's the map / Αυτός είναι ο χάρτης | Each page shows you around the first time you open it. / Κάθε σελίδα θα σου δείξει τα βασικά την πρώτη φορά που θα την ανοίξεις. |
 | C Reach out | 1 | A card | Why they're here / Γιατί είναι εδώ | A birthday today, a reconnect, or it's been a while. / Γενέθλια σήμερα, μια επανασύνδεση ή πέρασε καιρός. |
@@ -107,8 +107,9 @@ l10n pass.
 | C Person page | 1 | Contact goal row | How often / Πόσο συχνά | How often you want to be in touch; it follows their circle unless you change it. / Πόσο συχνά θέλεις να τα λέτε· ακολουθεί τον κύκλο, εκτός αν το αλλάξεις. |
 | | 2 | Facts | Remember the details / Θυμήσου τις λεπτομέρειες | Likes, dates, important people: all in one place. / Προτιμήσεις, ημερομηνίες, σημαντικά πρόσωπα: όλα σε ένα σημείο. |
 | | 3 | Add a reconnect | Plan the next time / Σχεδίασε την επόμενη φορά | Pick a day and what to talk about. / Διάλεξε μέρα και τι θα πείτε. |
-| C Upcoming | 1 | A row | What's coming / Τι έρχεται | From tomorrow on, by day. / Από αύριο και μετά, ανά μέρα. |
-| | 2 | Calendar toggle | Your month / Ο μήνας σου | See it as a calendar. / Δες το σαν ημερολόγιο. |
+| C Upcoming | 1 | Calendar | Your month / Ο μήνας σου | Dots show what's on each day; tap a day to see it. / Οι τελείες δείχνουν τι έχει κάθε μέρα· πάτα μια μέρα για να τη δεις. |
+| | 2 | Plan your week | Plan ahead / Σχεδίασε από πριν | Choose who to see this week. / Διάλεξε ποιους θα δεις αυτή την εβδομάδα. |
+| | 3 | + | Add a reconnect / Πρόσθεσε επανασύνδεση | Pick someone and a day. / Διάλεξε άτομο και μέρα. |
 | C Settings | 1 | Contact goals | Contact goals / Στόχοι επικοινωνίας | How often per circle. / Πόσο συχνά ανά κύκλο. |
 | | 2 | Reminders | Reminders / Υπενθυμίσεις | When reminders arrive. / Πότε έρχονται οι υπενθυμίσεις. |
 | | 3 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
@@ -126,6 +127,5 @@ the first time its page opens after the map, until seen; Skip marks only that pa
 - [ ] **AC11** — Users who already finished the old tour see no tour after the update.
 - [ ] **AC12** — ADR-0013 as AC7.
 
-**Open questions (owner):**
-1. Should each tab's part start by itself on the first visit (proposed), or only from Settings?
-2. Texts above: change anything?
+**Decisions (owner, 2026-12-03):** each tab's part starts by itself on the first visit; the texts are fine. The
+Upcoming part follows F-021 (calendar, Plan your week, +).
