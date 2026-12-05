@@ -325,6 +325,36 @@ void main() {
     );
   });
 
+  test('F-022 AC4: gift ideas and their given days survive a backup', () async {
+    await addPerson(phoneA, 'p1', 'Ann');
+    for (final (id, given) in [('g1', null), ('g2', '2026-05-12')]) {
+      await phoneA
+          .into(phoneA.giftIdeas)
+          .insert(
+            GiftIdeasCompanion.insert(
+              id: id,
+              createdAt: t0,
+              updatedAt: t0,
+              personId: 'p1',
+              body: 'Idea $id',
+              givenOn: Value(given),
+            ),
+          );
+    }
+    final f = await backupOfA();
+    for (final restore in [
+      () => BackupEngine(phoneB).merge(f, pw, installId: 'B'),
+      () => BackupEngine(phoneB).replace(f, pw, installId: 'B'),
+    ]) {
+      await restore();
+      final rows = await phoneB.select(phoneB.giftIdeas).get();
+      expect(
+        {for (final r in rows) r.id: (r.body, r.givenOn)},
+        {'g1': ('Idea g1', null), 'g2': ('Idea g2', '2026-05-12')},
+      );
+    }
+  });
+
   test('AC9 / BR-BACKUP-06: an older (v10) backup is upgraded and merged', () async {
     final old = file('old.circlesbackup');
     final quoted = pw.replaceAll("'", "''");

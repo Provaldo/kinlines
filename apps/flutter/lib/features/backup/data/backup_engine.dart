@@ -18,6 +18,7 @@ class BackupEngine {
     'circles',
     'people',
     'facts',
+    'gift_ideas',
     'person_links',
     'important_dates',
     'interactions',

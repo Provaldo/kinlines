@@ -49,6 +49,19 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   notifications, logs or search (BR-REM-03).
 - **BR-FACT-04** (Approved, F-003/F-004): Deleting a fact is a soft delete with Undo (BR-DATA-01).
 
+## Gift ideas
+- **BR-GIFT-01** (Approved, F-022): A gift idea has a non-empty trimmed text (≤ 200); `given_on` NULL = open, else given on
+  that local day.
+- **BR-GIFT-02** (Approved, F-022): The profile lists open ideas newest first, then Given (collapsed) by given day, newest
+  first.
+- **BR-GIFT-03** (Approved, F-022): Suggestions for person P: all non-deleted ideas of other (non-deleted) people,
+  de-duplicated by normalised text (the newest spelling wins), minus texts P already has; filtered by the typed text
+  (normalised "contains"); the ones sharing a word (≥ 3 letters) with P's `like` or `hope` facts first, then the rest;
+  newest first in each group; no cap. Words must match after normalising (accents, case, symbols); there is no stemming,
+  so Greek inflections ("χορός" / "χορού") don't match.
+- **BR-GIFT-04** (Approved, F-022): Gift ideas are private: never in notifications, logs or search outside the profile.
+  Upcoming shows only a count on a birthday row.
+
 ## Important people
 - **BR-LINK-01** (Approved, F-003/F-004): An important person is either a person in the app (`related_person_id`) or a free-text name
   (`name`), never both and never neither.

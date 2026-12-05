@@ -733,5 +733,21 @@
   "circles_resumedSnack": "Ο κύκλος {name} συνεχίζει",
   "circles_offSnack": "Ο κύκλος {name} απενεργοποιήθηκε",
   "circles_pausedChip": "{name} · σε παύση",
-  "goal_paused": "Σε παύση: ο κύκλος {circle} είναι σε παύση"
+  "goal_paused": "Σε παύση: ο κύκλος {circle} είναι σε παύση",
+  "giftIdeas_title": "Ιδέες για δώρα",
+  "giftIdeas_add": "Προσθήκη ιδέας",
+  "giftIdeas_empty": "Καμία ιδέα για δώρο ακόμα. Σημείωσε μία όποτε σου έρθει.",
+  "giftIdeas_history": "Δόθηκαν ({count})",
+  "giftIdeas_givenOn": "Δόθηκε {date}",
+  "giftIdeas_markGiven": "Δόθηκε: {text}",
+  "giftIdeas_edit": "Επεξεργασία",
+  "giftIdeas_deleted": "Η ιδέα διαγράφηκε",
+  "giftIdea_editorNew": "Νέα ιδέα για δώρο",
+  "giftIdea_editorEdit": "Επεξεργασία ιδέας",
+  "giftIdea_field": "Ιδέα για δώρο",
+  "giftIdea_errorRequired": "Γράψε μια ιδέα",
+  "giftIdea_fitsInterests": "Ταιριάζει με τα ενδιαφέροντά τους",
+  "giftIdea_otherIdeas": "Άλλες ιδέες",
+  "giftIdea_suggestionsHint": "Ιδέες που σημείωσες για άλλους. Πάτα μία για να τη χρησιμοποιήσεις.",
+  "upcoming_giftIdeas": "{count, plural, =1{1 ιδέα για δώρο} other{{count} ιδέες για δώρα}}"
 }

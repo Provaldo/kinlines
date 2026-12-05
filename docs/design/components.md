@@ -122,3 +122,10 @@ with "At least one circle stays on" for the last one on) / `circle-on-<id>`; con
 `btn-circle-off-cancel`. Off circles sit under `section-circles-off`, greyed, without a drag handle. A paused row shows
 `circle-paused-<id>` (pause icon + "Paused"). Profile: `person-no-circle` when the circle is off; the goal row says
 "Paused: the Friends circle is paused". People filter chip label "Friends · paused".
+
+## Gift ideas (F-022)
+Profile section `section-gift-ideas` (after Facts): `btn-add-gift-idea` opens the gift idea sheet; rows
+`gift-idea-<id>` with checkbox `gift-given-<id>` and ⋮ `gift-menu-<id>` (`gift-edit-<id>`, `gift-delete-<id>`, Undo
+`btn-undo`); history toggle `btn-gift-history` ("Given (n)"). Sheet: `field-gift-idea`, `btn-save-gift-idea` right
+under the field, then (only when adding) `gift-suggestions` with rows `gift-suggestion-<n>` under "Fits their
+interests" and "Other ideas". The list is part of the sheet's scroll, so it never covers Save.

@@ -37,7 +37,7 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 20 | 2026-12-03 | Upcoming | Switch between the list and a month calendar; days with items get dots (one per item, coloured by kind: reconnects, birthdays, name days, other dates) | feature | Fixed: F-021 (calendar first, one job per tab, same rows) |
 | 21 | 2026-12-03 | Person form | Save is at the bottom, out of sight: pin it | layout | Fixed: Save pinned under the form, above the keyboard |
 | 22 | 2026-12-03 | Settings | Themes to choose from (also to learn which users prefer, counted on the phone, F-017) | feature | Waits for the owner's brand colours |
-| 23 | 2026-12-03 | Profile | Gift ideas: a list with a "given" checkbox (history), and when adding one, suggestions from ideas noted for anyone (some may fit this person too) | feature | Spec: F-022 (Approved) |
+| 23 | 2026-12-03 | Profile | Gift ideas: a list with a "given" checkbox (history), and when adding one, suggestions from ideas noted for anyone (some may fit this person too) | feature | Built: F-022 (gift ideas section after Facts; suggestions in the add sheet) |
 | 24 | 2026-12-03 | Tour | "Θυμήσου τα μικρά" doesn't make sense in Greek | wording | Fixed: "Θυμήσου τις λεπτομέρειες" |
 | 25 | 2026-12-03 | Reconnect sheet | "Remind me" options are unclear: say what "Όπως ο κύκλος" / Yes / No mean, e.g. "at 18:00" | wording | Fixed: chips say "Όπως ο κύκλος Φίλοι: στις 18:00" / "Ναι, στις 18:00" / "Χωρίς υπενθύμιση" + a help line |
 | 26 | 2026-12-03 | Reconnect sheet | With a time set, "Όπως ο κύκλος" showed that time, not "the circle's time" | wording | Fixed: circles have no time of their own (only on / off); the help line now says which time applies and why |
