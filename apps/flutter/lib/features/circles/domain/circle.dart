@@ -49,6 +49,12 @@ abstract class Circle with _$Circle {
 
     /// Reminder rules for this circle's people (F-007, BR-REM-06).
     @Default(ReminderRules()) ReminderRules reminderRules,
+
+    /// When it was turned off (F-020, BR-CIRCLE-08); null = on.
+    DateTime? offAt,
+
+    /// When it was paused (F-020, BR-CIRCLE-09); null = not paused.
+    DateTime? pausedAt,
   }) = _Circle;
 
   const new _();
@@ -57,6 +63,12 @@ abstract class Circle with _$Circle {
   /// default name (BR-CIRCLE-07).
   String displayName(String Function(DefaultCircle) localizedDefault) =>
       name ?? localizedDefault(defaultKey!);
+
+  /// BR-CIRCLE-08: hidden everywhere but Settings → Circles.
+  bool get isOff => offAt != null;
+
+  /// BR-CIRCLE-09: no goal status and no notifications for its people.
+  bool get isPaused => pausedAt != null;
 }
 
 /// A circle with the number of (non-deleted) people in it.

@@ -100,3 +100,7 @@ Existing: BR-CIRCLE-01, BR-CIRCLE-02, BR-DATA-01. New (Draft): BR-CIRCLE-03 … 
 ## Decisions (owner, 2026-11-23)
 - Default circles, order and colors: approved as listed.
 - Users can add their own circles and choose the color (AC3, AC6). Several circles may share a color.
+
+## Change (F-020, 2026-12-05)
+A circle can also be **turned off** (hidden, its people show without a circle, BR-CIRCLE-08) or **paused** (no goals or
+reminders for its people, BR-CIRCLE-09) from its ⋮ menu. Delete now also needs another circle that's on.

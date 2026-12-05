@@ -11,6 +11,7 @@ import 'generated/schema_v10.dart' as v10;
 import 'generated/schema_v11.dart' as v11;
 import 'generated/schema_v12.dart' as v12;
 import 'generated/schema_v13.dart' as v13;
+import 'generated/schema_v14.dart' as v14;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
@@ -432,6 +433,26 @@ void main() {
       db.circles,
     )..where((c) => c.id.equals('quiet'))).getSingle();
     expect(quiet.reminderRules, '{"birthday":[]}');
+    await db.close();
+  });
+
+  test('v14 -> v15 AC6 every circle stays on and not paused (F-020)', () async {
+    final schema = await verifier.schemaAt(14);
+    final v14db = v14.DatabaseAtV14(schema.newConnection());
+    await v14db.customStatement(
+      'INSERT INTO circles (id, created_at, updated_at, color_token, '
+      "sort_order) VALUES ('c1', '$_t', '$_t', 'sky', 0), "
+      "('c2', '$_t', '$_t', 'rose', 1)",
+    );
+    await v14db.close();
+
+    final db = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 15);
+    final rows = await db.select(db.circles).get();
+    expect(rows.map((r) => (r.id, r.offAt, r.pausedAt)), [
+      ('c1', null, null),
+      ('c2', null, null),
+    ]);
     await db.close();
   });
 }

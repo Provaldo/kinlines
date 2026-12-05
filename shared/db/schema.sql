@@ -21,7 +21,9 @@ CREATE TABLE circles (
   icon         TEXT,                      -- reserved (unused in M1)
   sort_order   INTEGER NOT NULL,          -- BR-CIRCLE-06
   is_default   INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0, 1)),
-  reminder_rules TEXT                     -- v7: JSON rules (BR-REM-06), v8: lists of {n, unit}; NULL = app defaults
+  reminder_rules TEXT,                    -- v7: JSON rules (BR-REM-06), v8: lists of {n, unit}; NULL = app defaults
+  off_at       TEXT,                      -- v15: turned off (BR-CIRCLE-08); NULL = on
+  paused_at    TEXT                       -- v15: paused (BR-CIRCLE-09); NULL = not paused
 );
 
 CREATE TABLE people (
@@ -198,3 +200,6 @@ ALTER TABLE follow_ups ADD COLUMN origin   TEXT NOT NULL DEFAULT 'manual';  -- m
 -- Version 14 (owner 2026-12-03) ---------------------------------------------
 -- No table change: follow_ups.notify NULL ("like the circle") becomes the circle's choice (1 when it had none);
 -- circles.reminder_rules drops the "follow_up" key. Circles keep their date rules (BR-REM-06).
+
+-- Version 15 (F-020) -------------------------------------------------------------
+-- circles.off_at, circles.paused_at (both NULL for existing circles: on, not paused).

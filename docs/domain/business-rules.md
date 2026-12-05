@@ -15,6 +15,14 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-CIRCLE-07** (Approved, F-001/F-002): An untouched default circle shows its localized name (`default_key`); once renamed, the
   user's name is shown in every language.
 
+- **BR-CIRCLE-08** (Approved, F-020): An off circle is hidden from every circle list and picker except Settings → Circles;
+  its people show without a circle and its goal doesn't apply; date reminders (with its rules) and reconnects are
+  unchanged. Turning it on restores all of it. At least one circle stays on (also for Delete).
+- **BR-CIRCLE-09** (Approved, F-020): A circle is paused while `paused_at` is set, until the user resumes it. While
+  paused, its people (and their own goals) get no goal status and no notifications (dates or reconnects); everything
+  still shows on Reach out on its day, in Upcoming and on profiles.
+- **BR-CIRCLE-10** (Approved, F-020): Pause and off are independent and can both be set.
+
 ## People
 - **BR-PERSON-01** (Approved, F-001/F-002): First name is required (trimmed, non-empty). All name fields are trimmed; empty optional
   fields are stored as null. Duplicate names are allowed.

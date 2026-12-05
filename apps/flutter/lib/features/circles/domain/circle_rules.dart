@@ -44,6 +44,11 @@ CircleNameValidation validateCircleName(
 /// BR-CIRCLE-04: at least one circle always exists.
 bool canDeleteCircle({required int activeCircleCount}) => activeCircleCount > 1;
 
+/// BR-CIRCLE-08: at least one circle stays on, so [id] can be turned off (or
+/// deleted) only while another circle is on.
+bool canTurnOff(Iterable<Circle> circles, String id) =>
+    circles.any((c) => c.id != id && !c.isOff);
+
 /// BR-CIRCLE-06: moves the circle at [oldIndex] to [newIndex] (final
 /// position) and renumbers `sortOrder` 0..n-1.
 List<Circle> reorderCircles(

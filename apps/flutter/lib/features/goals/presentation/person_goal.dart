@@ -27,14 +27,17 @@ class ContactGoalRow extends ConsumerWidget {
     final s = ref.watch(goalStatusesProvider).value?[person.id];
     if (s == null) return const SizedBox.shrink();
     final circleName = circle == null ? '' : context.circleName(circle!);
-    final line = switch (s.source) {
-      GoalSource.circle => l10n.goal_followsCircle(
-        circleName,
-        context.goalSummary(s.goal!),
-      ),
-      GoalSource.custom => l10n.goal_custom(context.goalSummary(s.goal!)),
-      GoalSource.none => l10n.goal_none,
-    };
+    final line = s.paused
+        // BR-CIRCLE-09.
+        ? l10n.goal_paused(circleName)
+        : switch (s.source) {
+            GoalSource.circle => l10n.goal_followsCircle(
+              circleName,
+              context.goalSummary(s.goal!),
+            ),
+            GoalSource.custom => l10n.goal_custom(context.goalSummary(s.goal!)),
+            GoalSource.none => l10n.goal_none,
+          };
     final badge = badgeOf(s.status);
     final statusText = context.statusText(s.status);
 
@@ -47,11 +50,18 @@ class ContactGoalRow extends ConsumerWidget {
           person: person,
           circle: circle,
           personOverride: ref.read(personGoalsProvider).value?[person.id],
-          circleGoal: ref.read(circleGoalsProvider).value?[person.circleId],
+          // An off circle's goal doesn't apply (BR-CIRCLE-08).
+          circleGoal: circle == null
+              ? null
+              : ref.read(circleGoalsProvider).value?[person.circleId],
         ),
         child: Row(
           children: [
-            const Icon(Icons.track_changes_rounded),
+            Icon(
+              s.paused
+                  ? Icons.pause_circle_outline_rounded
+                  : Icons.track_changes_rounded,
+            ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(

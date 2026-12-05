@@ -115,3 +115,10 @@ Rows (`UpcomingRowCard`, list and calendar): `upcoming-<personId>-<YYYY-MM-DD>`,
 (`PersonRowHeader`, avatar `…-avatar`), one line per item (`upcoming-<dateId>`, `upcoming-follow-up-<followUpId>`), ⋮
 `upcoming-menu-<personId>-<day>` with `upcoming-reschedule-<followUpId>`, `upcoming-edit-<itemId>`,
 `upcoming-open-<day>`.
+
+## Circles: off and paused (F-020)
+Settings → Circles row ⋮ `circle-menu-<id>`: `circle-pause-<id>` / `circle-resume-<id>`, `circle-off-<id>` (disabled
+with "At least one circle stays on" for the last one on) / `circle-on-<id>`; confirm dialog `btn-circle-off-confirm` /
+`btn-circle-off-cancel`. Off circles sit under `section-circles-off`, greyed, without a drag handle. A paused row shows
+`circle-paused-<id>` (pause icon + "Paused"). Profile: `person-no-circle` when the circle is off; the goal row says
+"Paused: the Friends circle is paused". People filter chip label "Friends · paused".

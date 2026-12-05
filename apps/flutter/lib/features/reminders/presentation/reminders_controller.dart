@@ -3,6 +3,7 @@ import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/notifications/notification_service.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/data/circles_providers.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/domain/reminder_offset.dart';
@@ -103,23 +104,40 @@ Locale appLocale([String? picked]) {
 @Riverpod(keepAlive: true)
 Future<int> reminderSync(Ref ref) async {
   ref.watch(todayProvider); // midnight re-sync
-  final settings = await ref.watch(reminderSettingsProvider.future);
-  final dates = await ref.watch(activeDatesForRemindersProvider.future);
-  final followUps = await ref.watch(activeFollowUpsForRemindersProvider.future);
-  final rules = await ref.watch(circleRulesProvider.future);
-  final summary = await ref.watch(summaryCountsProvider.future);
-  final weeklyPlan = await ref.watch(weeklyPlanSettingsProvider.future);
+  // Every watch before the first await (see summaryCounts).
+  final settingsF = ref.watch(reminderSettingsProvider.future);
+  final datesF = ref.watch(activeDatesForRemindersProvider.future);
+  final followUpsF = ref.watch(activeFollowUpsForRemindersProvider.future);
+  final rulesF = ref.watch(circleRulesProvider.future);
+  final summaryF = ref.watch(summaryCountsProvider.future);
+  final weeklyPlanF = ref.watch(weeklyPlanSettingsProvider.future);
+  final statesF = ref.watch(circleStatesProvider.future);
+  final languageF = ref.watch(languageSettingProvider.future);
+  final settings = await settingsF;
+  final dates = await datesF;
+  final followUps = await followUpsF;
+  final rules = await rulesF;
+  final summary = await summaryF;
+  final weeklyPlan = await weeklyPlanF;
+  // BR-CIRCLE-09: no notifications for people in a paused circle.
+  final paused = (await statesF).paused;
 
   final planned = remindersFor(
-    dates: dates,
-    followUps: followUps,
+    dates: [
+      for (final d in dates)
+        if (!paused.contains(d.$2.circleId)) d,
+    ],
+    followUps: [
+      for (final f in followUps)
+        if (!paused.contains(f.$2.circleId)) f,
+    ],
     circleRules: rules,
     settings: settings,
     now: ref.read(clockProvider).now(),
     summary: summary,
     weeklyPlan: weeklyPlan,
   );
-  final language = await ref.watch(languageSettingProvider.future);
+  final language = await languageF;
   final l10n = lookupAppLocalizations(appLocale(language));
   await ref.read(notificationServiceProvider).replaceAll([
     for (final r in planned) toNotification(r, l10n),
@@ -138,11 +156,19 @@ Stream<List<(FollowUp, Person)>> activeFollowUpsForReminders(Ref ref) =>
 /// BR-REM-07: people Overdue or Due today on each of the next 7 days.
 @Riverpod(keepAlive: true)
 Stream<Map<DateTime, int>> summaryCounts(Ref ref) async* {
+  // Every watch before the first await: a dependency changing mid-way
+  // disposes this ref (Riverpod), so nothing may be watched after an await.
   final today = ref.watch(todayProvider);
-  final circleGoals = await ref.watch(circleGoalsProvider.future);
-  final personGoals = await ref.watch(personGoalsProvider.future);
-  final last = await ref.watch(lastContactedForRemindersProvider.future);
-  yield* ref.watch(peopleRepositoryProvider).watchPeople().map((people) {
+  final circleGoalsF = ref.watch(circleGoalsProvider.future);
+  final personGoalsF = ref.watch(personGoalsProvider.future);
+  final lastF = ref.watch(lastContactedForRemindersProvider.future);
+  final statesF = ref.watch(circleStatesProvider.future);
+  final people = ref.watch(peopleRepositoryProvider);
+  final circleGoals = await circleGoalsF;
+  final personGoals = await personGoalsF;
+  final last = await lastF;
+  final states = await statesF;
+  yield* people.watchPeople().map((people) {
     final goals = [
       for (final p in people)
         if (goalStatusOf(
@@ -151,6 +177,7 @@ Stream<Map<DateTime, int>> summaryCounts(Ref ref) async* {
               personGoals: personGoals,
               lastContacted: last[p.id],
               today: today,
+              circles: states,
             ).goal
             case final goal?)
           (

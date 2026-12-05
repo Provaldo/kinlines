@@ -322,7 +322,10 @@ class _FilterRow extends StatelessWidget {
           for (final c in circles)
             CircleChip(
               testId: 'circle-filter-${c.id}',
-              label: context.circleName(c),
+              // Paused said in words, not colour alone (F-020, ADR-0013).
+              label: c.isPaused
+                  ? l10n.circles_pausedChip(context.circleName(c))
+                  : context.circleName(c),
               hue: accentOf(c.color),
               selected: filter == PeopleFilter.circle(c.id),
               onTap: () => onChanged(PeopleFilter.circle(c.id)),
