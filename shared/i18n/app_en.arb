@@ -3618,5 +3618,89 @@
         "type": "String"
       }
     }
+  },
+  "giftIdeas_title": "Gift ideas",
+  "@giftIdeas_title": {
+    "description": "Profile section title (F-022)."
+  },
+  "giftIdeas_add": "Add idea",
+  "@giftIdeas_add": {
+    "description": "Profile: add a gift idea."
+  },
+  "giftIdeas_empty": "No gift ideas yet. Note one whenever it comes to mind.",
+  "@giftIdeas_empty": {
+    "description": "Profile: no gift ideas."
+  },
+  "giftIdeas_history": "Given ({count})",
+  "@giftIdeas_history": {
+    "description": "Profile: toggle for given ideas.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giftIdeas_givenOn": "Given {date}",
+  "@giftIdeas_givenOn": {
+    "description": "Profile: when a gift was given.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "giftIdeas_markGiven": "Given: {text}",
+  "@giftIdeas_markGiven": {
+    "description": "Checkbox label for screen readers.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "giftIdeas_edit": "Edit",
+  "@giftIdeas_edit": {
+    "description": "Gift idea menu."
+  },
+  "giftIdeas_deleted": "Gift idea deleted",
+  "@giftIdeas_deleted": {
+    "description": "Snackbar after deleting a gift idea."
+  },
+  "giftIdea_editorNew": "New gift idea",
+  "@giftIdea_editorNew": {
+    "description": "Gift idea sheet title."
+  },
+  "giftIdea_editorEdit": "Edit gift idea",
+  "@giftIdea_editorEdit": {
+    "description": "Gift idea sheet title."
+  },
+  "giftIdea_field": "Gift idea",
+  "@giftIdea_field": {
+    "description": "Gift idea text field."
+  },
+  "giftIdea_errorRequired": "Write an idea",
+  "@giftIdea_errorRequired": {
+    "description": "Gift idea is empty."
+  },
+  "giftIdea_fitsInterests": "Fits their interests",
+  "@giftIdea_fitsInterests": {
+    "description": "Suggestions group: share a word with their likes or hopes."
+  },
+  "giftIdea_otherIdeas": "Other ideas",
+  "@giftIdea_otherIdeas": {
+    "description": "Suggestions group: everything else."
+  },
+  "giftIdea_suggestionsHint": "Ideas you noted for others. Tap one to use it.",
+  "@giftIdea_suggestionsHint": {
+    "description": "Under the suggestions title."
+  },
+  "upcoming_giftIdeas": "{count, plural, =1{1 gift idea} other{{count} gift ideas}}",
+  "@upcoming_giftIdeas": {
+    "description": "Upcoming birthday row: open gift ideas (count only, BR-GIFT-04).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

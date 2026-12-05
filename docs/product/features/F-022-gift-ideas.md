@@ -1,10 +1,10 @@
 # F-022 — Gift ideas
 
-- **Status:** Approved (owner, 2026-12-03)
+- **Status:** In progress (built 2026-12-05; phone check pending)
 - **Milestone:** M10 (phone polish pass, finding #23)
 - **Personas:** P1 (birthdays of close friends and family)
 - **Related:** F-003 (facts: `like` facts are the person's interests), F-004 (birthdays), BR-DATA-01, BR-FU-05
-  (privacy pattern); new BR-GIFT-01..04 (Draft)
+  (privacy pattern); BR-GIFT-01..04
 
 ## Problem / user story
 As P1, when an idea for someone's present comes to mind I want to note it on their profile, tick it off once I've given
@@ -43,7 +43,7 @@ private, BR-GIFT-04); AI suggestions (later, M11 might help).
 - Empty state: "No gift ideas yet. Note one whenever it comes to mind."
 
 ## Data
-New table `gift_ideas` (schema v15 or v16, whichever comes first): `id`, `person_id`, `text`, `given_on?` (local
+New table `gift_ideas` (schema v16): `id`, `person_id`, `text`, `given_on?` (local
 day), `created_at`, `updated_at`, `deleted_at?`.
 
 ## Business rules (Approved, owner 2026-12-03)
@@ -55,16 +55,17 @@ day), `created_at`, `updated_at`, `deleted_at?`.
 - **BR-GIFT-04**: Gift ideas are private: never in notifications, logs or search outside the profile.
 
 ## Acceptance criteria
-- [ ] **AC1** — Add "Hiking boots" → it shows under Gift ideas; ticking Given moves it to the history with today's day;
+- [x] **AC1** — Add "Hiking boots" → it shows under Gift ideas; ticking Given moves it to the history with today's day;
   unticking brings it back. (BR-GIFT-01/02)
-- [ ] **AC2** — Ann likes "hiking"; Bob has the idea "Hiking boots", Cleo has "Board game". Adding for Ann opens a
+- [x] **AC2** — Ann likes "hiking"; Bob has the idea "Hiking boots", Cleo has "Board game". Adding for Ann opens a
   dropdown with "Hiking boots" under "Fits their interests" and "Board game" under "Other ideas". With 30 ideas in the
   pool, all 30 can be scrolled to. (BR-GIFT-03)
-- [ ] **AC3** — Typing "bo" shows only ideas containing "bo" (accents ignored). Tapping one fills the field; Bob's idea
+- [x] **AC3** — Typing "bo" shows only ideas containing "bo" (accents ignored). Tapping one fills the field; Bob's idea
   is unchanged. (BR-GIFT-03)
-- [ ] **AC4** — Delete has Undo; backup round-trip keeps ideas and given days. (BR-DATA-01)
-- [ ] **AC5** — Nothing about gift ideas appears in notifications or logs. (BR-GIFT-04)
-- [ ] **AC6** — ADR-0013: TalkBack, 200% text, light/dark, Greek.
+- [x] **AC4** — Delete has Undo; backup round-trip keeps ideas and given days. (BR-DATA-01)
+- [x] **AC5** — Nothing about gift ideas appears in notifications or logs. (BR-GIFT-04)
+- [ ] **AC6** — ADR-0013: TalkBack, 200% text, light/dark, Greek. (Tests: 200%, light/dark, Greek, a11y guidelines;
+  TalkBack on the phone still to do.)
 
 ## Test plan
 - Unit: validation, ordering, suggestion ranking (normalising, the 3-letter rule, de-duplication, no cap).
@@ -73,3 +74,14 @@ day), `created_at`, `updated_at`, `deleted_at?`.
 ## Decisions (owner, 2026-12-03)
 - Interests = `like` + `hope` facts. A dropdown with all the ideas (no cap). Upcoming birthdays show only the count of
   gift ideas.
+
+## Implementation notes
+- **Add / edit in a sheet** (like facts and dates) instead of a field on the profile: `btn-add-gift-idea` opens the
+  sheet with `field-gift-idea`, Save (`btn-save-gift-idea`) right under it, and the suggestions below Save as part of
+  the sheet's scroll. So the list is never an overlay, never covers Save at 200% text, and the keyboard and the list
+  fit together on a phone. Editing uses the same sheet without suggestions.
+- Interests = the `like` and `hope` facts' text and title. Matching is by whole words after normalising, with no
+  stemming: Greek inflections ("χορός" / "χορού") don't match (BR-GIFT-03). A later change could match on a shared
+  word start.
+- The pool leaves out ideas of deleted people (they come back with the person's Undo).
+- The Upcoming count is open ideas only ("2 gift ideas" on the birthday line); given ones are history.

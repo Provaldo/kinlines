@@ -1,6 +1,6 @@
 -- Circles canonical schema (SQLite). Framework-agnostic source of truth that
 -- every implementation mirrors (shared/README.md). Matches docs/domain/data-model.md.
--- Flutter: drift schema version 9 (apps/flutter/lib/core/database/tables.dart);
+-- Flutter: drift schema version 16 (apps/flutter/lib/core/database/tables.dart);
 -- generated snapshots in apps/flutter/drift_schemas/.
 --
 -- Conventions: ids are UUID v4 text; timestamps are UTC ISO-8601 text;
@@ -203,3 +203,16 @@ ALTER TABLE follow_ups ADD COLUMN origin   TEXT NOT NULL DEFAULT 'manual';  -- m
 
 -- Version 15 (F-020) -------------------------------------------------------------
 -- circles.off_at, circles.paused_at (both NULL for existing circles: on, not paused).
+
+-- Version 16 (F-022) -------------------------------------------------------------
+
+CREATE TABLE gift_ideas (
+  id          TEXT    NOT NULL PRIMARY KEY,
+  created_at  TEXT    NOT NULL,
+  updated_at  TEXT    NOT NULL,
+  deleted_at  TEXT,                          -- BR-DATA-01
+  person_id   TEXT    NOT NULL REFERENCES people (id),
+  text        TEXT    NOT NULL,              -- trimmed, 1-200 chars (BR-GIFT-01); private (BR-GIFT-04)
+  given_on    TEXT                           -- local YYYY-MM-DD it was given; NULL = still an idea
+);
+CREATE INDEX gift_ideas_person ON gift_ideas (person_id);

@@ -7,6 +7,7 @@ import 'package:circles/features/contact_methods/presentation/contact_methods_co
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/facts/presentation/facts_controller.dart';
 import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:circles/features/gift_ideas/presentation/gift_ideas_controller.dart';
 import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:circles/features/important_people/presentation/links_controller.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
@@ -22,6 +23,7 @@ import 'fake_contact_methods_repository.dart';
 import 'fake_dates_repository.dart';
 import 'fake_facts_repository.dart';
 import 'fake_follow_ups_repository.dart';
+import 'fake_gift_ideas_repository.dart';
 import 'fake_goals_repository.dart';
 import 'fake_interactions_repository.dart';
 import 'fake_links_repository.dart';
@@ -59,6 +61,7 @@ class FakeTourData {
       circlesRepositoryProvider.overrideWithValue(FakeCirclesRepository()),
       peopleRepositoryProvider.overrideWithValue(people),
       factsRepositoryProvider.overrideWithValue(FakeFactsRepository()),
+      giftIdeasRepositoryProvider.overrideWithValue(FakeGiftIdeasRepository()),
       linksRepositoryProvider.overrideWithValue(FakeLinksRepository(people)),
       datesRepositoryProvider.overrideWithValue(FakeDatesRepository(people)),
       interactionsRepositoryProvider.overrideWithValue(

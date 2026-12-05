@@ -221,3 +221,16 @@ class MyCards extends Table with BaseColumns {
   BoolColumn get isDefault => boolean().withDefault(const Constant(false))();
   IntColumn get sortOrder => integer()();
 }
+
+/// Gift ideas for a person (F-022). Private (BR-GIFT-04).
+@DataClassName('GiftIdeaRow')
+@TableIndex(name: 'gift_ideas_person', columns: {#personId})
+class GiftIdeas extends Table with BaseColumns {
+  TextColumn get personId => text().references(People, #id)();
+
+  /// Trimmed, 1–200 characters (BR-GIFT-01).
+  TextColumn get body => text().named('text')();
+
+  /// Local day `YYYY-MM-DD` it was given; NULL = still an idea.
+  TextColumn get givenOn => text().nullable()();
+}

@@ -4,6 +4,7 @@ import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
@@ -12,6 +13,7 @@ import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
 import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
+import 'package:circles/features/gift_ideas/presentation/gift_ideas_controller.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
 import 'package:circles/features/people/presentation/person_row_header.dart';
 import 'package:circles/features/upcoming/domain/upcoming.dart';
@@ -58,6 +60,8 @@ class UpcomingRowCard extends ConsumerWidget {
         .where((c) => c.id == person?.circleId)
         .firstOrNull;
     final hue = circle == null ? null : accentOf(circle.color);
+    // F-022: a count only, never the ideas themselves (BR-GIFT-04).
+    final giftIdeas = ref.watch(openGiftIdeaCountProvider)[row.personId] ?? 0;
     final day = today.add(Duration(days: row.daysUntil));
     final dayKey = dayParam(day);
     final name = row.label;
@@ -127,6 +131,8 @@ class UpcomingRowCard extends ConsumerWidget {
                     label: [
                       context.dateTitle(item.date),
                       ?context.yearsText(item.date, item.years),
+                      if (item.date.kind == DateKind.birthday && giftIdeas > 0)
+                        l10n.upcoming_giftIdeas(giftIdeas),
                     ].join(' · '),
                   ),
                   AgendaFollowUp(:final followUp) => PersonReasonLine(

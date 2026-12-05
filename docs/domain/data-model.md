@@ -11,6 +11,7 @@ erDiagram
   CIRCLE ||--o| COMMUNICATION_GOAL : "default goal"
   PERSON ||--o| COMMUNICATION_GOAL : "override"
   PERSON ||--o{ FACT : has
+  PERSON ||--o{ GIFT_IDEA : "gift ideas for"
   PERSON ||--o{ IMPORTANT_DATE : has
   PERSON ||--o{ PERSON_LINK : "important people"
   PERSON ||--o{ INTERACTION : "logged with"
@@ -53,6 +54,10 @@ or a username (stored without `@`). Index on `person_id`. Schema v10.
 ### Fact
 `id`, `person_id`, `type` (nickname | inside_joke | occupation | education | dream | fear | hope | habit |
 like | dislike | health | important_info | other), `title?`, `body`, `pinned`, `sensitive` (BR-FACT-03), timestamps.
+
+### GiftIdea (F-022)
+`id`, `person_id`, `text` (trimmed, 1–200, BR-GIFT-01), `given_on?` (local day `YYYY-MM-DD`; NULL = still an idea),
+timestamps. Private: never in notifications or logs (BR-GIFT-04). Index on `person_id`. Schema v16.
 
 ### PersonLink (important people)
 `id`, `person_id`, `related_person_id?`, `name?` (when not a Person in the app), `relation`

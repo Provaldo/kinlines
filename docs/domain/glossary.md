@@ -7,6 +7,7 @@ Use these words consistently in docs, code, UI copy and tests.
 | **Person** | Someone in the user's social world. The central entity. (UI may say "connection".) | `Person` |
 | **Circle** | A category of relationship (Close Friends, Business…). A person belongs to exactly one primary circle (see BR-CIRCLE-01). | `Circle` |
 | **Fact** | A typed piece of knowledge about a person (nickname, inside joke, fear, dream…). | `Fact`, `FactType` |
+| **Gift idea** | An idea for a present for a person; ticked as given once given (F-022). | `GiftIdea` |
 | **Important person** | Someone important *to* a person (partner, sibling, boss); may link to another Person or be free text. | `PersonLink` |
 | **Important date** | A date tied to a person (birthday, anniversary, exam), optionally recurring and with reminders. | `ImportantDate` |
 | **Interaction** | A logged communication: when, through which medium, optional notes. | `Interaction` |
