@@ -152,6 +152,7 @@ void main() {
 
     expect(find.byKey(Key('qa-email-$ann')), findsOneWidget);
     expect(find.byKey(Key('qa-call-$ann')), findsNothing);
+    await tapKey(tester, 'reach-out-menu-$ann');
     await tapKey(tester, 'btn-reach-out-more-$ann');
     expect(find.byKey(const Key('sheet-quick-actions')), findsOneWidget);
     expect(find.byKey(const Key('qa-call')), findsOneWidget);
@@ -268,6 +269,7 @@ void main() {
     final ann = seedAnn();
     await pump(tester, at: RoutePaths.reachOut);
     expect(find.byKey(Key('reach-out-$ann')), findsOneWidget);
+    await tapKey(tester, 'reach-out-menu-$ann');
     await tapKey(tester, 'btn-reach-out-more-$ann');
     await tapKey(tester, 'qa-call');
     await leaveAndComeBack(tester);

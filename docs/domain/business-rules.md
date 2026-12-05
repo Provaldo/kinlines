@@ -91,6 +91,11 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-FU-04** (Approved, F-006): Done and Dismiss set the status (open → done / dismissed); both can be undone right after.
   Done via logging stores `completed_by_interaction_id` (BR-REM-04).
 - **BR-FU-05** (Approved, F-006): Follow-up topics are private: never in notifications, logs or search (BR-REM-03).
+- **BR-FU-06** (Approved, F-006, owner 2026-12-03): **Reschedule** moves an open follow-up to a new day in one step. Quick
+  days: **Tomorrow** (today + 1); **This weekend** (the next Saturday; on a Saturday, Sunday; on a Sunday it's the next
+  Saturday, shown as "Next weekend"); **Next week** (the next Monday). An option that lands on the same day as an earlier
+  one is left out. **Pick a day** takes today or later, then an optional time. Topics, Remind me, origin and the time are
+  kept (Pick a day may set a new time). It can be undone right after.
 
 ## Goals & status
 - **BR-GOAL-01** (Approved, F-008): A goal is `n per period` (n = 1–10; week = 7 days, month = 30, quarter = 91,

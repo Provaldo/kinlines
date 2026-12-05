@@ -1,4 +1,5 @@
 import 'package:circles/core/router/route_names.dart';
+import 'package:circles/core/utils/day_time.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -289,6 +290,109 @@ void main() {
     expect(find.text('Old'), findsNothing);
   });
 
+  group('BR-FU-06 reschedule', () {
+    testWidgets('AC11 profile menu → This weekend moves it, keeps topics, '
+        'time and Remind me; Undo puts it back', (tester) async {
+      final ann = people.seed('Ann');
+      final f = await followUps.create(
+        ann.id,
+        FollowUpDraft(
+          dueDate: day(7),
+          topics: 'the exam',
+          notify: false,
+          dueTime: const DayTime(19, 30),
+        ),
+      );
+      await pump(tester);
+      await tapKey(tester, 'person-${ann.id}');
+      expect(find.text('Waiting · 3 days · 7:30 PM'), findsOneWidget);
+
+      await tapKey(tester, 'follow-up-menu-${f.id}');
+      await tapKey(tester, 'follow-up-reschedule-${f.id}');
+      expect(find.byKey(const Key('sheet-reschedule')), findsOneWidget);
+      // Wed 10 March: Tomorrow (Thu 11), This weekend (Sat 13), Next week
+      // (Mon 15).
+      expect(find.text('Sat, Mar 13'), findsOneWidget);
+      await tapKey(tester, 'reschedule-weekend');
+
+      final moved = followUps.byId(f.id);
+      expect(moved.dueDate, day(13));
+      expect(moved.topics, 'the exam');
+      expect(moved.notify, isFalse);
+      expect(moved.dueTime, const DayTime(19, 30));
+      expect(find.textContaining('Moved to Sat, Mar 13'), findsOneWidget);
+      expect(find.text('Waiting · 3 days · 7:30 PM'), findsNothing);
+      expect(find.text('Sat, Mar 13 · 7:30 PM'), findsOneWidget);
+
+      await tapKey(tester, 'btn-undo');
+      expect(followUps.byId(f.id).dueDate, day(7));
+    });
+
+    testWidgets('AC12 Pick a day → a day, then Skip keeps no time', (
+      tester,
+    ) async {
+      final ann = people.seed('Ann');
+      final f = await seed(ann.id, day(7));
+      await pump(tester);
+      await tapKey(tester, 'person-${ann.id}');
+      await tapKey(tester, 'follow-up-menu-${f.id}');
+      await tapKey(tester, 'follow-up-reschedule-${f.id}');
+      await tapKey(tester, 'reschedule-pick');
+      await tester.tap(find.text('20'));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add a time? (optional)'), findsOneWidget);
+      await tester.tap(find.text('Skip'));
+      await tester.pumpAndSettle();
+      expect(followUps.byId(f.id).dueDate, day(20));
+      expect(followUps.byId(f.id).dueTime, isNull);
+    });
+
+    testWidgets('AC12 Pick a day → a day and a time saves both', (
+      tester,
+    ) async {
+      final ann = people.seed('Ann');
+      final f = await seed(ann.id, day(7));
+      await pump(tester);
+      await tapKey(tester, 'person-${ann.id}');
+      await tapKey(tester, 'follow-up-menu-${f.id}');
+      await tapKey(tester, 'follow-up-reschedule-${f.id}');
+      await tapKey(tester, 'reschedule-pick');
+      await tester.tap(find.text('20'));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK')); // the time picker's 7:00 PM
+      await tester.pumpAndSettle();
+      expect(followUps.byId(f.id).dueDate, day(20));
+      expect(followUps.byId(f.id).dueTime, const DayTime(19, 0));
+    });
+
+    testWidgets('AC13 from a Reach out card and an Upcoming row', (
+      tester,
+    ) async {
+      final ann = people.seed('Ann');
+      final f = await seed(ann.id, day(7));
+      await pumpCirclesApp(
+        tester,
+        people: people,
+        followUps: followUps,
+        interactions: interactions,
+        dates: dates,
+        now: now,
+        initialLocation: RoutePaths.reachOut,
+      );
+      await tapKey(tester, 'reach-out-menu-${ann.id}');
+      await tapKey(tester, 'btn-reach-out-reschedule-${ann.id}');
+      await tapKey(tester, 'reschedule-tomorrow');
+      expect(followUps.byId(f.id).dueDate, day(11));
+
+      await tapKey(tester, 'tab-upcoming');
+      await tapKey(tester, 'btn-reschedule-${f.id}');
+      await tapKey(tester, 'reschedule-next-week');
+      expect(followUps.byId(f.id).dueDate, day(15));
+    });
+  });
+
   for (final dark in [false, true]) {
     testWidgets('AC10 profile block, sheet and Upcoming meet a11y guidelines '
         '(${dark ? 'dark' : 'light'})', (tester) async {
@@ -299,7 +403,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
       final ann = people.seed('Ελένη');
       await seed(ann.id, day(7), topics: 'Ρώτα για τις εξετάσεις');
-      await seed(ann.id, day(15));
+      final f = await seed(ann.id, day(15));
       await pump(tester);
       await tapKey(tester, 'tab-upcoming');
       await expectMeetsA11yGuidelines(tester);
@@ -307,6 +411,11 @@ void main() {
       await tapKey(tester, 'person-${ann.id}');
       await expectMeetsA11yGuidelines(tester);
       await tapKey(tester, 'btn-add-follow-up');
+      await expectMeetsA11yGuidelines(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'tab-upcoming');
+      await tapKey(tester, 'btn-reschedule-${f.id}');
       await expectMeetsA11yGuidelines(tester);
     });
   }
@@ -317,7 +426,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final ann = people.seed('Αλεξάνδρα');
-    await seed(ann.id, day(7), topics: 'Μεγάλο θέμα συζήτησης ' * 6);
+    final f = await seed(ann.id, day(7), topics: 'Μεγάλο θέμα συζήτησης ' * 6);
     await pump(tester);
     await tapKey(tester, 'tab-upcoming');
     expect(tester.takeException(), isNull);
@@ -325,6 +434,11 @@ void main() {
     await tapKey(tester, 'person-${ann.id}');
     expect(tester.takeException(), isNull);
     await tapKey(tester, 'btn-add-follow-up');
+    expect(tester.takeException(), isNull);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tapKey(tester, 'follow-up-menu-${f.id}');
+    await tapKey(tester, 'follow-up-reschedule-${f.id}');
     expect(tester.takeException(), isNull);
   });
 }

@@ -47,6 +47,29 @@ DateTime quickDay(QuickDay q, DateTime today) => switch (q) {
   QuickDay.inAWeek => DateTime.utc(today.year, today.month, today.day + 7),
 };
 
+enum RescheduleOption { tomorrow, weekend, nextWeek }
+
+/// BR-FU-06: the quick days to move a follow-up to, in order, leaving out an
+/// option that lands on the same day as an earlier one.
+List<(RescheduleOption, DateTime)> rescheduleOptions(DateTime today) {
+  DateTime plus(int days) =>
+      DateTime.utc(today.year, today.month, today.day + days);
+  final toSaturday = today.weekday == DateTime.saturday
+      ? 1 // Sunday
+      : (DateTime.saturday - today.weekday) % 7;
+  final toMonday = (8 - today.weekday) % 7;
+  final options = [
+    (RescheduleOption.tomorrow, plus(1)),
+    (RescheduleOption.weekend, plus(toSaturday)),
+    (RescheduleOption.nextWeek, plus(toMonday == 0 ? 7 : toMonday)),
+  ];
+  final seen = <DateTime>{};
+  return [
+    for (final o in options)
+      if (seen.add(o.$2)) o,
+  ];
+}
+
 /// BR-FU-02: days overdue (0 when not overdue or not open).
 int overdueDays(FollowUp f, DateTime today) {
   if (!f.isOpen || !f.dueDate.isBefore(today)) return 0;

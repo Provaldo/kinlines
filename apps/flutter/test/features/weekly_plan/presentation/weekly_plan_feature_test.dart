@@ -323,6 +323,7 @@ void main() {
       ),
       isTrue,
     );
+    await tapKey(tester, 'reach-out-menu-${ann.id}');
     await tapKey(tester, 'btn-reach-out-edit-plan-${ann.id}');
     await tapKey(tester, 'follow-up-time-clear');
     await tapKey(tester, 'btn-save-follow-up');
