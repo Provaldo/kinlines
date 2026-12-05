@@ -33,8 +33,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openUpcoming(WidgetTester tester) =>
-      tapKey(tester, 'tab-upcoming');
+  /// Upcoming's list view (F-021: the calendar is the default).
+  Future<void> openUpcoming(WidgetTester tester) async {
+    await tapKey(tester, 'tab-upcoming');
+    await tapKey(tester, 'btn-upcoming-view');
+  }
 
   Future<void> enterDate(
     WidgetTester tester, {
@@ -121,15 +124,16 @@ void main() {
     expect(find.text('Birthday · In 13 days · turns 31'), findsOneWidget);
   });
 
-  testWidgets('AC4 on the day it is listed under Today', (tester) async {
+  testWidgets('AC4 F-021: on the day it is on the calendar (today '
+      'selected), not in the list (Reach out has it)', (tester) async {
     final ann = people.seed('Ann');
     final d = await seed(ann.id, const StoredDate(3, 14, year: 1996));
     await pump(tester, now: DateTime(2027, 3, 14, 8));
-    await openUpcoming(tester);
-    final todayHeader = tester.getTopLeft(find.text('Today').first).dy;
-    final row = tester.getTopLeft(find.byKey(Key('upcoming-${d.id}'))).dy;
-    expect(row, greaterThan(todayHeader));
+    await tapKey(tester, 'tab-upcoming');
+    expect(find.byKey(Key('upcoming-${d.id}')), findsOneWidget);
     expect(find.textContaining('turns 31'), findsOneWidget);
+    await tapKey(tester, 'btn-upcoming-view');
+    expect(find.byKey(Key('upcoming-${d.id}')), findsNothing);
   });
 
   testWidgets('AC5 29 February shows on 28 February in a non-leap year', (
@@ -139,7 +143,7 @@ void main() {
     await seed(ann.id, const StoredDate(2, 29, year: 2000));
     await pump(tester, now: DateTime(2027, 2, 1, 9));
     await openUpcoming(tester);
-    expect(find.text('Feb 28'), findsOneWidget);
+    expect(find.textContaining('Feb 28'), findsOneWidget);
   });
 
   testWidgets('AC6 a past one-off date is not upcoming and shows as past', (
@@ -173,14 +177,12 @@ void main() {
     await pump(tester);
     await openUpcoming(tester);
 
-    // .first: "Today" is both the section header and Bob's countdown.
     double y(String t) => tester.getTopLeft(find.text(t).first).dy;
-    expect(y('Today'), lessThan(y('Bob')));
-    expect(y('Bob'), lessThan(y('Later')));
+    expect(find.text('Bob'), findsNothing, reason: 'today: on Reach out');
     expect(y('Later'), lessThan(y('Ann')));
     expect(y('Ann'), lessThan(y('Zoe')));
     expect(find.text('Eve'), findsNothing);
-    expect(find.text('In 13 days'), findsNWidgets(2));
+    expect(find.textContaining('In 13 days'), findsNWidgets(2));
   });
 
   testWidgets('AC8 archived people are not in Upcoming', (tester) async {

@@ -16,6 +16,7 @@ class DriftSettingsRepository implements SettingsRepository {
   static const _summary = 'reach_out_summary';
   static const _region = 'phone_region';
   static const _language = 'app_language';
+  static const _upcomingView = 'upcoming_view';
   static const _planEnabled = 'weekly_plan_enabled';
   static const _planDay = 'weekly_plan_day';
   static const _planTime = 'weekly_plan_time';
@@ -116,6 +117,22 @@ class DriftSettingsRepository implements SettingsRepository {
             .insertOnConflictUpdate(
               AppSettingsCompanion.insert(key: _language, value: languageCode),
             );
+
+  @override
+  Stream<bool> watchUpcomingCalendar() =>
+      (_db.select(_db.appSettings)..where((s) => s.key.equals(_upcomingView)))
+          .watchSingleOrNull()
+          .map((row) => row?.value != 'list');
+
+  @override
+  Future<void> saveUpcomingCalendar({required bool calendar}) => _db
+      .into(_db.appSettings)
+      .insertOnConflictUpdate(
+        AppSettingsCompanion.insert(
+          key: _upcomingView,
+          value: calendar ? 'calendar' : 'list',
+        ),
+      );
 
   @override
   Future<void> savePhoneRegion(String? region) => region == null

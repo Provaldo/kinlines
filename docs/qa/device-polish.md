@@ -33,8 +33,8 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 16 | 2026-12-03 | Settings | A wall of text: show only group titles, each with an info button that explains it | layout | Fixed: titles + (i) with the details and current state |
 | 17 | 2026-12-03 | Circles | Can only delete a circle; want to turn one off and back on later | feature | Spec: F-020 (Approved) |
 | 18 | 2026-12-03 | Tour (F-014) | Too much at once, nothing sticks. Wanted: 1) the app's goal, 2) a map of the 4 tabs and what each is for, 3) then each tab's key parts; each tab's part can be replayed alone | feature | Spec: F-014 change 1 (Approved) |
-| 19 | 2026-12-03 | Reach out | No quick way to add a reconnect: a floating "+" above the tab bar | feature | Fixed: "+" (`btn-reach-out-add`) → pick someone → reconnect sheet |
-| 20 | 2026-12-03 | Upcoming | Switch between the list and a month calendar; days with items get dots (one per item, coloured by kind: reconnects, birthdays, name days, other dates) | feature | Spec: F-021 (Approved) |
+| 19 | 2026-12-03 | Reach out | No quick way to add a reconnect: a floating "+" above the tab bar | feature | Fixed: "+" (now on Upcoming, F-021: `btn-upcoming-add`) → pick someone → reconnect sheet |
+| 20 | 2026-12-03 | Upcoming | Switch between the list and a month calendar; days with items get dots (one per item, coloured by kind: reconnects, birthdays, name days, other dates) | feature | Fixed: F-021 (calendar first, one job per tab, same rows) |
 | 21 | 2026-12-03 | Person form | Save is at the bottom, out of sight: pin it | layout | Fixed: Save pinned under the form, above the keyboard |
 | 22 | 2026-12-03 | Settings | Themes to choose from (also to learn which users prefer, counted on the phone, F-017) | feature | Waits for the owner's brand colours |
 | 23 | 2026-12-03 | Profile | Gift ideas: a list with a "given" checkbox (history), and when adding one, suggestions from ideas noted for anyone (some may fit this person too) | feature | Spec: F-022 (Approved) |
@@ -44,4 +44,6 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 27 | 2026-12-03 | Reconnect sheet / circle reminders | Simplify: reconnect reminders are just Yes / No (default Yes); drop the circle setting for reconnects, keep it for dates | UX | Fixed: schema v14 keeps existing behaviour |
 | 28 | 2026-12-03 | Reschedule (Greek) | "Μετάθεση" → "Αναβολή", like reminder / alarm apps | wording | Fixed (EN stays "Reschedule") |
 | 29 | 2026-12-03 | Reach out cards | Too many buttons wrap onto a second row; "More" should be a ⋮ menu at the top right, like the profile's cards | UX | Fixed: ⋮ holds Αναβολή, Αλλαγή πλάνου, Άλλοι τρόποι επικοινωνίας; the row keeps the preferred ways + Καταγραφή |
-| 30 | 2026-12-03 | Upcoming vs Reach out | Same reconnect shows in two styles on two tabs; why both tabs? | UX | Open: owner decision |
+| 30 | 2026-12-03 | Upcoming vs Reach out | Same reconnect shows in two styles on two tabs; why both tabs? | UX | Fixed: F-021 (calendar first, one job per tab, same rows) |
+| 31 | 2026-12-05 | Upcoming calendar | Today's ring is tight around the number | layout | Fixed: fixed 36 px day circle (F-021 change 1) |
+| 32 | 2026-12-05 | Upcoming "+" | Choose what to add: a reconnect, a birthday, a name day, an important date | feature | Fixed: "+" opens a chooser; dates start on the selected day (F-021 change 1) |

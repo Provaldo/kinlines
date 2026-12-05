@@ -123,3 +123,8 @@ New (Draft): BR-PLAN-01…05. Touched: BR-FU-01 (time), BR-REM-01/05 (timed remi
 3. "Favorites not contacted in 30+ days" is a suggestion source.
 4. Reach out gets a permanent **This week** section.
 5. The card shows **only on the planning day** (Sunday by default), not mid-week or right after install.
+
+## Change (F-021, 2026-12-03)
+Planning lives on Upcoming: "Plan your week" is pinned there and the planner's route is `/upcoming/plan`. Reach out
+lost the This week section (planned items show on their day) and the card became a one-line nudge on the planning
+day, with the same conditions and ✕ (BR-UP-04).

@@ -26,4 +26,10 @@ abstract interface class SettingsRepository {
   Stream<WeeklyPlanSettings> watchWeeklyPlanSettings();
 
   Future<void> saveWeeklyPlanSettings(WeeklyPlanSettings settings);
+
+  /// Upcoming's view (F-021): true = the calendar (default), false = list.
+  /// Reactive.
+  Stream<bool> watchUpcomingCalendar();
+
+  Future<void> saveUpcomingCalendar({required bool calendar});
 }

@@ -86,7 +86,9 @@ List<FollowUp> dueForCompletion(
     if (f.personId == personId && f.isOpen && !f.dueDate.isAfter(today)) f,
 ];
 
-enum AgendaGroup { overdue, today, thisWeek, later }
+/// BR-UP-01: Upcoming starts tomorrow; today and waiting items are on
+/// Reach out only.
+enum AgendaGroup { thisWeek, later }
 
 /// A row of the Upcoming tab: a date or a follow-up (BR-FU-03).
 sealed class AgendaEntry {
@@ -111,11 +113,9 @@ final class AgendaDate extends AgendaEntry {
   int get daysUntil => item.daysUntil;
 
   @override
-  AgendaGroup get group => switch (item.group) {
-    UpcomingGroup.today => AgendaGroup.today,
-    UpcomingGroup.thisWeek => AgendaGroup.thisWeek,
-    UpcomingGroup.later => AgendaGroup.later,
-  };
+  AgendaGroup get group => item.group == UpcomingGroup.later
+      ? AgendaGroup.later
+      : AgendaGroup.thisWeek;
 }
 
 final class AgendaFollowUp extends AgendaEntry {
@@ -130,17 +130,12 @@ final class AgendaFollowUp extends AgendaEntry {
   final int daysUntil;
 
   @override
-  AgendaGroup get group => daysUntil < 0
-      ? AgendaGroup.overdue
-      : daysUntil == 0
-      ? AgendaGroup.today
-      : daysUntil < 7
-      ? AgendaGroup.thisWeek
-      : AgendaGroup.later;
+  AgendaGroup get group =>
+      daysUntil < 7 ? AgendaGroup.thisWeek : AgendaGroup.later;
 }
 
-/// BR-FU-03: overdue follow-ups first (oldest first), then follow-ups within
-/// the Upcoming window merged with [dates]; on the same day follow-ups come
+/// BR-UP-01 (was BR-FU-03): dates and open follow-ups from **tomorrow** up to
+/// the end of the Upcoming window, by day; on the same day follow-ups come
 /// before dates, then by label.
 List<AgendaEntry> agenda({
   required List<UpcomingItem> dates,
@@ -148,16 +143,22 @@ List<AgendaEntry> agenda({
   required DateTime today,
 }) {
   final entries = <AgendaEntry>[
-    for (final d in dates) AgendaDate(d),
+    for (final d in dates)
+      if (d.daysUntil > 0) AgendaDate(d),
     for (final (f, label) in followUps)
-      if (f.isOpen && f.dueDate.difference(today).inDays < upcomingWindowDays)
-        AgendaFollowUp(f, label, f.dueDate.difference(today).inDays),
+      if (f.isOpen && f.dueDate.isAfter(today))
+        if (f.dueDate.difference(today).inDays case final days
+            when days < upcomingWindowDays)
+          AgendaFollowUp(f, label, days),
   ];
-  return entries..sort((a, b) {
-    final byDay = a.daysUntil.compareTo(b.daysUntil);
-    if (byDay != 0) return byDay;
-    if (a is AgendaFollowUp && b is AgendaDate) return -1;
-    if (a is AgendaDate && b is AgendaFollowUp) return 1;
-    return normalizeText(a.label).compareTo(normalizeText(b.label));
-  });
+  return entries..sort(compareAgenda);
+}
+
+/// Day first; on a day follow-ups before dates, then by label.
+int compareAgenda(AgendaEntry a, AgendaEntry b) {
+  final byDay = a.daysUntil.compareTo(b.daysUntil);
+  if (byDay != 0) return byDay;
+  if (a is AgendaFollowUp && b is AgendaDate) return -1;
+  if (a is AgendaDate && b is AgendaFollowUp) return 1;
+  return normalizeText(a.label).compareTo(normalizeText(b.label));
 }
