@@ -1,5 +1,6 @@
 import 'package:circles/core/database/database_providers.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/goals/data/drift_goals_repository.dart';
 import 'package:circles/features/goals/domain/goal.dart';
@@ -36,6 +37,9 @@ typedef PersonGoalStatus = ({
   CommunicationGoal? goal,
   GoalSource source,
   ContactStatus status,
+
+  /// Their circle is paused (F-020, BR-CIRCLE-09): no goal status.
+  bool paused,
 });
 
 /// BR-GOAL-02/03/04 for one person on [today].
@@ -45,11 +49,24 @@ PersonGoalStatus goalStatusOf({
   required Map<String, CommunicationGoal> personGoals,
   required DateTime? lastContacted,
   required DateTime today,
+  CircleStates circles = (off: const {}, paused: const {}),
 }) {
+  // BR-CIRCLE-09: a paused circle pauses its people's own goals too.
+  if (circles.paused.contains(person.circleId)) {
+    return (
+      goal: null,
+      source: GoalSource.none,
+      status: const ContactStatus.noGoal(),
+      paused: true,
+    );
+  }
   final override = personGoals[person.id];
   final goal = effectiveGoal(
     person: override,
-    circle: circleGoals[person.circleId],
+    // BR-CIRCLE-08: an off circle's goal doesn't apply.
+    circle: circles.off.contains(person.circleId)
+        ? null
+        : circleGoals[person.circleId],
   );
   final source = override != null
       ? (override.enabled ? GoalSource.custom : GoalSource.none)
@@ -67,31 +84,37 @@ PersonGoalStatus goalStatusOf({
             addedDay: calendarDay(person.createdAt.toLocal()),
             today: today,
           ),
+    paused: false,
   );
 }
 
 /// person id → goal and status, for every active person (BR-GOAL-06).
 @riverpod
 Stream<Map<String, PersonGoalStatus>> goalStatuses(Ref ref) async* {
+  // Every watch before the first await (see summaryCounts).
   final today = ref.watch(todayProvider);
-  final circles = await ref.watch(circleGoalsProvider.future);
-  final overrides = await ref.watch(personGoalsProvider.future);
-  final last = await ref.watch(lastContactedMapProvider.future);
-  yield* ref
-      .watch(peopleRepositoryProvider)
-      .watchPeople()
-      .map(
-        (people) => {
-          for (final p in people)
-            p.id: goalStatusOf(
-              person: p,
-              circleGoals: circles,
-              personGoals: overrides,
-              lastContacted: last[p.id],
-              today: today,
-            ),
-        },
-      );
+  final circlesF = ref.watch(circleGoalsProvider.future);
+  final overridesF = ref.watch(personGoalsProvider.future);
+  final lastF = ref.watch(lastContactedMapProvider.future);
+  final statesF = ref.watch(circleStatesProvider.future);
+  final repo = ref.watch(peopleRepositoryProvider);
+  final circles = await circlesF;
+  final overrides = await overridesF;
+  final last = await lastF;
+  final states = await statesF;
+  yield* repo.watchPeople().map(
+    (people) => {
+      for (final p in people)
+        p.id: goalStatusOf(
+          person: p,
+          circleGoals: circles,
+          personGoals: overrides,
+          lastContacted: last[p.id],
+          today: today,
+          circles: states,
+        ),
+    },
+  );
 }
 
 /// Goal edits (F-008).

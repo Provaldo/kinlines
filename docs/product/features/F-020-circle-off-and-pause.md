@@ -1,10 +1,10 @@
 # F-020 — Turn a circle off, pause a circle
 
-- **Status:** Approved (owner, 2026-12-03)
+- **Status:** In progress (built 2026-12-05; phone check pending)
 - **Milestone:** M10 (phone polish pass, finding #17)
 - **Personas:** P1 (a circle that matters less for a while, e.g. "Work" while on leave), P2
 - **Related:** F-002 (circles), F-007 (reminders), F-008 (goals), F-009 (Reach out), BR-CIRCLE-01, BR-GOAL-02,
-  BR-REM-06; new BR-CIRCLE-08..10 (Draft)
+  BR-REM-06; BR-CIRCLE-08..10
 
 ## Problem / user story
 Today a circle can only be deleted. The owner asked for two separate things (2026-12-03):
@@ -39,8 +39,10 @@ Today a circle can only be deleted. The owner asked for two separate things (202
 **Out:** pausing a single person (later, if asked); pausing until a date; turning a circle off on a timer.
 
 ## UX
-- Settings → Circles: each row gets ⋮ with **Pause…** / **Resume**, **Turn off** / **Turn on**, Rename, Delete.
-  Ids: `circle-menu-<id>`, `circle-pause-<id>`, `circle-resume-<id>`, `circle-off-<id>`, `circle-on-<id>`.
+- Settings → Circles: each row's ⋮ adds **Pause goals and reminders** / **Resume** and **Turn off** / **Turn on**
+  (next to Rename, Colour, Reminders, Move, Delete). Ids: `circle-menu-<id>`, `circle-pause-<id>`,
+  `circle-resume-<id>`, `circle-off-<id>`, `circle-on-<id>`; off circles under `section-circles-off`; a paused row
+  shows `circle-paused-<id>`. Pause and Turn off say so in a snackbar with Undo.
 - Turn off asks once: "Turn off Work? Its 12 people will show without a circle until you turn it on again. Their
   reminders keep working." (`btn-circle-off-confirm`).
 - Badges: "Paused" with a pause icon; off circles are only listed in Settings → Circles.
@@ -61,15 +63,15 @@ People keep their `circle_id` (BR-CIRCLE-01 stays true in storage; only the disp
 - **BR-CIRCLE-10**: Pause and off are independent and can both be set.
 
 ## Acceptance criteria
-- [ ] **AC1** — Turn off a circle → it disappears from People chips, pickers, Contact goals and the weekly plan; its
+- [x] **AC1** — Turn off a circle → it disappears from People chips, pickers, Contact goals and the weekly plan; its
   people show "No circle"; their date reminders are still scheduled. (BR-CIRCLE-08)
-- [ ] **AC2** — Turn it on → the circle, its people and its goal are back as before. (BR-CIRCLE-08)
-- [ ] **AC3** — The last circle that's on can't be turned off. (BR-CIRCLE-08)
-- [ ] **AC4** — Pause → the circle's people (and their own goals) leave Reach out's goal sections, no reminders are
+- [x] **AC2** — Turn it on → the circle, its people and its goal are back as before. (BR-CIRCLE-08)
+- [x] **AC3** — The last circle that's on can't be turned off. (BR-CIRCLE-08)
+- [x] **AC4** — Pause → the circle's people (and their own goals) leave Reach out's goal sections, no reminders are
   scheduled for them, the circle shows "Paused"; a birthday today still shows on Reach out. (BR-CIRCLE-09)
-- [ ] **AC5** — Resume brings everything back at once. (BR-CIRCLE-09)
-- [ ] **AC6** — Migration v14 → v15 keeps every circle on and not paused.
-- [ ] **AC7** — ADR-0013 (TalkBack, 200% text, light/dark, Greek); "Paused" is never shown by colour alone.
+- [x] **AC5** — Resume brings everything back at once. (BR-CIRCLE-09)
+- [x] **AC6** — Migration v14 → v15 keeps every circle on and not paused.
+- [x] **AC7** — ADR-0013 (TalkBack, 200% text, light/dark, Greek); "Paused" is never shown by colour alone.
 
 ## Test plan
 - Unit: goal status and the reminder plan with off / paused circles, pause end day, at-least-one-on.
@@ -78,3 +80,13 @@ People keep their `circle_id` (BR-CIRCLE-01 stays true in storage; only the disp
 ## Decisions (owner, 2026-12-03)
 - An off circle's goal stops (its people have no circle); goals set just for a person keep working.
 - Pause has no timeframe; it pauses people's own goals too; dates still show on Reach out, only notifications stop.
+
+## Implementation notes
+- `circlesProvider` lists only circles that are on (so pickers, chips, Contact goals, Reach out and Upcoming never see
+  an off one); `allCirclesProvider` (Settings → Circles) has them all; `circleStatesProvider` (off / paused ids) feeds
+  `goalStatusOf` and the reminder sync, which drops people of paused circles before planning (BR-CIRCLE-09).
+- "Paused" is text everywhere (badge with icon, "Friends · paused" chip, the profile goal row), never colour alone.
+- The pause switch "at the top of the circle's goal" isn't built: Contact goals shows "Paused" next to the goal and the
+  pause lives in the circle's ⋮ menu, one place to look for it.
+- The goal / summary / reminder-sync providers now watch everything before their first await (a dependency changing
+  mid-way disposed the ref).

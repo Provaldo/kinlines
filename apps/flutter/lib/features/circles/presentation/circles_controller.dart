@@ -5,10 +5,44 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'circles_controller.g.dart';
 
-/// Active circles in user order with people counts (reactive).
+/// Circles that are on, in user order with people counts (reactive). An off
+/// circle is hidden everywhere but Settings → Circles (BR-CIRCLE-08), so its
+/// people find no circle here and show without one.
 @riverpod
-Stream<List<CircleWithCount>> circles(Ref ref) =>
+Stream<List<CircleWithCount>> circles(Ref ref) => ref
+    .watch(circlesRepositoryProvider)
+    .watchCircles()
+    .map(
+      (list) => [
+        for (final c in list)
+          if (!c.circle.isOff) c,
+      ],
+    );
+
+/// Every circle, off ones included: Settings → Circles only (F-020).
+@riverpod
+Stream<List<CircleWithCount>> allCircles(Ref ref) =>
     ref.watch(circlesRepositoryProvider).watchCircles();
+
+/// Which circles are off / paused (F-020), for goals and reminders.
+typedef CircleStates = ({Set<String> off, Set<String> paused});
+
+@Riverpod(keepAlive: true)
+Stream<CircleStates> circleStates(Ref ref) => ref
+    .watch(circlesRepositoryProvider)
+    .watchCircles()
+    .map(
+      (list) => (
+        off: {
+          for (final c in list)
+            if (c.circle.isOff) c.circle.id,
+        },
+        paused: {
+          for (final c in list)
+            if (c.circle.isPaused) c.circle.id,
+        },
+      ),
+    );
 
 /// Circle actions used by the UI (F-002). Validation of names happens in the
 /// UI layer with [validateCircleName], because uniqueness depends on the
@@ -46,6 +80,14 @@ class CirclesController extends _$CirclesController {
       for (final c in reordered) c.id,
     ]);
   }
+
+  /// BR-CIRCLE-08; throws `LastCircleException` for the last one on.
+  Future<void> setOff(String id, {required bool off}) =>
+      ref.read(circlesRepositoryProvider).setOff(id, off: off);
+
+  /// BR-CIRCLE-09.
+  Future<void> setPaused(String id, {required bool paused}) =>
+      ref.read(circlesRepositoryProvider).setPaused(id, paused: paused);
 
   Future<CircleDeletion> delete(String id, {String? moveTo}) =>
       ref.read(circlesRepositoryProvider).delete(id, moveTo: moveTo);

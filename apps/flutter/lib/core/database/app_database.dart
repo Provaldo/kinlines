@@ -35,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -200,6 +200,11 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'UPDATE follow_ups SET notify = 1 WHERE notify IS NULL',
         );
+      },
+      // F-020: circles can be turned off or paused; all start on, unpaused.
+      from14To15: (m, schema) async {
+        await m.addColumn(schema.circles, schema.circles.offAt);
+        await m.addColumn(schema.circles, schema.circles.pausedAt);
       },
     ),
     beforeOpen: (details) async {

@@ -89,7 +89,11 @@ class _CircleGoalRow extends StatelessWidget {
     final l10n = context.l10n;
     final name = context.circleName(circle);
     final on = goal?.enabled ?? false;
-    final summary = on ? context.goalSummary(goal!) : l10n.goals_off;
+    final summary = [
+      if (on) context.goalSummary(goal!) else l10n.goals_off,
+      // BR-CIRCLE-09: the goal is kept but paused with its circle.
+      if (circle.isPaused) l10n.circles_paused,
+    ].join(' · ');
     return TestId(
       'goal-circle-${circle.id}',
       child: InkWell(

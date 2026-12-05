@@ -125,4 +125,22 @@ void main() {
       expect(c.displayName((d) => 'unused'), 'Dance');
     });
   });
+
+  group('BR-CIRCLE-08 at least one circle stays on', () {
+    Circle c(String id, {bool off = false}) => Circle(
+      id: id,
+      color: CircleColor.sky,
+      sortOrder: 0,
+      name: id,
+      offAt: off ? DateTime.utc(2027) : null,
+    );
+
+    test('can turn off while another is on', () {
+      expect(canTurnOff([c('a'), c('b')], 'a'), isTrue);
+    });
+
+    test('not the last one on', () {
+      expect(canTurnOff([c('a'), c('b', off: true)], 'a'), isFalse);
+    });
+  });
 }
