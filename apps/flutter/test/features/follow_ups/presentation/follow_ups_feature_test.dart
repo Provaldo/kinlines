@@ -79,6 +79,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tapKey(tester, 'tab-upcoming');
+    await tapKey(tester, 'btn-upcoming-view'); // the list (F-021)
     expect(find.byKey(Key('upcoming-follow-up-${f.id}')), findsOneWidget);
     expect(find.textContaining('Ask about the exam'), findsOneWidget);
   });
@@ -103,24 +104,21 @@ void main() {
     expect(followUps.openOf(ann.id), isEmpty);
   });
 
-  testWidgets('polish #19: "+" on Reach out → pick someone → add a '
-      'reconnect', (tester) async {
+  testWidgets('F-021 AC7: "+" on Upcoming → pick someone → a reconnect on '
+      'the day picked on the calendar', (tester) async {
     final ann = people.seed('Ann');
-    await pumpCirclesApp(
-      tester,
-      people: people,
-      followUps: followUps,
-      interactions: interactions,
-      dates: dates,
-      now: now,
-      initialLocation: RoutePaths.reachOut,
-    );
-    await tapKey(tester, 'btn-reach-out-add');
+    await pump(tester);
+    await tapKey(tester, 'tab-reach-out');
+    expect(find.byKey(const Key('btn-reach-out-add')), findsNothing);
+    await tapKey(tester, 'tab-upcoming');
+    await tapKey(tester, 'day-2027-03-19');
+    await tapKey(tester, 'btn-upcoming-add');
+    await tapKey(tester, 'add-reconnect'); // F-021 change 1
     await tapKey(tester, 'picker-${ann.id}');
     await tapKey(tester, 'btn-save-follow-up');
-    expect(followUps.openOf(ann.id), hasLength(1));
+    expect(followUps.openOf(ann.id).single.dueDate, day(19));
     expect(find.text('Reconnect added'), findsOneWidget);
-    expect(find.byKey(const Key('screen-reach-out')), findsOneWidget);
+    expect(find.byKey(const Key('screen-upcoming')), findsOneWidget);
   });
 
   testWidgets('polish #25 #27: Remind me is Yes (with when) / No, Yes by '
@@ -157,22 +155,18 @@ void main() {
     expect(f.topics, isNull);
   });
 
-  testWidgets('AC3 overdue: icon + "Overdue · N days" on the profile and at '
-      'the top of Upcoming', (tester) async {
+  testWidgets('AC3 waiting: icon + "Waiting · N days" on the profile and '
+      'on Reach out; not on Upcoming (F-021)', (tester) async {
     final ann = people.seed('Ann');
-    final bob = people.seed('Bob');
     final overdue = await seed(ann.id, day(7));
-    final todayOne = await seed(bob.id, day(10));
     await pump(tester);
 
+    await tapKey(tester, 'tab-reach-out');
+    expect(find.byKey(Key('reach-out-${ann.id}')), findsOneWidget);
     await tapKey(tester, 'tab-upcoming');
-    double y(Finder f) => tester.getTopLeft(f).dy;
-    expect(y(find.text('Waiting')), lessThan(y(find.text('Today').first)));
-    expect(
-      y(find.byKey(Key('upcoming-follow-up-${overdue.id}'))),
-      lessThan(y(find.byKey(Key('upcoming-follow-up-${todayOne.id}')))),
-    );
-    expect(find.text('Waiting · 3 days'), findsOneWidget);
+    expect(find.byKey(Key('upcoming-follow-up-${overdue.id}')), findsNothing);
+    await tapKey(tester, 'btn-upcoming-view');
+    expect(find.byKey(Key('upcoming-follow-up-${overdue.id}')), findsNothing);
 
     await tapKey(tester, 'tab-people');
     await tapKey(tester, 'person-${ann.id}');
@@ -279,6 +273,7 @@ void main() {
     await seed(old.id, day(11));
     await pump(tester);
     await tapKey(tester, 'tab-upcoming');
+    await tapKey(tester, 'btn-upcoming-view');
 
     final birthday = dates.of(ann.id).single;
     expect(
@@ -387,7 +382,9 @@ void main() {
       expect(followUps.byId(f.id).dueDate, day(11));
 
       await tapKey(tester, 'tab-upcoming');
-      await tapKey(tester, 'btn-reschedule-${f.id}');
+      await tapKey(tester, 'btn-upcoming-view');
+      await tapKey(tester, 'upcoming-menu-${ann.id}-2027-03-11');
+      await tapKey(tester, 'upcoming-reschedule-${f.id}');
       await tapKey(tester, 'reschedule-next-week');
       expect(followUps.byId(f.id).dueDate, day(15));
     });
@@ -415,7 +412,10 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tapKey(tester, 'tab-upcoming');
-      await tapKey(tester, 'btn-reschedule-${f.id}');
+      await tapKey(tester, 'btn-upcoming-view');
+      await expectMeetsA11yGuidelines(tester);
+      await tapKey(tester, 'upcoming-menu-${ann.id}-2027-03-15');
+      await tapKey(tester, 'upcoming-reschedule-${f.id}');
       await expectMeetsA11yGuidelines(tester);
     });
   }

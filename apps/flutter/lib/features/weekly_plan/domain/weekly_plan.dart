@@ -288,36 +288,6 @@ PlanChanges diffPlan(Map<String, FollowUp> existing, List<PlanChoice> chosen) {
   );
 }
 
-/// BR-REACH-03: open weekly-plan follow-ups from tomorrow to the plan week's
-/// end, by day, then time (untimed last), then name.
-List<(FollowUp, Person)> thisWeekItems(
-  List<(FollowUp, Person)> followUps,
-  DateTime today,
-  WeeklyPlanSettings s,
-) {
-  final end = planWeekEnd(today, s);
-  return [
-    for (final e in followUps)
-      if (e.$1.isOpen &&
-          e.$1.origin == FollowUpOrigin.weeklyPlan &&
-          e.$1.dueDate.isAfter(today) &&
-          !e.$1.dueDate.isAfter(end))
-        e,
-  ]..sort((a, b) {
-    final byDay = a.$1.dueDate.compareTo(b.$1.dueDate);
-    if (byDay != 0) return byDay;
-    final ta = a.$1.dueTime;
-    final tb = b.$1.dueTime;
-    if (ta != tb) {
-      if (ta == null) return 1;
-      if (tb == null) return -1;
-      return ta.compareTo(tb);
-    }
-    return normalizeText(displayLabel(a.$2))
-        .compareTo(normalizeText(displayLabel(b.$2)));
-  });
-}
-
 /// BR-PLAN-01: when the "Plan your week" notifications fire, local times
 /// after [now] and before [until].
 List<DateTime> planReminderTimes(

@@ -85,7 +85,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   empty → null) and `notify` (Yes / No, default Yes, BR-REM-06). Approved (F-016): an optional `due_time` (HH:MM) and an
   `origin` (manual | weekly_plan).
 - **BR-FU-02** (Approved, F-006): An open follow-up whose day is before today is **overdue** by (today − day) days.
-- **BR-FU-03** (Approved, F-006): Upcoming shows open follow-ups of non-archived, non-deleted people: overdue ones first (oldest
+- **BR-FU-03** (Approved, F-006; **replaced by BR-UP-01**, F-021): Upcoming shows open follow-ups of non-archived, non-deleted people: overdue ones first (oldest
   first, section "Overdue"), then within the 60-day window together with dates (BR-DATE-05); on the same day,
   follow-ups come before dates, then by display label.
 - **BR-FU-04** (Approved, F-006): Done and Dismiss set the status (open → done / dismissed); both can be undone right after.
@@ -117,13 +117,25 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-REACH-01** (Approved, F-009): Sections in order: **Today** (important dates today; follow-ups due today or
   earlier) → **Overdue** (by `(today − due_day) / interval` descending, then name) → **Due today** (by name) →
   **Coming up** (DueSoon, by due day, then name). Empty sections are hidden.
-- **BR-REACH-03** (Approved, F-016): **This week** comes right after Today: open follow-ups with `origin = weekly_plan`
+- **BR-REACH-03** (Approved, F-016; **retired by BR-UP-04**, F-021: no This week section): **This week** comes right after Today: open follow-ups with `origin = weekly_plan`
   due from tomorrow to this Sunday, by day, time (untimed last), then name. People in it are left out of Overdue, Due
   today and Coming up. While weekly planning is on it stays visible when empty ("Nothing planned yet"), and a
   "Plan your week" link is pinned above the list (it doesn't scroll away; hidden while the card shows): the way into
   the flow on days without the card, BR-PLAN-05.
 - **BR-REACH-02** (Approved, F-009): A person appears once, in the first section that applies, listing every reason
   (e.g. "Birthday today" and "Overdue · 5 days").
+
+## Upcoming
+- **BR-UP-01** (Approved, F-021; replaces BR-FU-03): the Upcoming list shows open reconnects and dates from **tomorrow**
+  up to day 59, grouped This week / Later, one row per person per day; on a day, reconnects before dates, then by name.
+  Today and waiting items are only on Reach out.
+- **BR-UP-02** (Approved, F-021): the calendar shows, for any month, each day's dates (yearly repeats) and open
+  reconnects from today on; one dot per item by kind, at most 3, then "3+". It opens on this month with today
+  selected. Past days are empty.
+- **BR-UP-03** (Approved, F-021): dot kinds: reconnect, birthday, name day, other (anniversary, custom).
+- **BR-UP-04** (Approved, F-021; changes BR-REACH-01/03, BR-PLAN-05): Reach out has no This week section; planned
+  reconnects show on their day like other reconnects. On the planning day (BR-PLAN-05 conditions) Reach out shows a
+  one-line nudge to the planner instead of the card; "Plan your week" and "+ Add a reconnect" live on Upcoming.
 
 ## Reminders
 - **BR-REM-01** (Approved, F-007): Important dates trigger a notification on each `reminder_offsets_days` before the date, at
@@ -167,7 +179,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   interaction in the previous Mon–Sun) is collapsed by default. No counts or ratios of planned vs done are shown.
 - **BR-PLAN-04** (Approved, F-016): A follow-up with `due_time` reminds at that local time on its day; without one, at the
   daily reminder time (BR-REM-01). BR-REM-06 still decides whether it reminds.
-- **BR-PLAN-05** (Approved, F-016): The "Plan your week" card shows on Reach out **only on the planning day** (owner
+- **BR-PLAN-05** (Approved, F-016; the card is a one-line nudge since BR-UP-04): The "Plan your week" card shows on Reach out **only on the planning day** (owner
   2026-12-01: don't overstimulate), while weekly planning is on, the plan week (BR-PLAN-03) has no saved plan
   (`weekly_plan_last_saved`) and the card wasn't dismissed for it (`weekly_plan_card_dismissed`). On other days the
   flow is reached from the This week section, Settings or the notification.

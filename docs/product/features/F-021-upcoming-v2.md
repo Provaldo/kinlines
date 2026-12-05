@@ -1,6 +1,6 @@
 # F-021 — Upcoming v2: "act now" vs "plan ahead", same look, calendar first
 
-- **Status:** Approved (owner, 2026-12-03)
+- **Status:** In progress (built 2026-12-03; phone check pending)
 - **Milestone:** M10 (phone polish pass, findings #20 and #30)
 - **Personas:** P1, P2
 - **Related:** F-004 (Upcoming), F-006 (follow-ups, BR-FU-03, BR-FU-06), F-009 (Reach out), F-016 (weekly planning),
@@ -74,20 +74,20 @@ One app setting: `upcoming_view` (`calendar` | `list`, default `calendar`). Noth
   planner instead of the card; "Plan your week" and "+ Add a reconnect" live on Upcoming.
 
 ## Acceptance criteria
-- [ ] **AC1** — Upcoming opens on the calendar for this month with today selected; the toggle switches to the list and
+- [x] **AC1** — Upcoming opens on the calendar for this month with today selected; the toggle switches to the list and
   the choice is remembered after a restart. (BR-UP-02)
-- [ ] **AC2** — A day with a birthday and 3 reconnects shows 3 dots then "3+"; tapping it lists all 4. (BR-UP-02/03)
-- [ ] **AC3** — Next month shows next month's yearly dates and reconnects; Today returns to this month.
-- [ ] **AC4** — A reconnect due today or waiting shows on Reach out and not in the Upcoming list; one due tomorrow shows
+- [x] **AC2** — A day with a birthday and 3 reconnects shows 3 dots then "3+"; tapping it lists all 4. (BR-UP-02/03)
+- [x] **AC3** — Next month shows next month's yearly dates and reconnects; Today returns to this month.
+- [x] **AC4** — A reconnect due today or waiting shows on Reach out and not in the Upcoming list; one due tomorrow shows
   in the list. (BR-UP-01)
-- [ ] **AC5** — Reach out has no This week section, no "+" and no plan link; a reconnect planned for Thursday shows on
+- [x] **AC5** — Reach out has no This week section, no "+" and no plan link; a reconnect planned for Thursday shows on
   Reach out on Thursday. (BR-UP-04)
-- [ ] **AC6** — On the planning day with no plan saved, Reach out shows the nudge; it opens the planner; ✕ hides it for
+- [x] **AC6** — On the planning day with no plan saved, Reach out shows the nudge; it opens the planner; ✕ hides it for
   that week. (BR-UP-04)
-- [ ] **AC7** — Upcoming has "Plan your week" (while planning is on) and "+"; "+" from a selected calendar day starts the
+- [x] **AC7** — Upcoming has "Plan your week" (while planning is on) and "+"; "+" from a selected calendar day starts the
   reconnect on that day.
-- [ ] **AC8** — Upcoming rows look like Reach out card headers; ⋮ offers Αναβολή (reconnects), Edit, Open profile.
-- [ ] **AC9** — ADR-0013: TalkBack reads each day's items by kind, 200% text, light/dark, Greek.
+- [x] **AC8** — Upcoming rows look like Reach out card headers; ⋮ offers Αναβολή (reconnects), Edit, Open profile.
+- [x] **AC9** — ADR-0013: TalkBack reads each day's items by kind, 200% text, light/dark, Greek.
 
 ## Test plan
 - Unit: the from-tomorrow agenda, one row per person per day, calendar items per day (yearly dates across months,
@@ -99,3 +99,28 @@ One app setting: `upcoming_view` (`calendar` | `list`, default `calendar`). Noth
 - One job per tab; same row look; the calendar is the default view; "3+"; no waiting reconnects on past days.
 - "Plan your week" and "+ Add a reconnect" move to Upcoming (owner's suggestion; the planning-day nudge on Reach out is
   the proposal for keeping the Sunday ritual visible).
+
+## Implementation notes
+- Pure domain in `upcoming/domain/upcoming.dart` (`agendaRows`, `calendarMonth`, `dotKindOf`); `agenda()` in
+  `follow_up_rules.dart` now starts tomorrow (BR-UP-01). Reach out's `reachOut()` lost the planned / This week inputs.
+- `PersonRowHeader` / `PersonReasonLine` (people/presentation) are the shared card top for Reach out and Upcoming.
+- The weekly plan and "+" routes moved under `/upcoming` (`/upcoming/plan`, `/upcoming/add?day=YYYY-MM-DD`); the
+  notification still opens the planner by name.
+- The calendar's month header stays pinned while the days and the day list scroll.
+- `upcoming_view` app setting (data-model.md). The tour's Upcoming step spotlights the whole view until tour v2.
+
+## Change 1 (owner, phone check 2026-12-05)
+- **Today's ring** on the calendar had no room around the number: day numbers sit in a fixed circle
+  (`AppSizes.calendarDay`, 36), centred, scaled down at large text instead of growing.
+- **"+" asks what to add** (calendar and list): a sheet `sheet-upcoming-add` titled "What would you like to add?" (with
+  the selected day under it on the calendar) and rows `add-reconnect`, `add-birthday`, `add-name-day`,
+  `add-anniversary`, `add-other`. Then the person picker ("Who is it for?" for dates) and the matching sheet:
+  - Reconnect: the reconnect sheet on the selected day (list: "In a week", as before).
+  - A date: the date sheet with that kind chosen and, from the calendar, the selected day and month filled in; the
+    year stays empty (it's the birth / start year, unknown), except for "Another important date", which gets the
+    year too. Someone who already has a birthday gets the usual "already has a birthday" message on save
+    (BR-DATE-02).
+  - Saved → back on Upcoming with "Reconnect added" / "Date added".
+- [x] **AC10** — "+" on 19 March → Birthday → Ann → the date sheet shows Birthday, 19 / March, no year; Save adds it and
+  the 19th gets a rose dot.
+- [x] **AC11** — "+" → Reconnect → Ann → the reconnect is on the selected day (as AC7).

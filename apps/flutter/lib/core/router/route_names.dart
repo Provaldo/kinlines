@@ -2,7 +2,7 @@
 abstract final class RouteNames {
   static const reachOut = 'reach-out';
   static const weeklyPlan = 'weekly-plan';
-  static const reachOutAdd = 'reach-out-add';
+  static const upcomingAdd = 'upcoming-add';
   static const people = 'people';
   static const personNew = 'person-new';
   static const person = 'person';
@@ -33,9 +33,9 @@ abstract final class RoutePaths {
   /// Home (F-009).
   static const reachOut = '/reach-out';
 
-  /// Relative to [reachOut] (F-016).
+  /// Relative to [upcoming] (F-016; moved by F-021).
   static const weeklyPlan = 'plan';
-  static const reachOutAdd = 'add';
+  static const upcomingAdd = 'add';
   static const people = '/people';
 
   /// Relative to [people].
@@ -76,4 +76,18 @@ abstract final class RoutePaths {
   static const security = 'security';
   static const backup = 'backup';
   static const language = 'language';
+}
+
+/// A day as a `YYYY-MM-DD` query parameter (e.g. `?day=` for
+/// [RouteNames.upcomingAdd]).
+String dayParam(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-'
+    '${d.month.toString().padLeft(2, '0')}-'
+    '${d.day.toString().padLeft(2, '0')}';
+
+/// The day in a [dayParam] value (a UTC midnight), or null.
+DateTime? parseDayParam(String? s) {
+  final p = s?.split('-').map(int.tryParse).toList();
+  if (p == null || p.length != 3 || p.contains(null)) return null;
+  return DateTime.utc(p[0]!, p[1]!, p[2]!);
 }

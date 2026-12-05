@@ -42,6 +42,23 @@ class FakeSettingsRepository implements SettingsRepository {
   /// App language (ADR-0014); null = the phone's.
   String? language;
 
+  /// Upcoming's view (F-021).
+  bool upcomingCalendar = true;
+
+  @override
+  Stream<bool> watchUpcomingCalendar() async* {
+    yield upcomingCalendar;
+    await for (final _ in _changes.stream) {
+      yield upcomingCalendar;
+    }
+  }
+
+  @override
+  Future<void> saveUpcomingCalendar({required bool calendar}) async {
+    upcomingCalendar = calendar;
+    _changes.add(null);
+  }
+
   @override
   Stream<String?> watchLanguage() async* {
     yield language;

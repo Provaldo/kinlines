@@ -10,13 +10,13 @@ import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
-import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
 import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
 import 'package:circles/features/goals/presentation/goal_presentation.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/interactions/presentation/log_interaction_sheet.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/people/presentation/person_row_header.dart';
 import 'package:circles/features/quick_actions/presentation/quick_action_presentation.dart';
 import 'package:circles/features/quick_actions/presentation/quick_actions_controller.dart';
 import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
@@ -43,102 +43,47 @@ class ReachOutScreen extends ConsumerWidget {
         c.circle.id: c.circle,
     };
     final last = ref.watch(lastContactedMapProvider).value ?? const {};
-    final showCard = ref.watch(showWeeklyPlanCardProvider).value ?? false;
-    // BR-REACH-03: This week stays visible while weekly planning is on.
-    final planOn =
-        ref.watch(weeklyPlanSettingsProvider).value?.enabled ?? false;
+    // BR-UP-04: on the planning day, a one-line nudge to the planner.
+    final nudge = ref.watch(showWeeklyPlanCardProvider).value ?? false;
 
     return TestId(
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
-        floatingActionButton: TestId(
-          'btn-reach-out-add',
-          child: FloatingActionButton(
-            tooltip: l10n.followUps_add,
-            onPressed: () => context.goNamed(RouteNames.reachOutAdd),
-            child: const Icon(Icons.add_rounded),
+        body: switch (entries) {
+          AsyncData(:final value) when value.isEmpty && !nudge => _Empty(),
+          AsyncData(:final value) => ListView(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+            children: [
+              if (nudge) const _PlanNudge(),
+              for (final section in ReachOutSection.values)
+                if (value.any((e) => e.section == section)) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      AppSpacing.xl,
+                      AppSpacing.lg,
+                      AppSpacing.xs,
+                    ),
+                    child: SectionHeader(
+                      _sectionTitle(context, section),
+                      key: Key('section-${section.name}'),
+                    ),
+                  ),
+                  for (final e in value.where((e) => e.section == section))
+                    _Card(
+                      entry: e,
+                      circle: circles[e.person.circleId],
+                      lastContacted: last[e.person.id],
+                      today: today,
+                    ),
+                ],
+              if (value.isEmpty) _Empty(),
+            ],
           ),
-        ),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Pinned above the list so it never scrolls away (phone check);
-            // the Sunday card says the same, so not both.
-            if (planOn && !showCard)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm,
-                  ),
-                  child: AppButton(
-                    testId: 'btn-reach-out-plan',
-                    label: l10n.reachOut_planLink,
-                    icon: Icons.event_note_rounded,
-                    variant: AppButtonVariant.text,
-                    onPressed: () => context.goNamed(RouteNames.weeklyPlan),
-                  ),
-                ),
-              ),
-            Expanded(
-              child: switch (entries) {
-                AsyncData(:final value)
-                    when value.isEmpty && !showCard && !planOn =>
-                  _Empty(),
-                AsyncData(:final value) => ListView(
-                  // Room for the "+" button over the last card.
-                  padding: const EdgeInsets.only(
-                    bottom: AppSpacing.xxxl + AppSizes.touchTarget,
-                  ),
-                  children: [
-                    if (showCard) const _PlanCard(),
-                    for (final section in ReachOutSection.values)
-                      if (value.any((e) => e.section == section) ||
-                          (section == ReachOutSection.thisWeek && planOn)) ...[
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.lg,
-                            AppSpacing.xl,
-                            AppSpacing.lg,
-                            AppSpacing.xs,
-                          ),
-                          child: SectionHeader(
-                            _sectionTitle(context, section),
-                            key: Key('section-${section.name}'),
-                          ),
-                        ),
-                        for (final e in value.where(
-                          (e) => e.section == section,
-                        ))
-                          _Card(
-                            entry: e,
-                            circle: circles[e.person.circleId],
-                            lastContacted: last[e.person.id],
-                            today: today,
-                          ),
-                        if (section == ReachOutSection.thisWeek &&
-                            !value.any((e) => e.section == section))
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.lg,
-                            ),
-                            child: Text(
-                              l10n.reachOut_thisWeekEmpty,
-                              key: const Key('this-week-empty'),
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          ),
-                      ],
-                    if (value.isEmpty) _Empty(),
-                  ],
-                ),
-                AsyncError() => Center(child: Text(l10n.common_error)),
-                _ => const Center(child: CircularProgressIndicator()),
-              },
-            ),
-          ],
-        ),
+          AsyncError() => Center(child: Text(l10n.common_error)),
+          _ => const Center(child: CircularProgressIndicator()),
+        },
       ),
     );
   }
@@ -146,7 +91,6 @@ class ReachOutScreen extends ConsumerWidget {
   static String _sectionTitle(BuildContext context, ReachOutSection s) =>
       switch (s) {
         ReachOutSection.today => context.l10n.reachOut_today,
-        ReachOutSection.thisWeek => context.l10n.reachOut_thisWeek,
         ReachOutSection.overdue => context.l10n.reachOut_overdue,
         ReachOutSection.dueToday => context.l10n.reachOut_dueToday,
         ReachOutSection.comingUp => context.l10n.reachOut_comingUp,
@@ -175,7 +119,7 @@ class _Empty extends ConsumerWidget {
   }
 }
 
-enum _CardAction { reschedule, editPlan, moreWays }
+enum _CardAction { reschedule, moreWays }
 
 class _Card extends ConsumerWidget {
   const new({
@@ -193,7 +137,6 @@ class _Card extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
     final person = entry.person;
     final actions = ref.watch(quickActionsProvider(person.id));
     final preferred = [
@@ -229,32 +172,13 @@ class _Card extends ConsumerWidget {
             context.statusText(status)!,
             badgeOf(status),
           ),
-          PlannedReason(:final followUp) => (
-            Icons.event_note_rounded,
-            followUp.topics == null || followUp.topics!.isEmpty
-                ? l10n.reachOut_planned(
-                    context.followUpWhenText(followUp, today),
-                  )
-                : l10n.reachOut_plannedTopics(
-                    context.followUpWhenText(followUp, today),
-                    followUp.topics!,
-                  ),
-            null,
-          ),
         },
     ];
-    final plannedItem = [
-      for (final r in entry.reasons)
-        if (r case PlannedReason(:final followUp)) followUp,
-    ].firstOrNull;
     // BR-FU-06: Reschedule moves the earliest reconnect on the card.
     final firstFollowUp =
         [
           for (final r in entry.reasons)
-            if (r
-                case FollowUpReason(:final followUp) ||
-                    PlannedReason(:final followUp))
-              followUp,
+            if (r case FollowUpReason(:final followUp)) followUp,
         ].fold<FollowUp?>(
           null,
           (a, b) => a == null || b.dueDate.isBefore(a.dueDate) ? b : a,
@@ -262,7 +186,6 @@ class _Card extends ConsumerWidget {
 
     final menu = [
       if (firstFollowUp != null) _CardAction.reschedule,
-      if (plannedItem != null) _CardAction.editPlan,
       if (actions.length > preferred.length) _CardAction.moreWays,
     ];
 
@@ -279,99 +202,63 @@ class _Card extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                PersonAvatar(
-                  testId: 'reach-out-${person.id}-avatar',
-                  name: name,
-                  hue: circle == null ? null : accentOf(circle!.color),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(name, style: text.titleMedium),
-                      Text(
-                        [
-                          if (circle != null) context.circleName(circle!),
-                          if (lastContacted == null)
-                            l10n.notContacted
-                          else
-                            context.rowSinceText(lastContacted!, today),
-                        ].join(' · '),
-                        style: text.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                // Polish #29: the less used actions live in ⋮ so the
-                // buttons fit on one row.
-                if (menu.isNotEmpty)
-                  TestId(
-                    'reach-out-menu-${person.id}',
-                    child: PopupMenuButton<_CardAction>(
-                      tooltip: l10n.qa_sheetTitle(name),
-                      onSelected: (a) => switch (a) {
-                        _CardAction.reschedule => rescheduleFollowUp(
-                          context,
-                          ref,
-                          firstFollowUp!,
-                        ),
-                        _CardAction.editPlan => FollowUpSheet.show(
-                          context,
-                          personId: person.id,
-                          followUp: plannedItem,
-                        ),
-                        _CardAction.moreWays => showQuickActionsSheet(
-                          context,
-                          person,
-                        ),
-                      },
-                      itemBuilder: (_) => [
-                        for (final a in menu)
-                          PopupMenuItem(
-                            key: Key(switch (a) {
-                              _CardAction.reschedule =>
-                                'btn-reach-out-reschedule-${person.id}',
-                              _CardAction.editPlan =>
-                                'btn-reach-out-edit-plan-${person.id}',
-                              _CardAction.moreWays =>
-                                'btn-reach-out-more-${person.id}',
-                            }),
-                            value: a,
-                            child: Text(switch (a) {
-                              _CardAction.reschedule =>
-                                l10n.followUp_reschedule,
-                              _CardAction.editPlan =>
-                                l10n.reachOut_editPlanMenu,
-                              _CardAction.moreWays => l10n.reachOut_moreWays,
-                            }),
+            // Same header as Upcoming's rows (F-021).
+            PersonRowHeader(
+              avatarTestId: 'reach-out-${person.id}-avatar',
+              name: name,
+              hue: circle == null ? null : accentOf(circle!.color),
+              subtitle: [
+                if (circle != null) context.circleName(circle!),
+                if (lastContacted == null)
+                  l10n.notContacted
+                else
+                  context.rowSinceText(lastContacted!, today),
+              ].join(' · '),
+              // Polish #29: the less used actions live in ⋮ so the buttons
+              // fit on one row.
+              trailing: menu.isEmpty
+                  ? null
+                  : TestId(
+                      'reach-out-menu-${person.id}',
+                      child: PopupMenuButton<_CardAction>(
+                        tooltip: l10n.qa_sheetTitle(name),
+                        onSelected: (a) => switch (a) {
+                          _CardAction.reschedule => rescheduleFollowUp(
+                            context,
+                            ref,
+                            firstFollowUp!,
                           ),
-                      ],
+                          _CardAction.moreWays => showQuickActionsSheet(
+                            context,
+                            person,
+                          ),
+                        },
+                        itemBuilder: (_) => [
+                          for (final a in menu)
+                            PopupMenuItem(
+                              key: Key(switch (a) {
+                                _CardAction.reschedule =>
+                                  'btn-reach-out-reschedule-${person.id}',
+                                _CardAction.moreWays =>
+                                  'btn-reach-out-more-${person.id}',
+                              }),
+                              value: a,
+                              child: Text(switch (a) {
+                                _CardAction.reschedule =>
+                                  l10n.followUp_reschedule,
+                                _CardAction.moreWays => l10n.reachOut_moreWays,
+                              }),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-              ],
             ),
             const SizedBox(height: AppSpacing.md),
             for (final (icon, label, badge) in reasons)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                child: badge != null
-                    ? Row(
-                        children: [
-                          StatusBadge(badge),
-                          const SizedBox(width: AppSpacing.sm),
-                          Flexible(child: Text(label, style: text.bodySmall)),
-                        ],
-                      )
-                    : Row(
-                        children: [
-                          Icon(icon, size: AppSizes.iconSm),
-                          const SizedBox(width: AppSpacing.sm),
-                          Flexible(child: Text(label, style: text.bodyMedium)),
-                        ],
-                      ),
+              PersonReasonLine(
+                icon: icon,
+                label: label,
+                badge: badge == null ? null : StatusBadge(badge),
               ),
             const SizedBox(height: AppSpacing.xs),
             // F-011 AC3: the preferred ways are buttons, the rest under More.
@@ -437,8 +324,9 @@ class _Card extends ConsumerWidget {
   }
 }
 
-/// "Plan your week" at the top of Reach out (F-016, BR-PLAN-05).
-class _PlanCard extends ConsumerWidget {
+/// BR-UP-04: on the planning day, one line to the planner (which lives on
+/// Upcoming); ✕ hides it for the week.
+class _PlanNudge extends ConsumerWidget {
   const new();
 
   @override
@@ -449,45 +337,40 @@ class _PlanCard extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.md,
-        AppSpacing.lg,
+        AppSpacing.xs,
         0,
       ),
       child: AppCard(
-        testId: 'card-plan-week',
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        testId: 'reach-out-plan-nudge',
+        padding: const EdgeInsets.only(left: AppSpacing.lg),
+        child: Row(
           children: [
-            Row(
-              children: [
-                const Icon(Icons.event_note_rounded),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(l10n.plan_cardTitle, style: text.titleMedium),
-                ),
-              ],
+            const Icon(Icons.event_note_rounded, size: AppSizes.iconSm),
+            const SizedBox(width: AppSpacing.sm),
+            // Wraps at 200% text (ADR-0013).
+            Expanded(
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(l10n.reachOut_planNudge, style: text.bodyMedium),
+                  AppButton(
+                    testId: 'btn-plan-nudge-open',
+                    label: l10n.reachOut_planLink,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => context.goNamed(RouteNames.weeklyPlan),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(l10n.plan_cardBody, style: text.bodyMedium),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              alignment: WrapAlignment.end,
-              spacing: AppSpacing.sm,
-              children: [
-                AppButton(
-                  testId: 'btn-plan-card-dismiss',
-                  label: l10n.plan_cardDismiss,
-                  variant: AppButtonVariant.text,
-                  onPressed: () => ref
-                      .read(weeklyPlanControllerProvider.notifier)
-                      .dismissCard(),
-                ),
-                AppButton(
-                  testId: 'btn-plan-card-start',
-                  label: l10n.plan_cardStart,
-                  variant: AppButtonVariant.secondary,
-                  onPressed: () => context.goNamed(RouteNames.weeklyPlan),
-                ),
-              ],
+            TestId(
+              'btn-plan-nudge-dismiss',
+              child: IconButton(
+                tooltip: l10n.plan_cardDismiss,
+                icon: const Icon(Icons.close_rounded),
+                onPressed: () => ref
+                    .read(weeklyPlanControllerProvider.notifier)
+                    .dismissCard(),
+              ),
             ),
           ],
         ),

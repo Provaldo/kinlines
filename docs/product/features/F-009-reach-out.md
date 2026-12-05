@@ -70,3 +70,8 @@ BR-REACH-01, BR-REACH-02 (new), BR-REM-07 (new), BR-GOAL-*.
 
 ## Open questions
 - None.
+
+## Change (F-021, 2026-12-03)
+Reach out is "act now": no This week section, no "+" and no plan link (they live on Upcoming); planned reconnects
+show on their own day; on the planning day a one-line nudge opens the planner (BR-UP-04). Cards share their header
+with Upcoming's rows (`PersonRowHeader`).

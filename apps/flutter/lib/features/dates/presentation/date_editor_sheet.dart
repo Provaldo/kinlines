@@ -30,6 +30,8 @@ class DateEditorSheet extends StatefulWidget {
     required this.existing,
     this.date,
     this.circleRules = const ReminderRules(),
+    this.initialKind,
+    this.initialDay,
     super.key,
   });
 
@@ -42,17 +44,28 @@ class DateEditorSheet extends StatefulWidget {
   /// The person's circle rules, shown when "Circle default" is selected.
   final ReminderRules circleRules;
 
+  /// For a new date: the kind chosen on Upcoming's "+" (F-021 change 1).
+  final DateKind? initialKind;
+
+  /// For a new date: the day picked on Upcoming's calendar. Fills day and
+  /// month; the year only for "other" (a birth or start year is unknown).
+  final DateTime? initialDay;
+
   static Future<DateEditorResult?> show(
     BuildContext context, {
     required List<ImportantDate> existing,
     ImportantDate? date,
     ReminderRules circleRules = const ReminderRules(),
+    DateKind? initialKind,
+    DateTime? initialDay,
   }) => showGuardedSheet<DateEditorResult>(
     context: context,
     builder: (_) => DateEditorSheet(
       existing: existing,
       date: date,
       circleRules: circleRules,
+      initialKind: initialKind,
+      initialDay: initialDay,
     ),
   );
 
@@ -63,14 +76,18 @@ class DateEditorSheet extends StatefulWidget {
 class _DateEditorSheetState extends State<DateEditorSheet> {
   late final _label = TextEditingController(text: widget.date?.label);
   late final _day = TextEditingController(
-    text: widget.date?.date.day.toString(),
+    text: (widget.date?.date.day ?? widget.initialDay?.day)?.toString(),
   );
   late final _year = TextEditingController(
-    text: widget.date?.date.year?.toString(),
+    text:
+        (widget.date?.date.year ??
+                (_kind == DateKind.custom ? widget.initialDay?.year : null))
+            ?.toString(),
   );
-  late int? _month = widget.date?.date.month;
+  late int? _month = widget.date?.date.month ?? widget.initialDay?.month;
   late DateKind _kind =
       widget.date?.kind ??
+      widget.initialKind ??
       (canAddBirthday(widget.existing)
           ? DateKind.birthday
           : DateKind.anniversary);

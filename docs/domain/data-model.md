@@ -86,7 +86,8 @@ default manual).
 (F-012, ADR-0020), `install_id` (UUID made on first start), `last_backup_at` (F-013, ADR-0021), `tour_completed`
 (the onboarding tour was finished or skipped, F-014; BR-TOUR-01). F-016: `weekly_plan_enabled`,
 `weekly_plan_day` (ISO weekday 1–7), `weekly_plan_time` (HH:MM), `weekly_plan_last_saved`, `weekly_plan_card_dismissed`
-(each the week's Monday).
+(each the week's Monday). F-021: `upcoming_view` (`calendar` | `list`; absent = calendar). `weekly_plan_card_dismissed` now
+hides Reach out's planning-day nudge (BR-UP-04).
 No schema change for M8. The PIN hash and lock counters live in secure storage, not in the database (ADR-0020).
 
 ### Backup file (F-013, ADR-0021)

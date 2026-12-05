@@ -3,7 +3,6 @@ import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/reach_out/domain/reach_out.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'reach_out_controller.g.dart';
@@ -15,7 +14,6 @@ Stream<List<ReachOutEntry>> reachOutEntries(Ref ref) async* {
   final statuses = await ref.watch(goalStatusesProvider.future);
   final dates = await ref.watch(activeDatesForRemindersProvider.future);
   final followUps = await ref.watch(activeFollowUpsForRemindersProvider.future);
-  final planned = await ref.watch(thisWeekPlannedProvider.future);
   yield* ref
       .watch(peopleRepositoryProvider)
       .watchPeople()
@@ -29,7 +27,6 @@ Stream<List<ReachOutEntry>> reachOutEntries(Ref ref) async* {
           dates: dates,
           followUps: followUps,
           today: today,
-          planned: planned,
         ),
       );
 }

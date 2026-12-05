@@ -67,7 +67,7 @@ List<TourStep> tourSteps(AppLocalizations l10n, TourSample s) {
     ),
     TourStep(
       location: RoutePaths.upcoming,
-      target: 'upcoming-${s.featuredDateId}',
+      target: 'upcoming-content', // F-021: calendar or list
       title: l10n.tour_upcomingTitle,
       body: l10n.tour_upcomingBody,
     ),
