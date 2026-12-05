@@ -45,3 +45,5 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 28 | 2026-12-03 | Reschedule (Greek) | "Μετάθεση" → "Αναβολή", like reminder / alarm apps | wording | Fixed (EN stays "Reschedule") |
 | 29 | 2026-12-03 | Reach out cards | Too many buttons wrap onto a second row; "More" should be a ⋮ menu at the top right, like the profile's cards | UX | Fixed: ⋮ holds Αναβολή, Αλλαγή πλάνου, Άλλοι τρόποι επικοινωνίας; the row keeps the preferred ways + Καταγραφή |
 | 30 | 2026-12-03 | Upcoming vs Reach out | Same reconnect shows in two styles on two tabs; why both tabs? | UX | Fixed: F-021 (calendar first, one job per tab, same rows) |
+| 31 | 2026-12-05 | Upcoming calendar | Today's ring is tight around the number | layout | Fixed: fixed 36 px day circle (F-021 change 1) |
+| 32 | 2026-12-05 | Upcoming "+" | Choose what to add: a reconnect, a birthday, a name day, an important date | feature | Fixed: "+" opens a chooser; dates start on the selected day (F-021 change 1) |

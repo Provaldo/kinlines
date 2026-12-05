@@ -103,9 +103,11 @@ time). A plain list sheet (no input to lose), so not guarded.
 
 ## Upcoming (F-021)
 `screen-upcoming`: app bar toggle `btn-upcoming-view` (calendar ↔ list, remembered), `btn-upcoming-plan`, FAB
-`btn-upcoming-add`, the view inside `upcoming-content`.
+`btn-upcoming-add`, the view inside `upcoming-content`. The FAB opens `sheet-upcoming-add` ("What would you like to
+add?", the selected day under it): `add-reconnect`, `add-birthday`, `add-name-day`, `add-anniversary`, `add-other` →
+the person picker → the reconnect or date sheet, starting on that day (F-021 change 1).
 Calendar `upcoming-calendar`: pinned month header with `btn-month-today`, `btn-month-prev`, `btn-month-next`; day cells
-`day-YYYY-MM-DD` (one dot per item, at most 3 then "3+"; TalkBack reads "Friday, March 19: 3 reconnects, 1 birthday");
+`day-YYYY-MM-DD` (the number in a fixed `AppSizes.calendarDay` circle; one dot per item, at most 3 then "3+"; TalkBack reads "Friday, March 19: 3 reconnects, 1 birthday");
 legend `upcoming-legend`; the selected day's rows `upcoming-day-list` or `upcoming-day-empty`.
 Dot colours reuse the accent hues: reconnects sky, birthdays rose, name days violet, other dates amber; size
 `AppSizes.calendarDot`.

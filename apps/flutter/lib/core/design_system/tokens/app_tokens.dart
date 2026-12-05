@@ -395,6 +395,9 @@ abstract final class AppSizes {
 
   /// A dot on an Upcoming calendar day, one per item (F-021).
   static const double calendarDot = 6;
+
+  /// The circle around a day number on Upcoming's calendar (today's ring, the selected fill), F-021.
+  static const double calendarDay = 36;
 }
 
 abstract final class AppDurations {

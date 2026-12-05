@@ -126,13 +126,16 @@ class DatesSection extends ConsumerWidget {
 }
 
 /// Add ([date] null) or edit one of [personId]'s dates in the date sheet, then
-/// save, delete with Undo (F-004). Also used by Upcoming (F-021).
-Future<void> editImportantDate(
+/// save, delete with Undo (F-004). Also used by Upcoming (F-021), which can
+/// start a new one with [initialKind] / [initialDay]. True when saved.
+Future<bool> editImportantDate(
   BuildContext context,
   WidgetRef ref, {
   required String personId,
   required List<ImportantDate> dates,
   ImportantDate? date,
+  DateKind? initialKind,
+  DateTime? initialDay,
 }) async {
   final controller = ref.read(datesControllerProvider.notifier);
   final messenger = ScaffoldMessenger.of(context);
@@ -144,14 +147,18 @@ Future<void> editImportantDate(
     date: date,
     circleRules:
         ref.read(circleRulesProvider).value?[circleId] ?? const ReminderRules(),
+    initialKind: initialKind,
+    initialDay: initialDay,
   );
   switch (result) {
     case DateSaved(:final draft) when date == null:
       await controller.create(personId, draft);
       await maybeExplainReminderPermission(ref);
+      return true;
     case DateSaved(:final draft):
       await controller.update(date!.id, draft);
       await maybeExplainReminderPermission(ref);
+      return true;
     case DateDeleted():
       await controller.delete(date!.id);
       messenger
@@ -164,7 +171,8 @@ Future<void> editImportantDate(
             onAction: () => controller.undoDelete(date.id),
           ),
         );
+      return false;
     case null:
-      break;
+      return false;
   }
 }

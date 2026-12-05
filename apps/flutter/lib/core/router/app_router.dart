@@ -11,6 +11,7 @@ import 'package:circles/features/contact_exchange/presentation/received_card_scr
 import 'package:circles/features/contact_exchange/presentation/scan_card_screen.dart';
 import 'package:circles/features/contact_exchange/presentation/share_contact_screen.dart';
 import 'package:circles/features/contacts_import/presentation/import_contacts_screen.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/goals/presentation/contact_goals_screen.dart';
 import 'package:circles/features/interactions/presentation/person_picker_screen.dart';
 import 'package:circles/features/interactions/presentation/timeline_section.dart';
@@ -158,12 +159,17 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     name: RouteNames.upcomingAdd,
                     path: RoutePaths.upcomingAdd,
-                    builder: (context, state) => PersonPickerScreen(
-                      forFollowUp: true,
-                      initialDay: parseDayParam(
-                        state.uri.queryParameters['day'],
-                      ),
-                    ),
+                    // ?what= a date kind's key (else a reconnect) &day=.
+                    builder: (context, state) {
+                      final what = state.uri.queryParameters['what'];
+                      return PersonPickerScreen(
+                        forFollowUp: what == null,
+                        dateKind: what == null ? null : DateKind.fromKey(what),
+                        initialDay: parseDayParam(
+                          state.uri.queryParameters['day'],
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

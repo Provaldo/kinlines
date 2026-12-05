@@ -282,16 +282,26 @@ class _DayCell extends StatelessWidget {
                             )
                           : null,
                     ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.xs),
-                      child: Text(
-                        '${day.day}',
-                        style: text.bodyMedium?.copyWith(
-                          color: isSelected
-                              ? colors.onPrimary
-                              : isPast
-                              ? colors.onSurfaceVariant
-                              : null,
+                    // A fixed circle with room around the number (polish
+                    // #31); large text scales down inside it.
+                    child: SizedBox.square(
+                      dimension: AppSizes.calendarDay,
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xs),
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '${day.day}',
+                              style: text.bodyMedium?.copyWith(
+                                color: isSelected
+                                    ? colors.onPrimary
+                                    : isPast
+                                    ? colors.onSurfaceVariant
+                                    : null,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -355,12 +365,15 @@ class _Legend extends StatelessWidget {
             children: [
               _Dot(color: accents.of(dotHue(k)).accent),
               const SizedBox(width: AppSpacing.xs),
-              Text(switch (k) {
-                DotKind.reconnect => l10n.upcoming_legendReconnect,
-                DotKind.birthday => l10n.upcoming_legendBirthday,
-                DotKind.nameDay => l10n.upcoming_legendNameDay,
-                DotKind.other => l10n.upcoming_legendOther,
-              }, style: text.bodySmall),
+              // Flexible: wraps at 200% Greek instead of overflowing.
+              Flexible(
+                child: Text(switch (k) {
+                  DotKind.reconnect => l10n.upcoming_legendReconnect,
+                  DotKind.birthday => l10n.upcoming_legendBirthday,
+                  DotKind.nameDay => l10n.upcoming_legendNameDay,
+                  DotKind.other => l10n.upcoming_legendOther,
+                }, style: text.bodySmall),
+              ),
             ],
           ),
       ],

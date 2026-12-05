@@ -2,6 +2,9 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/dates/domain/important_date.dart';
+import 'package:circles/features/dates/presentation/dates_controller.dart';
+import 'package:circles/features/dates/presentation/dates_section.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
 import 'package:circles/features/interactions/domain/interaction_rules.dart';
@@ -18,12 +21,21 @@ import 'package:material_ui/material_ui.dart';
 /// "Who did you talk to?" before logging from the People tab (F-005 AC3/4).
 /// Test id: `screen-person-picker`.
 class PersonPickerScreen extends ConsumerStatefulWidget {
-  const new({this.forFollowUp = false, this.initialDay, super.key});
+  const new({
+    this.forFollowUp = false,
+    this.dateKind,
+    this.initialDay,
+    super.key,
+  });
 
   /// Picks the person for a follow-up instead of an interaction (F-006).
   final bool forFollowUp;
 
-  /// The new reconnect's day (from Upcoming's calendar, F-021).
+  /// Add an important date of this kind instead (Upcoming's "+", F-021
+  /// change 1).
+  final DateKind? dateKind;
+
+  /// The new reconnect's or date's day (from Upcoming's calendar, F-021).
   final DateTime? initialDay;
 
   @override
@@ -37,6 +49,25 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final root = ref.read(rootNavigatorKeyProvider);
     final l10n = context.l10n;
+    if (widget.dateKind case final kind?) {
+      final dates = await ref
+          .read(datesRepositoryProvider)
+          .watchDates(person.id)
+          .first;
+      if (!mounted) return;
+      final saved = await editImportantDate(
+        context,
+        ref,
+        personId: person.id,
+        dates: dates,
+        initialKind: kind,
+        initialDay: widget.initialDay,
+      );
+      if (!saved || !mounted) return;
+      context.pop();
+      messenger.showSnackBar(appSnackBar(message: l10n.upcoming_dateAdded));
+      return;
+    }
     if (widget.forFollowUp) {
       final saved = await FollowUpSheet.show(
         context,
@@ -78,7 +109,11 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            widget.forFollowUp ? l10n.picker_titleFollowUp : l10n.picker_title,
+            widget.dateKind != null
+                ? l10n.picker_titleDate
+                : widget.forFollowUp
+                ? l10n.picker_titleFollowUp
+                : l10n.picker_title,
           ),
         ),
         body: Column(

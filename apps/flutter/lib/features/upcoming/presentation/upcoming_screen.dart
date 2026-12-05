@@ -6,6 +6,7 @@ import 'package:circles/core/router/route_names.dart';
 import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/upcoming/presentation/upcoming_add_sheet.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_calendar.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_controller.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_row.dart';
@@ -65,10 +66,9 @@ class _UpcomingScreenState extends ConsumerState<UpcomingScreen> {
           'btn-upcoming-add',
           child: FloatingActionButton(
             tooltip: l10n.followUps_add,
-            onPressed: () => context.goNamed(
-              RouteNames.upcomingAdd,
-              queryParameters: calendar ? {'day': dayParam(_selected)} : {},
-            ),
+            // F-021 change 1: asks what to add first.
+            onPressed: () =>
+                showUpcomingAdd(context, day: calendar ? _selected : null),
             child: const Icon(Icons.add_rounded),
           ),
         ),

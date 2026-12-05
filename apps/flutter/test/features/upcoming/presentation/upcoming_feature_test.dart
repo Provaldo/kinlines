@@ -127,6 +127,65 @@ void main() {
     expect(find.byKey(Key('screen-person-${ann.id}')), findsOneWidget);
   });
 
+  testWidgets('change 1 AC10: "+" on 19 March → Birthday → Ann: the date '
+      'sheet has Birthday, 19 March and no year; saved, the 19th gets a dot', (
+    tester,
+  ) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'day-2027-03-19');
+    await tapKey(tester, 'btn-upcoming-add');
+    expect(find.text('What would you like to add?'), findsOneWidget);
+    expect(find.text('Friday, March 19'), findsWidgets);
+    await tapKey(tester, 'add-birthday');
+    expect(find.text('Who is it for?'), findsOneWidget);
+    await tapKey(tester, 'picker-${ann.id}');
+    await tapKey(tester, 'btn-save-date');
+    final d = dates.of(ann.id).single;
+    expect(d.kind, DateKind.birthday);
+    expect(d.date, const StoredDate(3, 19));
+    expect(find.text('Date added'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Friday, March 19: 1 birthday'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('change 1: "Another important date" gets the year too', (
+    tester,
+  ) async {
+    final ann = people.seed('Ann');
+    await pump(tester);
+    await tapKey(tester, 'day-2027-03-19');
+    await tapKey(tester, 'btn-upcoming-add');
+    await tapKey(tester, 'add-other');
+    await tapKey(tester, 'picker-${ann.id}');
+    await tester.enterText(
+      find.descendant(
+        of: find.byKey(const Key('field-date-label')),
+        matching: find.byType(EditableText),
+      ),
+      'Exam',
+    );
+    await tapKey(tester, 'btn-save-date');
+    final d = dates.of(ann.id).single;
+    expect(d.kind, DateKind.custom);
+    expect(d.date, const StoredDate(3, 19, year: 2027));
+  });
+
+  testWidgets('AC8 ⋮ Edit on a date opens the date sheet', (tester) async {
+    final ann = people.seed('Ann');
+    await dates.create(
+      ann.id,
+      const DateDraft(kind: DateKind.birthday, date: StoredDate(3, 12)),
+    );
+    await pump(tester);
+    await tapKey(tester, 'btn-upcoming-view');
+    await tapKey(tester, 'upcoming-menu-${ann.id}-2027-03-12');
+    await tapKey(tester, 'upcoming-edit-${dates.of(ann.id).single.id}');
+    expect(find.byKey(const Key('btn-save-date')), findsOneWidget);
+  });
+
   for (final dark in [false, true]) {
     testWidgets('AC9 calendar and list meet a11y guidelines '
         '(${dark ? 'dark' : 'light'})', (tester) async {

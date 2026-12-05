@@ -714,5 +714,9 @@
   "upcoming_countReconnects": "{count, plural, =1{1 επανασύνδεση} other{{count} επανασυνδέσεις}}",
   "upcoming_countBirthdays": "{count, plural, =1{1 γενέθλια} other{{count} γενέθλια}}",
   "upcoming_countNameDays": "{count, plural, =1{1 γιορτή} other{{count} γιορτές}}",
-  "upcoming_countOther": "{count, plural, =1{1 άλλη ημερομηνία} other{{count} άλλες ημερομηνίες}}"
+  "upcoming_countOther": "{count, plural, =1{1 άλλη ημερομηνία} other{{count} άλλες ημερομηνίες}}",
+  "upcoming_addTitle": "Τι θέλεις να προσθέσεις;",
+  "upcoming_addOther": "Άλλη σημαντική ημερομηνία",
+  "upcoming_dateAdded": "Η ημερομηνία προστέθηκε",
+  "picker_titleDate": "Για ποιον είναι;"
 }

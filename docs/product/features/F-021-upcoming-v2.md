@@ -108,3 +108,19 @@ One app setting: `upcoming_view` (`calendar` | `list`, default `calendar`). Noth
   notification still opens the planner by name.
 - The calendar's month header stays pinned while the days and the day list scroll.
 - `upcoming_view` app setting (data-model.md). The tour's Upcoming step spotlights the whole view until tour v2.
+
+## Change 1 (owner, phone check 2026-12-05)
+- **Today's ring** on the calendar had no room around the number: day numbers sit in a fixed circle
+  (`AppSizes.calendarDay`, 36), centred, scaled down at large text instead of growing.
+- **"+" asks what to add** (calendar and list): a sheet `sheet-upcoming-add` titled "What would you like to add?" (with
+  the selected day under it on the calendar) and rows `add-reconnect`, `add-birthday`, `add-name-day`,
+  `add-anniversary`, `add-other`. Then the person picker ("Who is it for?" for dates) and the matching sheet:
+  - Reconnect: the reconnect sheet on the selected day (list: "In a week", as before).
+  - A date: the date sheet with that kind chosen and, from the calendar, the selected day and month filled in; the
+    year stays empty (it's the birth / start year, unknown), except for "Another important date", which gets the
+    year too. Someone who already has a birthday gets the usual "already has a birthday" message on save
+    (BR-DATE-02).
+  - Saved → back on Upcoming with "Reconnect added" / "Date added".
+- [x] **AC10** — "+" on 19 March → Birthday → Ann → the date sheet shows Birthday, 19 / March, no year; Save adds it and
+  the 19th gets a rose dot.
+- [x] **AC11** — "+" → Reconnect → Ann → the reconnect is on the selected day (as AC7).

@@ -113,6 +113,7 @@ void main() {
     await tapKey(tester, 'tab-upcoming');
     await tapKey(tester, 'day-2027-03-19');
     await tapKey(tester, 'btn-upcoming-add');
+    await tapKey(tester, 'add-reconnect'); // F-021 change 1
     await tapKey(tester, 'picker-${ann.id}');
     await tapKey(tester, 'btn-save-follow-up');
     expect(followUps.openOf(ann.id).single.dueDate, day(19));

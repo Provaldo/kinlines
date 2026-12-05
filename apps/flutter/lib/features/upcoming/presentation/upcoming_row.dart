@@ -177,7 +177,10 @@ class UpcomingRowCard extends ConsumerWidget {
           followUp: followUp,
         );
       case _Edit(entry: AgendaDate(:final item)):
-        final dates = await ref.read(datesProvider(item.date.personId).future);
+        final dates = await ref
+            .read(datesRepositoryProvider)
+            .watchDates(item.date.personId)
+            .first;
         if (!context.mounted) return;
         await editImportantDate(
           context,

@@ -3507,5 +3507,21 @@
         "type": "int"
       }
     }
+  },
+  "upcoming_addTitle": "What would you like to add?",
+  "@upcoming_addTitle": {
+    "description": "Title of the sheet Upcoming's + opens (F-021 change 1)."
+  },
+  "upcoming_addOther": "Another important date",
+  "@upcoming_addOther": {
+    "description": "Upcoming + sheet: a date of kind 'other'."
+  },
+  "upcoming_dateAdded": "Date added",
+  "@upcoming_dateAdded": {
+    "description": "Snackbar after adding a date from Upcoming's +."
+  },
+  "picker_titleDate": "Who is it for?",
+  "@picker_titleDate": {
+    "description": "Person picker title when adding a date from Upcoming's +."
   }
 }
