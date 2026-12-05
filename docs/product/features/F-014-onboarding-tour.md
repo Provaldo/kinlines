@@ -1,6 +1,7 @@
 # F-014 — Onboarding tour
 
-- **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25)
+- **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25). **Change 1 (tour v2): Approved
+  (owner, 2026-12-03)**
 - **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
 - **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013, ADR-0022,
@@ -71,3 +72,60 @@ l10n pass.
 
 ## Open questions
 - Step list and texts above: owner review.
+
+## Change 1 — Tour v2 (Approved, phone polish #18, 2026-12-03)
+
+**Why:** on the phone the 12-step tour was "too much at once, nothing sticks". The owner wants: 1) the app's goal,
+2) a map of the 4 tabs and what each is for, 3) then each tab's key parts, each replayable on its own.
+
+**Shape:**
+- **Part A — Welcome** (1 step, centred card, no spotlight).
+- **Part B — The map** (4 steps, the spotlight on each bottom tab) + a closing step. Parts A and B run on first launch
+  (6 steps, under a minute).
+- **Part C — Each tab's tour** (2–3 steps): runs the **first time** the user opens that tab (or a person page) after
+  the map, with the same Next / Skip (owner, 2026-12-03).
+- **Replay:** Settings → Take the tour opens a short list: Whole tour · Welcome and map · Reach out · People · A person's
+  page · Upcoming · Settings (`tour-part-<id>`).
+- Same overlay, sample data sandbox (ADR-0022), Skip confirmation and a11y as today (BR-TOUR-02/03).
+
+**Steps (draft texts, EN / EL):**
+
+| Part | # | Spotlight | Title | Text |
+|---|---|---|---|---|
+| A | 1 | — | Welcome to Circles / Καλώς ήρθες | Stay close to the people who matter. Circles remembers the details and nudges you at the right moment, so you can just be there. / Μείνε κοντά στους ανθρώπους που μετράνε. Το Circles θυμάται τις λεπτομέρειες και σου θυμίζει την κατάλληλη στιγμή, ώστε εσύ απλώς να είσαι εκεί. |
+| B | 2 | Reach out tab | Reach out / Επανασύνδεση | Today: who to get in touch with, and why. / Σήμερα: με ποιον να έρθεις σε επαφή και γιατί. |
+| B | 3 | People tab | People / Άτομα | Everyone you care about, by circle, with what you know about them. / Όλοι όσοι νοιάζεσαι, ανά κύκλο, μαζί με όσα ξέρεις γι' αυτούς. |
+| B | 4 | Upcoming tab | Upcoming / Προσεχώς | Your calendar and plans: birthdays, name days, reconnects, planning your week. / Το ημερολόγιο και τα σχέδιά σου: γενέθλια, γιορτές, επανασυνδέσεις, πλάνο εβδομάδας. |
+| B | 5 | Settings tab | Settings / Ρυθμίσεις | Circles, contact goals, reminders and your data. / Κύκλοι, στόχοι επικοινωνίας, υπενθυμίσεις και τα δεδομένα σου. |
+| B | 6 | — | That's the map / Αυτός είναι ο χάρτης | Each page shows you around the first time you open it. / Κάθε σελίδα θα σου δείξει τα βασικά την πρώτη φορά που θα την ανοίξεις. |
+| C Reach out | 1 | A card | Why they're here / Γιατί είναι εδώ | A birthday today, a reconnect, or it's been a while. / Γενέθλια σήμερα, μια επανασύνδεση ή πέρασε καιρός. |
+| | 2 | Log | Talked to them? / Μιλήσατε; | Note it here; their goal starts over. / Κατέγραψέ το εδώ· ο στόχος ξεκινά από την αρχή. |
+| | 3 | ⋮ on the card | More / Περισσότερα | Postpone, or other ways to reach them. / Αναβολή ή άλλοι τρόποι επικοινωνίας. |
+| C People | 1 | Search | Find anyone / Βρες οποιονδήποτε | By name or nickname. / Με όνομα ή παρατσούκλι. |
+| | 2 | Circle chips | Your circles / Οι κύκλοι σου | Filter by circle; rename or add circles in Settings. / Φίλτραρε ανά κύκλο· μετονόμασε ή πρόσθεσε κύκλους στις Ρυθμίσεις. |
+| | 3 | + | Add people / Πρόσθεσε άτομα | By hand, from your contacts, or by QR card. / Με το χέρι, από τις επαφές σου ή με κάρτα QR. |
+| C Person page | 1 | Contact goal row | How often / Πόσο συχνά | How often you want to be in touch; it follows their circle unless you change it. / Πόσο συχνά θέλεις να τα λέτε· ακολουθεί τον κύκλο, εκτός αν το αλλάξεις. |
+| | 2 | Facts | Remember the details / Θυμήσου τις λεπτομέρειες | Likes, dates, important people: all in one place. / Προτιμήσεις, ημερομηνίες, σημαντικά πρόσωπα: όλα σε ένα σημείο. |
+| | 3 | Add a reconnect | Plan the next time / Σχεδίασε την επόμενη φορά | Pick a day and what to talk about. / Διάλεξε μέρα και τι θα πείτε. |
+| C Upcoming | 1 | Calendar | Your month / Ο μήνας σου | Dots show what's on each day; tap a day to see it. / Οι τελείες δείχνουν τι έχει κάθε μέρα· πάτα μια μέρα για να τη δεις. |
+| | 2 | Plan your week | Plan ahead / Σχεδίασε από πριν | Choose who to see this week. / Διάλεξε ποιους θα δεις αυτή την εβδομάδα. |
+| | 3 | + | Add a reconnect / Πρόσθεσε επανασύνδεση | Pick someone and a day. / Διάλεξε άτομο και μέρα. |
+| C Settings | 1 | Contact goals | Contact goals / Στόχοι επικοινωνίας | How often per circle. / Πόσο συχνά ανά κύκλο. |
+| | 2 | Reminders | Reminders / Υπενθυμίσεις | When reminders arrive. / Πότε έρχονται οι υπενθυμίσεις. |
+| | 3 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
+
+**Data:** `tour_completed` becomes a set of seen parts (`tour_seen`: `welcome`, `map`, `reach_out`, `people`, `person`,
+`upcoming`, `settings`); an existing `tour_completed = true` counts as all seen (no tours pop up for current users).
+
+**Rules (Draft):** BR-TOUR-01 changes to: Parts A + B start by themselves at app start until seen; each Part C starts
+the first time its page opens after the map, until seen; Skip marks only that part as seen.
+
+**Acceptance criteria (change 1):**
+- [ ] **AC8** — First launch shows Welcome + the map (6 steps) and nothing else.
+- [ ] **AC9** — Opening People for the first time afterwards starts its 3 steps; the second time, nothing.
+- [ ] **AC10** — Settings → Take the tour → People replays only the People part.
+- [ ] **AC11** — Users who already finished the old tour see no tour after the update.
+- [ ] **AC12** — ADR-0013 as AC7.
+
+**Decisions (owner, 2026-12-03):** each tab's part starts by itself on the first visit; the texts are fine. The
+Upcoming part follows F-021 (calendar, Plan your week, +).
