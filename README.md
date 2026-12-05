@@ -8,6 +8,15 @@ listing) is in progress. *Circles* is a working name.
 
 **Platforms:** Android and iOS from one Flutter codebase. iOS builds run in the cloud (Codemagic).
 
+<p align="center">
+  <img src="docs/screenshots/01-reach-out.png" width="19%" alt="Reach out: who to reconnect with today and why">
+  <img src="docs/screenshots/02-people.png" width="19%" alt="People: search, favorites and circle filters">
+  <img src="docs/screenshots/03-upcoming.png" width="19%" alt="Upcoming: month calendar with reconnects and birthdays">
+  <img src="docs/screenshots/04-profile.png" width="19%" alt="A person's profile: contact goal, birthday, reconnects, interactions">
+  <img src="docs/screenshots/05-greek-dark.png" width="19%" alt="Reach out in Greek, dark mode">
+</p>
+<p align="center"><sub>Reach out · People · Upcoming · Profile · Greek, dark mode. Sample data from the dev build.</sub></p>
+
 ## What it does
 - **Your people, in circles:** Close friends, Friends, Family, Business and your own. Turn a circle off or pause it.
 - **Remember what matters:** facts, important people, birthdays, name days and other dates.
