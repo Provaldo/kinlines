@@ -6,6 +6,7 @@ import '../../../helpers/a11y.dart';
 import '../../../helpers/fake_dates_repository.dart';
 import '../../../helpers/fake_people_repository.dart';
 import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
 
 /// F-004 acceptance tests. "Today" is pinned with the injected clock.
 void main() {
@@ -78,7 +79,7 @@ void main() {
     expect(dates.of(ann.id).single.date, const StoredDate(3, 14, year: 1996));
     expect(find.textContaining('Mar 14, 1996'), findsOneWidget);
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await openUpcoming(tester);
     expect(
@@ -98,7 +99,7 @@ void main() {
 
     expect(dates.of(ann.id).single.date, const StoredDate(3, 14));
     expect(find.textContaining('turns'), findsNothing);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await openUpcoming(tester);
     expect(find.text('Ann'), findsOneWidget);

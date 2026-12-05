@@ -105,9 +105,18 @@ class UpcomingRowCard extends ConsumerWidget {
                 context.followUpDayText(day, today),
                 if (row.daysUntil > 1) context.countdown(row.daysUntil),
               ].join(' · '),
+              subtitleSpoken: [
+                if (circle != null) context.circleName(circle),
+                context.followUpDayText(day, today, spoken: true),
+                if (row.daysUntil > 1) context.countdown(row.daysUntil),
+              ].join(' · '),
               trailing: TestId(
                 'upcoming-menu-${row.personId}-$dayKey',
                 child: PopupMenuButton<_RowAction>(
+                  icon: Icon(
+                    Icons.adaptive.more,
+                    semanticLabel: l10n.upcoming_menuTooltip(name),
+                  ),
                   tooltip: l10n.upcoming_menuTooltip(name),
                   onSelected: (a) => _run(context, ref, a),
                   itemBuilder: (_) => [

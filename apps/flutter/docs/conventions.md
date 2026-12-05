@@ -37,6 +37,12 @@
   (e.g. contact status → `StatusBadgeKind`, circle color → `AccentHue`).
 - User-entered text (names, circle names) is never uppercased (it breaks Greek accents).
 
+## Screen readers
+- Icon-only buttons (`IconButton`, `FloatingActionButton`, `PopupMenuButton`) get their spoken name from the icon: `Icon(icon, semanticLabel: l10n.x)` (a tooltip with the same text is optional and visual only, ISSUE-015). A menu that shows text gets `Semantics(label: ..., excludeSemantics: true)`.
+- `showDatePicker` / `showTimePicker` take `builder: keepTooltipSemantics`.
+- An abbreviated date on screen ("Sun 6", "Fri, Mar 14") gets a spoken label in full: `SpokenText`, `AppFilterChip.semanticLabel`, or the `spoken: true` variants of the date helpers (ISSUE-016).
+- In tests, go back with `pageBack(tester)` (helpers/settle.dart), not `tester.pageBack()`.
+
 ## Snackbars
 - Show them with the messenger of the page's own context (`ScaffoldMessenger.of(context)`, captured before `await`).
   The shell wraps the tab pages in their own `ScaffoldMessenger`, so the page's Scaffold places them and moves its FAB.

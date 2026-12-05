@@ -350,4 +350,16 @@ void main() {
     await tapKey(tester, 'plan-suggestion-${maria.id}');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('ISSUE-016: day chips show "Tue 9" but read "Tuesday, March 9"', (
+    tester,
+  ) async {
+    final maria = quietFavorite('Maria');
+    await pump(tester);
+    await openPlan(tester);
+    await tapKey(tester, 'plan-suggestion-${maria.id}');
+    expect(find.text('Tue 9'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Tuesday, March 9')), findsWidgets);
+    expect(find.bySemanticsLabel(RegExp('Tue 9')), findsNothing);
+  });
 }

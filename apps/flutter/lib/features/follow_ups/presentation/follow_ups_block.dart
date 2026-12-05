@@ -81,8 +81,13 @@ class _FollowUpCard extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                SpokenText(
                   context.followUpWhenText(followUp, today),
+                  spoken: context.followUpWhenText(
+                    followUp,
+                    today,
+                    spoken: true,
+                  ),
                   style: text.titleSmall?.copyWith(
                     color: overdue ? colors.error : null,
                   ),
@@ -101,6 +106,10 @@ class _FollowUpCard extends ConsumerWidget {
           TestId(
             'follow-up-menu-$id',
             child: PopupMenuButton<_Action>(
+              icon: Icon(
+                Icons.adaptive.more,
+                semanticLabel: l10n.person_moreOptions,
+              ),
               tooltip: l10n.person_moreOptions,
               onSelected: (a) => switch (a) {
                 _Action.reschedule => rescheduleFollowUp(

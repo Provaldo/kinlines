@@ -102,7 +102,10 @@ class UpcomingCalendar extends ConsumerWidget {
                   'btn-month-prev',
                   child: IconButton(
                     tooltip: l10n.upcoming_monthPrev,
-                    icon: const Icon(Icons.chevron_left_rounded),
+                    icon: Icon(
+                      Icons.chevron_left_rounded,
+                      semanticLabel: l10n.upcoming_monthPrev,
+                    ),
                     onPressed: () => onMonth(shift(-1)),
                   ),
                 ),
@@ -110,7 +113,10 @@ class UpcomingCalendar extends ConsumerWidget {
                   'btn-month-next',
                   child: IconButton(
                     tooltip: l10n.upcoming_monthNext,
-                    icon: const Icon(Icons.chevron_right_rounded),
+                    icon: Icon(
+                      Icons.chevron_right_rounded,
+                      semanticLabel: l10n.upcoming_monthNext,
+                    ),
                     onPressed: () => onMonth(shift(1)),
                   ),
                 ),

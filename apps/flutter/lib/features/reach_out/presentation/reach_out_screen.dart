@@ -221,6 +221,10 @@ class _Card extends ConsumerWidget {
                   : TestId(
                       'reach-out-menu-${person.id}',
                       child: PopupMenuButton<_CardAction>(
+                        icon: Icon(
+                          Icons.adaptive.more,
+                          semanticLabel: l10n.qa_sheetTitle(name),
+                        ),
                         tooltip: l10n.qa_sheetTitle(name),
                         onSelected: (a) => switch (a) {
                           _CardAction.reschedule => rescheduleFollowUp(
@@ -366,7 +370,10 @@ class _PlanNudge extends ConsumerWidget {
               'btn-plan-nudge-dismiss',
               child: IconButton(
                 tooltip: l10n.plan_cardDismiss,
-                icon: const Icon(Icons.close_rounded),
+                icon: Icon(
+                  Icons.close_rounded,
+                  semanticLabel: l10n.plan_cardDismiss,
+                ),
                 onPressed: () => ref
                     .read(weeklyPlanControllerProvider.notifier)
                     .dismissCard(),

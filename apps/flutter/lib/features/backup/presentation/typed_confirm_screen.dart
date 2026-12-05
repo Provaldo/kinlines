@@ -71,7 +71,7 @@ class _TypedConfirmScreenState extends State<TypedConfirmScreen> {
           leading: TestId(
             'btn-close',
             child: IconButton(
-              icon: const Icon(Icons.close_rounded),
+              icon: Icon(Icons.close_rounded, semanticLabel: l10n.lock_close),
               tooltip: l10n.lock_close,
               onPressed: () => Navigator.of(context).pop(false),
             ),

@@ -129,3 +129,8 @@ Profile section `section-gift-ideas` (after Facts): `btn-add-gift-idea` opens th
 `btn-undo`); history toggle `btn-gift-history` ("Given (n)"). Sheet: `field-gift-idea`, `btn-save-gift-idea` right
 under the field, then (only when adding) `gift-suggestions` with rows `gift-suggestion-<n>` under "Fits their
 interests" and "Other ideas". The list is part of the sheet's scroll, so it never covers Save.
+
+## Screen-reader helpers (ISSUE-015, ISSUE-016)
+`SpokenText(text, spoken:)`: short text on screen, a full spoken label (dates). `AppFilterChip.semanticLabel` and
+`PersonRowHeader.subtitleSpoken` do the same for chips and card subtitles. `keepTooltipSemantics`: the `builder:` for
+Flutter's date / time pickers. The Upcoming "+" (`btn-upcoming-add`) is read "Add a reconnect or date".

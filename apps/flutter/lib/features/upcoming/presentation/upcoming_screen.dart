@@ -52,6 +52,9 @@ class _UpcomingScreenState extends ConsumerState<UpcomingScreen> {
                   calendar
                       ? Icons.view_agenda_outlined
                       : Icons.calendar_month_outlined,
+                  semanticLabel: calendar
+                      ? l10n.upcoming_viewList
+                      : l10n.upcoming_viewCalendar,
                 ),
                 onPressed: () => unawaited(
                   ref
@@ -65,11 +68,11 @@ class _UpcomingScreenState extends ConsumerState<UpcomingScreen> {
         floatingActionButton: TestId(
           'btn-upcoming-add',
           child: FloatingActionButton(
-            tooltip: l10n.followUps_add,
+            tooltip: l10n.upcoming_add,
             // F-021 change 1: asks what to add first.
             onPressed: () =>
                 showUpcomingAdd(context, day: calendar ? _selected : null),
-            child: const Icon(Icons.add_rounded),
+            child: Icon(Icons.add_rounded, semanticLabel: l10n.upcoming_add),
           ),
         ),
         body: Column(

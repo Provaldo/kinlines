@@ -8,6 +8,7 @@ import '../../../helpers/fake_facts_repository.dart';
 import '../../../helpers/fake_links_repository.dart';
 import '../../../helpers/fake_people_repository.dart';
 import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
 
 /// F-003 acceptance tests on the real app with fake repositories.
 void main() {
@@ -120,7 +121,7 @@ void main() {
     expect(find.text('Deep water'), findsOneWidget);
 
     // Leaving and coming back hides it again.
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await openProfile(tester, ann.id);
     expect(find.text('Deep water'), findsNothing);

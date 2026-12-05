@@ -291,7 +291,10 @@ class _RowEditor extends StatelessWidget {
                 'btn-remove-contact-$index',
                 child: IconButton(
                   tooltip: l10n.contact_remove(kind.label(context)),
-                  icon: const Icon(Icons.close_rounded),
+                  icon: Icon(
+                    Icons.close_rounded,
+                    semanticLabel: l10n.contact_remove(kind.label(context)),
+                  ),
                   onPressed: onRemove,
                 ),
               ),
@@ -331,14 +334,19 @@ class _LabelChip extends StatelessWidget {
               child: Text(l.label(context)),
             ),
         ],
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(text, style: Theme.of(context).textTheme.labelLarge),
-              const Icon(Icons.arrow_drop_down_rounded),
-            ],
+        // The spoken name (ISSUE-015: tooltips are visual only).
+        child: Semantics(
+          label: context.l10n.contact_labelTooltip(text),
+          excludeSemantics: true,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(text, style: Theme.of(context).textTheme.labelLarge),
+                const Icon(Icons.arrow_drop_down_rounded),
+              ],
+            ),
           ),
         ),
       ),

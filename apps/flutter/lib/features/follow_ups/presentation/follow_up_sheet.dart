@@ -84,6 +84,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
     final today = ref.read(todayProvider);
     final picked = await showDatePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialDate: _day.isBefore(today) ? today : _day,
       firstDate: today, // BR-FU-01: not in the past
       lastDate: DateTime(today.year + 5),
@@ -100,6 +101,7 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
     final initial = _time ?? const DayTime(19, 0);
     final picked = await showTimePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialTime: TimeOfDay(hour: initial.hour, minute: initial.minute),
     );
     if (picked != null) {
@@ -215,6 +217,9 @@ class _FollowUpSheetState extends ConsumerState<FollowUpSheet> {
                   label: isQuick
                       ? l10n.followUp_pickDate
                       : context.followUpDayText(_day, today),
+                  semanticLabel: isQuick
+                      ? null
+                      : context.followUpDayText(_day, today, spoken: true),
                   icon: Icons.calendar_month_outlined,
                   selected: !isQuick,
                   onTap: _pickDate,

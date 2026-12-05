@@ -120,6 +120,7 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
     final initial = c.time ?? const DayTime(19, 0);
     final picked = await showTimePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialTime: TimeOfDay(hour: initial.hour, minute: initial.minute),
     );
     if (picked != null && mounted) {
@@ -181,8 +182,11 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          child: Text(
+          child: SpokenText(
             l10n.plan_weekOf(DateFormat.MMMEd(locale).format(_view.week)),
+            spoken: l10n.plan_weekOf(
+              DateFormat.MMMMEEEEd(locale).format(_view.week),
+            ),
             style: text.bodyMedium,
           ),
         ),
@@ -201,6 +205,9 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
               subtitle: _letGo.contains(f.id)
                   ? l10n.plan_letGoDone
                   : context.followUpWhenText(f, today),
+              subtitleSpoken: _letGo.contains(f.id)
+                  ? null
+                  : context.followUpWhenText(f, today, spoken: true),
               actions: [
                 if (_letGo.contains(f.id))
                   AppButton(
@@ -249,6 +256,7 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
             testId: 'plan-suggestion-${s.person.id}',
             person: s.person,
             reason: _reasonText(context, s.reason, today),
+            reasonSpoken: _reasonText(context, s.reason, today, spoken: true),
             chosen: _chosen.containsKey(s.person.id),
             onTap: () => _toggle(s.person),
           ),
@@ -324,16 +332,17 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
   static String _reasonText(
     BuildContext context,
     PlanReason r,
-    DateTime today,
-  ) {
+    DateTime today, {
+    bool spoken = false,
+  }) {
     final l10n = context.l10n;
     return switch (r) {
       PlanDateReason(:final date, :final day) => l10n.plan_reasonDate(
         context.dateTitle(date),
-        context.followUpDayText(day, today),
+        context.followUpDayText(day, today, spoken: spoken),
       ),
       PlanFollowUpReason(:final followUp) => l10n.plan_reasonFollowUp(
-        context.followUpWhenText(followUp, today),
+        context.followUpWhenText(followUp, today, spoken: spoken),
       ),
       PlanGoalReason(:final status) => context.statusText(status) ?? '',
       PlanFavoriteReason(:final days) => l10n.plan_reasonFavorite(days ~/ 7),
@@ -348,11 +357,13 @@ class _Row extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.actions,
+    this.subtitleSpoken,
   });
 
   final String testId;
   final String title;
   final String subtitle;
+  final String? subtitleSpoken;
   final List<Widget> actions;
 
   @override
@@ -369,7 +380,7 @@ class _Row extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title, style: text.titleMedium),
-            Text(subtitle, style: text.bodySmall),
+            SpokenText(subtitle, spoken: subtitleSpoken, style: text.bodySmall),
             Wrap(
               alignment: WrapAlignment.end,
               spacing: AppSpacing.sm,
@@ -390,11 +401,13 @@ class _PickRow extends ConsumerWidget {
     required this.chosen,
     required this.onTap,
     this.reason,
+    this.reasonSpoken,
   });
 
   final String testId;
   final Person person;
   final String? reason;
+  final String? reasonSpoken;
   final bool chosen;
   final VoidCallback onTap;
 
@@ -430,7 +443,11 @@ class _PickRow extends ConsumerWidget {
                   children: [
                     Text(name, style: text.titleMedium),
                     if (reason != null && reason!.isNotEmpty)
-                      Text(reason!, style: text.bodySmall),
+                      SpokenText(
+                        reason!,
+                        spoken: reasonSpoken,
+                        style: text.bodySmall,
+                      ),
                   ],
                 ),
               ),
@@ -513,6 +530,10 @@ class _ChoiceCard extends StatelessWidget {
                     label: d == today
                         ? l10n.followUp_today
                         : '${DateFormat.E(locale).format(d)} ${d.day}',
+                    // ISSUE-016: "Sun 6" is read as "sun six".
+                    semanticLabel: d == today
+                        ? null
+                        : DateFormat.MMMMEEEEd(locale).format(d),
                     selected: choice.day == d,
                     onTap: () => onDay(d),
                   ),

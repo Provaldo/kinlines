@@ -114,6 +114,7 @@ class _CardFormState extends ConsumerState<_CardForm> {
     final now = ref.read(clockProvider).now();
     final picked = await showDatePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialDate: _metOn,
       firstDate: DateTime(1900),
       lastDate: now,

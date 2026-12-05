@@ -26,7 +26,7 @@ class MyCardsScreen extends ConsumerWidget {
           child: FloatingActionButton(
             tooltip: l10n.cards_add,
             onPressed: add,
-            child: const Icon(Icons.add_rounded),
+            child: Icon(Icons.add_rounded, semanticLabel: l10n.cards_add),
           ),
         ),
         body: switch (cards) {

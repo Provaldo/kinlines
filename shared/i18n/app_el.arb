@@ -749,5 +749,6 @@
   "giftIdea_fitsInterests": "Ταιριάζει με τα ενδιαφέροντά τους",
   "giftIdea_otherIdeas": "Άλλες ιδέες",
   "giftIdea_suggestionsHint": "Ιδέες που σημείωσες για άλλους. Πάτα μία για να τη χρησιμοποιήσεις.",
-  "upcoming_giftIdeas": "{count, plural, =1{1 ιδέα για δώρο} other{{count} ιδέες για δώρα}}"
+  "upcoming_giftIdeas": "{count, plural, =1{1 ιδέα για δώρο} other{{count} ιδέες για δώρα}}",
+  "upcoming_add": "Προσθήκη επανασύνδεσης ή ημερομηνίας"
 }

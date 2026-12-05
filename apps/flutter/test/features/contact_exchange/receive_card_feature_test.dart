@@ -156,7 +156,7 @@ void main() {
     await tester.enterText(field('field-received-met-where'), 'Web Summit');
     await tester.pump();
     await tapKey(tester, 'btn-received-add');
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
 
     scanner.next = codec.encode(const SharedCard(firstName: 'Nikos'));

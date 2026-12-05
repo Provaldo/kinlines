@@ -68,6 +68,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
               _visible
                   ? Icons.visibility_off_outlined
                   : Icons.visibility_outlined,
+              semanticLabel: _visible ? widget.hideLabel : widget.showLabel,
             ),
             onPressed: () => setState(() => _visible = !_visible),
           ),

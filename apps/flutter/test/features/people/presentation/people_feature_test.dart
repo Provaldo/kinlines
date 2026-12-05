@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/a11y.dart';
 import '../../../helpers/fake_people_repository.dart';
 import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
 
 /// F-001 acceptance tests: one or more per AC, on the real app + fakes.
 void main() {
@@ -158,7 +159,7 @@ void main() {
     await tapKey(tester, 'btn-save-person');
     expect(find.text('Annie'), findsWidgets); // person page title
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     expect(listedNames(tester), ['Annie']);
   });
@@ -171,7 +172,7 @@ void main() {
     await tester.enterText(field('field-first-name'), 'Ann');
     await tester.pump();
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     expect(find.text('Discard changes?'), findsOneWidget);
 
@@ -179,7 +180,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('screen-person-form')), findsOneWidget);
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();
@@ -276,7 +277,7 @@ void main() {
       await tapKey(tester, 'person-${ann.id}');
       await expectMeetsA11yGuidelines(tester);
 
-      await tester.pageBack();
+      await pageBack(tester);
       await tester.pumpAndSettle();
       await openAddForm(tester);
       await expectMeetsA11yGuidelines(tester);
@@ -297,7 +298,7 @@ void main() {
     expect(tester.takeException(), isNull);
     await tapKey(tester, 'person-${ann.id}');
     expect(tester.takeException(), isNull);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await openAddForm(tester);
     expect(tester.takeException(), isNull);
@@ -327,10 +328,10 @@ void main() {
     await pumpCirclesApp(tester, people: people);
 
     await tapKey(tester, 'person-${zoe.id}');
-    expect(find.byTooltip('Add to favorites'), findsOneWidget);
+    expect(find.bySemanticsLabel('Add to favorites'), findsOneWidget);
     await tapKey(tester, 'btn-favorite');
-    expect(find.byTooltip('Remove from favorites'), findsOneWidget);
-    await tester.pageBack();
+    expect(find.bySemanticsLabel('Remove from favorites'), findsOneWidget);
+    await pageBack(tester);
     await tester.pumpAndSettle();
 
     expect(listedNames(tester), ['Zoe', 'Ann']);
@@ -374,7 +375,7 @@ void main() {
     await tapKey(tester, 'person-${lena.id}');
     expect(find.text('Lena'), findsOneWidget);
     expect(find.text('Eleni Papa'), findsOneWidget);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
 
     await tapKey(tester, 'person-${ada.id}');

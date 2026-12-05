@@ -62,6 +62,10 @@ class CardScreen extends ConsumerWidget {
             TestId(
               'btn-card-menu',
               child: PopupMenuButton<_Action>(
+                icon: Icon(
+                  Icons.adaptive.more,
+                  semanticLabel: l10n.person_moreOptions,
+                ),
                 tooltip: l10n.person_moreOptions,
                 onSelected: (a) => _onAction(context, ref, card, a),
                 itemBuilder: (_) => [

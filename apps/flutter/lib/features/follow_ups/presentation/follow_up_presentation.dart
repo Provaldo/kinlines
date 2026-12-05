@@ -10,13 +10,20 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension FollowUpTextsX on BuildContext {
-  /// "Overdue · 3 days", "Today", "Tomorrow", "Fri, Mar 14".
-  String followUpDayText(DateTime day, DateTime today) {
+  /// "Overdue · 3 days", "Today", "Tomorrow", "Fri, Mar 14". [spoken]: the
+  /// day in full for screen readers, "Friday, March 14" (ISSUE-016).
+  String followUpDayText(DateTime day, DateTime today, {bool spoken = false}) {
     final diff = day.difference(today).inDays;
     if (diff < 0) return l10n.followUp_overdue(-diff);
     if (diff == 0) return l10n.followUp_today;
     if (diff == 1) return l10n.followUp_tomorrow;
-    return DateFormat.MMMEd(Localizations.localeOf(this).toLanguageTag())
+    return dayText(day, spoken: spoken);
+  }
+
+  /// "Fri, Mar 14", or "Friday, March 14" when [spoken] (ISSUE-016).
+  String dayText(DateTime day, {bool spoken = false}) {
+    final locale = Localizations.localeOf(this).toLanguageTag();
+    return (spoken ? DateFormat.MMMMEEEEd(locale) : DateFormat.MMMEd(locale))
         .format(day);
   }
 
@@ -28,8 +35,8 @@ extension FollowUpTextsX on BuildContext {
       );
 
   /// [followUpDayText] plus the follow-up's time when it has one (F-016).
-  String followUpWhenText(FollowUp f, DateTime today) {
-    final day = followUpDayText(f.dueDate, today);
+  String followUpWhenText(FollowUp f, DateTime today, {bool spoken = false}) {
+    final day = followUpDayText(f.dueDate, today, spoken: spoken);
     final time = f.dueTime;
     return time == null ? day : l10n.followUp_dayAtTime(day, dayTimeText(time));
   }

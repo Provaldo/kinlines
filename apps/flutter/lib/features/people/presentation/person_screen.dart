@@ -58,8 +58,14 @@ class PersonScreen extends ConsumerWidget {
                 tooltip: person.isFavorite
                     ? l10n.person_removeFavorite
                     : l10n.person_addFavorite,
-                icon: const Icon(Icons.star_outline_rounded),
-                selectedIcon: const Icon(Icons.star_rounded),
+                icon: Icon(
+                  Icons.star_outline_rounded,
+                  semanticLabel: l10n.person_addFavorite,
+                ),
+                selectedIcon: Icon(
+                  Icons.star_rounded,
+                  semanticLabel: l10n.person_removeFavorite,
+                ),
                 onPressed: () => controller.setFavorite(
                   person.id,
                   favorite: !person.isFavorite,
@@ -69,6 +75,10 @@ class PersonScreen extends ConsumerWidget {
             TestId(
               'btn-person-menu',
               child: PopupMenuButton<_Action>(
+                icon: Icon(
+                  Icons.adaptive.more,
+                  semanticLabel: l10n.person_moreOptions,
+                ),
                 tooltip: l10n.person_moreOptions,
                 onSelected: (a) => _onAction(context, ref, person, a),
                 itemBuilder: (_) => [

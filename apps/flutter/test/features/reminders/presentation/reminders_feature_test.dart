@@ -178,7 +178,7 @@ void main() {
     await tapKey(tester, 'btn-permission-allow');
     expect(notifications.permissionRequests, 1);
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'tab-settings');
     await tapKey(tester, 'settings-reminders');
@@ -284,7 +284,7 @@ void main() {
       await tapKey(tester, 'tab-settings');
       await tapKey(tester, 'settings-reminders');
       await expectMeetsA11yGuidelines(tester);
-      await tester.pageBack();
+      await pageBack(tester);
       await tester.pumpAndSettle();
       await tapKey(tester, 'settings-circles');
       await tapKey(tester, 'circle-menu-business');
@@ -306,12 +306,12 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.tapAt(const Offset(10, 10)); // close the sheet
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'tab-settings');
     await tapKey(tester, 'settings-reminders');
     expect(tester.takeException(), isNull);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'settings-circles');
     await tapKey(tester, 'circle-menu-close_friends');

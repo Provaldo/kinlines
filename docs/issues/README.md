@@ -19,3 +19,5 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-012](ISSUE-012-search-misses-names-with-symbols.md) | Search missed names starting with a symbol ("'Αλέξανδρος") | search / database | Resolved |
 | [ISSUE-013](ISSUE-013-lock-screen-shows-reminder-text.md) | Lock screen showed reminder text with a name (Samsung) | notifications / privacy | Resolved |
 | [ISSUE-014](ISSUE-014-sheet-buttons-under-navigation-bar.md) | Save in bottom sheets under the navigation buttons | ui / android | Resolved |
+| [ISSUE-015](ISSUE-015-tooltips-spoken-in-phone-language.md) | TalkBack read icon buttons in the phone's language, not the app's | ui / a11y | Resolved |
+| [ISSUE-016](ISSUE-016-short-dates-read-literally.md) | TalkBack read short dates literally ("Sun 6") | ui / a11y | Resolved |

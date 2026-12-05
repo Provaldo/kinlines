@@ -341,21 +341,26 @@ class _CirclePicker extends StatelessWidget {
             child: Text(context.circleName(c)),
           ),
       ],
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: CircleChip(
-                testId: 'import-circle-chip',
-                label: context.circleName(selected),
-                hue: accentOf(selected.color),
-                selected: true,
+      // The spoken name (ISSUE-015: tooltips are visual only).
+      child: Semantics(
+        label: context.l10n.import_circle(context.circleName(selected)),
+        excludeSemantics: true,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: CircleChip(
+                  testId: 'import-circle-chip',
+                  label: context.circleName(selected),
+                  hue: accentOf(selected.color),
+                  selected: true,
+                ),
               ),
-            ),
-            const Icon(Icons.arrow_drop_down_rounded),
-          ],
+              const Icon(Icons.arrow_drop_down_rounded),
+            ],
+          ),
         ),
       ),
     ),
