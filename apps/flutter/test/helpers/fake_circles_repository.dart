@@ -86,6 +86,18 @@ class FakeCirclesRepository implements CirclesRepository {
       _replace(id, (c) => c.copyWith(color: color));
 
   @override
+  Future<void> setOff(String id, {required bool off}) async {
+    if (off && !canTurnOff(active, id)) throw const LastCircleException();
+    _replace(id, (c) => c.copyWith(offAt: off ? DateTime.utc(2027) : null));
+  }
+
+  @override
+  Future<void> setPaused(String id, {required bool paused}) async => _replace(
+    id,
+    (c) => c.copyWith(pausedAt: paused ? DateTime.utc(2027) : null),
+  );
+
+  @override
   Future<void> setReminderRules(String id, ReminderRules rules) async =>
       _replace(id, (c) => c.copyWith(reminderRules: rules));
 
@@ -100,7 +112,8 @@ class FakeCirclesRepository implements CirclesRepository {
 
   @override
   Future<CircleDeletion> delete(String id, {String? moveTo}) async {
-    if (!canDeleteCircle(activeCircleCount: active.length)) {
+    if (!canDeleteCircle(activeCircleCount: active.length) ||
+        !canTurnOff(active, id)) {
       throw const LastCircleException();
     }
     final members = [

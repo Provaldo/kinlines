@@ -18,7 +18,8 @@ class CirclesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final circles = ref.watch(circlesProvider);
+    // Off ones too: this is the only place they're listed (BR-CIRCLE-08).
+    final circles = ref.watch(allCirclesProvider);
     return TestId(
       'screen-circles',
       child: Scaffold(
@@ -63,32 +64,86 @@ class CirclesScreen extends ConsumerWidget {
   }
 }
 
-enum _Action { rename, changeColor, reminders, moveUp, moveDown, delete }
+enum _Action {
+  rename,
+  changeColor,
+  reminders,
+  pause,
+  resume,
+  turnOff,
+  turnOn,
+  moveUp,
+  moveDown,
+  delete,
+}
 
 class _CirclesList extends ConsumerWidget {
   const new({required this.items});
 
   final List<CircleWithCount> items;
 
-  List<Circle> get _circles => [for (final i in items) i.circle];
+  /// Every circle (for names and the last-on rule).
+  List<Circle> get _all => [for (final i in items) i.circle];
+
+  /// The ones that are on, in order: the reorderable list.
+  List<CircleWithCount> get _on => [
+    for (final i in items)
+      if (!i.circle.isOff) i,
+  ];
+
+  List<Circle> get _circles => [for (final i in _on) i.circle];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(circlesControllerProvider.notifier);
+    final on = _on;
+    final off = [
+      for (final i in items)
+        if (i.circle.isOff) i,
+    ];
     return ReorderableListView.builder(
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      itemCount: items.length,
+      itemCount: on.length,
       onReorderItem: (oldIndex, newIndex) =>
           controller.move(_circles, oldIndex: oldIndex, newIndex: newIndex),
       itemBuilder: (context, index) => _CircleRow(
-        key: ValueKey(items[index].circle.id),
-        item: items[index],
+        key: ValueKey(on[index].circle.id),
+        item: on[index],
         index: index,
-        isLast: index == items.length - 1,
-        canDelete: canDeleteCircle(activeCircleCount: items.length),
-        onAction: (action) => _onAction(context, ref, action, index),
+        isLast: index == on.length - 1,
+        canTurnOff: canTurnOff(_all, on[index].circle.id),
+        onAction: (action) => _onAction(context, ref, action, on[index]),
       ),
+      // BR-CIRCLE-08: off circles at the bottom, greyed, not reorderable.
+      footer: off.isEmpty
+          ? null
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.lg,
+                    AppSpacing.xl,
+                    AppSpacing.lg,
+                    0,
+                  ),
+                  child: SectionHeader(
+                    context.l10n.circles_offSection,
+                    key: const Key('section-circles-off'),
+                  ),
+                ),
+                for (final item in off)
+                  _CircleRow(
+                    key: ValueKey(item.circle.id),
+                    item: item,
+                    index: -1,
+                    isLast: true,
+                    canTurnOff: false,
+                    onAction: (action) => _onAction(context, ref, action, item),
+                  ),
+              ],
+            ),
     );
   }
 
@@ -96,11 +151,42 @@ class _CirclesList extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     _Action action,
-    int index,
+    CircleWithCount item,
   ) async {
     final controller = ref.read(circlesControllerProvider.notifier);
-    final item = items[index];
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final name = context.circleName(item.circle);
+    final index = _circles.indexWhere((c) => c.id == item.circle.id);
+    void snack(String message, {VoidCallback? undo}) => messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        appSnackBar(
+          message: message,
+          actionLabel: undo == null ? null : l10n.common_undo,
+          actionId: undo == null ? null : 'btn-undo',
+          onAction: undo,
+        ),
+      );
     switch (action) {
+      case _Action.pause:
+        await controller.setPaused(item.circle.id, paused: true);
+        snack(
+          l10n.circles_pausedSnack(name),
+          undo: () => controller.setPaused(item.circle.id, paused: false),
+        );
+      case _Action.resume:
+        await controller.setPaused(item.circle.id, paused: false);
+        snack(l10n.circles_resumedSnack(name));
+      case _Action.turnOff:
+        if (!await _confirmOff(context, name, item.peopleCount)) return;
+        await controller.setOff(item.circle.id, off: true);
+        snack(
+          l10n.circles_offSnack(name),
+          undo: () => controller.setOff(item.circle.id, off: false),
+        );
+      case _Action.turnOn:
+        await controller.setOff(item.circle.id, off: false);
       case _Action.moveUp:
         await controller.move(_circles, oldIndex: index, newIndex: index - 1);
       case _Action.moveDown:
@@ -108,7 +194,8 @@ class _CirclesList extends ConsumerWidget {
       case _Action.rename || _Action.changeColor:
         final result = await CircleEditorSheet.show(
           context,
-          existingNames: context.circleDisplayNames(_circles),
+          // Off circles too: names stay unique among all (BR-CIRCLE-03).
+          existingNames: context.circleDisplayNames(_all),
           circle: item.circle,
           focusColor: action == _Action.changeColor,
         );
@@ -123,6 +210,37 @@ class _CirclesList extends ConsumerWidget {
       case _Action.delete:
         await _delete(context, ref, item);
     }
+  }
+
+  /// "Turn off Work? Its 12 people will show without a circle…".
+  Future<bool> _confirmOff(
+    BuildContext context,
+    String name,
+    int people,
+  ) async {
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.circles_offTitle(name)),
+        content: Text(l10n.circles_offBody(people)),
+        actions: [
+          AppButton(
+            testId: 'btn-circle-off-cancel',
+            label: l10n.common_cancel,
+            variant: AppButtonVariant.text,
+            onPressed: () => Navigator.of(dialog).pop(false),
+          ),
+          AppButton(
+            testId: 'btn-circle-off-confirm',
+            label: l10n.circles_turnOff,
+            variant: AppButtonVariant.text,
+            onPressed: () => Navigator.of(dialog).pop(true),
+          ),
+        ],
+      ),
+    );
+    return ok ?? false;
   }
 
   Future<void> _delete(
@@ -167,15 +285,19 @@ class _CircleRow extends StatelessWidget {
     required this.item,
     required this.index,
     required this.isLast,
-    required this.canDelete,
+    required this.canTurnOff,
     required this.onAction,
     super.key,
   });
 
   final CircleWithCount item;
+
+  /// -1 for an off circle (not reorderable).
   final int index;
   final bool isLast;
-  final bool canDelete;
+
+  /// BR-CIRCLE-08: another circle is on (also what Delete needs).
+  final bool canTurnOff;
   final ValueChanged<_Action> onAction;
 
   @override
@@ -184,6 +306,8 @@ class _CircleRow extends StatelessWidget {
     final circle = item.circle;
     final name = context.circleName(circle);
     final muted = Theme.of(context).textTheme.bodySmall;
+    final isOff = circle.isOff;
+    final canDelete = isOff || canTurnOff;
 
     return TestId(
       'circle-${circle.id}',
@@ -193,7 +317,7 @@ class _CircleRow extends StatelessWidget {
           if (index > 0)
             CustomSemanticsAction(label: l10n.circles_moveUp): () =>
                 onAction(_Action.moveUp),
-          if (!isLast)
+          if (!isLast && !isOff)
             CustomSemanticsAction(label: l10n.circles_moveDown): () =>
                 onAction(_Action.moveDown),
         },
@@ -204,16 +328,19 @@ class _CircleRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              ReorderableDragStartListener(
-                index: index,
-                child: Semantics(
-                  label: l10n.circles_reorderHandle(name),
-                  child: const SizedBox.square(
-                    dimension: AppSizes.touchTarget,
-                    child: Icon(Icons.drag_indicator_rounded),
+              if (isOff)
+                const SizedBox.square(dimension: AppSizes.touchTarget)
+              else
+                ReorderableDragStartListener(
+                  index: index,
+                  child: Semantics(
+                    label: l10n.circles_reorderHandle(name),
+                    child: const SizedBox.square(
+                      dimension: AppSizes.touchTarget,
+                      child: Icon(Icons.drag_indicator_rounded),
+                    ),
                   ),
                 ),
-              ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Column(
@@ -223,13 +350,26 @@ class _CircleRow extends StatelessWidget {
                       testId: 'circle-chip-${circle.id}',
                       label: name,
                       hue: accentOf(circle.color),
-                      selected: true,
+                      // Greyed (unselected) while off.
+                      selected: !isOff,
                     ),
                     const SizedBox(height: AppSpacing.xxs),
                     Text(
                       l10n.circles_peopleCount(item.peopleCount),
                       style: muted,
                     ),
+                    if (circle.isPaused)
+                      Row(
+                        key: Key('circle-paused-${circle.id}'),
+                        children: [
+                          const Icon(
+                            Icons.pause_circle_outline_rounded,
+                            size: AppSizes.iconSm,
+                          ),
+                          const SizedBox(width: AppSpacing.xs),
+                          Text(l10n.circles_paused, style: muted),
+                        ],
+                      ),
                   ],
                 ),
               ),
@@ -251,16 +391,51 @@ class _CircleRow extends StatelessWidget {
                       value: _Action.reminders,
                       child: Text(l10n.circles_reminders),
                     ),
-                    PopupMenuItem(
-                      value: _Action.moveUp,
-                      enabled: index > 0,
-                      child: Text(l10n.circles_moveUp),
-                    ),
-                    PopupMenuItem(
-                      value: _Action.moveDown,
-                      enabled: !isLast,
-                      child: Text(l10n.circles_moveDown),
-                    ),
+                    if (circle.isPaused)
+                      PopupMenuItem(
+                        key: Key('circle-resume-${circle.id}'),
+                        value: _Action.resume,
+                        child: Text(l10n.circles_resume),
+                      )
+                    else
+                      PopupMenuItem(
+                        key: Key('circle-pause-${circle.id}'),
+                        value: _Action.pause,
+                        child: Text(l10n.circles_pause),
+                      ),
+                    if (isOff)
+                      PopupMenuItem(
+                        key: Key('circle-on-${circle.id}'),
+                        value: _Action.turnOn,
+                        child: Text(l10n.circles_turnOn),
+                      )
+                    else
+                      PopupMenuItem(
+                        key: Key('circle-off-${circle.id}'),
+                        value: _Action.turnOff,
+                        enabled: canTurnOff,
+                        child: canTurnOff
+                            ? Text(l10n.circles_turnOff)
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(l10n.circles_turnOff),
+                                  Text(l10n.circles_lastOnHint, style: muted),
+                                ],
+                              ),
+                      ),
+                    if (!isOff) ...[
+                      PopupMenuItem(
+                        value: _Action.moveUp,
+                        enabled: index > 0,
+                        child: Text(l10n.circles_moveUp),
+                      ),
+                      PopupMenuItem(
+                        value: _Action.moveDown,
+                        enabled: !isLast,
+                        child: Text(l10n.circles_moveDown),
+                      ),
+                    ],
                     PopupMenuItem(
                       value: _Action.delete,
                       enabled: canDelete,

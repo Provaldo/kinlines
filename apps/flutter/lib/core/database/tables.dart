@@ -27,6 +27,12 @@ class Circles extends Table with BaseColumns {
 
   /// JSON reminder rules (F-007, BR-REM-06); null = app defaults.
   TextColumn get reminderRules => text().nullable()();
+
+  /// Turned off (F-020, BR-CIRCLE-08); null = on.
+  DateTimeColumn get offAt => dateTime().nullable()();
+
+  /// Paused (F-020, BR-CIRCLE-09); null = not paused.
+  DateTimeColumn get pausedAt => dateTime().nullable()();
 }
 
 /// `Person` in data-model.md / schema.sql.

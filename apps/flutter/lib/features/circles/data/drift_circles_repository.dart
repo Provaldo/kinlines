@@ -84,6 +84,18 @@ class DriftCirclesRepository implements CirclesRepository {
   );
 
   @override
+  Future<void> setOff(String id, {required bool off}) =>
+      _db.transaction(() async {
+        final active = (await _activeCircles()).map(_toDomain);
+        if (off && !canTurnOff(active, id)) throw const LastCircleException();
+        await _update(id, CirclesCompanion(offAt: Value(off ? _now : null)));
+      });
+
+  @override
+  Future<void> setPaused(String id, {required bool paused}) =>
+      _update(id, CirclesCompanion(pausedAt: Value(paused ? _now : null)));
+
+  @override
   Future<void> reorder(List<String> orderedIds) => _db.transaction(() async {
     for (final (i, id) in orderedIds.indexed) {
       await _update(id, CirclesCompanion(sortOrder: Value(i)));
@@ -94,7 +106,8 @@ class DriftCirclesRepository implements CirclesRepository {
   Future<CircleDeletion> delete(String id, {String? moveTo}) =>
       _db.transaction(() async {
         final active = await _activeCircles();
-        if (!canDeleteCircle(activeCircleCount: active.length)) {
+        if (!canDeleteCircle(activeCircleCount: active.length) ||
+            !canTurnOff(active.map(_toDomain), id)) {
           throw const LastCircleException();
         }
         final members =
@@ -151,5 +164,7 @@ class DriftCirclesRepository implements CirclesRepository {
     color: CircleColor.values.asNameMap()[row.colorToken] ?? CircleColor.sky,
     sortOrder: row.sortOrder,
     reminderRules: ReminderRules.fromJsonString(row.reminderRules),
+    offAt: row.offAt,
+    pausedAt: row.pausedAt,
   );
 }

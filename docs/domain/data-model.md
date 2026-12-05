@@ -27,6 +27,8 @@ Seeded defaults (F-002): close_friends, friends, family, romantic, flirts, busin
 `reminder_rules?` (F-007): JSON map date kind → offsets in days, e.g.
 `{"birthday": [], "custom": [0]}` (a `follow_up` key existed until schema v14);
 missing kinds / NULL = app defaults (BR-REM-06).
+F-020 (schema v15): `off_at?` (turned off, BR-CIRCLE-08; its people keep `circle_id` but show without a circle),
+`paused_at?` (paused, BR-CIRCLE-09).
 
 ### Person
 `id`, `circle_id`, `first_name`, `last_name?`, `display_name?` (nickname shown in lists), `photo_path?`,

@@ -16,7 +16,8 @@ class MoveTargetRequiredException implements Exception {
 /// calling this, because uniqueness depends on the localized display names.
 abstract interface class CirclesRepository {
   /// Active circles in user order (BR-CIRCLE-06), with people counts
-  /// (non-deleted people, archived included). Emits on every change.
+  /// (non-deleted people, archived included), turned-off ones included
+  /// (F-020). Emits on every change.
   Stream<List<CircleWithCount>> watchCircles();
 
   /// Creates a circle at the end of the order.
@@ -28,6 +29,13 @@ abstract interface class CirclesRepository {
 
   /// F-007: defaults are stored as NULL.
   Future<void> setReminderRules(String id, ReminderRules rules);
+
+  /// Turns a circle off or back on (F-020, BR-CIRCLE-08). Throws
+  /// [LastCircleException] when it is the last one that's on.
+  Future<void> setOff(String id, {required bool off});
+
+  /// Pauses or resumes a circle (F-020, BR-CIRCLE-09).
+  Future<void> setPaused(String id, {required bool paused});
 
   /// Persists the order given by [orderedIds] (all active circle ids).
   Future<void> reorder(List<String> orderedIds);

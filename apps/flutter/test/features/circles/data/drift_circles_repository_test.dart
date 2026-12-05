@@ -181,4 +181,49 @@ void main() {
     await repo.create(name: 'New', color: CircleColor.mint);
     await done;
   });
+
+  group('F-020 off and paused', () {
+    test(
+      'BR-CIRCLE-08 turn off and on; off circles are still listed',
+      () async {
+        final family = (await current())[2].circle;
+        await repo.setOff(family.id, off: true);
+        final off = (await current())[2].circle;
+        expect(off.isOff, isTrue);
+        expect(off.offAt, _now.toUtc());
+        await repo.setOff(family.id, off: false);
+        expect((await current())[2].circle.isOff, isFalse);
+      },
+    );
+
+    test('BR-CIRCLE-08 the last circle that is on cannot be turned off or '
+        'deleted', () async {
+      final circles = [for (final c in await current()) c.circle];
+      for (final c in circles.skip(1)) {
+        await repo.setOff(c.id, off: true);
+      }
+      expect(
+        () => repo.setOff(circles.first.id, off: true),
+        throwsA(isA<LastCircleException>()),
+      );
+      expect(
+        () => repo.delete(circles.first.id),
+        throwsA(isA<LastCircleException>()),
+      );
+    });
+
+    test(
+      'BR-CIRCLE-09 pause and resume; independent of off (BR-CIRCLE-10)',
+      () async {
+        final family = (await current())[2].circle;
+        await repo.setPaused(family.id, paused: true);
+        await repo.setOff(family.id, off: true);
+        var c = (await current())[2].circle;
+        expect((c.isPaused, c.isOff), (true, true));
+        await repo.setPaused(family.id, paused: false);
+        c = (await current())[2].circle;
+        expect((c.isPaused, c.isOff), (false, true));
+      },
+    );
+  });
 }

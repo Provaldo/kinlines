@@ -3523,5 +3523,100 @@
   "picker_titleDate": "Who is it for?",
   "@picker_titleDate": {
     "description": "Person picker title when adding a date from Upcoming's +."
+  },
+  "circles_pause": "Pause goals and reminders",
+  "@circles_pause": {
+    "description": "Settings → Circles menu (F-020, BR-CIRCLE-09)."
+  },
+  "circles_resume": "Resume",
+  "@circles_resume": {
+    "description": "Settings → Circles menu: undo a pause."
+  },
+  "circles_turnOff": "Turn off",
+  "@circles_turnOff": {
+    "description": "Settings → Circles menu (F-020, BR-CIRCLE-08)."
+  },
+  "circles_turnOn": "Turn on",
+  "@circles_turnOn": {
+    "description": "Settings → Circles menu for a turned-off circle."
+  },
+  "circles_offSection": "Turned off",
+  "@circles_offSection": {
+    "description": "Settings → Circles: heading of the turned-off circles."
+  },
+  "circles_paused": "Paused",
+  "@circles_paused": {
+    "description": "Badge (with a pause icon) on a paused circle."
+  },
+  "circles_lastOnHint": "At least one circle stays on",
+  "@circles_lastOnHint": {
+    "description": "Why Turn off / Delete is disabled (BR-CIRCLE-08)."
+  },
+  "person_noCircle": "No circle",
+  "@person_noCircle": {
+    "description": "Profile: the person's circle is turned off (F-020)."
+  },
+  "circles_offTitle": "Turn off {name}?",
+  "@circles_offTitle": {
+    "description": "Confirm turning a circle off.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "circles_offBody": "{count, plural, =0{It will be hidden until you turn it on again.} =1{Its 1 person will show without a circle until you turn it on again. Their reminders keep working.} other{Its {count} people will show without a circle until you turn it on again. Their reminders keep working.}}",
+  "@circles_offBody": {
+    "description": "Confirm turning a circle off: what happens to its people.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "circles_pausedSnack": "{name} paused: no goals or reminders until you resume it",
+  "@circles_pausedSnack": {
+    "description": "After pausing a circle.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "circles_resumedSnack": "{name} resumed",
+  "@circles_resumedSnack": {
+    "description": "After resuming a circle.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "circles_offSnack": "{name} turned off",
+  "@circles_offSnack": {
+    "description": "After turning a circle off (with Undo).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "circles_pausedChip": "{name} · paused",
+  "@circles_pausedChip": {
+    "description": "People filter chip of a paused circle (text, not colour alone).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goal_paused": "Paused: the {circle} circle is paused",
+  "@goal_paused": {
+    "description": "Profile goal row when the person's circle is paused (BR-CIRCLE-09).",
+    "placeholders": {
+      "circle": {
+        "type": "String"
+      }
+    }
   }
 }

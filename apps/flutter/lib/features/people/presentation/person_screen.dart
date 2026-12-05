@@ -152,6 +152,12 @@ class PersonScreen extends ConsumerWidget {
                       label: context.circleName(circle),
                       hue: accentOf(circle.color),
                       selected: true,
+                    )
+                  else
+                    // Their circle is turned off (BR-CIRCLE-08).
+                    Chip(
+                      key: const Key('person-no-circle'),
+                      label: Text(l10n.person_noCircle),
                     ),
                   if (person.isArchived)
                     Chip(
