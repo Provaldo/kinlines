@@ -14,7 +14,7 @@ import 'package:circles/features/settings/presentation/language_controller.dart'
 import 'package:circles/features/settings/presentation/language_screen.dart';
 import 'package:circles/features/settings/presentation/phone_region_controller.dart';
 import 'package:circles/features/settings/presentation/phone_region_screen.dart';
-import 'package:circles/features/tour/presentation/tour_controller.dart';
+import 'package:circles/features/tour/presentation/tour_replay_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -114,13 +114,14 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 onTap: () => context.goNamed(RouteNames.phoneRegion),
               ),
-              // F-014 AC5: replays the tour (sample data, nothing changes).
+              // F-014 AC5, AC10: replays the tour or a part of it (sample
+              // data, nothing changes).
               _Row(
                 id: 'settings-tour',
                 icon: Icons.tour_outlined,
                 title: l10n.settings_tour,
                 info: l10n.settings_tourSubtitle,
-                onTap: () => ref.read(tourProvider.notifier).start(),
+                onTap: () => showTourReplay(context),
               ),
               // Dev build only (environments.md): generated test data.
               if (isDev) ...[

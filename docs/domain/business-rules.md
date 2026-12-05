@@ -269,8 +269,12 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   the app-switcher preview with a plain screen. On Android 13+ it doesn't block screenshots.
 
 ## Onboarding tour
-- **BR-TOUR-01** (Approved, F-014): The tour starts by itself at app start while `tour_completed` isn't set; Done or
-  a confirmed Skip sets it. Settings → Take the tour replays it at any time. "Delete all data" clears it like every
+- **BR-TOUR-01** (Approved, F-014 change 1): The tour comes in parts: Welcome + the map of the tabs (A + B), and one
+  part per page (C: Reach out, People, a person's page, Upcoming, Settings). A + B start by themselves at app start
+  until seen. After that, each page's part starts the first time that page opens (a change of page, or the page the
+  app starts on at a later launch; not the page under the map right after it). Done or a confirmed Skip marks the
+  running parts as seen (`tour_seen`); a finished v1 tour (`tour_completed`) counts as all seen. Settings → Take
+  the tour replays the whole tour or one part at any time. "Delete all data" clears it like every
   setting (BR-DATA-02), so the tour shows again at the next start, as on a fresh install.
 - **BR-TOUR-02** (Approved, F-014, ADR-0022): The tour shows made-up sample people in a sandbox of its own (an
   in-memory database, gone when the tour ends). It never reads or writes the user's data; the only write is

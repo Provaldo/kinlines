@@ -90,8 +90,9 @@ default manual).
 `reach_out_summary` (F-009), `phone_region` (ISO country for phone numbers; absent = Automatic, F-010, ADR-0018),
 `app_language` (language code picked in Settings; absent = the phone's language, ADR-0014),
 `app_lock_enabled`, `app_lock_method` (biometric | pin), `app_lock_timeout_seconds` (absent = 60), `hide_in_recents`
-(F-012, ADR-0020), `install_id` (UUID made on first start), `last_backup_at` (F-013, ADR-0021), `tour_completed`
-(the onboarding tour was finished or skipped, F-014; BR-TOUR-01). F-016: `weekly_plan_enabled`,
+(F-012, ADR-0020), `install_id` (UUID made on first start), `last_backup_at` (F-013, ADR-0021), `tour_seen`
+(comma list of the tour parts seen: `welcome`, `map`, `reach_out`, `people`, `person`, `upcoming`, `settings`;
+F-014 change 1, BR-TOUR-01), `tour_completed` (v1: the whole tour was finished or skipped; read as all seen). F-016: `weekly_plan_enabled`,
 `weekly_plan_day` (ISO weekday 1–7), `weekly_plan_time` (HH:MM), `weekly_plan_last_saved`, `weekly_plan_card_dismissed`
 (each the week's Monday). F-021: `upcoming_view` (`calendar` | `list`; absent = calendar). `weekly_plan_card_dismissed` now
 hides Reach out's planning-day nudge (BR-UP-04).

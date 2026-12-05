@@ -76,14 +76,42 @@ class _TourGateState extends ConsumerState<TourGate>
       ..addObserver(this)
       // The app starts covered (checking the setting): claim back right away.
       ..addPostFrameCallback((_) => _reportBack());
+    _appRouter = ref.read(appRouterProvider)
+      ..routerDelegate.addListener(_onAppRoute);
   }
 
   @override
   void dispose() {
+    _appRouter.routerDelegate.removeListener(_onAppRoute);
     WidgetsBinding.instance.removeObserver(this);
     final s = _session;
     if (s != null) unawaited(_dispose(s));
     super.dispose();
+  }
+
+  /// The real app's router: its page decides which part starts (AC9).
+  late final GoRouter _appRouter;
+
+  /// The real app's last page, so a part starts on a change of page only.
+  String? _appPath;
+
+  /// The top page's path, pushed pages included (a person page is pushed
+  /// on People: the configuration's uri stays `/people`).
+  String? get _currentAppPath =>
+      _appRouter.routerDelegate.currentConfiguration.isEmpty
+      ? null
+      : _appRouter.state.matchedLocation;
+
+  /// BR-TOUR-01: a page of the real app opened; its part starts the first
+  /// time. Sheets and dialogs don't change the path, so they don't count.
+  void _onAppRoute() {
+    final path = _currentAppPath;
+    if (path == null || path == _appPath) return;
+    _appPath = path;
+    // Never change providers while the router builds.
+    scheduleMicrotask(() {
+      if (mounted) ref.read(tourProvider.notifier).pageOpened(path);
+    });
   }
 
   /// What the real app last said about back (its navigators' notifications).
@@ -95,7 +123,7 @@ class _TourGateState extends ConsumerState<TourGate>
   /// app's last answer applies again.
   void _reportBack() {
     if (!mounted) return;
-    final touring = ref.read(tourProvider) != TourPhase.off;
+    final touring = ref.read(tourProvider).covers;
     NavigationNotification(canHandlePop: touring || _appCanPop)
         .dispatch(context);
   }
@@ -155,10 +183,10 @@ class _TourGateState extends ConsumerState<TourGate>
       final session = _TourSession(
         container: container,
         router: container.read(appRouterProvider),
-        steps: tourSteps(l10n, sample),
+        steps: tourSteps(l10n, sample, ref.read(tourProvider).parts),
         close: data.close,
       );
-      if (!mounted || ref.read(tourProvider) != TourPhase.running) {
+      if (!mounted || ref.read(tourProvider).phase != TourPhase.running) {
         await _dispose(session);
         return;
       }
@@ -220,7 +248,13 @@ class _TourGateState extends ConsumerState<TourGate>
       final pages = _pages.currentContext;
       final stack = _stack.currentContext?.findRenderObject();
       if (pages == null || !pages.mounted || stack is! RenderBox) continue;
-      final target = findTourTarget(pages, step.target);
+      final id = step.target;
+      if (id == null) {
+        // A centred card: once the page is there.
+        if (frame < 2) continue;
+        break;
+      }
+      final target = findTourTarget(pages, id);
       if (target == null || !target.mounted) continue;
       if (!scrolled) {
         scrolled = true;
@@ -253,13 +287,24 @@ class _TourGateState extends ConsumerState<TourGate>
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(tourProvider, (previous, phase) {
-      if (phase == TourPhase.off) _close();
-      if ((previous == TourPhase.off) != (phase == TourPhase.off)) {
+    ref.listen(tourProvider, (previous, next) {
+      if (next.phase == TourPhase.off) {
+        _close();
+        // The setting was read: the page the app opened on counts as opened
+        // (its part starts at the next app start after the map, not right
+        // after it, AC8).
+        if (previous?.phase == TourPhase.checking) {
+          _appPath = null;
+          _onAppRoute();
+        } else {
+          _appPath = _currentAppPath;
+        }
+      }
+      if (previous?.covers != next.covers) {
         WidgetsBinding.instance.addPostFrameCallback((_) => _reportBack());
       }
     });
-    final phase = ref.watch(tourProvider);
+    final phase = ref.watch(tourProvider).phase;
     if (phase == TourPhase.running && _session == null && !_opening) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_open());
@@ -276,7 +321,7 @@ class _TourGateState extends ConsumerState<TourGate>
           onNotification: (n) {
             _appCanPop = n.canHandlePop;
             // While touring, the gate decides (see [_reportBack]).
-            return ref.read(tourProvider) != TourPhase.off;
+            return ref.read(tourProvider).covers;
           },
           child: Offstage(
             offstage: touring,

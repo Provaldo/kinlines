@@ -1,5 +1,6 @@
-# F-014 Onboarding tour: starts on a fresh install, Skip asks first, Next walks the steps, Done ends it,
-# Settings > Take the tour replays it. Ids: docs/design/components.md.
+# F-014 Onboarding tour (change 1, tour v2): a fresh install shows Welcome + the map; Skip asks first; each page
+# shows its own part on the first visit, once; Settings > Take the tour replays one part.
+# Ids: docs/design/components.md.
 appId: app.circles.dev
 ---
 - launchApp:
@@ -19,20 +20,52 @@ appId: app.circles.dev
     commands:
       - tapOn:
           id: btn-tour-next
-# Last step: Done only.
+# Last step of the map: Done only.
 - tapOn:
     id: btn-tour-next
 - assertNotVisible:
     id: tour-tip
+# AC9: People's part on the first visit...
+- tapOn:
+    id: tab-people
+- assertVisible:
+    id: tour-tip
+- repeat:
+    while:
+      visible:
+        id: btn-tour-skip
+    commands:
+      - tapOn:
+          id: btn-tour-next
+- tapOn:
+    id: btn-tour-next
+- assertNotVisible:
+    id: tour-tip
+# ...and not on the second.
+- tapOn:
+    id: tab-reach-out
+- runFlow:
+    when:
+      visible:
+        id: tour-tip
+    file: subflows/skip_part.yaml
+- tapOn:
+    id: tab-people
+- assertNotVisible:
+    id: tour-tip
+# AC10: replay only the People part.
 - tapOn:
     id: tab-settings
+- runFlow: subflows/skip_part.yaml
 - scrollUntilVisible:
     element:
       id: settings-tour
 - tapOn:
     id: settings-tour
+- tapOn:
+    id: tour-part-people
 - assertVisible:
     id: tour-tip
-- runFlow: subflows/skip_tour.yaml
+- runFlow: subflows/skip_part.yaml
 - assertVisible:
     id: screen-settings

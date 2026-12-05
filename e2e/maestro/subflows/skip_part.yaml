@@ -1,0 +1,7 @@
+# Shared step: skip the tour part on screen (F-014).
+appId: app.circles.dev
+---
+- tapOn:
+    id: btn-tour-skip
+- tapOn:
+    id: btn-tour-skip-confirm

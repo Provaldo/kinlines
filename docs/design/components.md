@@ -78,7 +78,8 @@ Backup (F-013): Settings `settings-backup` > `screen-backup` (`backup-now`, `bac
 
 Onboarding tour (F-014): tip `tour-tip` (`btn-tour-next` — Next / Done, `btn-tour-skip`), `tour-arrow` (present
 when the spotlight found its target); `dialog-tour-skip` (`btn-tour-skip-confirm`, `btn-tour-continue`); Settings
-`settings-tour`. The tour pages themselves are excluded from semantics, so their ids aren't visible to Maestro while
+`settings-tour` opens `sheet-tour-replay` with `tour-part-<id>` (`whole`, `map`, `reach-out`, `people`, `person`,
+`upcoming`, `settings`). Steps without a target (welcome, the end of the map) show the tip centred, without `tour-arrow`. The tour pages themselves are excluded from semantics, so their ids aren't visible to Maestro while
 the tour runs. The spotlight is drawn over the page (`tourScrim`, ring in `primary`); the tip uses `surfaceRaised`,
 at most `tourTipMaxWidth` wide, with a `tourArrow` pointing at the target.
 
