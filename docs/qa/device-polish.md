@@ -26,7 +26,7 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 7 | 2026-12-01 | Various | Wording, spacing, sections that should collapse (owner, details to collect) | polish | Split into rows 10+ |
 | 10 | 2026-12-03 | Everywhere (Greek) | "Εκκρεμότητα" sounds formal, like a task; wanted a warm word about wanting to reconnect ("Επανασύνδεση"), maybe also as the Reach out tab name | wording | Fixed: Επανασύνδεση (EL tab + items); EN item "Reconnect", tab stays "Reach out" |
 | 11 | 2026-12-03 | Reach out, Upcoming, profile | "Καθυστερεί · N μέρες" sounds like blame; prefer "Σε αναμονή" (it's fine not to do it at once: find a good moment, not a deadline) | wording | Fixed: "Σε αναμονή" / "Waiting" |
-| 12 | 2026-12-03 | Follow-ups | No quick way to move an overdue follow-up: add "Reschedule" to a later day / time | feature | Open |
+| 12 | 2026-12-03 | Follow-ups | No quick way to move an overdue follow-up: add "Reschedule" to a later day / time | feature | Fixed: Reschedule (Tomorrow · This weekend · Next week · Pick a day + time) on the profile, Reach out and Upcoming (BR-FU-06) |
 | 13 | 2026-12-03 | Reach out | Feels crowded: more space between cards and sections | layout | Fixed: more space between cards, reasons and sections |
 | 14 | 2026-12-03 | Reach out cards | "More" is a text button, "Log" a filled one: make both text buttons | layout | Fixed: Log is a text button like More |
 | 15 | 2026-12-03 | App shell | Switch tabs by swiping left / right too, not only the bottom bar | feature | Open |
@@ -42,3 +42,6 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 25 | 2026-12-03 | Reconnect sheet | "Remind me" options are unclear: say what "Όπως ο κύκλος" / Yes / No mean, e.g. "at 18:00" | wording | Fixed: chips say "Όπως ο κύκλος Φίλοι: στις 18:00" / "Ναι, στις 18:00" / "Χωρίς υπενθύμιση" + a help line |
 | 26 | 2026-12-03 | Reconnect sheet | With a time set, "Όπως ο κύκλος" showed that time, not "the circle's time" | wording | Fixed: circles have no time of their own (only on / off); the help line now says which time applies and why |
 | 27 | 2026-12-03 | Reconnect sheet / circle reminders | Simplify: reconnect reminders are just Yes / No (default Yes); drop the circle setting for reconnects, keep it for dates | UX | Fixed: schema v14 keeps existing behaviour |
+| 28 | 2026-12-03 | Reschedule (Greek) | "Μετάθεση" → "Αναβολή", like reminder / alarm apps | wording | Fixed (EN stays "Reschedule") |
+| 29 | 2026-12-03 | Reach out cards | Too many buttons wrap onto a second row; "More" should be a ⋮ menu at the top right, like the profile's cards | UX | Fixed: ⋮ holds Αναβολή, Αλλαγή πλάνου, Άλλοι τρόποι επικοινωνίας; the row keeps the preferred ways + Καταγραφή |
+| 30 | 2026-12-03 | Upcoming vs Reach out | Same reconnect shows in two styles on two tabs; why both tabs? | UX | Open: owner decision |
