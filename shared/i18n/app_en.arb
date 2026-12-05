@@ -3702,5 +3702,9 @@
         "type": "int"
       }
     }
+  },
+  "upcoming_add": "Add a reconnect or date",
+  "@upcoming_add": {
+    "description": "Upcoming \"+\" button: opens the chooser (reconnect, birthday, name day, other date)."
   }
 }

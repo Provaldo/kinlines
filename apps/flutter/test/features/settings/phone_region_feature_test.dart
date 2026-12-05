@@ -97,7 +97,7 @@ void main() {
     await tester.scrollUntilVisible(find.byKey(const Key('region-GR')), 300);
     await tapKey(tester, 'region-GR');
     expect(settings.phoneRegion, 'GR');
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'settings-phone-region-info');
     expect(find.text('Now: Greece'), findsOneWidget);

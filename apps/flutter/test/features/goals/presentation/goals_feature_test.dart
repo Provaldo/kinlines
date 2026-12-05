@@ -82,7 +82,7 @@ void main() {
     await pump(tester);
     await tapKey(tester, 'person-${ann.id}');
     expect(goalLine('Due in 5 days'), findsOneWidget);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
 
     await tapKey(tester, 'tab-settings');
@@ -238,7 +238,7 @@ void main() {
       await tester.pumpAndSettle();
       // Changed: closing asks first.
       await tapKey(tester, 'btn-discard');
-      await tester.pageBack();
+      await pageBack(tester);
       await tester.pumpAndSettle();
       await tapKey(tester, 'tab-settings');
       await tapKey(tester, 'settings-goals');
@@ -264,7 +264,7 @@ void main() {
     await tester.pumpAndSettle();
     // Changed: closing asks first.
     await tapKey(tester, 'btn-discard');
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'tab-settings');
     await tapKey(tester, 'settings-goals');

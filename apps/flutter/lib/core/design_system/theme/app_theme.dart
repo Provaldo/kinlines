@@ -70,6 +70,20 @@ abstract final class AppTheme {
       textTheme: textTheme,
       scaffoldBackgroundColor: c.background,
       extensions: [tokens],
+      // ISSUE-015: Android reads a tooltip with the phone's voice, not the
+      // app's language. Tooltips are visual only; every icon-only button
+      // gets its spoken name from its icon's semanticLabel instead.
+      tooltipTheme: const TooltipThemeData(excludeFromSemantics: true),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => Icon(
+          Icons.adaptive.arrow_back,
+          semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
+        ),
+        closeButtonIconBuilder: (context) => Icon(
+          Icons.close,
+          semanticLabel: MaterialLocalizations.of(context).closeButtonTooltip,
+        ),
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: c.background,
         foregroundColor: c.onSurface,

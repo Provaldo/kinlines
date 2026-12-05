@@ -188,6 +188,7 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
     final now = ref.read(clockProvider).now();
     final picked = await showDatePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialDate: _metOn ?? now,
       firstDate: DateTime(1900),
       lastDate: now,
@@ -365,7 +366,10 @@ class _PersonFormScreenState extends ConsumerState<PersonFormScreen> {
                                     'btn-clear-met-on',
                                     child: IconButton(
                                       tooltip: l10n.form_metOnClear,
-                                      icon: const Icon(Icons.close_rounded),
+                                      icon: Icon(
+                                        Icons.close_rounded,
+                                        semanticLabel: l10n.form_metOnClear,
+                                      ),
                                       onPressed: () =>
                                           setState(() => _metOn = null),
                                     ),

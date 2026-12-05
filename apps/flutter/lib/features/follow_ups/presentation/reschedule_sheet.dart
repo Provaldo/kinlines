@@ -39,6 +39,7 @@ Future<void> rescheduleFollowUp(
   if (day == null) {
     final picked = await showDatePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialDate: followUp.dueDate.isBefore(today) ? today : followUp.dueDate,
       firstDate: today, // BR-FU-01: not in the past
       lastDate: DateTime(today.year + 5),
@@ -49,6 +50,7 @@ Future<void> rescheduleFollowUp(
     final initial = time ?? const DayTime(19, 0);
     final pickedTime = await showTimePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialTime: TimeOfDay(hour: initial.hour, minute: initial.minute),
       helpText: l10n.reschedule_timeHelp,
       cancelText: l10n.reschedule_skipTime,
@@ -126,7 +128,10 @@ class _RescheduleSheet extends StatelessWidget {
                       RescheduleOption.weekend => l10n.reschedule_weekend,
                       RescheduleOption.nextWeek => l10n.reschedule_nextWeek,
                     }),
-                    trailing: Text(format.format(day)),
+                    trailing: SpokenText(
+                      format.format(day),
+                      spoken: context.dayText(day, spoken: true),
+                    ),
                     onTap: () => Navigator.of(context).pop((day: day)),
                   ),
                 ),

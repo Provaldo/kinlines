@@ -329,7 +329,7 @@ void main() {
     await tapKey(tester, 'medium-call');
     await tapKey(tester, 'btn-save-interaction');
     await settleAsync(tester);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     expect(listedNames(tester), ['Zoe', 'Bob', 'Ann', 'Cleo']);
   });
@@ -358,7 +358,7 @@ void main() {
       await expectMeetsA11yGuidelines(tester);
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await pageBack(tester);
       await tester.pumpAndSettle();
       await tapKey(tester, 'btn-add-person');
       await tapKey(tester, 'menu-log-interaction');

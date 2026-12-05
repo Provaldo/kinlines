@@ -325,7 +325,7 @@ void main() {
       );
       await expectMeetsA11yGuidelines(tester);
 
-      await tester.pageBack();
+      await pageBack(tester);
       await tester.pumpAndSettle();
       await tapKey(tester, 'settings-security-info');
       expect(find.text('Now: PIN only · 1 minute'), findsOneWidget);

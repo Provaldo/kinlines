@@ -225,7 +225,10 @@ class _Row extends StatelessWidget {
           TestId(
             '$id-info',
             child: IconButton(
-              icon: const Icon(Icons.info_outline_rounded),
+              icon: Icon(
+                Icons.info_outline_rounded,
+                semanticLabel: context.l10n.settings_info(title),
+              ),
               tooltip: context.l10n.settings_info(title),
               onPressed: () => _explain(context),
             ),

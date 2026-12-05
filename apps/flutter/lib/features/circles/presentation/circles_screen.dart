@@ -376,6 +376,10 @@ class _CircleRow extends StatelessWidget {
               TestId(
                 'circle-menu-${circle.id}',
                 child: PopupMenuButton<_Action>(
+                  icon: Icon(
+                    Icons.adaptive.more,
+                    semanticLabel: l10n.common_moreOptions(name),
+                  ),
                   tooltip: l10n.common_moreOptions(name),
                   onSelected: onAction,
                   itemBuilder: (context) => [

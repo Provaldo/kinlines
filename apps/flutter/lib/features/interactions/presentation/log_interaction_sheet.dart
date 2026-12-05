@@ -71,6 +71,7 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
     final today = DateTime(now.year, now.month, now.day);
     final date = await showDatePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialDate: current.isAfter(now) ? today : current,
       firstDate: DateTime(2000),
       lastDate: today, // BR-INT-01: no future
@@ -79,6 +80,7 @@ class _LogSheetState extends ConsumerState<LogInteractionSheet> {
     if (date == null || !mounted) return;
     final time = await showTimePicker(
       context: context,
+      builder: keepTooltipSemantics,
       initialTime: TimeOfDay.fromDateTime(current),
     );
     if (time == null) return;

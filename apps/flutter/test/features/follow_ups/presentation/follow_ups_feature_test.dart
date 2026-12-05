@@ -76,7 +76,7 @@ void main() {
     expect(f.notify, isTrue, reason: 'Yes by default');
     expect(find.text('Ask about the exam'), findsOneWidget);
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'tab-upcoming');
     await tapKey(tester, 'btn-upcoming-view'); // the list (F-021)

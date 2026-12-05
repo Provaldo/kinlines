@@ -169,7 +169,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
               'btn-sort',
               child: PopupMenuButton<PeopleSort>(
                 tooltip: l10n.people_sort,
-                icon: const Icon(Icons.sort_rounded),
+                icon: Icon(Icons.sort_rounded, semanticLabel: l10n.people_sort),
                 onSelected: ref.read(peopleSortSettingProvider.notifier).set,
                 itemBuilder: (_) => [
                   CheckedPopupMenuItem(
@@ -192,7 +192,10 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
           child: FloatingActionButton(
             tooltip: l10n.people_addMenuTitle,
             onPressed: _openAddMenu,
-            child: const Icon(Icons.add_rounded),
+            child: Icon(
+              Icons.add_rounded,
+              semanticLabel: l10n.people_addMenuTitle,
+            ),
           ),
         ),
         body: Column(

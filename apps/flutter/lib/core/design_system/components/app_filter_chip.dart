@@ -1,3 +1,4 @@
+import 'package:circles/core/design_system/components/spoken_text.dart';
 import 'package:circles/core/design_system/components/test_id.dart';
 import 'package:circles/core/design_system/theme/app_theme_tokens.dart';
 import 'package:circles/core/design_system/tokens/app_tokens.dart';
@@ -12,6 +13,7 @@ class AppFilterChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.icon,
+    this.semanticLabel,
     super.key,
   });
 
@@ -20,6 +22,10 @@ class AppFilterChip extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
   final IconData? icon;
+
+  /// Read instead of [label] when the label is abbreviated, e.g. "Sun 6"
+  /// (ISSUE-016).
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -65,8 +71,9 @@ class AppFilterChip extends StatelessWidget {
                       // Long labels (e.g. at 200% text) wrap instead of
                       // overflowing the sheet.
                       Flexible(
-                        child: Text(
+                        child: SpokenText(
                           label,
+                          spoken: semanticLabel,
                           style: AppTypography.labelLarge.copyWith(
                             color: foreground,
                           ),

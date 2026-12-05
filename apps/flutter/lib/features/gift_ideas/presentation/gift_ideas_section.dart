@@ -104,6 +104,10 @@ class _GiftIdeasSectionState extends ConsumerState<GiftIdeasSection> {
         trailing: TestId(
           'gift-menu-${idea.id}',
           child: PopupMenuButton<_Action>(
+            icon: Icon(
+              Icons.adaptive.more,
+              semanticLabel: l10n.common_moreOptions(idea.text),
+            ),
             tooltip: l10n.common_moreOptions(idea.text),
             onSelected: (a) => _run(a, idea),
             itemBuilder: (_) => [

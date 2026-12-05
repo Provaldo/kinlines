@@ -222,6 +222,34 @@ void main() {
     await tapKey(tester, 'btn-upcoming-view');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('ISSUE-015: "+" is named for what it adds, by a label (not a '
+      'tooltip), in English and Greek', (tester) async {
+    await pump(tester);
+    expect(find.bySemanticsLabel('Add a reconnect or date'), findsOneWidget);
+    await expectMeetsA11yGuidelines(tester);
+
+    await settings.saveLanguage('el');
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel('Προσθήκη επανασύνδεσης ή ημερομηνίας'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('ISSUE-016: a row shows "Mon, Mar 15" but reads the day in '
+      'full', (tester) async {
+    final ann = people.seed('Ann');
+    await reconnect(ann.id, day(3, 15));
+    await pump(tester);
+    await tapKey(tester, 'day-2027-03-15');
+    expect(
+      within('upcoming-day-list', find.textContaining('Mon, Mar 15')),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel(RegExp('Monday, March 15')), findsWidgets);
+    expect(find.bySemanticsLabel(RegExp('Mon, Mar 15')), findsNothing);
+  });
 }
 
 Future<void> tapKey(WidgetTester tester, String key) async {

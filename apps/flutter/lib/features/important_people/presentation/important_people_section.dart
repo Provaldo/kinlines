@@ -91,6 +91,10 @@ class _EntryRow extends ConsumerWidget {
         trailing: TestId(
           'link-menu-${entry.linkId}',
           child: PopupMenuButton<_Action>(
+            icon: Icon(
+              Icons.adaptive.more,
+              semanticLabel: l10n.common_moreOptions(name),
+            ),
             tooltip: l10n.common_moreOptions(name),
             onSelected: (a) => switch (a) {
               _Action.edit => _edit(context, related == null ? null : name),

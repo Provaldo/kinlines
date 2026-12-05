@@ -8,6 +8,7 @@ import '../../../helpers/a11y.dart';
 import '../../../helpers/fake_contact_methods_repository.dart';
 import '../../../helpers/fake_people_repository.dart';
 import '../../../helpers/pump_circles_app.dart';
+import '../../../helpers/settle.dart';
 
 /// F-010 acceptance tests for contact methods (AC1, AC7, AC8). Import from
 /// phone contacts is tested in `contacts_import_feature_test.dart`.
@@ -140,7 +141,7 @@ void main() {
     await openEdit(tester, ann.id);
     await tapKey(tester, 'btn-add-phone');
     await type(tester, 'field-contact-0', '691');
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('btn-discard')), findsOneWidget);
   });

@@ -79,6 +79,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
                 onTap: () async {
                   final picked = await showTimePicker(
                     context: context,
+                    builder: keepTooltipSemantics,
                     initialTime: time,
                   );
                   if (picked != null) {
@@ -146,6 +147,7 @@ class ReminderSettingsScreen extends ConsumerWidget {
                 onTap: () async {
                   final picked = await showTimePicker(
                     context: context,
+                    builder: keepTooltipSemantics,
                     initialTime: planTime,
                   );
                   if (picked != null) {

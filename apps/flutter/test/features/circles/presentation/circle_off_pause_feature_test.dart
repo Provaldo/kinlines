@@ -104,7 +104,7 @@ void main() {
     expect(find.byKey(const Key('circle-filter-friends')), findsNothing);
     await tapKey(tester, 'person-${ann.id}');
     expect(find.byKey(const Key('person-no-circle')), findsOneWidget);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
 
     await tapKey(tester, 'tab-reach-out');
@@ -166,7 +166,7 @@ void main() {
     expect(find.text('Friends · paused'), findsOneWidget);
     await tapKey(tester, 'person-${bo.id}');
     expect(find.text('Paused: the Friends circle is paused'), findsOneWidget);
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
 
     await tapKey(tester, 'tab-settings');

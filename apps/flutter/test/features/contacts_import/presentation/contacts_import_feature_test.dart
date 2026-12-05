@@ -121,7 +121,7 @@ void main() {
     await tapKey(tester, 'btn-open-settings');
     expect(phone.settingsOpened, 1);
 
-    await tester.pageBack();
+    await pageBack(tester);
     await tester.pumpAndSettle();
     await tapKey(tester, 'btn-add-person');
     await tapKey(tester, 'menu-add-person');

@@ -47,3 +47,7 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 30 | 2026-12-03 | Upcoming vs Reach out | Same reconnect shows in two styles on two tabs; why both tabs? | UX | Fixed: F-021 (calendar first, one job per tab, same rows) |
 | 31 | 2026-12-05 | Upcoming calendar | Today's ring is tight around the number | layout | Fixed: fixed 36 px day circle (F-021 change 1) |
 | 32 | 2026-12-05 | Upcoming "+" | Choose what to add: a reconnect, a birthday, a name day, an important date | feature | Fixed: "+" opens a chooser; dates start on the selected day (F-021 change 1) |
+| 33 | 2026-12-05 | TalkBack, app in English on a Greek phone | Icon buttons ("+", ⋮, arrows) read by the Greek voice, letter by letter, while tabs used the English one | a11y | Fixed (ISSUE-015): labels instead of tooltips |
+| 34 | 2026-12-05 | Upcoming "+" | Read "Add a reconnect", but it adds a reconnect or a date | wording | Fixed: "Add a reconnect or date" |
+| 35 | 2026-12-05 | TalkBack, Plan your week | "Sun 6" read literally | a11y | Fixed (ISSUE-016): short dates read in full |
+| 36 | 2026-12-05 | TalkBack (phone setup) | Greek spelled letter by letter, even TalkBack's own hints | phone setting | Not the app: install Google's Greek text-to-speech voice (accessibility.md) |

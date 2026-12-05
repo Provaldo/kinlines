@@ -33,7 +33,10 @@ class GoalFields extends StatelessWidget {
               'btn-goal-fewer',
               child: IconButton(
                 tooltip: l10n.goal_fewer,
-                icon: const Icon(Icons.remove_rounded),
+                icon: Icon(
+                  Icons.remove_rounded,
+                  semanticLabel: l10n.goal_fewer,
+                ),
                 onPressed: goal.count > minGoalCount
                     ? () => onChanged(goal.copyWith(count: goal.count - 1))
                     : null,
@@ -51,7 +54,7 @@ class GoalFields extends StatelessWidget {
               'btn-goal-more',
               child: IconButton(
                 tooltip: l10n.goal_more,
-                icon: const Icon(Icons.add_rounded),
+                icon: Icon(Icons.add_rounded, semanticLabel: l10n.goal_more),
                 onPressed: goal.count < maxGoalCount
                     ? () => onChanged(goal.copyWith(count: goal.count + 1))
                     : null,

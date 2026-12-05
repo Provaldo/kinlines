@@ -9,6 +9,7 @@ class PersonRowHeader extends StatelessWidget {
     required this.avatarTestId,
     required this.name,
     required this.subtitle,
+    this.subtitleSpoken,
     this.hue,
     this.trailing,
     super.key,
@@ -17,6 +18,9 @@ class PersonRowHeader extends StatelessWidget {
   final String avatarTestId;
   final String name;
   final String subtitle;
+
+  /// [subtitle] with dates in full, for screen readers (ISSUE-016).
+  final String? subtitleSpoken;
   final AccentHue? hue;
   final Widget? trailing;
 
@@ -32,7 +36,11 @@ class PersonRowHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(name, style: text.titleMedium),
-              Text(subtitle, style: text.bodySmall),
+              SpokenText(
+                subtitle,
+                spoken: subtitleSpoken,
+                style: text.bodySmall,
+              ),
             ],
           ),
         ),
