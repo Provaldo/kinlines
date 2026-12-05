@@ -10,6 +10,7 @@ import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/tour/data/drift_tour_repository.dart';
 import 'package:circles/features/tour/data/tour_providers.dart';
 import 'package:circles/features/tour/data/tour_sample.dart';
+import 'package:circles/features/tour/domain/tour_parts.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,7 +31,7 @@ const _texts = TourSampleTexts(
 );
 
 void main() {
-  group('BR-TOUR-01 tour_completed', () {
+  group('BR-TOUR-01 tour_seen', () {
     late AppDatabase db;
     late DriftTourRepository repo;
 
@@ -40,19 +41,36 @@ void main() {
     });
     tearDown(() => db.close());
 
-    test('not completed on a fresh install; completed once marked', () async {
-      expect(await repo.isCompleted(), isFalse);
-      await repo.markCompleted();
-      await repo.markCompleted();
-      expect(await repo.isCompleted(), isTrue);
+    Future<void> setRaw(String key, String value) => db
+        .into(db.appSettings)
+        .insertOnConflictUpdate(
+          AppSettingsCompanion.insert(key: key, value: value),
+        );
+
+    test('nothing seen on a fresh install; parts add up', () async {
+      expect(await repo.seen(), isEmpty);
+      await repo.markSeen(introParts);
+      await repo.markSeen([TourPart.people]);
+      await repo.markSeen([TourPart.people]);
+      expect(await repo.seen(), {
+        TourPart.welcome,
+        TourPart.map,
+        TourPart.people,
+      });
+    });
+
+    test('AC11: a finished v1 tour counts as all seen', () async {
+      await setRaw(DriftTourRepository.legacyCompletedKey, 'true');
+      expect(await repo.seen(), TourPart.values.toSet());
     });
 
     test(
       'delete all data starts it again (fresh install, BR-DATA-02)',
       () async {
-        await repo.markCompleted();
+        await repo.markSeen(wholeTour);
+        await setRaw(DriftTourRepository.legacyCompletedKey, 'true');
         await db.resetToFreshInstall();
-        expect(await repo.isCompleted(), isFalse);
+        expect(await repo.seen(), isEmpty);
       },
     );
   });

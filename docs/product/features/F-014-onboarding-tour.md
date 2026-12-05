@@ -1,7 +1,7 @@
 # F-014 — Onboarding tour
 
 - **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25). **Change 1 (tour v2): Approved
-  (owner, 2026-12-03)**
+  (owner, 2026-12-03); built 2026-12-06, phone check pending**
 - **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
 - **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013, ADR-0022,
@@ -129,3 +129,12 @@ the first time its page opens after the map, until seen; Skip marks only that pa
 
 **Decisions (owner, 2026-12-03):** each tab's part starts by itself on the first visit; the texts are fine. The
 Upcoming part follows F-021 (calendar, Plan your week, +).
+
+**Implementation notes (2026-12-06):**
+- The map's step titles are the tab names (`nav_*`).
+- "Opens" = the app's page changes (a tab, a person page pushed on People), or the page the app starts on at a
+  later launch. Right after the map the user is on Reach out: its part waits for the next visit (AC8).
+- Skip during Welcome + map marks both as seen (they run as one); the whole tour replay marks all parts.
+- A person's part shows the sample person (Anna), not the page that was opened.
+- Sample data: Anna's reconnect is due today (not in 2 days), so her Reach out card has the ⋮ for step C-3.
+- "Plan your week" only shows while the weekly plan is on (a fresh install's default, as in the sandbox).

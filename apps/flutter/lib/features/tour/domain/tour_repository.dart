@@ -1,7 +1,11 @@
-/// Whether the onboarding tour was finished or skipped (F-014, BR-TOUR-01).
-abstract interface class TourRepository {
-  /// True once the tour was finished (Done) or skipped.
-  Future<bool> isCompleted();
+import 'package:circles/features/tour/domain/tour_parts.dart';
 
-  Future<void> markCompleted();
+/// Which parts of the onboarding tour were seen (F-014 change 1,
+/// BR-TOUR-01).
+abstract interface class TourRepository {
+  /// Parts finished (Done) or skipped. A finished v1 tour counts as all.
+  Future<Set<TourPart>> seen();
+
+  /// Adds [parts] to the seen ones.
+  Future<void> markSeen(Iterable<TourPart> parts);
 }

@@ -40,7 +40,8 @@ never appears shows the tip centered, so the tour can't get stuck.
 ## Decision
 Options 1 / 1 above. The sandbox lives for one tour: created when it starts (first launch or Settings → Take the
 tour), disposed with its database when it ends. Only `tour_completed` is written to the user's database, when the
-tour ends with Done or a confirmed Skip.
+tour ends with Done or a confirmed Skip. (F-014 change 1: `tour_seen`, the parts seen; each part runs in a
+sandbox of its own.)
 
 ## Consequences
 - New pages appear in the tour for free; a renamed test id breaks the tour's widget test (every step asserts its

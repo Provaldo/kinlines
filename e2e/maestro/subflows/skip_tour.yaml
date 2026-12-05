@@ -1,8 +1,30 @@
-# Shared step: a fresh install starts the onboarding tour (F-014); skip it.
+# Shared step: a fresh install starts the onboarding tour (F-014); skip all of it.
 # Used with `runFlow: subflows/skip_tour.yaml` right after `launchApp: clearState: true`.
+# Tour v2 (change 1): skipping Welcome + map leaves each page's own part for its first visit, so this also replays
+# the whole tour from Settings and skips it (a skipped run marks all its parts as seen). Ends on Reach out.
 appId: app.circles.dev
 ---
 - tapOn:
     id: btn-tour-skip
 - tapOn:
     id: btn-tour-skip-confirm
+- tapOn:
+    id: tab-settings
+# The Settings part starts on the first visit.
+- tapOn:
+    id: btn-tour-skip
+- tapOn:
+    id: btn-tour-skip-confirm
+- scrollUntilVisible:
+    element:
+      id: settings-tour
+- tapOn:
+    id: settings-tour
+- tapOn:
+    id: tour-part-whole
+- tapOn:
+    id: btn-tour-skip
+- tapOn:
+    id: btn-tour-skip-confirm
+- tapOn:
+    id: tab-reach-out

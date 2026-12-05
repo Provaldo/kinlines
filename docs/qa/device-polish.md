@@ -32,7 +32,7 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 15 | 2026-12-03 | App shell | Switch tabs by swiping left / right too, not only the bottom bar | feature | Open |
 | 16 | 2026-12-03 | Settings | A wall of text: show only group titles, each with an info button that explains it | layout | Fixed: titles + (i) with the details and current state |
 | 17 | 2026-12-03 | Circles | Can only delete a circle; want to turn one off and back on later | feature | Fixed: F-020 (Turn off / Pause in the circle's ⋮) |
-| 18 | 2026-12-03 | Tour (F-014) | Too much at once, nothing sticks. Wanted: 1) the app's goal, 2) a map of the 4 tabs and what each is for, 3) then each tab's key parts; each tab's part can be replayed alone | feature | Spec: F-014 change 1 (Approved) |
+| 18 | 2026-12-03 | Tour (F-014) | Too much at once, nothing sticks. Wanted: 1) the app's goal, 2) a map of the 4 tabs and what each is for, 3) then each tab's key parts; each tab's part can be replayed alone | feature | Built: F-014 change 1 (tour v2) |
 | 19 | 2026-12-03 | Reach out | No quick way to add a reconnect: a floating "+" above the tab bar | feature | Fixed: "+" (now on Upcoming, F-021: `btn-upcoming-add`) → pick someone → reconnect sheet |
 | 20 | 2026-12-03 | Upcoming | Switch between the list and a month calendar; days with items get dots (one per item, coloured by kind: reconnects, birthdays, name days, other dates) | feature | Fixed: F-021 (calendar first, one job per tab, same rows) |
 | 21 | 2026-12-03 | Person form | Save is at the bottom, out of sight: pin it | layout | Fixed: Save pinned under the form, above the keyboard |

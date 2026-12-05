@@ -32,7 +32,7 @@ class _AppState extends ConsumerState<App> {
   late final _backButton = _LockAwareBackButtonDispatcher(
     () =>
         ref.read(appLockProvider).phase != LockPhase.unlocked ||
-        ref.read(tourProvider) != TourPhase.off,
+        ref.read(tourProvider).covers,
   );
 
   @override

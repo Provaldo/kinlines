@@ -2934,101 +2934,169 @@
   "@tour_continue": {
     "description": "Confirmation dialog button that returns to the same step. (F-014)"
   },
-  "tour_reachOutTitle": "Who to reach out to",
-  "@tour_reachOutTitle": {
-    "description": "Tour step title (reachOut). (F-014)"
+  "tour_welcomeTitle": "Welcome to Circles",
+  "@tour_welcomeTitle": {
+    "description": "Tour part A: welcome card title. (F-014 change 1)"
   },
-  "tour_reachOutBody": "People whose contact goal has come up show here: those waiting longest first, then today and coming up.",
-  "@tour_reachOutBody": {
-    "description": "Tour step text (reachOut). (F-014)"
+  "tour_welcomeBody": "Stay close to the people who matter. Circles remembers the details and nudges you at the right moment, so you can just be there.",
+  "@tour_welcomeBody": {
+    "description": "Tour part A: welcome card text. (F-014 change 1)"
   },
-  "tour_logTitle": "Talked to them?",
-  "@tour_logTitle": {
-    "description": "Tour step title (log). (F-014)"
+  "tour_mapReachOutBody": "Today: who to get in touch with, and why.",
+  "@tour_mapReachOutBody": {
+    "description": "Tour map: the Reach out tab (title = the tab's name). (F-014 change 1)"
   },
-  "tour_logBody": "Tap Log to note a call, message or meeting. Their goal starts over from there.",
-  "@tour_logBody": {
-    "description": "Tour step text (log). (F-014)"
+  "tour_mapPeopleBody": "Everyone you care about, by circle, with what you know about them.",
+  "@tour_mapPeopleBody": {
+    "description": "Tour map: the People tab. (F-014 change 1)"
   },
-  "tour_searchTitle": "Find anyone",
-  "@tour_searchTitle": {
-    "description": "Tour step title (search). (F-014)"
+  "tour_mapUpcomingBody": "Your calendar and plans: birthdays, name days, reconnects, planning your week.",
+  "@tour_mapUpcomingBody": {
+    "description": "Tour map: the Upcoming tab. (F-014 change 1)"
   },
-  "tour_searchBody": "Search your people by name or nickname.",
-  "@tour_searchBody": {
-    "description": "Tour step text (search). (F-014)"
+  "tour_mapSettingsBody": "Circles, contact goals, reminders and your data.",
+  "@tour_mapSettingsBody": {
+    "description": "Tour map: the Settings tab. (F-014 change 1)"
   },
-  "tour_circlesTitle": "Your circles",
-  "@tour_circlesTitle": {
-    "description": "Tour step title (circles). (F-014)"
+  "tour_mapDoneTitle": "That's the map",
+  "@tour_mapDoneTitle": {
+    "description": "Tour map: closing card title. (F-014 change 1)"
   },
-  "tour_circlesBody": "Filter people by circle: close friends, family, business and more. You can rename circles or add your own in Settings.",
-  "@tour_circlesBody": {
-    "description": "Tour step text (circles). (F-014)"
+  "tour_mapDoneBody": "Each page shows you around the first time you open it.",
+  "@tour_mapDoneBody": {
+    "description": "Tour map: closing card text. (F-014 change 1)"
   },
-  "tour_addTitle": "Add people",
-  "@tour_addTitle": {
-    "description": "Tour step title (add). (F-014)"
+  "tour_reachOutWhyTitle": "Why they're here",
+  "@tour_reachOutWhyTitle": {
+    "description": "Reach out tour: a card. (F-014 change 1)"
   },
-  "tour_addBody": "Add someone by hand, import them from your phone's contacts, or scan their QR card.",
-  "@tour_addBody": {
-    "description": "Tour step text (add). (F-014)"
+  "tour_reachOutWhyBody": "A birthday today, a reconnect, or it's been a while.",
+  "@tour_reachOutWhyBody": {
+    "description": "Reach out tour: a card. (F-014 change 1)"
   },
-  "tour_personGoalTitle": "Contact goal",
+  "tour_reachOutLogTitle": "Talked to them?",
+  "@tour_reachOutLogTitle": {
+    "description": "Reach out tour: the Log button. (F-014 change 1)"
+  },
+  "tour_reachOutLogBody": "Note it here; their goal starts over.",
+  "@tour_reachOutLogBody": {
+    "description": "Reach out tour: the Log button. (F-014 change 1)"
+  },
+  "tour_reachOutMoreTitle": "More",
+  "@tour_reachOutMoreTitle": {
+    "description": "Reach out tour: the card's menu. (F-014 change 1)"
+  },
+  "tour_reachOutMoreBody": "Postpone, or other ways to reach them.",
+  "@tour_reachOutMoreBody": {
+    "description": "Reach out tour: the card's menu. (F-014 change 1)"
+  },
+  "tour_peopleSearchTitle": "Find anyone",
+  "@tour_peopleSearchTitle": {
+    "description": "People tour: search. (F-014 change 1)"
+  },
+  "tour_peopleSearchBody": "By name or nickname.",
+  "@tour_peopleSearchBody": {
+    "description": "People tour: search. (F-014 change 1)"
+  },
+  "tour_peopleCirclesTitle": "Your circles",
+  "@tour_peopleCirclesTitle": {
+    "description": "People tour: circle chips. (F-014 change 1)"
+  },
+  "tour_peopleCirclesBody": "Filter by circle; rename or add circles in Settings.",
+  "@tour_peopleCirclesBody": {
+    "description": "People tour: circle chips. (F-014 change 1)"
+  },
+  "tour_peopleAddTitle": "Add people",
+  "@tour_peopleAddTitle": {
+    "description": "People tour: the + button. (F-014 change 1)"
+  },
+  "tour_peopleAddBody": "By hand, from your contacts, or by QR card.",
+  "@tour_peopleAddBody": {
+    "description": "People tour: the + button. (F-014 change 1)"
+  },
+  "tour_personGoalTitle": "How often",
   "@tour_personGoalTitle": {
-    "description": "Tour step title (personGoal). (F-014)"
+    "description": "Person page tour: the contact goal row. (F-014 change 1)"
   },
-  "tour_personGoalBody": "How often you want to be in touch with this person. It follows their circle's goal unless you set one just for them.",
+  "tour_personGoalBody": "How often you want to be in touch; it follows their circle unless you change it.",
   "@tour_personGoalBody": {
-    "description": "Tour step text (personGoal). (F-014)"
+    "description": "Person page tour: the contact goal row. (F-014 change 1)"
   },
-  "tour_factsTitle": "Remember the little things",
-  "@tour_factsTitle": {
-    "description": "Tour step title (facts). (F-014)"
+  "tour_personFactsTitle": "Remember the details",
+  "@tour_personFactsTitle": {
+    "description": "Person page tour: facts. (F-014 change 1)"
   },
-  "tour_factsBody": "Keep facts, important dates and reconnects about each person in one place. Pin the ones that matter most.",
-  "@tour_factsBody": {
-    "description": "Tour step text (facts). (F-014)"
+  "tour_personFactsBody": "Likes, dates, important people: all in one place.",
+  "@tour_personFactsBody": {
+    "description": "Person page tour: facts. (F-014 change 1)"
   },
-  "tour_upcomingTitle": "What's coming up",
-  "@tour_upcomingTitle": {
-    "description": "Tour step title (upcoming). (F-014)"
+  "tour_personReconnectTitle": "Plan the next time",
+  "@tour_personReconnectTitle": {
+    "description": "Person page tour: Add a reconnect. (F-014 change 1)"
   },
-  "tour_upcomingBody": "Birthdays, anniversaries, name days and reconnects, in date order. Reminders let you know in time.",
-  "@tour_upcomingBody": {
-    "description": "Tour step text (upcoming). (F-014)"
+  "tour_personReconnectBody": "Pick a day and what to talk about.",
+  "@tour_personReconnectBody": {
+    "description": "Person page tour: Add a reconnect. (F-014 change 1)"
   },
-  "tour_goalsRowTitle": "Contact goals",
-  "@tour_goalsRowTitle": {
-    "description": "Tour step title (goalsRow). (F-014)"
+  "tour_upcomingCalendarTitle": "Your month",
+  "@tour_upcomingCalendarTitle": {
+    "description": "Upcoming tour: the calendar. (F-014 change 1)"
   },
-  "tour_goalsRowBody": "Decide how often you want to be in touch with each circle.",
-  "@tour_goalsRowBody": {
-    "description": "Tour step text (goalsRow). (F-014)"
+  "tour_upcomingCalendarBody": "Dots show what's on each day; tap a day to see it.",
+  "@tour_upcomingCalendarBody": {
+    "description": "Upcoming tour: the calendar. (F-014 change 1)"
   },
-  "tour_goalsTitle": "One goal per circle",
-  "@tour_goalsTitle": {
-    "description": "Tour step title (goals). (F-014)"
+  "tour_upcomingPlanTitle": "Plan ahead",
+  "@tour_upcomingPlanTitle": {
+    "description": "Upcoming tour: Plan your week. (F-014 change 1)"
   },
-  "tour_goalsBody": "Each circle has its own goal. Turn it on or off with the switch, or tap the circle to choose how often, for example once a week.",
-  "@tour_goalsBody": {
-    "description": "Tour step text (goals). (F-014)"
+  "tour_upcomingPlanBody": "Choose who to see this week.",
+  "@tour_upcomingPlanBody": {
+    "description": "Upcoming tour: Plan your week. (F-014 change 1)"
   },
-  "tour_remindersTitle": "Reminders",
-  "@tour_remindersTitle": {
-    "description": "Tour step title (reminders). (F-014)"
+  "tour_upcomingAddTitle": "Add a reconnect",
+  "@tour_upcomingAddTitle": {
+    "description": "Upcoming tour: the + button. (F-014 change 1)"
   },
-  "tour_remindersBody": "Choose when reminders for birthdays, dates and reconnects arrive.",
-  "@tour_remindersBody": {
-    "description": "Tour step text (reminders). (F-014)"
+  "tour_upcomingAddBody": "Pick someone and a day.",
+  "@tour_upcomingAddBody": {
+    "description": "Upcoming tour: the + button. (F-014 change 1)"
   },
-  "tour_doneTitle": "You're all set",
-  "@tour_doneTitle": {
-    "description": "Tour step title (done). (F-014)"
+  "tour_settingsGoalsTitle": "Contact goals",
+  "@tour_settingsGoalsTitle": {
+    "description": "Settings tour: Contact goals. (F-014 change 1)"
   },
-  "tour_doneBody": "Take the tour again from here any time. The people you just saw were only examples, not part of your data.",
-  "@tour_doneBody": {
-    "description": "Tour step text (done). (F-014)"
+  "tour_settingsGoalsBody": "How often per circle.",
+  "@tour_settingsGoalsBody": {
+    "description": "Settings tour: Contact goals. (F-014 change 1)"
+  },
+  "tour_settingsRemindersTitle": "Reminders",
+  "@tour_settingsRemindersTitle": {
+    "description": "Settings tour: Reminders. (F-014 change 1)"
+  },
+  "tour_settingsRemindersBody": "When reminders arrive.",
+  "@tour_settingsRemindersBody": {
+    "description": "Settings tour: Reminders. (F-014 change 1)"
+  },
+  "tour_settingsTourTitle": "Any time",
+  "@tour_settingsTourTitle": {
+    "description": "Settings tour: Take the tour. (F-014 change 1)"
+  },
+  "tour_settingsTourBody": "Replay any part from here.",
+  "@tour_settingsTourBody": {
+    "description": "Settings tour: Take the tour. (F-014 change 1)"
+  },
+  "tour_partWhole": "Whole tour",
+  "@tour_partWhole": {
+    "description": "Take the tour sheet: every part. (F-014 change 1)"
+  },
+  "tour_partIntro": "Welcome and map",
+  "@tour_partIntro": {
+    "description": "Take the tour sheet: parts A and B. (F-014 change 1)"
+  },
+  "tour_partPerson": "A person's page",
+  "@tour_partPerson": {
+    "description": "Take the tour sheet: the person page part. (F-014 change 1)"
   },
   "tour_sampleAnnaFirstName": "Anna",
   "@tour_sampleAnnaFirstName": {

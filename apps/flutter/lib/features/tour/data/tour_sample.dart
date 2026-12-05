@@ -121,9 +121,11 @@ Future<TourSample> seedTourSample(
       date: StoredDate(birthday.month, birthday.day, year: 1994),
     ),
   );
+  // Due today: Anna's Reach out card has a reconnect, so its ⋮ (Postpone)
+  // is there for the Reach out part (F-014 change 1).
   await repos.followUps.create(
     anna.id,
-    FollowUpDraft(dueDate: inDays(2), topics: texts.annaFollowUp),
+    FollowUpDraft(dueDate: day, topics: texts.annaFollowUp),
   );
   await repos.interactions.create(
     anna.id,

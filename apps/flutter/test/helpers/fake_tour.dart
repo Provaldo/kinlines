@@ -14,7 +14,9 @@ import 'package:circles/features/interactions/presentation/interactions_controll
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:circles/features/tour/data/tour_providers.dart';
+import 'package:circles/features/tour/domain/tour_parts.dart';
 import 'package:circles/features/tour/domain/tour_repository.dart';
+import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 
 import 'fake_app_lock.dart';
 import 'fake_backup_service.dart';
@@ -32,18 +34,25 @@ import 'fake_people_repository.dart';
 import 'fake_settings_repository.dart';
 
 class FakeTourRepository implements TourRepository {
-  new({this.completed = true});
+  /// [completed]: every part seen (a finished v1 tour), the default so other
+  /// feature tests never see a tour. Or [seenParts].
+  new({bool completed = true, Set<TourPart>? seenParts})
+    : seenParts = seenParts ?? (completed ? TourPart.values.toSet() : {});
 
-  bool completed;
-  int marks = 0;
+  Set<TourPart> seenParts;
+
+  /// Each `markSeen` call's parts.
+  final marked = <Set<TourPart>>[];
+
+  int get marks => marked.length;
 
   @override
-  Future<bool> isCompleted() async => completed;
+  Future<Set<TourPart>> seen() async => {...seenParts};
 
   @override
-  Future<void> markCompleted() async {
-    marks++;
-    completed = true;
+  Future<void> markSeen(Iterable<TourPart> parts) async {
+    marked.add(parts.toSet());
+    seenParts = {...seenParts, ...parts};
   }
 }
 
@@ -75,7 +84,10 @@ class FakeTourData {
         FakeContactMethodsRepository(),
       ),
       myCardsRepositoryProvider.overrideWithValue(FakeMyCardsRepository()),
-      settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
+      // A fresh install's settings: Plan your week is on.
+      settingsRepositoryProvider.overrideWithValue(
+        FakeSettingsRepository()..weeklyPlan = const WeeklyPlanSettings(),
+      ),
       lockRepositoryProvider.overrideWithValue(FakeLockRepository()),
       backupServiceProvider.overrideWithValue(FakeBackupService()),
       deviceRegionProvider.overrideWith((ref) async => 'GR'),
