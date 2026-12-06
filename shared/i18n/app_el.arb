@@ -767,5 +767,8 @@
   "giftIdea_otherIdeas": "Άλλες ιδέες",
   "giftIdea_suggestionsHint": "Ιδέες που σημείωσες για άλλους. Πάτα μία για να τη χρησιμοποιήσεις.",
   "upcoming_giftIdeas": "{count, plural, =1{1 ιδέα για δώρο} other{{count} ιδέες για δώρα}}",
-  "upcoming_add": "Προσθήκη επανασύνδεσης ή ημερομηνίας"
+  "upcoming_add": "Προσθήκη επανασύνδεσης ή ημερομηνίας",
+  "people_filterWithCount": "{label} ({count})",
+  "circles_goalLine": "Στόχος: {goal}",
+  "goal_on": "Στόχος ενεργός"
 }

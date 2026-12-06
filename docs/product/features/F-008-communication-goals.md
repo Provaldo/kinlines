@@ -14,8 +14,8 @@ can tell me who I'm drifting away from before it's been too long.
 - **A goal per circle**: "**n** times per **week / month / quarter / year**" (n = 1–10), on or off, plus
   **preferred media** (any of call, video call, message, social media, email, in person).
 - **Defaults** (owner decision, 2026-11-23), applied to the seeded circles on fresh installs and on upgrade:
-  Close Friends 1/week · Family 1/week · Romantic 1/week · Flirts 1/week · Friends 2/month · Business 1/quarter ·
-  Acquaintances off. Custom circles start off.
+  Close Friends 1/week · Flirts 1/week · Friends 2/month · Business 1/quarter · Family, Romantic and Acquaintances
+  off (Family and Romantic since change 1, 2026-12-06). Custom circles start off.
 - **Settings → Contact goals**: one page listing every circle with its goal ("1 per week", or "Off") and a switch;
   tapping a circle opens the goal editor (count, period, preferred media). A short intro line explains that each
   circle has its own goal. This page is a standalone screen so the onboarding tour (F-014) can show it.
@@ -73,3 +73,14 @@ BR-GOAL-01 … BR-GOAL-07 (updated in this milestone, see business-rules.md).
 
 ## Open questions
 - None.
+
+## Change 1 (owner, 2026-12-06)
+- **Family and Romantic start without a goal** (BR-GOAL-07): people are usually in touch with them anyway, so a
+  reminder isn't needed. The user can turn one on at any time. No upgrade step: no one else has the app yet.
+- **A circle's goal can be changed from the circle itself**: Settings → Circles shows each circle's goal under its
+  people count ("Goal: 1 per week" / "No contact goal"), and the circle's ⋮ menu has **Contact goal**, which opens the
+  same goal sheet as Settings → Contact goals.
+- **The goal sheet has a "Goal on" switch** (as the UX above always said). Off hides count, period and media but keeps
+  them for when it's turned on again. A circle with no goal opens with the switch off.
+- [x] **AC11** — Settings → Circles shows each circle's goal; ⋮ → Contact goal turns it on (Family: 1 per month) and
+  off (Friends keeps 2 per month, now off), and the line updates.

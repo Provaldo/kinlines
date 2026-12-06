@@ -103,7 +103,7 @@ New (Draft): BR-PERSON-01 … BR-PERSON-07 (see `business-rules.md`). Existing: 
 - Manual QA: `docs/qa/F-001.md`.
 
 ## Implementation notes
-- Domain: `features/people/domain/person_rules.dart` (BR-PERSON-01…07). Data: `DriftPeopleRepository` filters and
+- Domain: `features/people/domain/person_rules.dart` (BR-PERSON-01…08). Data: `DriftPeopleRepository` filters and
   searches in SQL on `search_key` (word-start `LIKE`, wildcards escaped) and sorts with the domain comparator.
 - UI: People tab (search, filter chips, favorites section, empty states), person page, add/edit form with discard
   prompt. Routes `/people/new`, `/people/:id`, `/people/:id/edit`.
@@ -115,3 +115,8 @@ New (Draft): BR-PERSON-01 … BR-PERSON-07 (see `business-rules.md`). Existing: 
 - Layout: one A–Z list with circle filter chips (not sections per circle).
 - Navigation during M1: People · Settings only.
 - Favorites: in M1 (AC16).
+
+## Change 1 (owner, 2026-12-06)
+Every People filter chip shows a count: "All (45)", "Favorites (6)", "Friends (20)", "Archived (3)" (BR-PERSON-08).
+A paused circle reads "Friends (20) · paused".
+- [x] **AC18** — Chips show their counts; archived people count only under Archived; searching doesn't change them.

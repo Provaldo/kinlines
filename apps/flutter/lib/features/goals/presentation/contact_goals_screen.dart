@@ -10,9 +10,6 @@ import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A goal for a circle that never had one (switch turned on).
-const _newCircleGoal = CommunicationGoal(count: 1, period: CadencePeriod.month);
-
 /// Settings → Contact goals (F-008): every circle with its goal and a switch.
 /// Standalone so the onboarding tour (F-014) can show it.
 /// Test id: `screen-contact-goals`.
@@ -46,20 +43,15 @@ class ContactGoalsScreen extends ConsumerWidget {
               _CircleGoalRow(
                 circle: item.circle,
                 goal: goals[item.circle.id],
-                onEdit: () async {
-                  final name = context.circleName(item.circle);
-                  final edited = await CircleGoalSheet.show(
-                    context,
-                    title: l10n.goal_editorTitle(name),
-                    goal: goals[item.circle.id] ?? _newCircleGoal,
-                  );
-                  if (edited != null) {
-                    await controller.setCircleGoal(item.circle.id, edited);
-                  }
-                },
+                onEdit: () => editCircleGoal(
+                  context,
+                  ref,
+                  item.circle,
+                  goals[item.circle.id],
+                ),
                 onToggle: (on) => controller.setCircleGoal(
                   item.circle.id,
-                  (goals[item.circle.id] ?? _newCircleGoal).copyWith(
+                  (goals[item.circle.id] ?? newCircleGoal).copyWith(
                     enabled: on,
                   ),
                 ),

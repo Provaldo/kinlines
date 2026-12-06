@@ -71,7 +71,55 @@ void main() {
       200,
     );
     expect(find.text('1 per quarter'), findsOneWidget); // Business
-    expect(find.text('Off'), findsOneWidget); // Acquaintances
+    // BR-GOAL-07: Family, Romantic and Acquaintances start off.
+    for (final id in ['family', 'romantic', 'acquaintances']) {
+      expect(
+        find.descendant(
+          of: find.byKey(Key('goal-circle-$id')),
+          matching: find.text('Off'),
+        ),
+        findsOneWidget,
+        reason: id,
+      );
+    }
+  });
+
+  testWidgets('AC11 Settings → Circles shows each goal; the ⋮ menu edits it, '
+      'on and off', (tester) async {
+    await pump(tester);
+    await tapKey(tester, 'tab-settings');
+    await tapKey(tester, 'settings-circles');
+    Finder goalOf(String id) => find.byKey(Key('circle-goal-$id'));
+    expect(tester.widget<Text>(goalOf('friends')).data, 'Goal: 2 per month');
+    expect(tester.widget<Text>(goalOf('family')).data, 'No contact goal');
+
+    // Family has no goal (BR-GOAL-07): the sheet opens off; turn it on.
+    await tapKey(tester, 'circle-menu-family');
+    await tapKey(tester, 'circle-goal-menu-family');
+    expect(find.byKey(const Key('goal-count')), findsNothing);
+    await tapKey(tester, 'switch-goal-on');
+    expect(find.byKey(const Key('goal-count')), findsOneWidget);
+    await tapKey(tester, 'btn-save-goal');
+    expect(
+      goals.circles['family'],
+      const CommunicationGoal(count: 1, period: CadencePeriod.month),
+    );
+    expect(tester.widget<Text>(goalOf('family')).data, 'Goal: 1 per month');
+
+    // Friends: turned off from the sheet, its count and period are kept.
+    await tapKey(tester, 'circle-menu-friends');
+    await tapKey(tester, 'circle-goal-menu-friends');
+    await tapKey(tester, 'switch-goal-on');
+    await tapKey(tester, 'btn-save-goal');
+    expect(
+      goals.circles['friends'],
+      const CommunicationGoal(
+        count: 2,
+        period: CadencePeriod.month,
+        enabled: false,
+      ),
+    );
+    expect(tester.widget<Text>(goalOf('friends')).data, 'No contact goal');
   });
 
   testWidgets("AC2 editing a circle goal changes its people's status", (
@@ -135,7 +183,7 @@ void main() {
     tester,
   ) async {
     people.now = DateTime.utc(2027, 3, 7);
-    final cy = people.seed('Cy', circleId: 'family');
+    final cy = people.seed('Cy', circleId: 'flirts');
     await pump(tester);
     await tapKey(tester, 'person-${cy.id}');
     expect(goalLine('Due in 4 days'), findsOneWidget);

@@ -6,13 +6,17 @@ import 'package:circles/features/circles/presentation/circle_editor_sheet.dart';
 import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/circles/presentation/delete_circle_dialog.dart';
+import 'package:circles/features/goals/domain/goal.dart';
+import 'package:circles/features/goals/presentation/goal_editor.dart';
+import 'package:circles/features/goals/presentation/goal_presentation.dart';
+import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:circles/features/reminders/presentation/circle_reminders_sheet.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings → Circles (F-002): list, create, rename, recolor, reorder,
-/// delete. Test id: `screen-circles`.
+/// delete, contact goal (F-008). Test id: `screen-circles`.
 class CirclesScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -67,6 +71,7 @@ class CirclesScreen extends ConsumerWidget {
 enum _Action {
   rename,
   changeColor,
+  goal,
   reminders,
   pause,
   resume,
@@ -96,6 +101,7 @@ class _CirclesList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(circlesControllerProvider.notifier);
+    final goals = ref.watch(circleGoalsProvider).value ?? const {};
     final on = _on;
     final off = [
       for (final i in items)
@@ -110,6 +116,7 @@ class _CirclesList extends ConsumerWidget {
       itemBuilder: (context, index) => _CircleRow(
         key: ValueKey(on[index].circle.id),
         item: on[index],
+        goal: goals[on[index].circle.id],
         index: index,
         isLast: index == on.length - 1,
         canTurnOff: canTurnOff(_all, on[index].circle.id),
@@ -137,6 +144,7 @@ class _CirclesList extends ConsumerWidget {
                   _CircleRow(
                     key: ValueKey(item.circle.id),
                     item: item,
+                    goal: goals[item.circle.id],
                     index: -1,
                     isLast: true,
                     canTurnOff: false,
@@ -204,6 +212,13 @@ class _CirclesList extends ConsumerWidget {
           item.circle,
           name: result.name,
           color: result.color,
+        );
+      case _Action.goal:
+        await editCircleGoal(
+          context,
+          ref,
+          item.circle,
+          ref.read(circleGoalsProvider).value?[item.circle.id],
         );
       case _Action.reminders:
         await CircleRemindersSheet.show(context, item.circle);
@@ -283,6 +298,7 @@ class _CirclesList extends ConsumerWidget {
 class _CircleRow extends StatelessWidget {
   const new({
     required this.item,
+    required this.goal,
     required this.index,
     required this.isLast,
     required this.canTurnOff,
@@ -291,6 +307,9 @@ class _CircleRow extends StatelessWidget {
   });
 
   final CircleWithCount item;
+
+  /// The circle's contact goal; null or off = "No contact goal" (F-008).
+  final CommunicationGoal? goal;
 
   /// -1 for an off circle (not reorderable).
   final int index;
@@ -358,6 +377,12 @@ class _CircleRow extends StatelessWidget {
                       l10n.circles_peopleCount(item.peopleCount),
                       style: muted,
                     ),
+                    Text(key: Key('circle-goal-${circle.id}'), switch (goal) {
+                      final g? when g.enabled => l10n.circles_goalLine(
+                        context.goalSummary(g),
+                      ),
+                      _ => l10n.goal_none,
+                    }, style: muted),
                     if (circle.isPaused)
                       Row(
                         key: Key('circle-paused-${circle.id}'),
@@ -390,6 +415,11 @@ class _CircleRow extends StatelessWidget {
                     PopupMenuItem(
                       value: _Action.changeColor,
                       child: Text(l10n.circles_changeColor),
+                    ),
+                    PopupMenuItem(
+                      key: Key('circle-goal-menu-${circle.id}'),
+                      value: _Action.goal,
+                      child: Text(l10n.goal_row),
                     ),
                     PopupMenuItem(
                       value: _Action.reminders,

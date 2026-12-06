@@ -122,7 +122,12 @@ Settings → Circles row ⋮ `circle-menu-<id>`: `circle-pause-<id>` / `circle-r
 with "At least one circle stays on" for the last one on) / `circle-on-<id>`; confirm dialog `btn-circle-off-confirm` /
 `btn-circle-off-cancel`. Off circles sit under `section-circles-off`, greyed, without a drag handle. A paused row shows
 `circle-paused-<id>` (pause icon + "Paused"). Profile: `person-no-circle` when the circle is off; the goal row says
-"Paused: the Friends circle is paused". People filter chip label "Friends · paused".
+"Paused: the Friends circle is paused". People filter chip label "Friends (20) · paused".
+
+## Circles: contact goal (F-008 change 1)
+Settings → Circles row: goal line `circle-goal-<id>` ("Goal: 1 per week" / "No contact goal"); ⋮ item
+`circle-goal-menu-<id>` opens the goal sheet `sheet-circle-goal`, whose switch is `switch-goal-on`. People filter
+chips carry their count: "Friends (20)" (BR-PERSON-08).
 
 ## Gift ideas (F-022)
 Profile section `section-gift-ideas` (after Facts): `btn-add-gift-idea` opens the gift idea sheet; rows
