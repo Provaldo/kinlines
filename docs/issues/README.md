@@ -23,3 +23,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-016](ISSUE-016-short-dates-read-literally.md) | TalkBack read short dates literally ("Sun 6") | ui / a11y | Resolved |
 | [ISSUE-017](ISSUE-017-merge-intermittently-failed.md) | Merge sometimes said "The backup couldn't be restored" (schema left attached) | db / backup | Resolved |
 | [ISSUE-018](ISSUE-018-restored-message-shown-twice.md) | "Restored…" shown twice after a merge (snackbar during the pop) | ui / flutter | Resolved |
+| [ISSUE-019](ISSUE-019-people-red-screen-after-circle-off.md) | People tab red screen "Bad state: No element" after turning its selected circle off | ui / flutter | Resolved |

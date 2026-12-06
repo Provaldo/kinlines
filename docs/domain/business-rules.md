@@ -17,7 +17,8 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 
 - **BR-CIRCLE-08** (Approved, F-020): An off circle is hidden from every circle list and picker except Settings → Circles;
   its people show without a circle and its goal doesn't apply; date reminders (with its rules) and reconnects are
-  unchanged. Turning it on restores all of it. At least one circle stays on (also for Delete).
+  unchanged. Turning it on restores all of it. At least one circle stays on (also for Delete). A circle selected as
+  the People filter when it is turned off (or deleted) falls back to All (ISSUE-019).
 - **BR-CIRCLE-09** (Approved, F-020): A circle is paused while `paused_at` is set, until the user resumes it. While
   paused, its people (and their own goals) get no goal status and no notifications (dates or reconnects); everything
   still shows on Reach out on its day, in Upcoming and on profiles.
@@ -39,7 +40,8 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   then everyone else. The "Favorites" filter shows only favorites. Favoriting doesn't change goals or status.
 - **BR-PERSON-08** (Approved, F-001 change 1): Each People filter chip shows how many people it lists, e.g.
   "Friends (20)": All, Favorites and circles count people who aren't archived; Archived counts archived people. The
-  counts ignore the search text.
+  counts ignore the search text. Chip order: All, Favorites, the circles, Archived; while no one is a favorite,
+  Favorites moves to just before Archived (owner, 2026-12-06).
 - **BR-PERSON-06** (Approved, F-001/F-002): Deleting a person is a soft delete (BR-DATA-01) and can be undone until the purge;
   in the UI, Undo is offered right after deleting.
 

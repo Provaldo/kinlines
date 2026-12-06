@@ -168,6 +168,20 @@ void main() {
     expect(label('filter-all'), 'All (3)');
   });
 
+  testWidgets('BR-PERSON-08 Favorites waits before Archived until someone '
+      'is a favorite', (tester) async {
+    final ann = people.seed('Ann');
+    await pumpCirclesApp(tester, people: people);
+    double x(String key) => tester.getTopLeft(find.byKey(Key(key))).dx;
+    expect(x('filter-favorites'), greaterThan(x('circle-filter-friends')));
+    expect(x('filter-favorites'), lessThan(x('filter-archived')));
+
+    await people.setFavorite(ann.id, favorite: true);
+    await tester.pumpAndSettle();
+    expect(x('filter-favorites'), lessThan(x('circle-filter-friends')));
+    expect(x('filter-favorites'), greaterThan(x('filter-all')));
+  });
+
   testWidgets('AC6 an empty circle filter says so', (tester) async {
     people.seed('Ann');
     await pumpCirclesApp(tester, people: people);

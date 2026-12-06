@@ -120,3 +120,4 @@ New (Draft): BR-PERSON-01 … BR-PERSON-07 (see `business-rules.md`). Existing: 
 Every People filter chip shows a count: "All (45)", "Favorites (6)", "Friends (20)", "Archived (3)" (BR-PERSON-08).
 A paused circle reads "Friends (20) · paused".
 - [x] **AC18** — Chips show their counts; archived people count only under Archived; searching doesn't change them.
+- [x] **AC19** — With no favorites, the Favorites chip sits just before Archived (BR-PERSON-08).
