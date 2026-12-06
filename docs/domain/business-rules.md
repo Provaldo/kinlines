@@ -317,8 +317,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-USAGE-02** (Approved, F-017): A day counts as "used" when the app came to the foreground that day. Weeks are
   counted from `usage_since` (week 1 = its first 7 days). The tour's sample pages count nothing.
 - **BR-USAGE-03** (Approved, F-017): Nothing leaves the phone except through the share sheet after the user taps Share
-  on the preview, which shows the exact text. The summary is built from the counts and sizes (numbers of people,
-  circles, open follow-ups) only; the comment is the user's own text. Feedback answers are not kept after sharing.
+  on the preview, which shows the exact data. The report (JSON, format in `engineering/usage-report-format.md`) is
+  built from the counts, sizes (numbers of people, circles, open follow-ups), the version, a random report id and
+  the user's own answers; the comment is the user's own text. Feedback answers are not kept after sharing.
 - **BR-USAGE-04** (Approved, F-017): Counting is on by default. Turning it off stops counting and keeps the counts
   so far (still shown and shareable); turning it on carries on from them. Reset (after confirming) deletes the counts and sets `usage_since` to today.
 - **BR-USAGE-05** (Approved, F-017): Usage counts and usage settings are device data: never in a backup (BR-BACKUP-05),

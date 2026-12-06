@@ -100,7 +100,9 @@ default manual).
 F-014 change 1, BR-TOUR-01), `tour_completed` (v1: the whole tour was finished or skipped; read as all seen). F-016: `weekly_plan_enabled`,
 `weekly_plan_day` (ISO weekday 1–7), `weekly_plan_time` (HH:MM), `weekly_plan_last_saved`, `weekly_plan_card_dismissed`
 (each the week's Monday). F-021: `upcoming_view` (`calendar` | `list`; absent = calendar). F-017: `usage_enabled` (`false` = counting off;
-absent = on), `usage_since` (local day counting started or was reset); both device-only (BR-BACKUP-05). `weekly_plan_card_dismissed` now
+absent = on), `usage_since` (local day counting started or was reset), `usage_invite` (`never` after "Don't ask
+again" or a share), `usage_invite_later` (local day "Not now" was tapped), `usage_report_id` (random UUID for reports, F-017 change 2);
+all device-only (BR-BACKUP-05). `weekly_plan_card_dismissed` now
 hides Reach out's planning-day nudge (BR-UP-04).
 No schema change for M8. The PIN hash and lock counters live in secure storage, not in the database (ADR-0020).
 

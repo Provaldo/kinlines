@@ -8,4 +8,7 @@ abstract interface class Sharer {
     required String fileName,
     required String text,
   });
+
+  /// Shares plain [text] (F-017: the usage summary).
+  Future<void> shareText(String text);
 }

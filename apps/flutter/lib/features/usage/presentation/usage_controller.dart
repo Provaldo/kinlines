@@ -2,9 +2,14 @@ import 'dart:async';
 
 import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
+import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:circles/features/usage/data/usage_providers.dart';
 import 'package:circles/features/usage/domain/usage.dart';
 import 'package:circles/features/usage/domain/usage_repository.dart';
+import 'package:circles/features/usage/domain/usage_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -15,7 +20,24 @@ part 'usage_controller.g.dart';
 Stream<UsageState> usageState(Ref ref) =>
     ref.watch(usageRepositoryProvider).watch();
 
-/// Your usage actions (F-017, BR-USAGE-04).
+/// BR-USAGE-06: whether Reach out shows the invitation to share.
+@riverpod
+bool showUsageInvitation(Ref ref) {
+  final state = ref.watch(usageStateProvider).value;
+  return state != null && showUsageInvite(state, ref.watch(todayProvider));
+}
+
+/// How much is in the app, as numbers only (F-017: in the shared summary).
+typedef UsageSizes = ({int people, int circles, int followUps});
+
+@riverpod
+UsageSizes usageSizes(Ref ref) => (
+  people: ref.watch(peopleFilterCountsProvider)[const PeopleFilter.all()] ?? 0,
+  circles: ref.watch(circlesProvider).value?.length ?? 0,
+  followUps: ref.watch(activeFollowUpsForRemindersProvider).value?.length ?? 0,
+);
+
+/// Your usage actions (F-017, BR-USAGE-04, BR-USAGE-06).
 @Riverpod(keepAlive: true)
 class UsageController extends _$UsageController {
   @override
@@ -26,6 +48,13 @@ class UsageController extends _$UsageController {
 
   Future<void> reset() =>
       ref.read(usageRepositoryProvider).reset(ref.read(todayProvider));
+
+  /// "Not now" on the invitation.
+  Future<void> inviteLater() =>
+      ref.read(usageRepositoryProvider).inviteLater(ref.read(todayProvider));
+
+  /// "Don't ask again", or after sharing.
+  Future<void> inviteNever() => ref.read(usageRepositoryProvider).inviteNever();
 }
 
 /// BR-USAGE-01: counts [key] today. Never throws and never waits: counting

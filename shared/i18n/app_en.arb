@@ -3812,9 +3812,9 @@
   "@usage_title": {
     "description": "Your usage screen title (F-017)."
   },
-  "usage_intro": "Completely anonymous: only numbers, never names or notes. Nothing is sent unless you share it, and you see exactly what goes. It's used only to make the app more useful for you, and your help is really appreciated.",
+  "usage_intro": "Nothing about the people in your app: only numbers, never names or notes. Nothing is sent unless you share it, and you see exactly what goes. If you send it by email, your address shows as the sender. It's used only to make the app more useful for you, and your help is really appreciated.",
   "@usage_intro": {
-    "description": "Your usage intro: anonymous, see what is sent, only to improve the app, help appreciated (F-017 AC11)."
+    "description": "Your usage intro: nothing about people, see what is sent, email shows the sender, only to improve the app, help appreciated (F-017 AC11)."
   },
   "usage_switch": "Count my usage",
   "@usage_switch": {
@@ -4011,5 +4011,235 @@
   "usage_countsOnly": "We count how many times things happen, never what they are: for example, the number of gift ideas you added, not the ideas themselves.",
   "@usage_countsOnly": {
     "description": "Your usage, invitation and preview: only counts are kept, never the items (owner 2026-12-06, F-017 AC11)."
+  },
+  "feedback_title": "Your feedback",
+  "@feedback_title": {
+    "description": "Your usage: feedback section header (F-017)."
+  },
+  "feedback_intro": "How useful is each part for you?",
+  "@feedback_intro": {
+    "description": "Feedback intro."
+  },
+  "feedbackPart_person": "A person's page",
+  "@feedbackPart_person": {
+    "description": "Feedback part."
+  },
+  "feedbackPart_myCard": "My card",
+  "@feedbackPart_myCard": {
+    "description": "Feedback part."
+  },
+  "feedbackRating_useful": "Useful",
+  "@feedbackRating_useful": {
+    "description": "Feedback choice."
+  },
+  "feedbackRating_notSure": "Not sure",
+  "@feedbackRating_notSure": {
+    "description": "Feedback choice."
+  },
+  "feedbackRating_notUseful": "Not useful",
+  "@feedbackRating_notUseful": {
+    "description": "Feedback choice."
+  },
+  "feedbackRating_notTried": "Haven't tried",
+  "@feedbackRating_notTried": {
+    "description": "Feedback choice."
+  },
+  "feedbackRating_semantics": "{part}: {rating}",
+  "@feedbackRating_semantics": {
+    "description": "TalkBack label of a feedback chip.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "feedback_comment": "Anything else? (optional)",
+  "@feedback_comment": {
+    "description": "Comment field label."
+  },
+  "feedback_commentHint": "What would make the app better for you?",
+  "@feedback_commentHint": {
+    "description": "Comment field hint."
+  },
+  "usage_preview": "Preview and share",
+  "@usage_preview": {
+    "description": "Primary button (BR-USAGE-03)."
+  },
+  "preview_title": "This is exactly what will be sent",
+  "@preview_title": {
+    "description": "Preview sheet title."
+  },
+  "preview_note": "Nothing about the people in your app: only numbers and your own answers. Nothing leaves your phone until you send it, and you choose where it goes.",
+  "@preview_note": {
+    "description": "Preview sheet note (F-017 AC11)."
+  },
+  "preview_thanks": "Thank you! Your help is really appreciated.",
+  "@preview_thanks": {
+    "description": "Snackbar after sharing."
+  },
+  "summary_header": "Usage summary · app {version} · {language}",
+  "@summary_header": {
+    "description": "Shared text, first line.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_since": "Counting since {date} ({days} days)",
+  "@summary_since": {
+    "description": "Shared text.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "summary_sizes": "People {people} · circles {circles} · open reconnects {followUps}",
+  "@summary_sizes": {
+    "description": "Shared text: numbers only.",
+    "placeholders": {
+      "people": {
+        "type": "int"
+      },
+      "circles": {
+        "type": "int"
+      },
+      "followUps": {
+        "type": "int"
+      }
+    }
+  },
+  "summary_weeks": "Days used per week: {weeks}",
+  "@summary_weeks": {
+    "description": "Shared text.",
+    "placeholders": {
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_week": "W{number} {used}/{days}",
+  "@summary_week": {
+    "description": "Shared text: one week, e.g. W1 5/7.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "summary_tabs": "Tabs: {list}",
+  "@summary_tabs": {
+    "description": "Shared text.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_features": "Used: {list}",
+  "@summary_features": {
+    "description": "Shared text: every feature used, with its count.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_settings": "Settings changed: {list}",
+  "@summary_settings": {
+    "description": "Shared text.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_never": "Not used yet: {list}",
+  "@summary_never": {
+    "description": "Shared text.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_feedback": "Feedback: {list}",
+  "@summary_feedback": {
+    "description": "Shared text.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_comment": "Comment: {comment}",
+  "@summary_comment": {
+    "description": "Shared text: the user's own words.",
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "summary_none": "none",
+  "@summary_none": {
+    "description": "Shared text: empty list."
+  },
+  "invite_title": "Help make the app better for you",
+  "@invite_title": {
+    "description": "Reach out invitation card title (BR-USAGE-06)."
+  },
+  "invite_body": "Would you share how you use the app and what you think? It's only numbers, like \"opened 5 days this week\": nothing about the people in your app, no names or notes. You'll see exactly what gets sent before anything leaves your phone, and it's used only to make the app more useful for you. I'd really appreciate your help!",
+  "@invite_body": {
+    "description": "Invitation card body: anonymous, see what is sent, only to improve, help appreciated (F-017 AC11)."
+  },
+  "invite_review": "Review and share",
+  "@invite_review": {
+    "description": "Invitation: opens Your usage."
+  },
+  "invite_later": "Not now",
+  "@invite_later": {
+    "description": "Invitation: hides it for 30 days."
+  },
+  "invite_never": "Don't ask again",
+  "@invite_never": {
+    "description": "Invitation: hides it for good."
+  },
+  "preview_email": "Send by email",
+  "@preview_email": {
+    "description": "Preview: opens the email app with the summary filled in (F-017)."
+  },
+  "preview_shareOther": "Share another way",
+  "@preview_shareOther": {
+    "description": "Preview: the share sheet instead (WhatsApp, etc.)."
+  },
+  "preview_emailNote": "Send by email opens your email app with everything filled in, addressed to {email}. Your address shows as the sender. Nothing is sent until you tap Send there.",
+  "@preview_emailNote": {
+    "description": "Preview note about the email.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "preview_showData": "Show the exact data",
+  "@preview_showData": {
+    "description": "Preview: expands the exact JSON that is sent (BR-USAGE-03)."
   }
 }

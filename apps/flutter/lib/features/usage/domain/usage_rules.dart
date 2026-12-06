@@ -66,3 +66,34 @@ List<UsageKey> neverUsed(List<UsageCount> counts) {
       if (k.group == UsageGroup.feature && !used.contains(k)) k,
   ];
 }
+
+/// BR-USAGE-06: days of use before the invitation to share.
+const usageInviteAfterDays = 60;
+
+/// BR-USAGE-06: days "Not now" hides the invitation.
+const usageInviteLaterDays = 30;
+
+/// BR-USAGE-06: the invitation card shows from [usageInviteAfterDays] after
+/// "since", only while counting is on, never after "Don't ask again" or a
+/// share, and not within [usageInviteLaterDays] of "Not now".
+bool showUsageInvite(UsageState state, DateTime today) {
+  final since = state.since;
+  if (!state.enabled || state.inviteNever || since == null) return false;
+  if (today.difference(since).inDays < usageInviteAfterDays) return false;
+  final later = state.inviteLater;
+  return later == null ||
+      today.difference(later).inDays >= usageInviteLaterDays;
+}
+
+/// Where "Send by email" addresses the summary (owner, 2026-12-06).
+const developerEmail = 'provaldo.code@gmail.com';
+
+/// A `mailto:` link that opens the user's email app with the summary filled
+/// in; the user sends it (BR-USAGE-03). Spaces stay `%20`, not `+`.
+Uri usageEmailUri({required String subject, required String body}) => Uri(
+  scheme: 'mailto',
+  path: developerEmail,
+  query:
+      'subject=${Uri.encodeComponent(subject)}'
+      '&body=${Uri.encodeComponent(body)}',
+);

@@ -22,6 +22,9 @@ const deviceOnlySettingKeys = {
   // BR-USAGE-05: usage counting is device data (F-017).
   'usage_enabled',
   'usage_since',
+  'usage_invite',
+  'usage_invite_later',
+  'usage_report_id',
 };
 
 /// File name for a backup made on [day], e.g.

@@ -22,6 +22,8 @@ import 'package:circles/features/quick_actions/presentation/quick_actions_contro
 import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
 import 'package:circles/features/reach_out/domain/reach_out.dart';
 import 'package:circles/features/reach_out/presentation/reach_out_controller.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:circles/features/usage/presentation/usage_invite_card.dart';
 import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -45,16 +47,20 @@ class ReachOutScreen extends ConsumerWidget {
     final last = ref.watch(lastContactedMapProvider).value ?? const {};
     // BR-UP-04: on the planning day, a one-line nudge to the planner.
     final nudge = ref.watch(showWeeklyPlanCardProvider).value ?? false;
+    // BR-USAGE-06: after 2 months, the invitation to share (F-017).
+    final invite = ref.watch(showUsageInvitationProvider);
 
     return TestId(
       'screen-reach-out',
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.reachOut_title)),
         body: switch (entries) {
-          AsyncData(:final value) when value.isEmpty && !nudge => _Empty(),
+          AsyncData(:final value) when value.isEmpty && !nudge && !invite =>
+            _Empty(),
           AsyncData(:final value) => ListView(
             padding: const EdgeInsets.only(bottom: AppSpacing.xl),
             children: [
+              if (invite) const UsageInviteCard(),
               if (nudge) const _PlanNudge(),
               for (final section in ReachOutSection.values)
                 if (value.any((e) => e.section == section)) ...[

@@ -14,4 +14,15 @@ abstract interface class UsageRepository {
 
   /// BR-USAGE-04: deletes every count; counting starts again on [today].
   Future<void> reset(DateTime today);
+
+  /// BR-USAGE-06: "Not now" on [today].
+  Future<void> inviteLater(DateTime today);
+
+  /// BR-USAGE-06: "Don't ask again", or the user shared.
+  Future<void> inviteNever();
+
+  /// A random id for this install's reports, made once and linked to
+  /// nothing else: duplicates can be dropped and one install followed over
+  /// weeks (owner, 2026-12-06). Device-only (BR-USAGE-05).
+  Future<String> reportId();
 }

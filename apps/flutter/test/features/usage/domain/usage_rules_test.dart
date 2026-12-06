@@ -74,4 +74,32 @@ void main() {
     expect(never, contains(UsageKey.giftIdeaAdded));
     expect(never.every((k) => k.group == UsageGroup.feature), isTrue);
   });
+
+  group('BR-USAGE-06 the invitation', () {
+    final on = UsageState(since: since);
+    test('from day 60 after since, not before', () {
+      expect(showUsageInvite(on, day(59)), isFalse);
+      expect(showUsageInvite(on, day(60)), isTrue);
+    });
+
+    test("never while off, after Don't ask again, or with nothing counted", () {
+      expect(showUsageInvite(on.copyWith(enabled: false), day(90)), isFalse);
+      expect(showUsageInvite(on.copyWith(inviteNever: true), day(90)), isFalse);
+      expect(showUsageInvite(const UsageState(), day(90)), isFalse);
+    });
+
+    test('Not now hides it for 30 days', () {
+      final later = on.copyWith(inviteLater: day(61));
+      expect(showUsageInvite(later, day(90)), isFalse);
+      expect(showUsageInvite(later, day(91)), isTrue);
+    });
+  });
+
+  test('the email link: to the developer, subject and body intact', () {
+    final uri = usageEmailUri(subject: 'Usage · app 1.0', body: 'A & B\nC=1');
+    expect(uri.scheme, 'mailto');
+    expect(uri.path, 'provaldo.code@gmail.com');
+    expect(uri.toString(), contains('subject=Usage%20%C2%B7%20app%201.0'));
+    expect(Uri.decodeComponent(uri.query.split('&body=').last), 'A & B\nC=1');
+  });
 }
