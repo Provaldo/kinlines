@@ -1,5 +1,8 @@
+import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/follow_ups/domain/follow_up.dart';
+import 'package:circles/features/upcoming/domain/upcoming.dart';
+import 'package:circles/features/upcoming/presentation/upcoming_calendar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,6 +48,27 @@ void main() {
   Finder within(String key, Finder f) =>
       find.descendant(of: find.byKey(Key(key)), matching: f);
 
+  testWidgets('AC1 the list choice opens straight on the list: no calendar '
+      'first', (tester) async {
+    settings.upcomingCalendar = false;
+    await pumpCirclesApp(
+      tester,
+      people: people,
+      followUps: followUps,
+      dates: dates,
+      settings: settings,
+      now: now,
+    );
+    await tester.tap(find.byKey(const Key('tab-upcoming')));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(find.byKey(const Key('upcoming-calendar')), findsNothing);
+    }
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('upcoming-calendar')), findsNothing);
+    expect(find.byKey(const Key('upcoming-content')), findsOneWidget);
+  });
+
   testWidgets('AC1 opens on the calendar, this month, today selected; the '
       'list choice is remembered', (tester) async {
     await pump(tester);
@@ -58,7 +82,8 @@ void main() {
     expect(settings.upcomingCalendar, isTrue);
   });
 
-  testWidgets('AC2 a birthday and 3 reconnects: 3 dots then "3+"; tapping '
+  testWidgets('AC2 a birthday and 3 reconnects: only "3+", no dots, in the '
+      'reconnect colour; tapping '
       'the day lists all 4', (tester) async {
     final ann = people.seed('Ann');
     final bob = people.seed('Bob');
@@ -73,6 +98,24 @@ void main() {
     }
     await pump(tester);
     expect(within('day-2027-03-19', find.text('3+')), findsOneWidget);
+    expect(
+      within(
+        'day-2027-03-19',
+        find.byWidgetPredicate(
+          (w) =>
+              w is SizedBox &&
+              w.width == AppSizes.calendarDot &&
+              w.height == AppSizes.calendarDot,
+        ),
+      ),
+      findsNothing,
+    );
+    final plus = tester.widget<Text>(within('day-2027-03-19', find.text('3+')));
+    final context = tester.element(find.byKey(const Key('day-2027-03-19')));
+    expect(
+      plus.style?.color,
+      context.tokens.accents.of(dotHue(DotKind.reconnect)).accent,
+    );
     expect(
       find.bySemanticsLabel('Friday, March 19: 3 reconnects, 1 birthday'),
       findsOneWidget,
@@ -125,6 +168,25 @@ void main() {
     expect(find.byKey(Key('upcoming-edit-${f.id}')), findsOneWidget);
     await tapKey(tester, 'upcoming-open-2027-03-12');
     expect(find.byKey(Key('screen-person-${ann.id}')), findsOneWidget);
+  });
+
+  testWidgets('a person opened from Upcoming: Back returns to Upcoming', (
+    tester,
+  ) async {
+    final ann = people.seed('Ann');
+    await reconnect(ann.id, day(3, 12));
+    await pump(tester);
+    await tapKey(tester, 'btn-upcoming-view');
+    await tapKey(tester, 'upcoming-${ann.id}-2027-03-12');
+    expect(find.byKey(Key('screen-person-${ann.id}')), findsOneWidget);
+    await pageBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('screen-upcoming')), findsOneWidget);
+    expect(find.byKey(const Key('screen-people')), findsNothing);
+
+    // The People tab never showed this person.
+    await tapKey(tester, 'tab-people');
+    expect(find.byKey(Key('screen-person-${ann.id}')), findsNothing);
   });
 
   testWidgets('change 1 AC10: "+" on 19 March → Birthday → Ann: the date '

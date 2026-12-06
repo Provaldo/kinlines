@@ -127,7 +127,8 @@ void main() {
       await setting(phoneA, 'install_id', 'install-A');
       final f = await backupOfA();
       await setting(phoneB, 'app_lock_enabled', 'false');
-      await BackupEngine(phoneB).replace(f, pw, installId: 'install-B');
+      await BackupEngine(phoneB)
+          .replace(f, pw, installId: 'install-B', withSettings: true);
       final s = await settings(phoneB);
       expect(s['reminder_time'], '08:30');
       expect(s['app_lock_enabled'], 'false');
@@ -242,6 +243,74 @@ void main() {
       expect(again.peopleAdded, 0);
       expect(again.peopleUpdated, 0);
       expect(await phoneB.select(phoneB.people).get(), hasLength(5));
+    });
+
+    Future<void> turnOff(
+      AppDatabase db,
+      String key,
+      DateTime? at,
+      DateTime t,
+    ) => (db.update(db.circles)..where((c) => c.defaultKey.equals(key))).write(
+      CirclesCompanion(offAt: Value(at), updatedAt: Value(t)),
+    );
+
+    Future<DateTime?> offAt(AppDatabase db, String key) async =>
+        (await (db.select(
+          db.circles,
+        )..where((c) => c.defaultKey.equals(key))).getSingle()).offAt;
+
+    test('a freshly seeded default circle gives way to the backup: circles '
+        'turned off stay off', () async {
+      await turnOff(phoneA, 'business', t0, t0);
+      final f = await backupOfA();
+      // phoneB was seeded after t0: its untouched circle looks newer.
+      await BackupEngine(phoneB).merge(f, pw, installId: 'B');
+      expect(await offAt(phoneB, 'business'), t0);
+      expect(await offAt(phoneB, 'friends'), isNull);
+    });
+
+    test(
+      'a circle changed on this phone after the backup keeps its change',
+      () async {
+        await turnOff(phoneA, 'business', t0, t0);
+        final f = await backupOfA();
+        final later = DateTime.now().toUtc().add(const Duration(days: 1));
+        await turnOff(phoneB, 'business', null, later);
+        await BackupEngine(phoneB).merge(f, pw, installId: 'B');
+        expect(await offAt(phoneB, 'business'), isNull);
+      },
+    );
+
+    test("change 1: Merge with settings brings the backup's settings, keeps "
+        "this phone's others and its device settings", () async {
+      await setting(phoneA, 'reminder_time', '08:30');
+      await setting(phoneA, 'app_lock_enabled', 'true');
+      final f = await backupOfA();
+      await setting(phoneB, 'reminder_time', '20:00');
+      await setting(phoneB, 'language', 'el');
+      await setting(phoneB, 'app_lock_enabled', 'false');
+
+      await BackupEngine(phoneB).merge(f, pw, installId: 'B');
+      expect((await settings(phoneB))['reminder_time'], '20:00');
+
+      await BackupEngine(phoneB)
+          .merge(f, pw, installId: 'B', withSettings: true);
+      final s = await settings(phoneB);
+      expect(s['reminder_time'], '08:30');
+      expect(s['language'], 'el');
+      expect(s['app_lock_enabled'], 'false');
+    });
+
+    test("change 1: Replace with data only keeps all of this phone's "
+        'settings', () async {
+      await setting(phoneA, 'reminder_time', '08:30');
+      final f = await backupOfA();
+      await setting(phoneB, 'reminder_time', '20:00');
+      await setting(phoneB, 'language', 'el');
+      await BackupEngine(phoneB).replace(f, pw, installId: 'B');
+      final s = await settings(phoneB);
+      expect(s['reminder_time'], '20:00');
+      expect(s['language'], 'el');
     });
 
     test(

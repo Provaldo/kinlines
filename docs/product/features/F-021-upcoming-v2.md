@@ -124,3 +124,13 @@ One app setting: `upcoming_view` (`calendar` | `list`, default `calendar`). Noth
 - [x] **AC10** — "+" on 19 March → Birthday → Ann → the date sheet shows Birthday, 19 / March, no year; Save adds it and
   the 19th gets a rose dot.
 - [x] **AC11** — "+" → Reconnect → Ann → the reconnect is on the selected day (as AC7).
+
+## Change 2 (owner, phone check 2026-12-06)
+- **No calendar flash:** with the list chosen, Upcoming draws nothing until the saved view is read, then the list. The
+  calendar never shows first after a cold start.
+- **Back returns to Upcoming:** a row (or ⋮ → Open profile) opens the person page on top of Upcoming, not in the
+  People tab; Back comes back to Upcoming. Same for Reach out cards.
+- **Busy days:** more than 3 items → only "3+", no dots, in the colour of the day's most frequent kind (BR-UP-02).
+- [x] **AC12** — List chosen, app restarted, Upcoming → the list, no calendar frame first.
+- [x] **AC13** — Upcoming row → person → Back → Upcoming; the People tab is unchanged.
+- [x] **AC14** — 3 reconnects and a birthday on the 19th → "3+" in the reconnect colour, no dots.

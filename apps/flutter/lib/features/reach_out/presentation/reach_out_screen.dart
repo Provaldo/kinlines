@@ -204,7 +204,7 @@ class _Card extends ConsumerWidget {
       child: AppCard(
         testId: 'reach-out-${person.id}',
         hue: circle == null ? null : accentOf(circle!.color),
-        onTap: () => context.go('${RoutePaths.people}/${person.id}'),
+        onTap: () => context.push('${RoutePaths.people}/${person.id}'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

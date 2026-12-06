@@ -76,15 +76,23 @@ class FakeBackupService implements BackupService {
   }
 
   @override
-  Future<RestoreSummary> merge(File file, String password) async {
-    calls.add('merge');
+  Future<RestoreSummary> merge(
+    File file,
+    String password, {
+    required bool withSettings,
+  }) async {
+    calls.add(withSettings ? 'merge+settings' : 'merge');
     if (restoreFails) throw StateError('boom');
     return const RestoreSummary(peopleAdded: 120, peopleUpdated: 4);
   }
 
   @override
-  Future<RestoreSummary> replace(File file, String password) async {
-    calls.add('replace');
+  Future<RestoreSummary> replace(
+    File file,
+    String password, {
+    required bool withSettings,
+  }) async {
+    calls.add(withSettings ? 'replace+settings' : 'replace');
     if (restoreFails) throw StateError('boom');
     return const RestoreSummary(peopleAdded: 312, peopleUpdated: 0);
   }

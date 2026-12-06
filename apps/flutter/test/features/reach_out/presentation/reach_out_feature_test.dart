@@ -142,6 +142,19 @@ void main() {
     expect(find.byKey(const Key('empty-reach-out')), findsOneWidget);
   });
 
+  testWidgets('a person opened from Reach out: Back returns to Reach out', (
+    tester,
+  ) async {
+    final cy = people.seed('Cy', circleId: 'close_friends');
+    await contacted(cy.id, 10);
+    await pump(tester);
+    await tapKey(tester, 'reach-out-${cy.id}-avatar');
+    expect(find.byKey(Key('screen-person-${cy.id}')), findsOneWidget);
+    await pageBack(tester);
+    await tester.pumpAndSettle();
+    expect(find.byKey(Key('reach-out-${cy.id}')), findsOneWidget);
+  });
+
   testWidgets('the Log button keeps its test id and says who it is for '
       '(emulator finding)', (tester) async {
     final cy = people.seed('Cy', circleId: 'close_friends');

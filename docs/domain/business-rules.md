@@ -157,8 +157,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   up to day 59, grouped This week / Later, one row per person per day; on a day, reconnects before dates, then by name.
   Today and waiting items are only on Reach out.
 - **BR-UP-02** (Approved, F-021): the calendar shows, for any month, each day's dates (yearly repeats) and open
-  reconnects from today on; one dot per item by kind, at most 3, then "3+". It opens on this month with today
-  selected. Past days are empty.
+  reconnects from today on; one dot per item by kind, up to 3; a day with more shows only "3+" (no dots), in the
+  colour of its most frequent kind (owner, 2026-12-06). It opens on this month with today selected. Past days are
+  empty.
 - **BR-UP-03** (Approved, F-021): dot kinds: reconnect, birthday, name day, other (anniversary, custom).
 - **BR-UP-04** (Approved, F-021; changes BR-REACH-01/03, BR-PLAN-05): Reach out has no This week section; planned
   reconnects show on their day like other reconnects. On the planning day (BR-PLAN-05 conditions) Reach out shows a
@@ -296,17 +297,20 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   `last_backup_at` records the time of the last successful backup.
 - **BR-BACKUP-03** (Approved, F-013): **Merge** (the default) matches rows by ID: rows only in the backup are added;
   rows in both keep the version with the later `updated_at` (a tie keeps the current one), including soft
-  deletions; rows only on this phone are kept. Default circles match by `default_key` and references are remapped.
+  deletions, except that a row never changed on this phone (`updated_at` = `created_at`, e.g. a freshly seeded
+  default circle or goal) takes the backup's version (owner, 2026-12-06); rows only on this phone are kept. Default circles match by `default_key` and references are remapped.
   Merging the same backup twice changes nothing. Imported people lose `phone_contact_id` /
-  `phone_contact_synced_at` when the backup's `install_id` isn't this install's. This phone's settings and default
-  card are kept.
+  `phone_contact_synced_at` when the backup's `install_id` isn't this install's. This phone's default card is kept;
+  settings follow BR-BACKUP-05.
 - **BR-BACKUP-04** (Approved, F-013): **Replace** is offered only as a secondary step after the backup is opened, and
   runs only after the user types the localized confirmation word (compared ignoring case and accents) and passes the
   app lock if on. It deletes all current data and imports the backup's.
 - **BR-BACKUP-05** (Approved, F-013): Security and device settings are never exported or imported: app lock settings,
   PIN, lock counters, `hide_in_recents`, `install_id`, `last_backup_at`, `reminder_permission_asked`, and the usage
-  counts and settings (BR-USAGE-05). Replace
-  imports the other settings; Merge imports none.
+  counts and settings (BR-USAGE-05). After Merge or Replace is chosen the app asks "Restore your settings too?"
+  (Data only / Data and settings; dismissing restores nothing). Data only keeps all of this phone's settings. Data
+  and settings: Replace replaces the other settings with the backup's; Merge takes the backup's value for each
+  setting it has and keeps the rest. Circles (on/off, paused) are data, never settings (owner, 2026-12-06).
 - **BR-BACKUP-06** (Approved, F-013): A backup with an older schema is upgraded with the app's migrations before
   import; one with a newer schema or unknown `format_version` is refused.
 - **BR-BACKUP-07** (Approved, F-013): A restore is all or nothing: any error leaves the data as it was. Reminders are

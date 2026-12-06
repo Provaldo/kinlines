@@ -21,7 +21,7 @@ takes under a minute a day (vision G1).
 - A person appears once, in their highest section; their card shows avatar, name, circle, status ("Overdue · 5 days"),
   last contacted, preferred media icons, and the reason when it's a date/follow-up ("Birthday today",
   "Follow-up: ask about the exam" — topics shown in the app only).
-- Card actions: tap → person page; **Log** button → log interaction for that person (F-005 sheet), after which they
+- Card actions: tap → person page (on top of Reach out; Back returns there); **Log** button → log interaction for that person (F-005 sheet), after which they
   leave the list (and the follow-up prompt from F-006 still applies).
 - **Daily summary notification** (owner decision 2026-11-23): at the reminder time, "Circles · N people to reach out
   to" when N ≥ 1 (Overdue + Due today on that day, assuming no new contact). No names (BR-REM-03). On by default;

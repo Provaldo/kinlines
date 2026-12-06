@@ -34,7 +34,8 @@ class _UpcomingScreenState extends ConsumerState<UpcomingScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final calendar = ref.watch(upcomingCalendarProvider).value ?? true;
+    final view = ref.watch(upcomingCalendarProvider);
+    final calendar = view.value ?? true;
     final planOn =
         ref.watch(weeklyPlanSettingsProvider).value?.enabled ?? false;
 
@@ -102,7 +103,11 @@ class _UpcomingScreenState extends ConsumerState<UpcomingScreen> {
             Expanded(
               child: TestId(
                 'upcoming-content',
-                child: calendar
+                // Nothing until the saved view is read: no calendar
+                // flashing before the list (F-021 AC1).
+                child: !view.hasValue
+                    ? const SizedBox.shrink()
+                    : calendar
                     ? UpcomingCalendar(
                         month: _month,
                         selected: _selected,
