@@ -205,6 +205,26 @@ void main() {
       expect(find.text('Restored: 120 added, 4 updated'), findsOneWidget);
     });
 
+    testWidgets('ISSUE-018: the message shows once, after the screen closes', (
+      tester,
+    ) async {
+      await openRestore(tester);
+      await type(tester, 'field-restore-password', 'correct horse');
+      await tapKey(tester, 'btn-restore-open');
+      await tester.tap(key('btn-restore-merge'));
+      final done = find.text('Restored: 120 added, 4 updated');
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 25));
+        expect(done.evaluate().length, lessThanOrEqualTo(1));
+        if (done.evaluate().isNotEmpty) {
+          expect(key('screen-restore'), findsNothing);
+        }
+      }
+      await tester.pumpAndSettle();
+      expect(done, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('AC8: a failed restore says nothing changed', (tester) async {
       service.restoreFails = true;
       await openRestore(tester);

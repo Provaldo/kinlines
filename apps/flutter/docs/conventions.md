@@ -46,6 +46,14 @@
 ## Snackbars
 - Show them with the messenger of the page's own context (`ScaffoldMessenger.of(context)`, captured before `await`).
   The shell wraps the tab pages in their own `ScaffoldMessenger`, so the page's Scaffold places them and moves its FAB.
+- A screen whose result the caller announces in a snackbar returns only once it has fully closed (`route.completed`);
+  otherwise the message shows in both scaffolds while it slides away (ISSUE-018).
+
+## Logging
+- `AppLogger` only. `AppLogger.error` sends the error to the debugger and prints one line with the error's kind
+  (type, SQLite code) to the device log in every build, so `adb logcat -s flutter` shows why something failed
+  (ISSUE-017). Never put personal data or secrets in the message; never pass an error whose text could hold them
+  as `error:` (an ATTACH error holds the backup password: log its code in the message instead).
 
 ## Forms
 - Validate and read field values **inside the Save handler**, never in a closure built from values captured at build

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:circles/core/database/app_database.dart';
+import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/features/backup/domain/backup_rules.dart';
 import 'package:drift/native.dart';
 
@@ -299,12 +300,17 @@ class BackupEngine {
   }
 
   Future<void> _attach(File file, String password, String name) async {
+    // A schema left attached by an earlier step makes ATTACH fail
+    // ("already in use"), which looked like a bad backup (ISSUE-017).
+    await _detach(name);
     try {
       await _db.customStatement(
         'ATTACH DATABASE ${_quote(file.path)} AS $name KEY ${_quote(password)}',
       );
-    } on SqliteException {
-      // Not a database at all (e.g. a text file).
+    } on SqliteException catch (e) {
+      // Not a database at all (e.g. a text file). Only the error's kind is
+      // logged: its text holds the password.
+      AppLogger.error('backup: attach failed (${e.extendedResultCode})');
       throw const BackupException(BackupProblem.unreadable);
     }
     try {
@@ -317,11 +323,19 @@ class BackupEngine {
   }
 
   Future<void> _detach(String name) async {
+    if (!await isAttached(name)) return;
     try {
       await _db.customStatement('DETACH DATABASE $name');
-    } on SqliteException {
-      // Not attached.
+    } on SqliteException catch (e) {
+      // Still attached: the next ATTACH would fail (ISSUE-017).
+      AppLogger.error('backup: detach failed', error: e);
     }
+  }
+
+  /// Whether a backup schema ([name]) is attached to the app's connection.
+  Future<bool> isAttached(String name) async {
+    final rows = await _db.customSelect('PRAGMA database_list').get();
+    return rows.any((r) => r.read<String>('name') == name);
   }
 
   /// Rows of [table] in the app's data, deleted ones not counted.

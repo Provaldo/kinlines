@@ -18,12 +18,18 @@ class RestoreScreen extends ConsumerStatefulWidget {
 
   final OpenedBackup backup;
 
+  /// Completes once the screen is fully gone: a snackbar shown while it is
+  /// still sliding away appears in both scaffolds (ISSUE-018).
   static Future<RestoreSummary?> show(
     BuildContext context,
     OpenedBackup backup,
-  ) => Navigator.of(context, rootNavigator: true).push<RestoreSummary>(
-    MaterialPageRoute(builder: (_) => RestoreScreen(backup: backup)),
-  );
+  ) async {
+    final route = MaterialPageRoute<RestoreSummary>(
+      builder: (_) => RestoreScreen(backup: backup),
+    );
+    await Navigator.of(context, rootNavigator: true).push(route);
+    return await route.completed;
+  }
 
   @override
   ConsumerState<RestoreScreen> createState() => _RestoreScreenState();
