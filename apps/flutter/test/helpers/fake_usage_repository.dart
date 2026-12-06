@@ -49,6 +49,21 @@ class FakeUsageRepository implements UsageRepository {
   }
 
   @override
+  Future<void> inviteLater(DateTime today) async {
+    _state = _state.copyWith(inviteLater: today);
+    _changes.add(null);
+  }
+
+  @override
+  Future<String> reportId() async => 'report-1';
+
+  @override
+  Future<void> inviteNever() async {
+    _state = _state.copyWith(inviteNever: true);
+    _changes.add(null);
+  }
+
+  @override
   Future<void> reset(DateTime today) async {
     _state = _state.copyWith(counts: const [], since: today);
     _changes.add(null);

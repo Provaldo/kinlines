@@ -31,5 +31,9 @@ sheet (`share_plus`, ADR-0019): no new package, no new permission.
   table, one list of keys, one text builder with tests that it contains no names).
 - Negative / trade-offs: data arrives only when a user chooses to share; small write on each counted event (one
   upsert, batched per day and key).
+- Sending (F-017 change 1): the preview opens the user's email app (`mailto:`) addressed to the developer
+  (provaldo.code@gmail.com) with the report filled in, or the share sheet. The app itself never sends. The report
+  is versioned JSON with a fixed subject (`docs/engineering/usage-report-format.md`), so it can be processed by a
+  mail rule and a script.
 - Follow-ups: counts are device data, excluded from backups (BR-BACKUP-05 grows) and cleared by Delete all data;
   privacy policy (M9) describes this screen.

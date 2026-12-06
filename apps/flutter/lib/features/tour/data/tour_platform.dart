@@ -50,6 +50,9 @@ class _NoSharer implements Sharer {
     required String fileName,
     required String text,
   }) async {}
+
+  @override
+  Future<void> shareText(String text) async {}
 }
 
 class _NoScanner implements CardScanner {

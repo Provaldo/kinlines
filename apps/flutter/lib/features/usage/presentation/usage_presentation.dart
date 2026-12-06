@@ -43,4 +43,29 @@ extension UsageLabels on BuildContext {
       UsageKey.settingUpcomingView => l10n.usageKey_settingUpcomingView,
     };
   }
+
+  /// A part of the app the feedback form asks about.
+  String feedbackPartLabel(FeedbackPart part) {
+    final l10n = this.l10n;
+    return switch (part) {
+      FeedbackPart.reachOut => l10n.nav_reachOut,
+      FeedbackPart.people => l10n.nav_people,
+      FeedbackPart.person => l10n.feedbackPart_person,
+      FeedbackPart.upcoming => l10n.nav_upcoming,
+      FeedbackPart.weeklyPlan => l10n.plan_title,
+      FeedbackPart.giftIdeas => l10n.giftIdeas_title,
+      FeedbackPart.contactGoals => l10n.settings_goals,
+      FeedbackPart.myCard => l10n.feedbackPart_myCard,
+    };
+  }
+
+  String feedbackRatingLabel(FeedbackRating rating) {
+    final l10n = this.l10n;
+    return switch (rating) {
+      FeedbackRating.useful => l10n.feedbackRating_useful,
+      FeedbackRating.notSure => l10n.feedbackRating_notSure,
+      FeedbackRating.notUseful => l10n.feedbackRating_notUseful,
+      FeedbackRating.notTried => l10n.feedbackRating_notTried,
+    };
+  }
 }

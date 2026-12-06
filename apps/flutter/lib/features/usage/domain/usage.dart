@@ -84,5 +84,26 @@ abstract class UsageState with _$UsageState {
     /// yet.
     DateTime? since,
     @Default(<UsageCount>[]) List<UsageCount> counts,
+
+    /// BR-USAGE-06: "Don't ask again", or the user already shared.
+    @Default(false) bool inviteNever,
+
+    /// BR-USAGE-06: the day "Not now" was tapped.
+    DateTime? inviteLater,
   }) = _UsageState;
 }
+
+/// The parts of the app the feedback form asks about (F-017).
+enum FeedbackPart {
+  reachOut,
+  people,
+  person,
+  upcoming,
+  weeklyPlan,
+  giftIdeas,
+  contactGoals,
+  myCard,
+}
+
+/// One answer per part (F-017).
+enum FeedbackRating { useful, notSure, notUseful, notTried }

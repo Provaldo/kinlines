@@ -99,4 +99,12 @@ void main() {
     await db.resetToFreshInstall();
     expect(await state(), const UsageState());
   });
+
+  test("BR-USAGE-06 Not now and Don't ask again are kept", () async {
+    await repo.inviteLater(tue);
+    expect((await state()).inviteLater, tue);
+    expect((await state()).inviteNever, isFalse);
+    await repo.inviteNever();
+    expect((await state()).inviteNever, isTrue);
+  });
 }

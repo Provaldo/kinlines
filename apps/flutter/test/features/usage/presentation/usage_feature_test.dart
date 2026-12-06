@@ -42,10 +42,19 @@ void main() {
   Future<void> reveal(WidgetTester tester, String key) async {
     final f = find.byKey(Key(key));
     if (f.evaluate().isEmpty) {
+      // The page's own list (or the preview sheet's), not a text field's.
+      final sheet = find.byKey(const Key('sheet-usage-preview'));
       await tester.scrollUntilVisible(
         f,
         200,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: find
+            .descendant(
+              of: sheet.evaluate().isEmpty
+                  ? find.byKey(const Key('screen-usage'))
+                  : sheet,
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
     }
     await tester.ensureVisible(f.first);
@@ -149,7 +158,8 @@ void main() {
     tester.view.physicalSize = const Size(1080, 6000);
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpAndSettle();
-    await reveal(tester, 'usage-item-interaction.log');
+    // Most used first: the top row is revealed, the next one is under it.
+    await reveal(tester, 'usage-item-follow_up.add');
     double top(String key) => tester.getTopLeft(find.byKey(Key(key))).dy;
     expect(
       top('usage-item-follow_up.add'),
@@ -206,10 +216,11 @@ void main() {
       ),
       findsOneWidget,
     );
-    final intro = find.textContaining('Completely anonymous');
+    final intro = find.textContaining('Nothing about the people in your app');
     expect(intro, findsOneWidget);
     final text = tester.widget<Text>(intro).data!;
     expect(text, contains('you see exactly what goes'));
+    expect(text, contains('your address shows as the sender'));
     expect(text, contains('only to make the app more useful'));
     expect(text, contains('really appreciated'));
   });

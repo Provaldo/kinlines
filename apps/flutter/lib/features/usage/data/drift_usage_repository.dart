@@ -2,6 +2,7 @@ import 'package:circles/core/database/app_database.dart';
 import 'package:circles/features/usage/domain/usage.dart';
 import 'package:circles/features/usage/domain/usage_repository.dart';
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 /// [UsageRepository] on `usage_counts` and `app_settings` (F-017, ADR-0023).
 class DriftUsageRepository implements UsageRepository {
@@ -14,6 +15,15 @@ class DriftUsageRepository implements UsageRepository {
 
   /// Local day `YYYY-MM-DD` counting started or was reset.
   static const sinceKey = 'usage_since';
+
+  /// `never` after "Don't ask again" or a share (BR-USAGE-06).
+  static const inviteKey = 'usage_invite';
+
+  /// Local day `YYYY-MM-DD` "Not now" was tapped (BR-USAGE-06).
+  static const inviteLaterKey = 'usage_invite_later';
+
+  /// The random id of this install's reports.
+  static const reportIdKey = 'usage_report_id';
 
   /// Counting is on (BR-USAGE-04), as a SQL condition.
   static const _isOn =
@@ -40,14 +50,23 @@ class DriftUsageRepository implements UsageRepository {
       .watch()
       .asyncMap((rows) async {
         final settings = {
-          for (final s in await (_db.select(
-            _db.appSettings,
-          )..where((s) => s.key.isIn([enabledKey, sinceKey]))).get())
+          for (final s
+              in await (_db.select(_db.appSettings)..where(
+                    (s) => s.key.isIn([
+                      enabledKey,
+                      sinceKey,
+                      inviteKey,
+                      inviteLaterKey,
+                    ]),
+                  ))
+                  .get())
             s.key: s.value,
         };
         return UsageState(
           enabled: settings[enabledKey] != 'false',
           since: _parseDay(settings[sinceKey]),
+          inviteNever: settings[inviteKey] == 'never',
+          inviteLater: _parseDay(settings[inviteLaterKey]),
           counts: [
             for (final r in rows)
               if ((
@@ -100,5 +119,28 @@ class DriftUsageRepository implements UsageRepository {
         .insertOnConflictUpdate(
           AppSettingsCompanion.insert(key: sinceKey, value: _day(today)),
         );
+  });
+
+  Future<void> _put(String key, String value) => _db
+      .into(_db.appSettings)
+      .insertOnConflictUpdate(
+        AppSettingsCompanion.insert(key: key, value: value),
+      );
+
+  @override
+  Future<void> inviteLater(DateTime today) => _put(inviteLaterKey, _day(today));
+
+  @override
+  Future<void> inviteNever() => _put(inviteKey, 'never');
+
+  @override
+  Future<String> reportId() => _db.transaction(() async {
+    final row = await (_db.select(
+      _db.appSettings,
+    )..where((s) => s.key.equals(reportIdKey))).getSingleOrNull();
+    if (row != null) return row.value;
+    final id = const Uuid().v4();
+    await _put(reportIdKey, id);
+    return id;
   });
 }

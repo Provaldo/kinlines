@@ -1,6 +1,6 @@
 # F-017 — Your usage and feedback
 
-- **Status:** In progress (approved by the owner 2026-12-06; part 1 built 2026-12-06: counting and Your usage)
+- **Status:** In progress (approved by the owner 2026-12-06; built 2026-12-06 in two parts; phone check pending)
 - **Milestone:** M10
 - **Personas:** P1, P3 (the friends in the test), the owner (product decisions)
 - **Related:** ADR-0023, ADR-0019 (no INTERNET), ADR-0015 (settings), F-013 (backup / delete all),
@@ -114,7 +114,8 @@ BR-USAGE-01 … BR-USAGE-06.
 - [ ] **AC8** — A backup doesn't contain usage counts or usage settings; Delete all data clears them. (BR-USAGE-05)
 - [ ] **AC9** — The tour's sample pages count nothing. Migration v16 → v17 keeps all data.
 - [ ] **AC10** — ADR-0013: TalkBack, 200% text, light / dark, Greek.
-- [ ] **AC11** — The invitation card, the top of Your usage and the preview each say: completely anonymous, you see
+- [ ] **AC11** — The invitation card, the top of Your usage and the preview each say: nothing about the people in
+  your app (change 2: not "completely anonymous"; an email shows the sender), you see
   exactly what is sent, used only to make the app more useful, the developer would appreciate the help, and only
   counts are kept, never the items (en, el).
 
@@ -154,4 +155,35 @@ BR-USAGE-01 … BR-USAGE-06.
   without counting keystrokes.)
 - The version comes from the platform (`app.circles/device` channel, `appVersion`: Android `PackageManager`, iOS
   `CFBundleShortVersionString` + `CFBundleVersion`), so no package is added.
-- Part 2: feedback form, preview + share text (with sizes), the 2-month invitation.
+
+## Implementation notes (part 2)
+- Feedback answers live only in the screen's state: gone after sharing or leaving the page.
+- The summary (`usageSummaryText`) is built from the counts, the sizes (people not archived, circles that are on,
+  open reconnects), the version, the app language code and the user's answers; it's shown in full in the preview
+  and shared as plain text (`Sharer.shareText`, share sheet). It is in the app's language. After a share, the
+  invitation never shows again (BR-USAGE-06).
+- Invitation: `showUsageInvite` (domain), a card at the top of Reach out (also when Reach out is otherwise empty).
+
+## Change 1 (owner, 2026-12-06): send by email to the developer
+- The preview's main button is **Send by email**: it opens the user's email app with the summary filled in, addressed
+  to **provaldo.code@gmail.com** (`developerEmail`), subject "Usage and feedback · app 0.1.0 (1)". The user taps Send
+  in their email app. **Share another way** keeps the share sheet. No email app: the share sheet opens instead.
+- The owner asked for the email to go **automatically**. That would need the INTERNET permission and a server or
+  mail service, which ADR-0019 and BR-USAGE-03 rule out ("nothing leaves unless the user shares it"), so the email
+  is prepared, not sent, by the app. Changing that needs a new ADR.
+- The preview says so: "Send by email opens your email app with everything filled in, addressed to
+  provaldo.code@gmail.com. Nothing is sent until you tap Send there." Uses `mailto:` (already declared for quick
+  actions, ADR-0017): no new permission or package.
+
+## Change 2 (owner, 2026-12-06): a structured report
+- What is sent is a **JSON report** (format 1, [usage-report-format.md](../../engineering/usage-report-format.md))
+  between BEGIN / END marker lines, with the fixed subject **`[Circles usage] v1`** (English, never changes), so mail
+  rules can pick reports out and a script can collect them. Keys are stable and in English; counts are **per week**;
+  only what was used is listed (no zeros: "never used" follows from the fixed key list).
+- A **random report id** per install (`usage_report_id`, linked to nothing, device-only) to drop duplicates and follow
+  one install over weeks.
+- The preview keeps the readable summary (app language) and adds **Show the exact data**: the JSON that is sent.
+- Wording: an email shows the sender's address, so the screens no longer say "completely anonymous". They say
+  "nothing about the people in your app: only numbers, never names or notes", and the intro and preview add "if
+  you send it by email, your address shows as the sender".
+- The Gmail → sheet processing is not built yet (owner: later).
