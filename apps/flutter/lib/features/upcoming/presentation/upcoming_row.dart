@@ -14,6 +14,7 @@ import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
 import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
+import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
 import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
 import 'package:circles/features/gift_ideas/presentation/gift_ideas_controller.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
@@ -36,6 +37,11 @@ final class _Reschedule extends _RowAction {
 final class _Edit extends _RowAction {
   const new(this.entry);
   final AgendaEntry entry;
+}
+
+final class _Remove extends _RowAction {
+  const new(this.followUp);
+  final FollowUp followUp;
 }
 
 final class _Open extends _RowAction {
@@ -86,6 +92,9 @@ class UpcomingRowCard extends ConsumerWidget {
               : l10n.upcoming_editWhat(_what(context, e)),
           'upcoming-edit-${_entryId(e)}',
         ),
+      // F-021 change 3: remove a reconnect here too (Undo right after).
+      for (final f in followUps)
+        (_Remove(f), l10n.followUp_dismiss, 'upcoming-remove-${f.id}'),
       (const _Open(), l10n.upcoming_openProfile, 'upcoming-open-$dayKey'),
     ];
 
@@ -206,6 +215,21 @@ class UpcomingRowCard extends ConsumerWidget {
           dates: dates,
           date: item.date,
         );
+      case _Remove(:final followUp):
+        final controller = ref.read(followUpsControllerProvider.notifier);
+        final messenger = ScaffoldMessenger.of(context);
+        final l10n = context.l10n;
+        await controller.dismiss(followUp.id);
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            appSnackBar(
+              message: l10n.followUp_dismissedSnack,
+              actionLabel: l10n.common_undo,
+              actionId: 'btn-undo',
+              onAction: () => controller.reopen(followUp.id),
+            ),
+          );
       case _Open():
         unawaited(context.push('${RoutePaths.people}/${row.personId}'));
     }

@@ -134,3 +134,11 @@ One app setting: `upcoming_view` (`calendar` | `list`, default `calendar`). Noth
 - [x] **AC12** — List chosen, app restarted, Upcoming → the list, no calendar frame first.
 - [x] **AC13** — Upcoming row → person → Back → Upcoming; the People tab is unchanged.
 - [x] **AC14** — 3 reconnects and a birthday on the 19th → "3+" in the reconnect colour, no dots.
+
+## Change 3 (owner, phone check 2026-12-06)
+- **Remove a reconnect:** Upcoming's ⋮ has **Remove** (Undo right after), the same as the profile's. "Dismiss" is now
+  called Remove everywhere (BR-FU-04).
+- **"Who is it for?"** (the person picker, for reconnects, dates and logging): the People circle chips under the search
+  (no Archived), A–Z order and the A–Z bar (BR-INT-07, BR-PERSON-09).
+- [x] **AC15** — ⋮ → Remove: the reconnect leaves Upcoming and the profile; Undo brings it back.
+- [x] **AC16** — The picker's Family chip shows only Family; All shows everyone.

@@ -2,6 +2,8 @@ import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/utils/clock_provider.dart';
+import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/circles/presentation/circles_controller.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/dates/presentation/dates_section.dart';
@@ -13,7 +15,9 @@ import 'package:circles/features/interactions/presentation/interactions_controll
 import 'package:circles/features/interactions/presentation/log_interaction_sheet.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/people/presentation/lettered_list_view.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/people/presentation/people_filter_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +48,7 @@ class PersonPickerScreen extends ConsumerStatefulWidget {
 
 class _PickerState extends ConsumerState<PersonPickerScreen> {
   var _search = '';
+  PeopleFilter _filter = const AllPeople();
 
   Future<void> _pick(Person person) async {
     final messenger = ScaffoldMessenger.of(context);
@@ -96,12 +101,16 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
     final l10n = context.l10n;
     final last = ref.watch(lastContactedMapProvider).value ?? const {};
     final today = ref.watch(todayProvider);
+    final loaded = ref.watch(circlesProvider).value;
+    final circles = [for (final c in loaded ?? <CircleWithCount>[]) c.circle];
+    // A circle turned off meanwhile can't stay selected (BR-CIRCLE-08).
+    if (_filter case PeopleInCircle(:final circleId)
+        when loaded != null && !circles.any((c) => c.id == circleId)) {
+      _filter = const AllPeople();
+    }
     final people = pickerOrder(
-      ref
-              .watch(peopleProvider(filter: const AllPeople(), search: _search))
-              .value ??
+      ref.watch(peopleProvider(filter: _filter, search: _search)).value ??
           const <Person>[],
-      last,
     );
 
     return TestId(
@@ -128,8 +137,19 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
                 onChanged: (v) => setState(() => _search = v),
               ),
             ),
+            // F-021 change 3: narrow the list by circle.
+            PeopleFilterRow(
+              idPrefix: 'picker-',
+              showArchived: false,
+              filter: _filter,
+              circles: circles,
+              counts: ref.watch(peopleFilterCountsProvider),
+              onChanged: (f) => setState(() => _filter = f),
+            ),
+            const SizedBox(height: AppSpacing.sm),
             Expanded(
-              child: ListView.builder(
+              child: LetteredListView(
+                letters: letterStarts(people),
                 itemCount: people.length,
                 itemBuilder: (context, i) {
                   final p = people[i];

@@ -400,6 +400,25 @@ final _directories = <WidgetbookNode>[
         ],
       ),
       WidgetbookComponent(
+        name: 'LetterBar',
+        useCases: [
+          WidgetbookUseCase(
+            name: 'Latin and Greek',
+            builder: (_) => SizedBox(
+              height: 480,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: LetterBar(
+                  letters: const ['#', 'A', 'B', 'E', 'M', 'Z', 'Α', 'Ε', 'Μ'],
+                  semanticLabel: 'Jump to letter',
+                  onLetter: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      WidgetbookComponent(
         name: 'PinPad',
         useCases: [
           WidgetbookUseCase(

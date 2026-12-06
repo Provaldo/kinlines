@@ -164,4 +164,29 @@ void main() {
       expect(countPeopleByFilter(const []), isEmpty);
     });
   });
+
+  group('BR-PERSON-09 A–Z bar letters', () {
+    test('first letter, uppercase, accents removed; # for symbols and '
+        'digits', () {
+      expect(indexLetter(_p('anna')), 'A');
+      expect(indexLetter(_p('Ήρα')), 'Η');
+      expect(indexLetter(_p('Élodie')), 'E');
+      expect(indexLetter(_p('ςigma')), 'Σ');
+      expect(indexLetter(_p("'Αλέξανδρος")), '#');
+      expect(indexLetter(_p('7up')), '#');
+      expect(indexLetter(_p('Eleni', nick: 'Lena')), 'L'); // display label
+    });
+
+    test('each letter once, at its first row, in list order', () {
+      final people = sortPeople([
+        _p('Bob'),
+        _p('Ann'),
+        _p('Άννα'),
+        _p('Alex'),
+        _p('#1'),
+        _p('Βασίλης'),
+      ]);
+      expect(letterStarts(people), {'#': 0, 'A': 1, 'B': 3, 'Α': 4, 'Β': 5});
+    });
+  });
 }

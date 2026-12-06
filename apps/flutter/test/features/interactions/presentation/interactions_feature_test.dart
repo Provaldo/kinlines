@@ -189,8 +189,34 @@ void main() {
     expect(find.byKey(const Key('screen-person-form')), findsOneWidget);
   });
 
-  testWidgets('AC4 picker: most recently contacted first, then A–Z, no '
-      'archived', (tester) async {
+  testWidgets('F-021 change 3: the picker filters by circle, no Archived '
+      'chip; it has the A–Z bar', (tester) async {
+    final ann = people.seed('Ann', circleId: 'family');
+    final bob = people.seed('Bob');
+    await pump(tester);
+    await tapKey(tester, 'btn-add-person');
+    await tapKey(tester, 'menu-log-interaction');
+    expect(find.byKey(const Key('picker-filter-all')), findsOneWidget);
+    expect(find.byKey(const Key('picker-filter-archived')), findsNothing);
+
+    await tapKey(tester, 'picker-circle-filter-family');
+    expect(find.byKey(Key('picker-${ann.id}')), findsOneWidget);
+    expect(find.byKey(Key('picker-${bob.id}')), findsNothing);
+    await tapKey(tester, 'picker-filter-all');
+    expect(find.byKey(Key('picker-${bob.id}')), findsOneWidget);
+    // Ann and Bob: two letters, so the A–Z bar is there (BR-PERSON-09).
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('screen-person-picker')),
+        matching: find.byKey(const Key('letter-bar')),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('AC4 picker: A–Z whatever the last contact, no archived', (
+    tester,
+  ) async {
     final zed = people.seed('Zed');
     final ann = people.seed('Ann');
     final bob = people.seed('Bob');
@@ -202,8 +228,8 @@ void main() {
     await tapKey(tester, 'menu-log-interaction');
 
     double y(String id) => tester.getTopLeft(find.byKey(Key('picker-$id'))).dy;
-    expect(y(bob.id), lessThan(y(ann.id)));
-    expect(y(ann.id), lessThan(y(zed.id)));
+    expect(y(ann.id), lessThan(y(bob.id)));
+    expect(y(bob.id), lessThan(y(zed.id)));
     expect(find.text('Old'), findsNothing);
   });
 

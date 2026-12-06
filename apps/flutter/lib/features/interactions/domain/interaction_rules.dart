@@ -109,17 +109,9 @@ List<Person> sortByLongestSinceContact(
     return _byName(a, b);
   });
 
-/// BR-INT-07: non-archived people, most recently contacted first, then
-/// never-contacted A–Z.
-List<Person> pickerOrder(Iterable<Person> people, Map<String, DateTime> last) =>
-    [
-      for (final p in people)
-        if (!p.isArchived) p,
-    ]..sort((a, b) {
-      final la = last[a.id];
-      final lb = last[b.id];
-      if (la != null && lb != null) return lb.compareTo(la);
-      if (la != null) return -1;
-      if (lb != null) return 1;
-      return _byName(a, b);
-    });
+/// BR-INT-07 (owner, 2026-12-06): non-archived people A–Z (BR-PERSON-03),
+/// so the A–Z bar works (BR-PERSON-09).
+List<Person> pickerOrder(Iterable<Person> people) => [
+  for (final p in people)
+    if (!p.isArchived) p,
+]..sort(_byName);
