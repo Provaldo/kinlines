@@ -21,6 +21,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
 | `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
 | `SectionHeader` | Grouping headers | with action | — | ✅ |
+| `LetterBar` | A–Z bar on the right of a people list (BR-PERSON-09): tap or drag; the letter shows big next to the finger (`AppSizes.letterBubble`); one "Jump to letter" screen-reader control. Width `AppSizes.letterBar`. Used through `LetteredListView` (People, person picker) | idle, dragging | `letter-bar`, `letter-bar-bubble` | ✅ |
 
 Screens use stable ids too: `screen-reach-out`, `screen-people`, `screen-person-<id>`, `screen-settings`.
 
@@ -116,7 +117,10 @@ Dot colours reuse the accent hues: reconnects sky, birthdays rose, name days vio
 Rows (`UpcomingRowCard`, list and calendar): `upcoming-<personId>-<YYYY-MM-DD>`, the same header as Reach out cards
 (`PersonRowHeader`, avatar `…-avatar`), one line per item (`upcoming-<dateId>`, `upcoming-follow-up-<followUpId>`), ⋮
 `upcoming-menu-<personId>-<day>` with `upcoming-reschedule-<followUpId>`, `upcoming-edit-<itemId>`,
-`upcoming-open-<day>`.
+`upcoming-remove-<followUpId>` (Undo `btn-undo`), `upcoming-open-<day>`.
+Person picker `screen-person-picker`: `field-picker-search`, the People filter chips with a `picker-` prefix
+(`picker-filter-all`, `picker-filter-favorites`, `picker-circle-filter-<id>`; no Archived), rows `picker-<personId>`
+and the A–Z bar `letter-bar` (F-021 change 3).
 
 ## Circles: off and paused (F-020)
 Settings → Circles row ⋮ `circle-menu-<id>`: `circle-pause-<id>` / `circle-resume-<id>`, `circle-off-<id>` (disabled
@@ -144,7 +148,7 @@ to the developer), `btn-usage-share` (Share another way),
 
 ## Gift ideas (F-022)
 Profile section `section-gift-ideas` (after Facts): `btn-add-gift-idea` opens the gift idea sheet; rows
-`gift-idea-<id>` with checkbox `gift-given-<id>` and ⋮ `gift-menu-<id>` (`gift-edit-<id>`, `gift-delete-<id>`, Undo
+`gift-idea-<id>` with checkbox `gift-given-<id>` and ⋮ `gift-menu-<id>` (`gift-edit-<id>`, on given ideas `gift-given-date-<id>` → date picker up to today, `gift-delete-<id>`, Undo
 `btn-undo`); history toggle `btn-gift-history` ("Given (n)"). Sheet: `field-gift-idea`, `btn-save-gift-idea` right
 under the field, then (only when adding) `gift-suggestions` with rows `gift-suggestion-<n>` under "Fits their
 interests" and "Other ideas". The list is part of the sheet's scroll, so it never covers Save.

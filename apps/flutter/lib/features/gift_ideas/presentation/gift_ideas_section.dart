@@ -1,5 +1,6 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
 import 'package:circles/features/gift_ideas/domain/gift_idea_rules.dart';
 import 'package:circles/features/gift_ideas/presentation/gift_idea_sheet.dart';
@@ -8,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Action { edit, delete }
+enum _Action { edit, givenDate, delete }
 
 /// "Gift ideas" on a person page (F-022): open ideas with a Given checkbox,
 /// then the given ones, collapsed (BR-GIFT-02).
@@ -116,6 +117,12 @@ class _GiftIdeasSectionState extends ConsumerState<GiftIdeasSection> {
                 value: _Action.edit,
                 child: Text(l10n.giftIdeas_edit),
               ),
+              if (idea.isGiven)
+                PopupMenuItem(
+                  key: Key('gift-given-date-${idea.id}'),
+                  value: _Action.givenDate,
+                  child: Text(l10n.giftIdeas_changeGivenDate),
+                ),
               PopupMenuItem(
                 key: Key('gift-delete-${idea.id}'),
                 value: _Action.delete,
@@ -147,6 +154,22 @@ class _GiftIdeasSectionState extends ConsumerState<GiftIdeasSection> {
           idea: idea,
         );
         if (text != null) await controller.updateText(idea.id, text);
+      case _Action.givenDate:
+        final today = ref.read(todayProvider);
+        final given = idea.givenOn ?? today;
+        final picked = await showDatePicker(
+          context: context,
+          builder: keepTooltipSemantics,
+          initialDate: given.isAfter(today) ? today : given,
+          firstDate: DateTime(1900),
+          lastDate: today, // given, so not in the future
+        );
+        if (picked != null) {
+          await controller.setGivenOn(
+            idea.id,
+            DateTime.utc(picked.year, picked.month, picked.day),
+          );
+        }
       case _Action.delete:
         await controller.delete(idea.id);
         messenger

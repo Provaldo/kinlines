@@ -53,6 +53,10 @@ class GiftIdeasController extends _$GiftIdeasController {
     return _repo.setGiven(id, given ? ref.read(todayProvider) : null);
   }
 
+  /// F-022 change 1: when it was really given (a local day, not after
+  /// today).
+  Future<void> setGivenOn(String id, DateTime day) => _repo.setGiven(id, day);
+
   Future<void> delete(String id) => _repo.delete(id);
 
   Future<void> undoDelete(String id) => _repo.undoDelete(id);

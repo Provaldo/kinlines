@@ -121,3 +121,11 @@ Every People filter chip shows a count: "All (45)", "Favorites (6)", "Friends (2
 A paused circle reads "Friends (20) · paused".
 - [x] **AC18** — Chips show their counts; archived people count only under Archived; searching doesn't change them.
 - [x] **AC19** — With no favorites, the Favorites chip sits just before Archived (BR-PERSON-08).
+
+## Change 2 (owner, phone check 2026-12-06)
+- **A–Z bar** (BR-PERSON-09): on the People list when sorted A–Z, and on the person picker (now A–Z, BR-INT-07). Tap or
+  drag along it: the letter shows big next to the finger and that letter's first person comes to the top. Favorites
+  stay on top, outside the bar's letters. Letters are the names' first letters without accents, Latin then Greek; `#`
+  for digits and symbols. Built in the app (`LetterBar` + `LetteredListView`), no new package.
+- [x] **AC20** — 104 people A–Z: dragging to "M" shows a big M and brings "Ma" to the top; no bar with "Longest since
+  contact"; TalkBack reads "Jump to letter, A" and swipe up moves to B.

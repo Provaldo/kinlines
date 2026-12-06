@@ -12,7 +12,9 @@ import 'package:circles/features/interactions/presentation/interaction_presentat
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/people/presentation/lettered_list_view.dart';
 import 'package:circles/features/people/presentation/people_controller.dart';
+import 'package:circles/features/people/presentation/people_filter_row.dart';
 import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -220,7 +222,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                 onChanged: (v) => setState(() => _search = v),
               ),
             ),
-            _FilterRow(
+            PeopleFilterRow(
               filter: _filter,
               circles: circles,
               counts: ref.watch(peopleFilterCountsProvider),
@@ -238,6 +240,8 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                   today: today,
                   circles: {for (final c in circles) c.id: c},
                   showSections: _filter is AllPeople,
+                  // BR-PERSON-09: letters follow A–Z only.
+                  showLetters: sort != PeopleSort.longestSinceContact,
                   empty: _emptyState(context, circles),
                 ),
                 AsyncError() => Center(child: Text(l10n.common_error)),
@@ -295,84 +299,13 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
   }
 }
 
-class _FilterRow extends StatelessWidget {
-  const new({
-    required this.filter,
-    required this.circles,
-    required this.counts,
-    required this.onChanged,
-  });
-
-  final PeopleFilter filter;
-  final List<Circle> circles;
-
-  /// BR-PERSON-08: "Friends (20)".
-  final Map<PeopleFilter, int> counts;
-  final ValueChanged<PeopleFilter> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    String counted(String label, PeopleFilter f) =>
-        l10n.people_filterWithCount(label, counts[f] ?? 0);
-    // Paused said in words, not colour alone (F-020, ADR-0013).
-    String circleLabel(Circle c) {
-      final label = counted(context.circleName(c), PeopleFilter.circle(c.id));
-      return c.isPaused ? l10n.circles_pausedChip(label) : label;
-    }
-
-    final favorites = AppFilterChip(
-      testId: 'filter-favorites',
-      label: counted(l10n.people_filterFavorites, const FavoritePeople()),
-      icon: Icons.star_rounded,
-      selected: filter is FavoritePeople,
-      onTap: () => onChanged(const FavoritePeople()),
-    );
-    // BR-PERSON-08: no favorites yet → the chip waits at the end, before
-    // Archived, so the circles come first.
-    final favoritesFirst = (counts[const FavoritePeople()] ?? 0) > 0;
-
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-      child: Row(
-        spacing: AppSpacing.sm,
-        children: [
-          AppFilterChip(
-            testId: 'filter-all',
-            label: counted(l10n.people_filterAll, const AllPeople()),
-            selected: filter is AllPeople,
-            onTap: () => onChanged(const AllPeople()),
-          ),
-          if (favoritesFirst) favorites,
-          for (final c in circles)
-            CircleChip(
-              testId: 'circle-filter-${c.id}',
-              label: circleLabel(c),
-              hue: accentOf(c.color),
-              selected: filter == PeopleFilter.circle(c.id),
-              onTap: () => onChanged(PeopleFilter.circle(c.id)),
-            ),
-          if (!favoritesFirst) favorites,
-          AppFilterChip(
-            testId: 'filter-archived',
-            label: counted(l10n.people_filterArchived, const ArchivedPeople()),
-            icon: Icons.inventory_2_outlined,
-            selected: filter is ArchivedPeople,
-            onTap: () => onChanged(const ArchivedPeople()),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Flat list with optional "Favorites" / "Everyone" headers (BR-PERSON-07).
 class _PeopleList extends StatelessWidget {
   const new({
     required this.people,
     required this.circles,
     required this.showSections,
+    required this.showLetters,
     required this.empty,
     required this.lastContacted,
     required this.statuses,
@@ -385,6 +318,7 @@ class _PeopleList extends StatelessWidget {
   final DateTime today;
   final Map<String, Circle> circles;
   final bool showSections;
+  final bool showLetters;
   final Widget empty;
 
   @override
@@ -400,7 +334,19 @@ class _PeopleList extends StatelessWidget {
       ...people.skip(favorites),
     ];
 
-    return ListView.builder(
+    // The bar jumps within everyone who isn't a favorite (they stay on top).
+    final firstOther = items.indexWhere((x) => x is Person && !x.isFavorite);
+    final letters = !showLetters || firstOther < 0
+        ? const <String, int>{}
+        : {
+            for (final MapEntry(:key, :value) in letterStarts(
+              people.skip(favorites).toList(),
+            ).entries)
+              key: firstOther + value,
+          };
+
+    return LetteredListView(
+      letters: letters,
       padding: const EdgeInsets.only(
         top: AppSpacing.sm,
         bottom: AppSizes.touchTarget * 2,

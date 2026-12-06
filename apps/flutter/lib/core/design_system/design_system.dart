@@ -12,6 +12,7 @@ export 'components/circle_chip.dart';
 export 'components/empty_state.dart';
 export 'components/fact_card.dart';
 export 'components/interaction_item.dart';
+export 'components/letter_bar.dart';
 export 'components/person_avatar.dart';
 export 'components/person_tile.dart';
 export 'components/picker_semantics.dart';

@@ -85,3 +85,9 @@ day), `created_at`, `updated_at`, `deleted_at?`.
   word start.
 - The pool leaves out ideas of deleted people (they come back with the person's Undo).
 - The Upcoming count is open ideas only ("2 gift ideas" on the birthday line); given ones are history.
+
+## Change 1 (owner, phone check 2026-12-06)
+- **When it was given:** a given idea's ⋮ has **Change given date** (`gift-given-date-<id>`): a date picker up to today
+  (no future days). Ticking Given still uses today; this corrects it to the real day (BR-GIFT-01).
+- [x] **AC7** — Given on Dec 5 → Change given date → Dec 1 → "Given Dec 1, 2026"; future days can't be picked; open ideas
+  have no such item.

@@ -104,6 +104,36 @@ void main() {
     expect(find.text('Hiking boots'), findsOneWidget);
   });
 
+  testWidgets("change 1: a given gift's day can be changed, never to a "
+      'future day; open ideas have no such item', (tester) async {
+    final ann = people.seed('Ann');
+    gifts
+      ..seed(ann.id, 'Scarf', givenOn: DateTime.utc(2026, 12, 5))
+      ..seed(ann.id, 'Book');
+    final scarf = gifts.of(ann.id).firstWhere((g) => g.text == 'Scarf');
+    final book = gifts.of(ann.id).firstWhere((g) => g.text == 'Book');
+    await pump(tester);
+    await openProfile(tester, ann.id);
+
+    await tapKey(tester, 'gift-menu-${book.id}');
+    expect(find.byKey(Key('gift-given-date-${book.id}')), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+
+    await tapKey(tester, 'btn-gift-history');
+    await tapKey(tester, 'gift-menu-${scarf.id}');
+    await tapKey(tester, 'gift-given-date-${scarf.id}');
+    await tester.tap(find.text('20'), warnIfMissed: false); // future: disabled
+    await tester.tap(find.text('1'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(
+      gifts.of(ann.id).firstWhere((g) => g.id == scarf.id).givenOn,
+      DateTime.utc(2026, 12),
+    );
+    expect(find.text('Given Dec 1, 2026'), findsOneWidget);
+  });
+
   testWidgets('Save stays disabled for a blank idea', (tester) async {
     final ann = people.seed('Ann');
     await pump(tester);

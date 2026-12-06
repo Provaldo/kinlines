@@ -259,6 +259,10 @@
   "@people_title": {
     "description": "Title of the People tab."
   },
+  "people_letterBar": "Jump to letter",
+  "@people_letterBar": {
+    "description": "Screen reader label of the A–Z bar on People and the person picker (F-001 change 2)."
+  },
   "people_search": "Search",
   "@people_search": {
     "description": "Label of the search field on the People tab."
@@ -1082,7 +1086,7 @@
   "@followUp_done": {
     "description": "Button: the follow-up happened."
   },
-  "followUp_dismiss": "Dismiss",
+  "followUp_dismiss": "Remove",
   "@followUp_dismiss": {
     "description": "Menu item: drop the follow-up without doing it."
   },
@@ -1090,7 +1094,7 @@
   "@followUp_doneSnack": {
     "description": "Snackbar after marking a follow-up done."
   },
-  "followUp_dismissedSnack": "Reconnect dismissed",
+  "followUp_dismissedSnack": "Reconnect removed",
   "@followUp_dismissedSnack": {
     "description": "Snackbar after dismissing a follow-up."
   },
@@ -3741,6 +3745,10 @@
         "type": "String"
       }
     }
+  },
+  "giftIdeas_changeGivenDate": "Change given date",
+  "@giftIdeas_changeGivenDate": {
+    "description": "Gift idea menu, given ideas only (F-022 change 1)."
   },
   "giftIdeas_edit": "Edit",
   "@giftIdeas_edit": {

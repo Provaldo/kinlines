@@ -1,5 +1,6 @@
 import 'package:circles/app/flavor.dart';
 import 'package:circles/core/design_system/design_system.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -180,6 +181,82 @@ void main() {
     await tester.pumpAndSettle();
     expect(x('filter-favorites'), lessThan(x('circle-filter-friends')));
     expect(x('filter-favorites'), greaterThan(x('filter-all')));
+  });
+
+  group('change 2 A–Z bar (BR-PERSON-09)', () {
+    // 26 letters × 4 people: far more than a screen.
+    void seedAlphabet() {
+      for (final l in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')) {
+        for (var i = 1; i <= 4; i++) {
+          people.seed('$l${'a' * i}');
+        }
+      }
+    }
+
+    testWidgets('dragging to a letter shows it big and brings its first '
+        'person to the top', (tester) async {
+      usePhoneViewport(tester);
+      seedAlphabet();
+      final ann = people.seed('Ann', favorite: true);
+      await pumpCirclesApp(tester, people: people);
+      final bar = find.byKey(const Key('letter-bar'));
+      expect(bar, findsOneWidget);
+
+      // Letters from the top: A … Z, each a 26th of the bar.
+      final box = tester.getRect(bar);
+      final slot = box.height / 26;
+      final gesture = await tester.startGesture(
+        Offset(box.center.dx, box.top + slot / 2),
+      );
+      await gesture.moveTo(Offset(box.center.dx, box.top + slot * 12.5));
+      await tester.pump();
+      expect(find.byKey(const Key('letter-bar-bubble')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('letter-bar-bubble')),
+          matching: find.text('M'),
+        ),
+        findsOneWidget,
+      );
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('letter-bar-bubble')), findsNothing);
+
+      final ma = people.all.firstWhere((p) => p.firstName == 'Ma');
+      final listTop = tester.getTopLeft(find.byKey(const Key('filter-all'))).dy;
+      final row = tester.getTopLeft(find.byKey(Key('person-${ma.id}'))).dy;
+      expect(row, greaterThan(listTop));
+      expect(row, lessThan(listTop + 120), reason: 'Ma is at the top');
+      // Favorites stay above everyone and aren't on the bar's letters.
+      expect(find.byKey(Key('person-${ann.id}')), findsNothing);
+      await expectMeetsA11yGuidelines(tester);
+    });
+
+    testWidgets('no bar when sorted by longest since contact', (tester) async {
+      seedAlphabet();
+      await pumpCirclesApp(tester, people: people);
+      expect(find.byKey(const Key('letter-bar')), findsOneWidget);
+      await tapKey(tester, 'btn-sort');
+      await tester.tap(find.text('Longest since contact'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('letter-bar')), findsNothing);
+    });
+
+    testWidgets('a screen reader steps letter by letter', (tester) async {
+      final semantics = tester.ensureSemantics();
+      seedAlphabet();
+      await pumpCirclesApp(tester, people: people);
+      final node = tester.getSemantics(find.byKey(const Key('letter-bar')));
+      expect(node.label, 'Jump to letter');
+      expect(node.value, 'A');
+      node.owner!.performAction(node.id, SemanticsAction.increase);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSemantics(find.byKey(const Key('letter-bar'))).value,
+        'B',
+      );
+      semantics.dispose();
+    });
   });
 
   testWidgets('AC6 an empty circle filter says so', (tester) async {

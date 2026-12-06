@@ -170,6 +170,23 @@ void main() {
     expect(find.byKey(Key('screen-person-${ann.id}')), findsOneWidget);
   });
 
+  testWidgets('change 3: ⋮ → Remove takes the reconnect off Upcoming; Undo '
+      'brings it back', (tester) async {
+    final ann = people.seed('Ann');
+    final f = await reconnect(ann.id, day(3, 12));
+    await pump(tester);
+    await tapKey(tester, 'btn-upcoming-view');
+    await tapKey(tester, 'upcoming-menu-${ann.id}-2027-03-12');
+    await tapKey(tester, 'upcoming-remove-${f.id}');
+    expect(find.text('Reconnect removed'), findsOneWidget);
+    expect(find.byKey(Key('upcoming-follow-up-${f.id}')), findsNothing);
+    expect(followUps.openOf(ann.id), isEmpty);
+
+    await tapKey(tester, 'btn-undo');
+    expect(find.byKey(Key('upcoming-follow-up-${f.id}')), findsOneWidget);
+    expect(followUps.openOf(ann.id), hasLength(1));
+  });
+
   testWidgets('a person opened from Upcoming: Back returns to Upcoming', (
     tester,
   ) async {

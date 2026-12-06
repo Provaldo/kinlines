@@ -117,3 +117,25 @@ Map<PeopleFilter, int> countPeopleByFilter(Iterable<Person> people) {
   }
   return counts;
 }
+
+/// BR-PERSON-09: a person's letter on the A–Z bar: the first character of
+/// the normalized display label (accents removed), uppercase; `#` when it
+/// isn't a letter (a digit or symbol).
+String indexLetter(Person p) {
+  final label = normalizeText(displayLabel(p));
+  if (label.isEmpty) return '#';
+  final first = String.fromCharCode(label.runes.first);
+  return _letter.hasMatch(first) ? first.toUpperCase() : '#';
+}
+
+final _letter = RegExp(r'\p{L}', unicode: true);
+
+/// BR-PERSON-09: where each letter first appears in [people] (already in
+/// list order), in that order: the A–Z bar's letters and their rows.
+Map<String, int> letterStarts(List<Person> people) {
+  final starts = <String, int>{};
+  for (final (i, p) in people.indexed) {
+    starts.putIfAbsent(indexLetter(p), () => i);
+  }
+  return starts;
+}

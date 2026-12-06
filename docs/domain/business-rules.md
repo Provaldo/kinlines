@@ -42,6 +42,12 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   "Friends (20)": All, Favorites and circles count people who aren't archived; Archived counts archived people. The
   counts ignore the search text. Chip order: All, Favorites, the circles, Archived; while no one is a favorite,
   Favorites moves to just before Archived (owner, 2026-12-06).
+- **BR-PERSON-09** (Approved, F-001 change 2, owner 2026-12-06): An A–Z bar on the right of the People list (A–Z sort
+  only; favorites stay on top and aren't on it) and of the person picker. A person's letter is the first character
+  of their normalized display label, uppercase (accents removed); a digit or symbol is `#`. The bar shows each
+  letter present once, in list order (Latin before Greek), and only when there are at least two. Tapping or dragging
+  shows the letter big next to the finger and brings that letter's first person to the top; screen readers get one
+  "Jump to letter" control stepping letter by letter.
 - **BR-PERSON-06** (Approved, F-001/F-002): Deleting a person is a soft delete (BR-DATA-01) and can be undone until the purge;
   in the UI, Undo is offered right after deleting.
 
@@ -103,8 +109,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   contacted ascending, ties A–Z. Favorites stay on top in every sort (BR-PERSON-07), sorted the same way among
   themselves. A–Z is the default sort.
 - **BR-INT-06** (Approved, F-005): Deleting an interaction is a soft delete with Undo (BR-DATA-01).
-- **BR-INT-07** (Approved, F-005): The "Log interaction" person picker lists non-archived people, most recently contacted first,
-  then never-contacted A–Z.
+- **BR-INT-07** (Approved, F-005; changed by owner 2026-12-06): The person picker (Log, Add reconnect, Upcoming's
+  "+") lists non-archived people A–Z (BR-PERSON-03), with the circle filter chips (BR-PERSON-08, no Archived) and
+  the A–Z bar (BR-PERSON-09). Before: most recently contacted first.
 
 ## Follow-ups
 - **BR-FU-01** (Approved, F-006): A follow-up has a due **day** (local, today or later when created), optional topics (trimmed,
@@ -115,6 +122,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   first, section "Overdue"), then within the 60-day window together with dates (BR-DATE-05); on the same day,
   follow-ups come before dates, then by display label.
 - **BR-FU-04** (Approved, F-006): Done and Dismiss set the status (open → done / dismissed); both can be undone right after.
+  Dismiss is labelled **Remove** ("Reconnect removed") and is also on Upcoming's ⋮ (owner, 2026-12-06).
   Done via logging stores `completed_by_interaction_id` (BR-REM-04).
 - **BR-FU-05** (Approved, F-006): Follow-up topics are private: never in notifications, logs or search (BR-REM-03).
 - **BR-FU-06** (Approved, F-006, owner 2026-12-03): **Reschedule** moves an open follow-up to a new day in one step. Quick

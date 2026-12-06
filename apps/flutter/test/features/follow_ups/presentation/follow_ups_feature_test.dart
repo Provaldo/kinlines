@@ -188,7 +188,7 @@ void main() {
     expect(find.text('Gift'), findsOneWidget);
 
     await tapKey(tester, 'follow-up-menu-${b.id}');
-    await tester.tap(find.text('Dismiss'));
+    await tester.tap(find.text('Remove'));
     await tester.pumpAndSettle();
     expect(followUps.byId(b.id).status, FollowUpStatus.dismissed);
     expect(find.text('Trip'), findsNothing);

@@ -393,6 +393,12 @@ abstract final class AppSizes {
   /// Height of the tour tip arrow pointing at the spotlight (F-014).
   static const double tourArrow = 10;
 
+  /// Width of the A–Z letter bar on the right of a people list (F-001 change 2).
+  static const double letterBar = 28;
+
+  /// The letter shown next to the finger while dragging the A–Z bar (F-001 change 2).
+  static const double letterBubble = 64;
+
   /// A dot on an Upcoming calendar day, one per item (F-021).
   static const double calendarDot = 6;
 

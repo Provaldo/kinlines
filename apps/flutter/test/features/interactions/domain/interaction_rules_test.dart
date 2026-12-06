@@ -162,20 +162,16 @@ void main() {
   });
 
   group('BR-INT-07 person picker order', () {
-    test('most recently contacted first, then never A–Z, no archived', () {
-      final last = <String, DateTime>{
-        'Ann': DateTime.utc(2027),
-        'Bob': DateTime.utc(2027, 3),
-      };
+    test('A–Z (owner, 2026-12-06), no archived', () {
       expect(
         pickerOrder([
           _p('Zed'),
-          _p('Ann'),
           _p('Bob'),
+          _p('Ann'),
           _p('Cy'),
           _p('Old', archived: true),
-        ], last).map((p) => p.firstName),
-        ['Bob', 'Ann', 'Cy', 'Zed'],
+        ]).map((p) => p.firstName),
+        ['Ann', 'Bob', 'Cy', 'Zed'],
       );
     });
   });
