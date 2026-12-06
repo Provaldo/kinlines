@@ -72,7 +72,8 @@ reconnects are edited from Upcoming rows (⋮ `upcoming-edit-<followUpId>`); `sc
 Backup (F-013): Settings `settings-backup` > `screen-backup` (`backup-now`, `backup-restore`, `backup-delete-all`);
 `screen-backup-password` (`field-backup-password`, `field-backup-password-repeat`, `btn-create-backup`) > sheet
 `sheet-backup-ready` (`btn-backup-save`, `btn-backup-share`); `dialog-backup-password` (`field-restore-password`,
-`btn-restore-open`, `btn-restore-cancel`) > `screen-restore` (`btn-restore-merge`, `btn-restore-replace`);
+`btn-restore-open`, `btn-restore-cancel`) > `screen-restore` (`btn-restore-merge`, `btn-restore-replace`; `dialog-restore-settings` with `btn-restore-data-only`,
+`btn-restore-with-settings`);
 `screen-confirm-replace` / `screen-confirm-delete-all` (`field-confirm-word`, `btn-confirm-action`,
 `btn-confirm-cancel`, `btn-backup-first`, `btn-close`); lock screen's can't-reset dialog `btn-lock-delete-all`.
 

@@ -67,14 +67,32 @@ class BackupService {
   Future<BackupInfo> inspect(File file, String password) =>
       _engine.inspect(file, password);
 
-  Future<RestoreSummary> merge(File file, String password) async {
+  Future<RestoreSummary> merge(
+    File file,
+    String password, {
+    required bool withSettings,
+  }) async {
     final id = await installId();
-    return await _engine.merge(file, password, installId: id);
+    return await _engine.merge(
+      file,
+      password,
+      installId: id,
+      withSettings: withSettings,
+    );
   }
 
-  Future<RestoreSummary> replace(File file, String password) async {
+  Future<RestoreSummary> replace(
+    File file,
+    String password, {
+    required bool withSettings,
+  }) async {
     final id = await installId();
-    return await _engine.replace(file, password, installId: id);
+    return await _engine.replace(
+      file,
+      password,
+      installId: id,
+      withSettings: withSettings,
+    );
   }
 
   /// What Replace would erase (the warning names it, F-013).

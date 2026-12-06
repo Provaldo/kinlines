@@ -89,25 +89,42 @@ class BackupEngine {
   }
 
   /// BR-BACKUP-03. [file] must be a private copy: it is changed (circle ids
-  /// remapped, phone links dropped) before the merge.
+  /// remapped, phone links dropped) before the merge. [withSettings]: the
+  /// backup's settings too (BR-BACKUP-05).
   Future<RestoreSummary> merge(
     File file,
     String password, {
     required String installId,
-  }) => _restore(file, password, installId: installId, replace: false);
+    bool withSettings = false,
+  }) => _restore(
+    file,
+    password,
+    installId: installId,
+    replace: false,
+    withSettings: withSettings,
+  );
 
-  /// BR-BACKUP-04: all current data replaced by the backup's.
+  /// BR-BACKUP-04: all current data replaced by the backup's. [withSettings]:
+  /// this phone's settings replaced too (BR-BACKUP-05).
   Future<RestoreSummary> replace(
     File file,
     String password, {
     required String installId,
-  }) => _restore(file, password, installId: installId, replace: true);
+    bool withSettings = false,
+  }) => _restore(
+    file,
+    password,
+    installId: installId,
+    replace: true,
+    withSettings: withSettings,
+  );
 
   Future<RestoreSummary> _restore(
     File file,
     String password, {
     required String installId,
     required bool replace,
+    required bool withSettings,
   }) async {
     final work = await _upgradedIfOld(file, password);
     await _attach(work, password, 'restore');
@@ -127,6 +144,7 @@ class BackupEngine {
         summary = replace
             ? await _replaceAll()
             : await _mergeAll(keepPhoneLinks: foreign);
+        if (withSettings) await _restoreSettings(replace: replace);
       });
       _db.markTablesUpdated(_db.allTables);
       return summary;
@@ -144,19 +162,26 @@ class BackupEngine {
         'INSERT INTO main.$t ($cols) SELECT $cols FROM restore.$t',
       );
     }
-    // BR-BACKUP-05: this phone's security / device settings stay.
-    final deviceOnly = _list(deviceOnlySettingKeys);
-    await _db.customStatement(
-      'DELETE FROM main.app_settings WHERE key NOT IN ($deviceOnly)',
+    return RestoreSummary(
+      peopleAdded: await _count('main', 'people'),
+      peopleUpdated: 0,
     );
+  }
+
+  /// BR-BACKUP-05: the backup's settings, never this phone's security /
+  /// device ones. Replace drops the other current settings first; Merge keeps
+  /// those the backup doesn't have.
+  Future<void> _restoreSettings({required bool replace}) async {
+    final deviceOnly = _list(deviceOnlySettingKeys);
+    if (replace) {
+      await _db.customStatement(
+        'DELETE FROM main.app_settings WHERE key NOT IN ($deviceOnly)',
+      );
+    }
     await _db.customStatement(
       'INSERT OR REPLACE INTO main.app_settings (key, value) '
       'SELECT key, value FROM restore.app_settings '
       'WHERE key NOT IN ($deviceOnly)',
-    );
-    return RestoreSummary(
-      peopleAdded: await _count('main', 'people'),
-      peopleUpdated: 0,
     );
   }
 
@@ -190,7 +215,10 @@ class BackupEngine {
         'UPDATE main.$t AS m SET ($set) = '
         '(SELECT $set FROM restore.$t AS r WHERE $on) '
         'WHERE EXISTS (SELECT 1 FROM restore.$t AS r WHERE $on AND '
-        'julianday(r.updated_at) > julianday(m.updated_at))',
+        '(julianday(r.updated_at) > julianday(m.updated_at) OR '
+        // A row never changed here (e.g. a freshly seeded default circle or
+        // goal) gives way to the backup's version (BR-BACKUP-03).
+        '(m.updated_at = m.created_at AND r.updated_at <> m.updated_at)))',
       );
       final cols = columns.join(', ');
       final added = await _db.customUpdate(

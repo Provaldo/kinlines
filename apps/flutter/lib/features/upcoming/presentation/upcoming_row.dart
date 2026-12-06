@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
 import 'package:circles/core/router/route_names.dart';
@@ -92,7 +94,7 @@ class UpcomingRowCard extends ConsumerWidget {
       child: AppCard(
         testId: 'upcoming-${row.personId}-$dayKey',
         hue: hue,
-        onTap: () => context.go('${RoutePaths.people}/${row.personId}'),
+        onTap: () => context.push('${RoutePaths.people}/${row.personId}'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -205,7 +207,7 @@ class UpcomingRowCard extends ConsumerWidget {
           date: item.date,
         );
       case _Open():
-        context.go('${RoutePaths.people}/${row.personId}');
+        unawaited(context.push('${RoutePaths.people}/${row.personId}'));
     }
   }
 }

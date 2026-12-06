@@ -200,9 +200,29 @@ void main() {
       await type(tester, 'field-restore-password', 'correct horse');
       await tapKey(tester, 'btn-restore-open');
       await tapKey(tester, 'btn-restore-merge');
+      expect(key('dialog-restore-settings'), findsOneWidget);
+      await tapKey(tester, 'btn-restore-data-only');
       expect(service.calls, containsAllInOrder(['merge', 'discard']));
       expect(key('screen-backup'), findsOneWidget);
       expect(find.text('Restored: 120 added, 4 updated'), findsOneWidget);
+    });
+
+    testWidgets('change 1: the settings question — data and settings, or '
+        'dismissed (nothing restored)', (tester) async {
+      await openRestore(tester);
+      await type(tester, 'field-restore-password', 'correct horse');
+      await tapKey(tester, 'btn-restore-open');
+      await tapKey(tester, 'btn-restore-merge');
+      expect(find.text('Restore your settings too?'), findsOneWidget);
+      await expectMeetsA11yGuidelines(tester);
+      await tester.tapAt(Offset.zero);
+      await tester.pumpAndSettle();
+      expect(service.calls, isNot(contains(startsWith('merge'))));
+      expect(key('screen-restore'), findsOneWidget);
+
+      await tapKey(tester, 'btn-restore-merge');
+      await tapKey(tester, 'btn-restore-with-settings');
+      expect(service.calls, contains('merge+settings'));
     });
 
     testWidgets('ISSUE-018: the message shows once, after the screen closes', (
@@ -211,7 +231,8 @@ void main() {
       await openRestore(tester);
       await type(tester, 'field-restore-password', 'correct horse');
       await tapKey(tester, 'btn-restore-open');
-      await tester.tap(key('btn-restore-merge'));
+      await tapKey(tester, 'btn-restore-merge');
+      await tester.tap(key('btn-restore-data-only'));
       final done = find.text('Restored: 120 added, 4 updated');
       for (var i = 0; i < 40; i++) {
         await tester.pump(const Duration(milliseconds: 25));
@@ -231,6 +252,7 @@ void main() {
       await type(tester, 'field-restore-password', 'correct horse');
       await tapKey(tester, 'btn-restore-open');
       await tapKey(tester, 'btn-restore-merge');
+      await tapKey(tester, 'btn-restore-data-only');
       expect(
         find.text("The backup couldn't be restored. Nothing was changed."),
         findsOneWidget,
@@ -266,7 +288,9 @@ void main() {
       await type(tester, 'field-confirm-word', 'replace');
       expect(action().enabled, isTrue);
       await tapKey(tester, 'btn-confirm-action');
-      expect(service.calls, contains('replace'));
+      expect(key('dialog-restore-settings'), findsOneWidget);
+      await tapKey(tester, 'btn-restore-with-settings');
+      expect(service.calls, contains('replace+settings'));
       expect(find.text('Restored: 312 added, 0 updated'), findsOneWidget);
     });
 
@@ -280,6 +304,7 @@ void main() {
       await tapKey(tester, 'btn-confirm-action');
       expect(key('screen-confirm-identity'), findsOneWidget);
       await enterPin(tester, '2580');
+      await tapKey(tester, 'btn-restore-data-only');
       expect(service.calls, contains('replace'));
     });
 

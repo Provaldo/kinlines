@@ -318,13 +318,21 @@ class _DayCell extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: AppSpacing.xxs,
                     children: [
-                      for (final k in kinds.take(maxDayDots))
-                        _Dot(color: accents.of(dotHue(k)).accent),
+                      // More than 3: only "3+", in the colour of the day's
+                      // most frequent kind (BR-UP-02).
                       if (kinds.length > maxDayDots)
                         Text(
                           l10n.upcoming_moreDots(maxDayDots),
-                          style: text.labelSmall,
-                        ),
+                          style: text.labelSmall?.copyWith(
+                            color: accents
+                                .of(dotHue(_mostFrequent(counts)))
+                                .accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        )
+                      else
+                        for (final k in kinds)
+                          _Dot(color: accents.of(dotHue(k)).accent),
                     ],
                   ),
                 ],
@@ -336,6 +344,10 @@ class _DayCell extends StatelessWidget {
     );
   }
 }
+
+/// The kind with the most items; ties go to the earlier kind.
+DotKind _mostFrequent(Map<DotKind, int> counts) =>
+    counts.entries.reduce((a, b) => b.value > a.value ? b : a).key;
 
 class _Dot extends StatelessWidget {
   const new({required this.color});

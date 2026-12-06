@@ -53,10 +53,43 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
     }
   }
 
-  Future<void> _merge() {
+  /// BR-BACKUP-05: "Restore your settings too?" — null when dismissed.
+  Future<bool?> _askSettings() {
+    final l10n = context.l10n;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialog) => TestId(
+        'dialog-restore-settings',
+        child: AlertDialog(
+          title: Text(l10n.restore_settingsTitle),
+          content: Text(l10n.restore_settingsBody),
+          actions: [
+            AppButton(
+              testId: 'btn-restore-data-only',
+              label: l10n.restore_dataOnly,
+              variant: AppButtonVariant.text,
+              onPressed: () => Navigator.of(dialog).pop(false),
+            ),
+            AppButton(
+              testId: 'btn-restore-with-settings',
+              label: l10n.restore_withSettings,
+              variant: AppButtonVariant.text,
+              onPressed: () => Navigator.of(dialog).pop(true),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _merge() async {
+    final withSettings = await _askSettings();
+    if (withSettings == null || !mounted) return;
     final b = widget.backup;
-    return _run(
-      () => ref.read(backupServiceProvider).merge(b.file, b.password),
+    await _run(
+      () => ref
+          .read(backupServiceProvider)
+          .merge(b.file, b.password, withSettings: withSettings),
     );
   }
 
@@ -77,9 +110,13 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
       ),
     );
     if (!confirmed || !mounted) return;
-    if (!await confirmIdentity(context, ref)) return;
+    if (!await confirmIdentity(context, ref) || !mounted) return;
+    final withSettings = await _askSettings();
+    if (withSettings == null || !mounted) return;
     final b = widget.backup;
-    await _run(() => service.replace(b.file, b.password));
+    await _run(
+      () => service.replace(b.file, b.password, withSettings: withSettings),
+    );
   }
 
   @override

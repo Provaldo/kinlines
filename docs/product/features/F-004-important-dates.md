@@ -84,7 +84,7 @@ New (Draft): BR-DATE-01…06 (see `business-rules.md`). Existing: BR-REM-02 (Feb
   which can't express "year unknown"). Errors are shown on Save.
 - Only custom dates can be one-off; birthday / anniversary / name day always repeat yearly (validation forces it).
 - Upcoming rows use a plain row, not `ListTile`: its trailing slot clipped the two-line date at 200% text.
-- Tapping an Upcoming row opens the person in the People tab.
+- Tapping an Upcoming row opens the person page on top of Upcoming; Back returns to Upcoming (owner, 2026-12-06).
 - Goldens: testing-strategy limits goldens to design-system components, so the Upcoming/date rows are covered by
   widget tests instead.
 

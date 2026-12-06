@@ -125,3 +125,15 @@ BR-BACKUP-01 … 07 (Approved), BR-DATA-02 (Approved, replaces the "delete all d
   region) but never the security / device ones; Merge keeps this phone's settings (owner, 2026-11-25).
 2. ~~Password rules?~~ 8 characters minimum, no complexity rules, no strength meter in v1 (owner, 2026-11-25).
 3. ~~Merge or replace?~~ Merge by default; replace behind a deliberate step (owner, 2026-11-25).
+
+## Change 1 (owner, phone check 2026-12-06)
+- **Circles turned off came back on** after a restore onto a fresh install: its seeded default circles were created
+  after the backup's changes, so "newer wins" kept them. A row never changed on this phone now takes the backup's
+  version (BR-BACKUP-03).
+- **Settings question:** after Merge, or after Replace's typed word and lock, a dialog `dialog-restore-settings` asks
+  "Restore your settings too?" — **Data only** / **Data and settings**; dismissing it restores nothing
+  (BR-BACKUP-05). Before, Merge never restored settings and Replace always did.
+- [x] **AC14** — Professional turned off on phone A, backup restored onto a fresh phone B with Merge → Professional
+  is off on B.
+- [x] **AC15** — Merge → Data and settings → the backup's reminder time and language; this phone's lock unchanged.
+  Replace → Data only → this phone's settings unchanged.
