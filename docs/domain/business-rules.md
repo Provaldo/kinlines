@@ -37,6 +37,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   and Reach out (BR-GOAL-06) but keep all their data. Unarchiving clears it.
 - **BR-PERSON-07** (Approved, F-001/F-002): Favorites (`is_favorite`) are listed first (sorted by BR-PERSON-03 among themselves),
   then everyone else. The "Favorites" filter shows only favorites. Favoriting doesn't change goals or status.
+- **BR-PERSON-08** (Approved, F-001 change 1): Each People filter chip shows how many people it lists, e.g.
+  "Friends (20)": All, Favorites and circles count people who aren't archived; Archived counts archived people. The
+  counts ignore the search text.
 - **BR-PERSON-06** (Approved, F-001/F-002): Deleting a person is a soft delete (BR-DATA-01) and can be undone until the purge;
   in the UI, Undo is offered right after deleting.
 
@@ -131,8 +134,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   `NoGoal` without an effective goal.
 - **BR-GOAL-05** (Approved): Any logged interaction counts toward the goal, whatever the medium. Preferred media only affect suggestions and quick actions.
 - **BR-GOAL-06** (Approved): Archived people are excluded from status and from the Reach-out view.
-- **BR-GOAL-07** (Approved, F-008): Default circle goals (owner decision 2026-11-23): Close Friends, Family, Romantic,
-  Flirts 1/week · Friends 2/month · Business 1/quarter · Acquaintances off. Custom circles start without a goal.
+- **BR-GOAL-07** (Approved, F-008): Default circle goals (owner decisions 2026-11-23 and 2026-12-06): Close Friends,
+  Flirts 1/week · Friends 2/month · Business 1/quarter · Family, Romantic, Acquaintances off (people are usually in
+  touch with family and partners anyway). Custom circles start without a goal. Any of them can be turned on later.
 
 ## Reach-out view
 - **BR-REACH-01** (Approved, F-009): Sections in order: **Today** (important dates today; follow-ups due today or

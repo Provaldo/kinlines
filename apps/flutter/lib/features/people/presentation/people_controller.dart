@@ -1,5 +1,6 @@
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'people_controller.g.dart';
@@ -13,6 +14,17 @@ Stream<List<Person>> people(
 }) => ref
     .watch(peopleRepositoryProvider)
     .watchPeople(filter: filter, search: search);
+
+/// The number on each People filter chip, ignoring search (BR-PERSON-08).
+@riverpod
+Map<PeopleFilter, int> peopleFilterCounts(Ref ref) {
+  List<Person> of(PeopleFilter filter) =>
+      ref.watch(peopleProvider(filter: filter, search: '')).value ?? const [];
+  return countPeopleByFilter([
+    ...of(const PeopleFilter.all()),
+    ...of(const PeopleFilter.archived()),
+  ]);
+}
 
 /// One person, or null once deleted.
 @riverpod

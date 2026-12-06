@@ -86,6 +86,11 @@ void main() {
     await tester.pumpAndSettle();
     await fillEditor(tester, name: '  Dance crew ', color: CircleColor.mint);
     await save(tester);
+    await tester.scrollUntilVisible(
+      find.text('Dance crew'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
 
     expect(visibleNames(tester).last, 'Dance crew');
     final chip = tester.widget<CircleChip>(find.byType(CircleChip).last);

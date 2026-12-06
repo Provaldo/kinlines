@@ -3774,5 +3774,30 @@
   "upcoming_add": "Add a reconnect or date",
   "@upcoming_add": {
     "description": "Upcoming \"+\" button: opens the chooser (reconnect, birthday, name day, other date)."
+  },
+  "people_filterWithCount": "{label} ({count})",
+  "@people_filterWithCount": {
+    "description": "People filter chip with how many people it shows, e.g. \"Friends (20)\" (BR-PERSON-08).",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "circles_goalLine": "Goal: {goal}",
+  "@circles_goalLine": {
+    "description": "Settings → Circles row: the circle's contact goal, e.g. \"Goal: 1 per week\" (F-008).",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "goal_on": "Goal on",
+  "@goal_on": {
+    "description": "Circle goal sheet: switch that turns the circle's contact goal on or off (F-008)."
   }
 }

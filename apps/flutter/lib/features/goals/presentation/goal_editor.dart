@@ -1,10 +1,35 @@
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
+import 'package:circles/features/circles/domain/circle.dart';
+import 'package:circles/features/circles/presentation/circle_presentation.dart';
 import 'package:circles/features/goals/domain/goal.dart';
 import 'package:circles/features/goals/presentation/goal_presentation.dart';
+import 'package:circles/features/goals/presentation/goals_controller.dart';
 import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// A goal for a circle that never had one (switch turned on).
+const newCircleGoal = CommunicationGoal(count: 1, period: CadencePeriod.month);
+
+/// Opens [CircleGoalSheet] for [circle] and saves the result (F-008). Used by
+/// Settings → Contact goals and the circle's ⋮ menu in Settings → Circles.
+Future<void> editCircleGoal(
+  BuildContext context,
+  WidgetRef ref,
+  Circle circle,
+  CommunicationGoal? goal,
+) async {
+  final controller = ref.read(goalsControllerProvider.notifier);
+  final edited = await CircleGoalSheet.show(
+    context,
+    title: context.l10n.goal_editorTitle(context.circleName(circle)),
+    // No goal yet: shown off; turning it on starts at [newCircleGoal].
+    goal: goal ?? newCircleGoal.copyWith(enabled: false),
+  );
+  if (edited != null) await controller.setCircleGoal(circle.id, edited);
+}
 
 /// Count stepper, period chips and preferred media (F-008). Used by the circle
 /// goal sheet and the person's Custom goal.
@@ -123,7 +148,8 @@ class GoalFields extends StatelessWidget {
   }
 }
 
-/// Edits a circle's goal; returns the new goal or null when dismissed.
+/// Edits a circle's goal, including turning it on or off; returns the new
+/// goal or null when dismissed.
 class CircleGoalSheet extends StatefulWidget {
   const new({required this.title, required this.goal, super.key});
 
@@ -144,7 +170,7 @@ class CircleGoalSheet extends StatefulWidget {
 }
 
 class _CircleGoalSheetState extends State<CircleGoalSheet> {
-  late CommunicationGoal _goal = widget.goal.copyWith(enabled: true);
+  late CommunicationGoal _goal = widget.goal;
 
   @override
   Widget build(BuildContext context) =>
@@ -172,8 +198,24 @@ class _CircleGoalSheetState extends State<CircleGoalSheet> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
-          GoalFields(goal: _goal, onChanged: (g) => setState(() => _goal = g)),
+          TestId(
+            'switch-goal-on',
+            child: SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(context.l10n.goal_on),
+              value: _goal.enabled,
+              onChanged: (on) =>
+                  setState(() => _goal = _goal.copyWith(enabled: on)),
+            ),
+          ),
+          // The count, period and media are kept while off, ready for "on".
+          if (_goal.enabled) ...[
+            const SizedBox(height: AppSpacing.lg),
+            GoalFields(
+              goal: _goal,
+              onChanged: (g) => setState(() => _goal = g),
+            ),
+          ],
           const SizedBox(height: AppSpacing.xl),
           AppButton(
             testId: 'btn-save-goal',

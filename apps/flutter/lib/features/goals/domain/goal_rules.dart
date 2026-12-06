@@ -4,15 +4,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'goal_rules.freezed.dart';
 
-/// BR-GOAL-07: default goals of the seeded circles (owner, 2026-11-23).
-/// Missing = no goal.
+/// BR-GOAL-07: default goals of the seeded circles (owner, 2026-11-23;
+/// Family and Romantic off since 2026-12-06). Missing = no goal.
 const defaultGoals = <DefaultCircle, CommunicationGoal>{
   DefaultCircle.closeFriends: CommunicationGoal(
-    count: 1,
-    period: CadencePeriod.week,
-  ),
-  DefaultCircle.family: CommunicationGoal(count: 1, period: CadencePeriod.week),
-  DefaultCircle.romantic: CommunicationGoal(
     count: 1,
     period: CadencePeriod.week,
   ),

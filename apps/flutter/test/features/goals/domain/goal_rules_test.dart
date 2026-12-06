@@ -116,14 +116,9 @@ void main() {
   });
 
   group('BR-GOAL-07 defaults', () {
-    test('owner decision 2026-11-23', () {
+    test('owner decisions 2026-11-23 and 2026-12-06', () {
       CommunicationGoal? g(DefaultCircle c) => defaultGoals[c];
-      for (final c in [
-        DefaultCircle.closeFriends,
-        DefaultCircle.family,
-        DefaultCircle.romantic,
-        DefaultCircle.flirts,
-      ]) {
+      for (final c in [DefaultCircle.closeFriends, DefaultCircle.flirts]) {
         expect(g(c), weekly, reason: c.key);
       }
       expect(
@@ -134,7 +129,14 @@ void main() {
         g(DefaultCircle.business),
         const CommunicationGoal(count: 1, period: CadencePeriod.quarter),
       );
-      expect(g(DefaultCircle.acquaintances), isNull);
+      // Family and Romantic: usually in touch anyway, so no goal by default.
+      for (final c in [
+        DefaultCircle.family,
+        DefaultCircle.romantic,
+        DefaultCircle.acquaintances,
+      ]) {
+        expect(g(c), isNull, reason: c.key);
+      }
     });
   });
 

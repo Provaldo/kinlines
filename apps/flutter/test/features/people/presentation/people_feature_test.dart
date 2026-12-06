@@ -138,6 +138,36 @@ void main() {
     expect(listedNames(tester), ['Ann']);
   });
 
+  testWidgets('AC18 BR-PERSON-08 every filter chip shows how many people', (
+    tester,
+  ) async {
+    people
+      ..seed('Ann', circleId: 'family', favorite: true)
+      ..seed('Bob', circleId: 'family')
+      ..seed('Cy')
+      ..seed('Dee', circleId: 'family', archived: true);
+    await pumpCirclesApp(tester, people: people);
+
+    String label(String key) => tester
+        .widget<Text>(
+          find
+              .descendant(of: find.byKey(Key(key)), matching: find.byType(Text))
+              .first,
+        )
+        .data!;
+    expect(label('filter-all'), 'All (3)');
+    expect(label('filter-favorites'), 'Favorites (1)');
+    expect(label('circle-filter-family'), 'Family (2)');
+    expect(label('circle-filter-friends'), 'Friends (1)');
+    expect(label('circle-filter-business'), 'Business (0)');
+    await tester.ensureVisible(find.byKey(const Key('filter-archived')));
+    expect(label('filter-archived'), 'Archived (1)');
+
+    // Counts ignore the search; they follow archiving.
+    await search(tester, 'bo');
+    expect(label('filter-all'), 'All (3)');
+  });
+
   testWidgets('AC6 an empty circle filter says so', (tester) async {
     people.seed('Ann');
     await pumpCirclesApp(tester, people: people);

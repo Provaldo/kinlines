@@ -219,6 +219,7 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
             _FilterRow(
               filter: _filter,
               circles: circles,
+              counts: ref.watch(peopleFilterCountsProvider),
               onChanged: (f) => setState(() => _filter = f),
             ),
             Expanded(
@@ -293,16 +294,28 @@ class _FilterRow extends StatelessWidget {
   const new({
     required this.filter,
     required this.circles,
+    required this.counts,
     required this.onChanged,
   });
 
   final PeopleFilter filter;
   final List<Circle> circles;
+
+  /// BR-PERSON-08: "Friends (20)".
+  final Map<PeopleFilter, int> counts;
   final ValueChanged<PeopleFilter> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    String counted(String label, PeopleFilter f) =>
+        l10n.people_filterWithCount(label, counts[f] ?? 0);
+    // Paused said in words, not colour alone (F-020, ADR-0013).
+    String circleLabel(Circle c) {
+      final label = counted(context.circleName(c), PeopleFilter.circle(c.id));
+      return c.isPaused ? l10n.circles_pausedChip(label) : label;
+    }
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -311,13 +324,13 @@ class _FilterRow extends StatelessWidget {
         children: [
           AppFilterChip(
             testId: 'filter-all',
-            label: l10n.people_filterAll,
+            label: counted(l10n.people_filterAll, const AllPeople()),
             selected: filter is AllPeople,
             onTap: () => onChanged(const AllPeople()),
           ),
           AppFilterChip(
             testId: 'filter-favorites',
-            label: l10n.people_filterFavorites,
+            label: counted(l10n.people_filterFavorites, const FavoritePeople()),
             icon: Icons.star_rounded,
             selected: filter is FavoritePeople,
             onTap: () => onChanged(const FavoritePeople()),
@@ -325,17 +338,14 @@ class _FilterRow extends StatelessWidget {
           for (final c in circles)
             CircleChip(
               testId: 'circle-filter-${c.id}',
-              // Paused said in words, not colour alone (F-020, ADR-0013).
-              label: c.isPaused
-                  ? l10n.circles_pausedChip(context.circleName(c))
-                  : context.circleName(c),
+              label: circleLabel(c),
               hue: accentOf(c.color),
               selected: filter == PeopleFilter.circle(c.id),
               onTap: () => onChanged(PeopleFilter.circle(c.id)),
             ),
           AppFilterChip(
             testId: 'filter-archived',
-            label: l10n.people_filterArchived,
+            label: counted(l10n.people_filterArchived, const ArchivedPeople()),
             icon: Icons.inventory_2_outlined,
             selected: filter is ArchivedPeople,
             onTap: () => onChanged(const ArchivedPeople()),

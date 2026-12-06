@@ -163,7 +163,11 @@ void main() {
     expect(remindsAbout(ann.id), isFalse);
 
     await tapKey(tester, 'tab-people');
-    expect(find.text('Friends · paused'), findsOneWidget);
+    // BR-PERSON-08: with its count, e.g. "Friends (2) · paused".
+    expect(
+      find.textContaining(RegExp(r'^Friends \(\d+\) · paused$')),
+      findsOneWidget,
+    );
     await tapKey(tester, 'person-${bo.id}');
     expect(find.text('Paused: the Friends circle is paused'), findsOneWidget);
     await pageBack(tester);

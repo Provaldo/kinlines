@@ -142,4 +142,26 @@ void main() {
       expect(searchKeyOf(eleni), 'ελενη παππα lena');
     });
   });
+
+  group('BR-PERSON-08 filter counts', () {
+    test('counts per filter; archived people only under Archived', () {
+      final counts = countPeopleByFilter([
+        _p('Ann', fav: true),
+        _p('Bob').copyWith(circleId: 'friends'),
+        _p('Cy').copyWith(circleId: 'friends'),
+        _p('Dee', fav: true).copyWith(circleId: 'friends', archivedAt: _t0),
+      ]);
+      expect(counts, {
+        const PeopleFilter.all(): 3,
+        const PeopleFilter.favorites(): 1,
+        const PeopleFilter.circle('c'): 1,
+        const PeopleFilter.circle('friends'): 2,
+        const PeopleFilter.archived(): 1,
+      });
+    });
+
+    test('no people, no counts (a missing filter means 0)', () {
+      expect(countPeopleByFilter(const []), isEmpty);
+    });
+  });
 }

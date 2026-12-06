@@ -33,7 +33,9 @@ void main() {
       final goals = await repo.watchCircleGoals().first;
       const weekly = CommunicationGoal(count: 1, period: CadencePeriod.week);
       expect(goals[ids['close_friends']], weekly);
-      expect(goals[ids['family']], weekly);
+      expect(goals[ids['flirts']], weekly);
+      expect(goals.containsKey(ids['family']), isFalse);
+      expect(goals.containsKey(ids['romantic']), isFalse);
       expect(
         goals[ids['friends']],
         const CommunicationGoal(count: 2, period: CadencePeriod.month),
@@ -82,7 +84,7 @@ void main() {
     expect((await repo.watchPersonGoals().first).containsKey(ann), isFalse);
     expect(
       await db.select(db.communicationGoals).get(),
-      hasLength(6),
+      hasLength(4), // 3 default circle goals + Ann's
       reason: 'only the 6 default circle goals remain',
     );
   });

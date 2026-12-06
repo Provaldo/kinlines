@@ -99,3 +99,21 @@ int comparePeople(Person a, Person b) {
   if (byLast != 0) return byLast;
   return a.createdAt.compareTo(b.createdAt);
 }
+
+/// BR-PERSON-08: how many people each People filter shows, ignoring search.
+/// Archived people count only under Archived (BR-PERSON-05). A filter that
+/// is missing from the map has 0 people.
+Map<PeopleFilter, int> countPeopleByFilter(Iterable<Person> people) {
+  final counts = <PeopleFilter, int>{};
+  void add(PeopleFilter f) => counts[f] = (counts[f] ?? 0) + 1;
+  for (final p in people) {
+    if (p.isArchived) {
+      add(const PeopleFilter.archived());
+      continue;
+    }
+    add(const PeopleFilter.all());
+    if (p.isFavorite) add(const PeopleFilter.favorites());
+    add(PeopleFilter.circle(p.circleId));
+  }
+  return counts;
+}
