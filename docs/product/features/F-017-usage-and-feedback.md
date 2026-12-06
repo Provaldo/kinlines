@@ -1,0 +1,136 @@
+# F-017 — Your usage and feedback
+
+- **Status:** Approved (owner, 2026-12-06)
+- **Milestone:** M10
+- **Personas:** P1, P3 (the friends in the test), the owner (product decisions)
+- **Related:** ADR-0023, ADR-0019 (no INTERNET), ADR-0015 (settings), F-013 (backup / delete all),
+  F-015 (share sheet), BR-USAGE-*, positioning.md (validation plan)
+
+## Problem / user story
+As the owner, I want to know how friends really use the app (do they still open it in week 3? which parts do they
+use, which never?) and what they think of each part, so that I can decide what to build next. The app has no
+internet and must never send anything by itself.
+As a friend testing the app, I want to see exactly what is counted, and decide myself whether to share it, so that I
+can help without giving up my privacy.
+
+## Scope
+**In:**
+- **Counting on the phone, in every build, shown openly** (BR-USAGE-01/02). Only *how often* things happen, per day:
+  never names, notes, dates, numbers or any other content.
+  - **Days used**: the app was opened (came to the foreground) that day.
+  - **Tabs**: each time Reach out, People, Upcoming or Settings is shown.
+  - **Features**: from a fixed list, e.g. person added / imported, interaction logged, follow-up added /
+    rescheduled, date added, fact added, gift idea added / given, quick action (call, SMS, WhatsApp, email), plan your
+    week saved, card shared / scanned, backup made, tour part replayed, search used, a notification opened.
+  - **Settings changed**: which setting was changed (language, reminders, weekly planning, app lock, contact goals,
+    circles, phone region…), not its new value.
+  - **Never used**: the features on the list with no count since counting started.
+- **Settings → Your usage** (new screen): since when it counts; days used per week (week 1, 2, 3…); the tabs from most
+  to least visited; the top features and settings; the "never used" list. A switch **Count my usage** (on by
+  default) and **Reset**. A short line: "Counted only on this phone. Nothing is sent unless you share it."
+- **Send feedback** (on the same screen): rate each main part (Reach out, People, a person's page, Upcoming, Plan your
+  week, Gift ideas, Contact goals, My card) as **Useful / Not sure / Not useful / Haven't tried**, plus a free-text
+  comment. **Preview** shows the exact text that will be shared; **Share** opens the share sheet (WhatsApp, email…).
+  The summary also gives sizes: how many people, circles and open follow-ups (numbers only). It never contains names
+  or content; only the comment is what the user typed themselves. The answers are forgotten after sharing.
+- **What the wording must say** (owner, 2026-12-06), on the invitation card, at the top of Your usage and on the
+  preview: (1) the numbers are **completely anonymous**: no names, no notes, nothing about the people in the app;
+  (2) the user **sees exactly what gets sent** before it is sent, and nothing goes without their tap; (3) they are
+  used **only to find out how to make the app more useful** for them; (4) the developer **would really appreciate
+  their support** in this. Warm and short, no pressure, no guilt (positioning: "no shame").
+- **The 2-month invitation** (owner, 2026-12-06): 60 days after counting started, one card on Reach out. Draft copy:
+  **"Help make the app better for you"** — "Would you share how you use the app and what you think? It's completely
+  anonymous: no names, no notes, only numbers like 'opened 5 days this week'. You'll see exactly what gets sent
+  before anything leaves your phone, and it's used only to make the app more useful. I'd really appreciate your
+  help!"
+  → **Review and share** (opens Your usage) · **Not now** (back in 30 days) · **Don't ask again**. A card only, no
+  notification. Nothing is sent from the card.
+- Turning counting off stops it but **keeps** the counts so far, still shown and shareable (BR-USAGE-04). Reset
+  deletes them and starts again today.
+- Usage counts are device data: not in backups, cleared by Delete all data (BR-USAGE-05).
+
+**Out (later):**
+- Sending anything automatically, analytics services, crash reporting (would need INTERNET: ADR-0019).
+- Time spent per screen, taps, scrolls, or anything finer than "how many times per day".
+- Counting while the onboarding tour runs (it uses sample data; tour replays are counted once as "tour part replayed").
+- Themes (device-polish #22): when they exist, the chosen theme becomes a counted setting.
+
+## UX
+- Settings: new tile **Your usage and feedback** ("Only on this phone") after Backup & data.
+- Your usage screen, top to bottom:
+  1. Intro line + switch **Count my usage** + "Counting since 6 Dec 2026".
+  2. **Days used**: one row per week since counting started ("Week 1 · 5 of 7 days"), newest first.
+  3. **Most used**: tabs in order with counts; top 5 features; top 3 settings changed.
+  4. **Not used yet**: the features with 0, in words.
+  5. **Your feedback**: one row per part with 4 choice chips; a comment field.
+  6. Buttons: **Preview and share** (primary) · **Reset counts** (text button, asks first).
+  The intro (1) carries the four points of "What the wording must say", e.g. "Completely anonymous: only numbers,
+  never names or notes. Nothing is sent unless you share it, and you see exactly what goes. It's used only to make
+  the app more useful for you, and your help is really appreciated."
+- Preview sheet: "This is exactly what will be sent. Completely anonymous." above the plain text, scrollable, then
+  **Share** / **Cancel**. Example:
+  ```
+  Circles usage · app 1.0.0 (Greek) · since 6 Dec 2026 (63 days)
+  Sizes: people 45 · circles 7 · open follow-ups 6
+  Days used per week: W1 6 · W2 4 · W3 5 · …
+  Tabs: Reach out 210 · People 95 · Upcoming 40 · Settings 12
+  Top features: interaction logged 48 · follow-up added 20 · …
+  Settings changed: language 2 · reminders 1
+  Never used: gift ideas, card scanned, backup
+  Feedback: Reach out useful · Upcoming not sure · Gift ideas haven't tried · …
+  Comment: …
+  ```
+- The invitation card follows the Reach out card style (as the planning nudge, F-021).
+- Empty state (counting just started or off): "Nothing counted yet." / "Counting is off."
+- ADR-0013: TalkBack reads weeks and counts in full ("Week 1, 5 of 7 days"); choice chips say their state; Greek.
+
+## Data
+- New table `usage_counts`: `day` (local date, `YYYY-MM-DD`), `key` (text from the fixed list, e.g. `tab.people`,
+  `interaction.log`, `setting.language`, `app.open`), `count` (int); primary key (`day`, `key`). Schema v17.
+- New `AppSetting` keys: `usage_enabled` (absent = on), `usage_since` (local date counting started / was reset),
+  `usage_invite` (`dismissed` | `never`; absent = not shown yet), `usage_invite_later` (date "Not now" was tapped).
+- The feedback answers are not stored: they live on the screen until shared or left.
+- Update `data-model.md` and `shared/db/schema.sql` with the build.
+
+## Business rules (see business-rules.md)
+BR-USAGE-01 … BR-USAGE-06.
+
+## Acceptance criteria
+- [ ] **AC1** — Opening the app on 3 different days and visiting People twice shows "3 days" in its week and People
+  with 2. (BR-USAGE-01/02)
+- [ ] **AC2** — Logging an interaction for Ann adds 1 to "interaction logged"; nothing stored or shown contains "Ann"
+  or any other name, note or date. (BR-USAGE-01)
+- [ ] **AC3** — Changing the language adds 1 to "language" under settings changed, without the language picked.
+- [ ] **AC4** — Features with no count since counting started are listed under Not used yet.
+- [ ] **AC5** — Preview shows the whole text to be shared; Share opens the share sheet with exactly that text; the
+  app has no INTERNET permission and sends nothing itself. (BR-USAGE-03)
+- [ ] **AC6** — Count my usage off → nothing more is counted, the counts so far stay and can still be shared; on again
+  carries on from them. Reset asks, then deletes and restarts. (BR-USAGE-04)
+- [ ] **AC7** — Day 60 after `usage_since`: the invitation card shows on Reach out; Review opens Your usage; Not now
+  and Don't ask again hide it as in BR-USAGE-06; it never shows while counting is off.
+- [ ] **AC8** — A backup doesn't contain usage counts or usage settings; Delete all data clears them. (BR-USAGE-05)
+- [ ] **AC9** — The tour's sample pages count nothing. Migration v16 → v17 keeps all data.
+- [ ] **AC10** — ADR-0013: TalkBack, 200% text, light / dark, Greek.
+- [ ] **AC11** — The invitation card, the top of Your usage and the preview each say: completely anonymous, you see
+  exactly what is sent, used only to make the app more useful, and the developer would appreciate the help (en, el).
+
+## Test plan
+- Unit (clock pinned): the key list, week grouping, most used / never used, the share text (no names: generated from
+  counts only), invitation timing.
+- Drift: repository increments (one row per day and key), reset, off; v16 → v17 migration test; backup excludes the
+  table.
+- Widget: one test per AC with fakes; a11y light / dark; 200% text.
+- Manual QA: `docs/qa/F-017.md` (A55: share to WhatsApp and email).
+
+## Decisions (owner, 2026-12-06)
+- Usage reaches the owner only when the user taps Share; counting is in every build, shown openly in Settings.
+- Counted: days used, tabs (most visited), features, settings changed (most changed), never used.
+- Feedback: a form in Settings (per-part rating + comment), shared with the summary.
+- Invitation after 2 months of use; **Not now** shows the card again 30 days later; card only, no notification.
+- Friends test: the owner asks the friends to share from Settings → Your usage at week 3.
+- The summary includes sizes: numbers of people, circles and open follow-ups (numbers only).
+- Feedback answers are forgotten after sharing.
+- Turning counting off keeps the counts so far; only Reset deletes them.
+
+## Open questions
+- None.

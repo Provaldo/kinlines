@@ -1,0 +1,35 @@
+# ADR-0023 — On-device usage counts, shared only by the user
+
+- **Status:** Accepted
+- **Date:** 2026-12-06
+- **Deciders:** Owner (F-017 decisions 2026-12-06)
+- **Scope:** Product + Flutter
+
+## Context
+The validation plan (positioning.md) asks whether friends still use the app in week 3, and which parts they use.
+The app has no account, no cloud and no INTERNET permission (ADR-0019), and the product promise is "remember,
+don't track" and "privacy you can verify". Any usage measurement must fit inside that promise.
+
+## Options considered
+1. **Analytics SDK (Firebase, PostHog…)**: needs INTERNET, sends data by itself, adds a third party. Breaks ADR-0019
+   and the positioning. Rejected.
+2. **Ask friends in interviews only**: no numbers; people misremember how often they used something. Kept as a
+   complement, not enough on its own.
+3. **Daily counters in the app's own encrypted database, shown in Settings, shared only through the share sheet
+   when the user taps Share**: no network, the user sees every number and the exact text before it leaves, and can
+   switch it off or reset it. Only "how many times per day" for a fixed list of keys; never content.
+
+## Decision
+We choose **option 3**. A `usage_counts` table (`day`, `key`, `count`) in the existing encrypted database; keys come
+from a fixed list in the domain layer, so nothing free-form (and so no personal data) can be stored. Counting is on
+by default in every build and shown openly in Settings → Your usage, with an off switch (which stops counting and
+keeps the counts so far) and Reset (which deletes them). Sharing is a plain-text summary through the existing share
+sheet (`share_plus`, ADR-0019): no new package, no new permission.
+
+## Consequences
+- Positive: real week-1-vs-week-3 numbers for the friends test; consistent with "no internet"; easy to audit (one
+  table, one list of keys, one text builder with tests that it contains no names).
+- Negative / trade-offs: data arrives only when a user chooses to share; small write on each counted event (one
+  upsert, batched per day and key).
+- Follow-ups: counts are device data, excluded from backups (BR-BACKUP-05 grows) and cleared by Delete all data;
+  privacy policy (M9) describes this screen.

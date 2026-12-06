@@ -19,10 +19,11 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-010](F-010-contacts.md) | Contact methods and phone-contact import | Done |
 | [F-011](F-011-quick-actions.md) | Quick actions and "log this?" | Done |
 | [F-012](F-012-app-lock.md) | App lock (biometrics or PIN) | Done |
-| [F-013](F-013-backup-and-delete.md) | Backup, restore and delete all data | In progress |
+| [F-013](F-013-backup-and-delete.md) | Backup, restore and delete all data | In progress (built; phone checks left: share, merge, interrupted restore, TalkBack) |
 | [F-014](F-014-onboarding-tour.md) | Onboarding tour (change 1, tour v2: built, phone check pending) | In progress |
 | [F-015](F-015-contact-exchange.md) | My card and contact exchange | Done |
-| [F-016](F-016-weekly-planning.md) | Weekly planning ("Plan your week") | In progress |
-| [F-020](F-020-circle-off-and-pause.md) | Turn a circle off, pause a circle | In progress |
-| [F-021](F-021-upcoming-v2.md) | Upcoming v2: one job per tab, same look, calendar view | Approved |
-| [F-022](F-022-gift-ideas.md) | Gift ideas | In progress |
+| [F-016](F-016-weekly-planning.md) | Weekly planning ("Plan your week") | In progress (built; phone check pending) |
+| [F-017](F-017-usage-and-feedback.md) | Your usage and feedback (on-device counts, share by choice) | Approved |
+| [F-020](F-020-circle-off-and-pause.md) | Turn a circle off, pause a circle | In progress (built; phone check pending) |
+| [F-021](F-021-upcoming-v2.md) | Upcoming v2: one job per tab, same look, calendar view | In progress (built; phone check pending) |
+| [F-022](F-022-gift-ideas.md) | Gift ideas | In progress (built; phone check pending) |
