@@ -308,3 +308,20 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   import; one with a newer schema or unknown `format_version` is refused.
 - **BR-BACKUP-07** (Approved, F-013): A restore is all or nothing: any error leaves the data as it was. Reminders are
   re-scheduled afterwards.
+
+## Usage and feedback
+- **BR-USAGE-01** (Approved, F-017, ADR-0023): Only counts are stored: per local day, how many times each key from a fixed
+  list happened (app opened, a tab shown, a feature used, a setting changed). Never names, notes, dates, numbers,
+  setting values or any other content.
+- **BR-USAGE-02** (Approved, F-017): A day counts as "used" when the app came to the foreground that day. Weeks are
+  counted from `usage_since` (week 1 = its first 7 days). The tour's sample pages count nothing.
+- **BR-USAGE-03** (Approved, F-017): Nothing leaves the phone except through the share sheet after the user taps Share
+  on the preview, which shows the exact text. The summary is built from the counts and sizes (numbers of people,
+  circles, open follow-ups) only; the comment is the user's own text. Feedback answers are not kept after sharing.
+- **BR-USAGE-04** (Approved, F-017): Counting is on by default. Turning it off stops counting and keeps the counts
+  so far (still shown and shareable); turning it on carries on from them. Reset (after confirming) deletes the counts and sets `usage_since` to today.
+- **BR-USAGE-05** (Approved, F-017): Usage counts and usage settings are device data: never in a backup (BR-BACKUP-05),
+  cleared by Delete all data (BR-DATA-02).
+- **BR-USAGE-06** (Approved, F-017): The invitation card shows on Reach out from 60 days after `usage_since`, only while
+  counting is on. Review opens Your usage; Not now hides it for 30 days; Don't ask again hides it
+  for good. A card only, never a notification. Sharing from Your usage also hides it for good.
