@@ -3832,6 +3832,35 @@
   "@settings_usageInfo": {
     "description": "Settings tile info (F-017)."
   },
+  "usage_mostOften": "Most often: {name}",
+  "@usage_mostOften": {
+    "description": "Summary under a closed usage section. Usage page (F-017 change 3).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedback_pageIntro": "Tell us how useful each part of the app is for you. It takes a minute, and you see everything before it is sent.",
+  "@feedback_pageIntro": {
+    "description": "Usage page (F-017 change 3)."
+  },
+  "feedback_send": "Send feedback",
+  "@feedback_send": {
+    "description": "Usage page (F-017 change 3)."
+  },
+  "thanks_title": "Thank you!",
+  "@thanks_title": {
+    "description": "Dialog after sending. Usage page (F-017 change 3)."
+  },
+  "thanks_body": "Your help means a lot. Every answer goes into making Circles more useful for you.",
+  "@thanks_body": {
+    "description": "Dialog after sending. Usage page (F-017 change 3)."
+  },
+  "common_close": "Close",
+  "@common_close": {
+    "description": "Closes a dialog."
+  },
   "usage_title": "Your usage",
   "@usage_title": {
     "description": "Your usage screen title (F-017)."
@@ -3896,10 +3925,6 @@
   },
   "usage_settingsChanged": "Settings changed",
   "@usage_settingsChanged": {
-    "description": "Section header."
-  },
-  "usage_never": "Not used yet",
-  "@usage_never": {
     "description": "Section header."
   },
   "usage_times": "{count, plural, =1{1 time} other{{count} times}}",
@@ -4040,15 +4065,78 @@
   "@feedback_title": {
     "description": "Your usage: feedback section header (F-017)."
   },
-  "feedback_intro": "How useful is each part for you?",
+  "feedback_intro": "Which parts and features of the app did you find useful? (Sections with an * are required.)",
   "@feedback_intro": {
     "description": "Feedback intro."
   },
-  "feedbackPart_person": "A person's page",
+  "feedbackPart_reachOut": "Reach out tab",
+  "@feedbackPart_reachOut": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedbackPart_people": "People tab",
+  "@feedbackPart_people": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedbackPart_upcoming": "Upcoming tab",
+  "@feedbackPart_upcoming": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedbackPart_weeklyPlan": "Plan your week feature",
+  "@feedbackPart_weeklyPlan": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedbackPart_giftIdeas": "Gift ideas feature",
+  "@feedbackPart_giftIdeas": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedbackPart_contactGoals": "Contact goals feature",
+  "@feedbackPart_contactGoals": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedback_answerAll": "Please answer all the required sections first. The ones still missing are marked with !",
+  "@feedback_answerAll": {
+    "description": "Feedback sheet (F-017 change 4)."
+  },
+  "feedback_requiredTitle": "{part} *",
+  "@feedback_requiredTitle": {
+    "description": "A required part's title in the feedback sheet (F-017 change 4).",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "feedback_requiredPart": "{part}, required",
+  "@feedback_requiredPart": {
+    "description": "Read by screen readers on a part header. Feedback sheet (F-017 change 4).",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "feedback_answered": "answered: {answer}",
+  "@feedback_answered": {
+    "description": "Read by screen readers on a part header. Feedback sheet (F-017 change 4).",
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "feedback_notAnswered": "not answered yet",
+  "@feedback_notAnswered": {
+    "description": "Read by screen readers on a part header. Feedback sheet (F-017 change 4)."
+  },
+  "feedback_missing": "still needs an answer",
+  "@feedback_missing": {
+    "description": "Read by screen readers on a part header. Feedback sheet (F-017 change 4)."
+  },
+  "feedbackPart_person": "Contact details screen",
   "@feedbackPart_person": {
     "description": "Feedback part."
   },
-  "feedbackPart_myCard": "My card",
+  "feedbackPart_myCard": "My card export feature",
   "@feedbackPart_myCard": {
     "description": "Feedback part."
   },
@@ -4099,10 +4187,6 @@
   "preview_note": "Nothing about the people in your app: only numbers and your own answers. Nothing leaves your phone until you send it, and you choose where it goes.",
   "@preview_note": {
     "description": "Preview sheet note (F-017 AC11)."
-  },
-  "preview_thanks": "Thank you! Your help is really appreciated.",
-  "@preview_thanks": {
-    "description": "Snackbar after sharing."
   },
   "summary_header": "Usage summary · app {version} · {language}",
   "@summary_header": {
@@ -4187,15 +4271,6 @@
   },
   "summary_settings": "Settings changed: {list}",
   "@summary_settings": {
-    "description": "Shared text.",
-    "placeholders": {
-      "list": {
-        "type": "String"
-      }
-    }
-  },
-  "summary_never": "Not used yet: {list}",
-  "@summary_never": {
     "description": "Shared text.",
     "placeholders": {
       "list": {

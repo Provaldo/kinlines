@@ -50,7 +50,6 @@ String usageSummaryText(
     l10n.summary_tabs(counted(mostUsed(counts, UsageGroup.tab))),
     l10n.summary_features(counted(mostUsed(counts, UsageGroup.feature))),
     l10n.summary_settings(counted(mostUsed(counts, UsageGroup.setting))),
-    l10n.summary_never(list(neverUsed(counts).map(context.usageLabel))),
     l10n.summary_feedback(
       list([
         for (final part in FeedbackPart.values)

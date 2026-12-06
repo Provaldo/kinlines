@@ -29,7 +29,7 @@ test (`test/features/usage/domain/usage_report_test.dart`).
 | `sizes` | object | `people` (not archived), `circles` (on), `openReconnects`: numbers only. |
 | `weeks` | array | One object per week from `since`, oldest first: `w` (1…), `days` (days the app was opened), `of` (days in that week so far, ≤ 7), `counts` (key → count, only keys used that week; tabs and features, no settings). |
 | `settings` | object | Setting key → times changed over the whole period (never the value). Only settings changed. |
-| `feedback` | object | Part → rating, only parts answered. Parts: `reachOut`, `people`, `person`, `upcoming`, `weeklyPlan`, `giftIdeas`, `contactGoals`, `myCard`. Ratings: `useful`, `notSure`, `notUseful`, `notTried`. |
+| `feedback` | object | Part → rating. Since F-017 change 3 every part is answered; readers still accept missing parts (older apps sent only those answered). Parts: `reachOut`, `people`, `person`, `upcoming`, `weeklyPlan`, `giftIdeas`, `contactGoals`, `myCard`. Ratings: `useful`, `notSure`, `notUseful`, `notTried`. |
 | `comment` | string | The user's own words; left out when empty. |
 
 Keys in `counts` / `settings` are the stored usage keys (`UsageKey.key`, BR-USAGE-01), e.g. `tab.people`,

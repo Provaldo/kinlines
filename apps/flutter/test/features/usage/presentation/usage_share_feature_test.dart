@@ -48,8 +48,11 @@ void main() {
   Future<void> reveal(WidgetTester tester, String key) async {
     final f = find.byKey(Key(key));
     if (f.evaluate().isEmpty) {
-      // The page's own list (or the preview sheet's), not a text field's.
-      final sheet = find.byKey(const Key('sheet-usage-preview'));
+      // The page's own list (or a sheet's), not a text field's.
+      final preview = find.byKey(const Key('sheet-usage-preview'));
+      final sheet = preview.evaluate().isEmpty
+          ? find.byKey(const Key('sheet-feedback'))
+          : preview;
       await tester.scrollUntilVisible(
         f,
         200,
@@ -72,6 +75,29 @@ void main() {
     await tester.tap(find.byKey(Key(key)).first);
     await tester.pumpAndSettle();
     await settleAsync(tester);
+  }
+
+  /// F-017 change 3: "Send feedback" opens the sheet.
+  Future<void> openFeedback(WidgetTester tester) =>
+      tapKey(tester, 'btn-usage-feedback');
+
+  /// Answers every part not in [skip] with "Haven't tried it".
+  Future<void> answerRest(
+    WidgetTester tester, {
+    Set<FeedbackPart> skip = const {},
+  }) async {
+    for (final part in FeedbackPart.values) {
+      if (!skip.contains(part)) {
+        await tapKey(tester, 'feedback-${part.name}-notTried');
+      }
+    }
+  }
+
+  /// Every part answered, then Preview.
+  Future<void> feedbackThenPreview(WidgetTester tester) async {
+    await openFeedback(tester);
+    await answerRest(tester);
+    await tapKey(tester, 'btn-feedback-next');
   }
 
   /// Opens "Show the exact data" and returns it: what is sent.
@@ -116,10 +142,48 @@ void main() {
     await pump(tester);
     await tapKey(tester, 'settings-usage');
 
+    // F-017 change 4: parts say what they are and are required (*).
+    await openFeedback(tester);
+    expect(
+      find.textContaining('(Sections with an * are required.)'),
+      findsOneWidget,
+    );
+    expect(find.text('Reach out tab *'), findsOneWidget);
+    expect(find.text('My card export feature *'), findsOneWidget);
+    // Preview works from the start; with parts missing it says so and
+    // marks them with "!".
+    await tapKey(tester, 'btn-feedback-next');
+    expect(find.byKey(const Key('sheet-feedback')), findsOneWidget);
+    expect(find.byKey(const Key('feedback-missing')), findsOneWidget);
+    expect(find.byKey(const Key('feedback-reachOut-missing')), findsOneWidget);
+    // Change 5: nothing scrolls; the warning stays where it was read.
+    final button = tester.getRect(find.byKey(const Key('btn-feedback-next')));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(const Key('btn-feedback-next'))), button);
+
+    // An answer closes the part and turns "!" into a tick.
     await tapKey(tester, 'feedback-reachOut-useful');
+    expect(find.byKey(const Key('feedback-reachOut-useful')), findsNothing);
+    expect(find.byKey(const Key('feedback-reachOut-done')), findsOneWidget);
+    expect(find.byKey(const Key('feedback-reachOut-missing')), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('feedback-reachOut-header')),
+        matching: find.text('Useful'),
+      ),
+      findsOneWidget,
+      reason: 'the answer under the closed title',
+    );
+    // Reopened, the same answer again clears it.
     await tapKey(tester, 'feedback-giftIdeas-notSure');
-    await tapKey(tester, 'feedback-giftIdeas-notSure'); // again: cleared
-    await reveal(tester, 'field-feedback-comment');
+    await tapKey(tester, 'feedback-giftIdeas-header');
+    await tapKey(tester, 'feedback-giftIdeas-notSure');
+    expect(find.byKey(const Key('feedback-giftIdeas-missing')), findsOneWidget);
+    await answerRest(tester, skip: {FeedbackPart.reachOut});
+    expect(find.byKey(const Key('feedback-missing')), findsNothing);
+    // The comment is folded away until opened.
+    expect(find.byKey(const Key('field-feedback-comment')), findsNothing);
+    await tapKey(tester, 'feedback-comment-toggle');
     await tester.enterText(
       find.descendant(
         of: find.byKey(const Key('field-feedback-comment')),
@@ -127,7 +191,7 @@ void main() {
       ),
       'More reminders please',
     );
-    await tapKey(tester, 'btn-usage-preview');
+    await tapKey(tester, 'btn-feedback-next');
 
     final preview = tester.widget<SelectableText>(
       find.descendant(
@@ -140,8 +204,9 @@ void main() {
     expect(text, contains('Counting since Dec 7, 2026 (65 days)'));
     expect(text, contains('People 2 · circles 7 · open reconnects 0'));
     expect(text, contains('Gift ideas added 3'));
-    expect(text, contains('Feedback: Reach out: Useful'));
+    expect(text, contains('Feedback: Reach out tab: Useful'));
     expect(text, isNot(contains('Gift ideas: Not sure')));
+    expect(text, isNot(contains('Not used yet')));
     expect(text, contains('Comment: More reminders please'));
     expect(text, isNot(contains('Ann')));
     expect(text, isNot(contains('Bob')));
@@ -155,32 +220,39 @@ void main() {
     expect(report['report'], 'report-1');
     expect(report['app'], '1.2.3 (45)');
     expect(report['sizes'], {'people': 2, 'circles': 7, 'openReconnects': 0});
-    expect(report['feedback'], {'reachOut': 'useful'});
+    expect(report['feedback'], {
+      for (final part in FeedbackPart.values)
+        part.name: part == FeedbackPart.reachOut ? 'useful' : 'notTried',
+    });
     expect(report['comment'], 'More reminders please');
     expect(data, isNot(contains('Ann')));
 
-    // Cancel sends nothing.
+    // Cancel sends nothing; the answers stay for the next try.
     await tapKey(tester, 'btn-usage-share-cancel');
     expect(sharer.texts, isEmpty);
 
-    await tapKey(tester, 'btn-usage-preview');
+    await openFeedback(tester);
+    // All answered: every part closed with a tick.
+    expect(find.byKey(const Key('feedback-myCard-done')), findsOneWidget);
+    expect(find.byKey(const Key('feedback-myCard-notTried')), findsNothing);
+    await tapKey(tester, 'btn-feedback-next');
     await tapKey(tester, 'btn-usage-share');
     expect(sharer.texts, [data]);
-    // BR-USAGE-06: no more invitation; the answers are forgotten.
+    // BR-USAGE-06: no more invitation.
     expect(usage.state.inviteNever, isTrue);
-    expect(find.text('Thank you! Your help is really appreciated.'), findsOne);
-    // The next preview starts with no answers and no comment.
-    await tapKey(tester, 'btn-usage-preview');
-    final next = tester
-        .widget<SelectableText>(
-          find.descendant(
-            of: find.byKey(const Key('usage-preview-text')),
-            matching: find.byType(SelectableText),
-          ),
-        )
-        .data!;
-    expect(next, contains('Feedback: none'));
-    expect(next, isNot(contains('Comment:')));
+    // Change 3: the thanks stay until Close.
+    expect(find.byKey(const Key('dialog-usage-thanks')), findsOneWidget);
+    expect(find.text('Thank you!'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 30));
+    expect(find.byKey(const Key('dialog-usage-thanks')), findsOneWidget);
+    await tapKey(tester, 'btn-usage-thanks-close');
+    expect(find.byKey(const Key('dialog-usage-thanks')), findsNothing);
+
+    // The answers are forgotten: the next feedback starts empty.
+    await openFeedback(tester);
+    expect(find.byKey(const Key('feedback-reachOut-done')), findsNothing);
+    expect(find.byKey(const Key('feedback-reachOut-useful')), findsOneWidget);
+    expect(find.byKey(const Key('field-feedback-comment')), findsNothing);
   });
 
   testWidgets('Send by email opens the email app addressed to the developer '
@@ -188,7 +260,7 @@ void main() {
     twoMonths();
     await pump(tester);
     await tapKey(tester, 'settings-usage');
-    await tapKey(tester, 'btn-usage-preview');
+    await feedbackThenPreview(tester);
     final data = await exactData(tester);
     expect(find.textContaining('provaldo.code@gmail.com'), findsOneWidget);
     expect(find.textContaining('Your address shows as the sender'), findsOne);
@@ -212,7 +284,7 @@ void main() {
     twoMonths();
     await pump(tester);
     await tapKey(tester, 'settings-usage');
-    await tapKey(tester, 'btn-usage-preview');
+    await feedbackThenPreview(tester);
     await tapKey(tester, 'btn-usage-email');
     expect(sharer.texts, hasLength(1));
   });
@@ -273,10 +345,14 @@ void main() {
       await pump(tester, at: RoutePaths.reachOut);
       await expectMeetsA11yGuidelines(tester);
       await tapKey(tester, 'btn-invite-review');
-      await reveal(tester, 'feedback-reachOut-useful');
       await expectMeetsA11yGuidelines(tester);
-      await tapKey(tester, 'btn-usage-preview');
+      await openFeedback(tester);
       await expectMeetsA11yGuidelines(tester);
+      await answerRest(tester);
+      await tapKey(tester, 'btn-feedback-next');
+      await expectMeetsA11yGuidelines(tester);
+      await tapKey(tester, 'btn-usage-share');
+      await expectMeetsA11yGuidelines(tester); // the thanks dialog
     });
   }
 
@@ -286,8 +362,7 @@ void main() {
     twoMonths();
     await pump(tester, at: RoutePaths.reachOut);
     await tapKey(tester, 'btn-invite-review');
-    await reveal(tester, 'btn-usage-preview');
-    await tapKey(tester, 'btn-usage-preview');
+    await feedbackThenPreview(tester);
     await reveal(tester, 'btn-usage-share');
     expect(tester.takeException(), isNull);
   });

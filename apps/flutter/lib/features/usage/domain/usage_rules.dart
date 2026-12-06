@@ -55,18 +55,6 @@ List<(UsageKey, int)> mostUsed(List<UsageCount> counts, UsageGroup group) {
   });
 }
 
-/// Features with no count since counting started ("Not used yet").
-List<UsageKey> neverUsed(List<UsageCount> counts) {
-  final used = {
-    for (final c in counts)
-      if (c.count > 0) c.key,
-  };
-  return [
-    for (final k in UsageKey.values)
-      if (k.group == UsageGroup.feature && !used.contains(k)) k,
-  ];
-}
-
 /// BR-USAGE-06: days of use before the invitation to share.
 const usageInviteAfterDays = 60;
 
