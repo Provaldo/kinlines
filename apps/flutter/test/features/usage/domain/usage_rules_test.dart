@@ -65,16 +65,6 @@ void main() {
     );
   });
 
-  test('never used: the features without a count', () {
-    final never = neverUsed([
-      c(0, UsageKey.interactionLogged),
-      c(0, UsageKey.tabPeople),
-    ]);
-    expect(never, isNot(contains(UsageKey.interactionLogged)));
-    expect(never, contains(UsageKey.giftIdeaAdded));
-    expect(never.every((k) => k.group == UsageGroup.feature), isTrue);
-  });
-
   group('BR-USAGE-06 the invitation', () {
     final on = UsageState(since: since);
     test('from day 60 after since, not before', () {

@@ -187,3 +187,38 @@ BR-USAGE-01 … BR-USAGE-06.
   "nothing about the people in your app: only numbers, never names or notes", and the intro and preview add "if
   you send it by email, your address shows as the sender".
 - The Gmail → sheet processing is not built yet (owner: later).
+
+## Change 3 (owner, phone check 2026-12-06): a calmer page
+- **No "Not used yet"** on the page or in the readable summary (the report never had it; a reader can still work it
+  out from the fixed key list).
+- **Big sections start closed**, with a one-line summary: Days used ("Week 3 · 5 of 7 days"), Tabs, Most used and
+  Settings changed ("Most often: People"). Tap to open.
+- **Feedback in a sheet:** the page shows one line and **Send feedback**. The sheet has a row per part; **every part
+  needs an answer** (see change 4). The comment is folded under "Anything else? (optional)". Closing the sheet keeps
+  the answers until they are sent or the page is left.
+- **Thank-you dialog:** after sending, "Thank you!" stays until **Close** (it used to be a snackbar that vanished).
+- [x] **AC12** — Your usage opens with the sections closed and their summaries; no "Not used yet".
+- [x] **AC13** — Send feedback: Preview goes on only once all 8 parts have an answer (change 4); the comment is optional.
+- [x] **AC14** — After sending, the thank-you dialog stays until Close; the next feedback starts empty.
+
+## Change 4 (owner, phone check 2026-12-07): a feedback sheet that guides
+- **Parts say what they are:** Reach out tab, People tab, Contact details screen, Upcoming tab, Plan your week feature,
+  Gift ideas feature, Contact goals feature, My card export feature (Greek: Καρτέλα «Επανασύνδεση», … Λειτουργία
+  εξαγωγής «Η κάρτα μου»). The same names are used in the readable summary.
+- **Required, and said so:** each title ends with `*`; the top line asks "Which parts and features of the app did you
+  find useful? (Sections with an * are required.)".
+- **Each part opens and closes:** unanswered parts start open; picking an answer closes the part, shows the answer
+  under its title and a **green tick** (`status.onTrack`). Tapping the title reopens it.
+- **Preview is always enabled.** Tapped with parts missing: a warning above the button ("Please answer all the
+  required sections first. The ones still missing are marked with !") and the missing parts get an **amber "!"**
+  (`status.dueSoon`); nothing scrolls or opens (change 5). Answering one turns its "!" into the tick. Screen readers
+  hear each title as "…, required, answered: Useful" / "not answered yet" / "still needs an answer"; the warning is a
+  live region.
+- [x] **AC15** — Preview with nothing answered: the warning and "!" on every part, nothing moves; answering Reach
+  out closes it with a tick and "Useful" under the title; reopening and tapping the same answer clears it.
+
+## Change 5 (owner, phone check 2026-12-07)
+- **Smooth opening and closing:** a part's answers slide open and closed, the arrow turns and the tick / "!" fade in
+  (`AppDurations.medium`); with the phone's "Remove animations" on, it changes at once.
+- **No jump to the missing parts:** tapping Preview with parts missing only shows the warning and the "!" marks, so the
+  user can read why; it no longer scrolls up.

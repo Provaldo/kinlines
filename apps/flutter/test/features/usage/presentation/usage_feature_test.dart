@@ -68,6 +68,20 @@ void main() {
     await settleAsync(tester);
   }
 
+  /// F-017 change 3: the big sections start closed.
+  Future<void> expand(WidgetTester tester, String section) async {
+    await reveal(tester, section);
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byKey(Key(section)),
+            matching: find.byType(ListTile),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+  }
+
   Future<void> openUsage(WidgetTester tester) async {
     await tapKey(tester, 'tab-settings');
     await tapKey(tester, 'settings-usage');
@@ -110,8 +124,12 @@ void main() {
     await openUsage(tester);
     expect(find.text('Counting since Dec 7, 2026'), findsOneWidget);
     // 7, 8 and 9 December: 3 of 3 days in week 1.
-    expect(find.text('Week 1'), findsOneWidget);
+    // Closed, with the latest week as the summary.
+    expect(find.text('Week 1 · 3 of 3 days'), findsOneWidget);
+    expect(find.byKey(const Key('usage-week-1')), findsNothing);
+    await expand(tester, 'section-usage-days');
     expect(await trailingOf(tester, 'usage-week-1'), '3 of 3 days');
+    await expand(tester, 'section-usage-tabs');
     expect(await trailingOf(tester, 'usage-item-tab.people'), '2 times');
   });
 
@@ -143,9 +161,8 @@ void main() {
     expect(usage.state.toString(), isNot(contains('el')));
   });
 
-  testWidgets('AC4 what was never used is listed; most used comes first', (
-    tester,
-  ) async {
+  testWidgets('AC4 closed sections say what is used most; open, most used '
+      'comes first; no "not used yet" list (change 3)', (tester) async {
     usage.seed([
       UsageCount(day: today, key: UsageKey.interactionLogged, count: 4),
       UsageCount(day: today, key: UsageKey.followUpAdded, count: 6),
@@ -158,6 +175,10 @@ void main() {
     tester.view.physicalSize = const Size(1080, 6000);
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpAndSettle();
+    expect(find.text('Most often: Reconnects added'), findsOneWidget);
+    expect(find.text('Not used yet'), findsNothing);
+    await expand(tester, 'section-usage-features');
+    await expand(tester, 'section-usage-settings');
     // Most used first: the top row is revealed, the next one is under it.
     await reveal(tester, 'usage-item-follow_up.add');
     double top(String key) => tester.getTopLeft(find.byKey(Key(key))).dy;
@@ -167,10 +188,6 @@ void main() {
     );
     await reveal(tester, 'usage-item-setting.circles');
     expect(await trailingOf(tester, 'usage-item-setting.circles'), '1 time');
-    await reveal(tester, 'usage-never');
-    final never = tester.widget<Text>(find.byKey(const Key('usage-never')));
-    expect(never.data, contains('Gift ideas added'));
-    expect(never.data, isNot(contains('Contacts logged')));
   });
 
   testWidgets('AC6 BR-USAGE-04 off keeps the counts and stops counting; reset '

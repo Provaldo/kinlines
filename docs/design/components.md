@@ -135,15 +135,19 @@ Settings → Circles row: goal line `circle-goal-<id>` ("Goal: 1 per week" / "No
 chips carry their count: "Friends (20)" (BR-PERSON-08).
 
 ## Your usage (F-017)
-Settings tile `settings-usage` → `screen-usage`: switch `switch-usage`; sections `section-usage-days` (rows
-`usage-week-<n>`), `section-usage-tabs`, `section-usage-features`, `section-usage-settings` (rows
-`usage-item-<key>`, e.g. `usage-item-tab.people`), `section-usage-never` (`usage-never`); `btn-usage-reset` with
-`btn-usage-reset-confirm` / `btn-usage-reset-cancel`. Feedback: `section-feedback`, a row `feedback-<part>` per part
-with chips `feedback-<part>-<rating>` (e.g. `feedback-reachOut-useful`; tapping the chosen one clears it), comment
-`field-feedback-comment`, `btn-usage-preview` → sheet `sheet-usage-preview` (text `usage-preview-text`,
+Settings tile `settings-usage` → `screen-usage`: switch `switch-usage`; closed sections (`ExpansionTile`, a one-line
+summary under the title) `section-usage-days` (rows `usage-week-<n>`), `section-usage-tabs`, `section-usage-features`,
+`section-usage-settings` (rows `usage-item-<key>`, e.g. `usage-item-tab.people`); `btn-usage-reset` with
+`btn-usage-reset-confirm` / `btn-usage-reset-cancel`. Feedback: `section-feedback` with `btn-usage-feedback` → sheet
+`sheet-feedback`: per part `feedback-<part>`, a header `feedback-<part>-header` ("Reach out tab *"; opens/closes;
+`feedback-<part>-done` green tick once answered, `feedback-<part>-missing` amber "!" after Preview was tried without
+it) and, while open, chips `feedback-<part>-<rating>` (e.g. `feedback-reachOut-useful`; an answer closes the part,
+the chosen one tapped again clears it); the comment folded in `feedback-comment-toggle` (`field-feedback-comment`);
+`btn-feedback-next` (always enabled: with parts missing it shows `feedback-missing` and the "!" marks; nothing
+scrolls); parts slide open / closed, `btn-feedback-cancel` → sheet `sheet-usage-preview` (text `usage-preview-text`,
 `usage-preview-data` ("Show the exact data", expands `usage-preview-json`), `btn-usage-email` (opens the email app,
 to the developer), `btn-usage-share` (Share another way),
-`btn-usage-share-cancel`). Reach out invitation `reach-out-usage-invite` with `btn-invite-review`,
+`btn-usage-share-cancel`) → after sending, dialog `dialog-usage-thanks` with `btn-usage-thanks-close`. Reach out invitation `reach-out-usage-invite` with `btn-invite-review`,
 `btn-invite-later`, `btn-invite-never`.
 
 ## Gift ideas (F-022)

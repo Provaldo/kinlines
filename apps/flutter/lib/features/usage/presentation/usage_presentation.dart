@@ -48,13 +48,14 @@ extension UsageLabels on BuildContext {
   String feedbackPartLabel(FeedbackPart part) {
     final l10n = this.l10n;
     return switch (part) {
-      FeedbackPart.reachOut => l10n.nav_reachOut,
-      FeedbackPart.people => l10n.nav_people,
+      // F-017 change 4: say what kind of thing each part is.
+      FeedbackPart.reachOut => l10n.feedbackPart_reachOut,
+      FeedbackPart.people => l10n.feedbackPart_people,
       FeedbackPart.person => l10n.feedbackPart_person,
-      FeedbackPart.upcoming => l10n.nav_upcoming,
-      FeedbackPart.weeklyPlan => l10n.plan_title,
-      FeedbackPart.giftIdeas => l10n.giftIdeas_title,
-      FeedbackPart.contactGoals => l10n.settings_goals,
+      FeedbackPart.upcoming => l10n.feedbackPart_upcoming,
+      FeedbackPart.weeklyPlan => l10n.feedbackPart_weeklyPlan,
+      FeedbackPart.giftIdeas => l10n.feedbackPart_giftIdeas,
+      FeedbackPart.contactGoals => l10n.feedbackPart_contactGoals,
       FeedbackPart.myCard => l10n.feedbackPart_myCard,
     };
   }
