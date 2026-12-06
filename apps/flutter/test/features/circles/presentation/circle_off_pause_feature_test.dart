@@ -119,6 +119,20 @@ void main() {
     expect(find.byKey(Key('reach-out-${ann.id}')), findsOneWidget);
   });
 
+  testWidgets('BR-CIRCLE-08 the circle selected on People is turned off: '
+      'People goes back to All, no crash', (tester) async {
+    people.seed('Ann'); // Friends; Professional has nobody
+    await pump(tester, at: RoutePaths.people);
+    await tapKey(tester, 'circle-filter-business');
+    expect(find.byKey(const Key('empty-circle')), findsOneWidget);
+
+    await circles.setOff('business', off: true);
+    await settleAsync(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('circle-filter-business')), findsNothing);
+    expect(find.text('Ann'), findsOneWidget);
+  });
+
   testWidgets('AC3 the last circle that is on cannot be turned off', (
     tester,
   ) async {

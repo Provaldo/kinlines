@@ -150,10 +150,14 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final circles = [
-      for (final c in ref.watch(circlesProvider).value ?? <CircleWithCount>[])
-        c.circle,
-    ];
+    final loaded = ref.watch(circlesProvider).value;
+    final circles = [for (final c in loaded ?? <CircleWithCount>[]) c.circle];
+    // The selected circle was turned off (or deleted) meanwhile: back to All
+    // (BR-CIRCLE-08). It no longer has a chip, so it can't stay selected.
+    if (_filter case PeopleInCircle(:final circleId)
+        when loaded != null && !circles.any((c) => c.id == circleId)) {
+      _filter = const AllPeople();
+    }
     final people = ref.watch(peopleProvider(filter: _filter, search: _search));
     final sort = ref.watch(peopleSortSettingProvider);
     final last = ref.watch(lastContactedMapProvider).value ?? const {};
@@ -282,9 +286,10 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
       PeopleInCircle(:final circleId) => EmptyState(
         testId: 'empty-circle',
         icon: Icons.bubble_chart_outlined,
-        title: l10n.people_emptyCircle(
-          context.circleName(circles.firstWhere((c) => c.id == circleId)),
-        ),
+        title: switch (circles.where((c) => c.id == circleId).firstOrNull) {
+          final c? => l10n.people_emptyCircle(context.circleName(c)),
+          null => l10n.people_emptyTitle,
+        },
       ),
     };
   }
@@ -316,6 +321,17 @@ class _FilterRow extends StatelessWidget {
       return c.isPaused ? l10n.circles_pausedChip(label) : label;
     }
 
+    final favorites = AppFilterChip(
+      testId: 'filter-favorites',
+      label: counted(l10n.people_filterFavorites, const FavoritePeople()),
+      icon: Icons.star_rounded,
+      selected: filter is FavoritePeople,
+      onTap: () => onChanged(const FavoritePeople()),
+    );
+    // BR-PERSON-08: no favorites yet → the chip waits at the end, before
+    // Archived, so the circles come first.
+    final favoritesFirst = (counts[const FavoritePeople()] ?? 0) > 0;
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -328,13 +344,7 @@ class _FilterRow extends StatelessWidget {
             selected: filter is AllPeople,
             onTap: () => onChanged(const AllPeople()),
           ),
-          AppFilterChip(
-            testId: 'filter-favorites',
-            label: counted(l10n.people_filterFavorites, const FavoritePeople()),
-            icon: Icons.star_rounded,
-            selected: filter is FavoritePeople,
-            onTap: () => onChanged(const FavoritePeople()),
-          ),
+          if (favoritesFirst) favorites,
           for (final c in circles)
             CircleChip(
               testId: 'circle-filter-${c.id}',
@@ -343,6 +353,7 @@ class _FilterRow extends StatelessWidget {
               selected: filter == PeopleFilter.circle(c.id),
               onTap: () => onChanged(PeopleFilter.circle(c.id)),
             ),
+          if (!favoritesFirst) favorites,
           AppFilterChip(
             testId: 'filter-archived',
             label: counted(l10n.people_filterArchived, const ArchivedPeople()),
