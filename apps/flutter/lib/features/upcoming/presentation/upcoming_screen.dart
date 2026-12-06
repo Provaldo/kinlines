@@ -10,6 +10,8 @@ import 'package:circles/features/upcoming/presentation/upcoming_add_sheet.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_calendar.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_controller.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_row.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -56,11 +58,14 @@ class _UpcomingScreenState extends ConsumerState<UpcomingScreen> {
                       ? l10n.upcoming_viewList
                       : l10n.upcoming_viewCalendar,
                 ),
-                onPressed: () => unawaited(
-                  ref
-                      .read(settingsRepositoryProvider)
-                      .saveUpcomingCalendar(calendar: !calendar),
-                ),
+                onPressed: () {
+                  ref.countUsage(UsageKey.settingUpcomingView);
+                  unawaited(
+                    ref
+                        .read(settingsRepositoryProvider)
+                        .saveUpcomingCalendar(calendar: !calendar),
+                  );
+                },
               ),
             ),
           ],

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:circles/core/logging/app_logger.dart';
 import 'package:circles/features/tour/data/tour_providers.dart';
 import 'package:circles/features/tour/domain/tour_parts.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -82,6 +84,7 @@ class Tour extends _$Tour {
   /// Settings → Take the tour → a part, or the whole tour (AC10).
   void replay(List<TourPart> parts) {
     if (parts.isEmpty) return;
+    ref.countUsage(UsageKey.tourReplayed);
     state = TourState(TourPhase.running, parts);
   }
 

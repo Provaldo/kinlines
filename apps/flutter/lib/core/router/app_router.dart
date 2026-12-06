@@ -24,6 +24,7 @@ import 'package:circles/features/settings/presentation/language_screen.dart';
 import 'package:circles/features/settings/presentation/phone_region_screen.dart';
 import 'package:circles/features/settings/presentation/settings_screen.dart';
 import 'package:circles/features/upcoming/presentation/upcoming_screen.dart';
+import 'package:circles/features/usage/presentation/usage_screen.dart';
 import 'package:circles/features/weekly_plan/presentation/weekly_plan_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -223,6 +224,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.backup,
                     path: RoutePaths.backup,
                     builder: (context, state) => const BackupScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.usage,
+                    path: RoutePaths.usage,
+                    builder: (context, state) => const UsageScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.security,

@@ -1,6 +1,8 @@
 import 'package:circles/features/circles/data/circles_providers.dart';
 import 'package:circles/features/circles/domain/circle.dart';
 import 'package:circles/features/circles/domain/circle_rules.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'circles_controller.g.dart';
@@ -52,14 +54,17 @@ class CirclesController extends _$CirclesController {
   @override
   void build() {}
 
-  Future<void> create(String name, CircleColor color) =>
-      ref.read(circlesRepositoryProvider).create(name: name, color: color);
+  Future<void> create(String name, CircleColor color) {
+    ref.countUsage(UsageKey.settingCircles);
+    return ref.read(circlesRepositoryProvider).create(name: name, color: color);
+  }
 
   Future<void> update(
     Circle circle, {
     required String? name,
     required CircleColor color,
   }) async {
+    ref.countUsage(UsageKey.settingCircles);
     final repo = ref.read(circlesRepositoryProvider);
     if (name != null && name != circle.name) await repo.rename(circle.id, name);
     if (color != circle.color) await repo.recolor(circle.id, color);
@@ -71,6 +76,7 @@ class CirclesController extends _$CirclesController {
     required int oldIndex,
     required int newIndex,
   }) {
+    ref.countUsage(UsageKey.settingCircles);
     final reordered = reorderCircles(
       circles,
       oldIndex: oldIndex,
@@ -82,15 +88,21 @@ class CirclesController extends _$CirclesController {
   }
 
   /// BR-CIRCLE-08; throws `LastCircleException` for the last one on.
-  Future<void> setOff(String id, {required bool off}) =>
-      ref.read(circlesRepositoryProvider).setOff(id, off: off);
+  Future<void> setOff(String id, {required bool off}) {
+    ref.countUsage(UsageKey.settingCircles);
+    return ref.read(circlesRepositoryProvider).setOff(id, off: off);
+  }
 
   /// BR-CIRCLE-09.
-  Future<void> setPaused(String id, {required bool paused}) =>
-      ref.read(circlesRepositoryProvider).setPaused(id, paused: paused);
+  Future<void> setPaused(String id, {required bool paused}) {
+    ref.countUsage(UsageKey.settingCircles);
+    return ref.read(circlesRepositoryProvider).setPaused(id, paused: paused);
+  }
 
-  Future<CircleDeletion> delete(String id, {String? moveTo}) =>
-      ref.read(circlesRepositoryProvider).delete(id, moveTo: moveTo);
+  Future<CircleDeletion> delete(String id, {String? moveTo}) {
+    ref.countUsage(UsageKey.settingCircles);
+    return ref.read(circlesRepositoryProvider).delete(id, moveTo: moveTo);
+  }
 
   Future<void> undoDelete(CircleDeletion deletion) =>
       ref.read(circlesRepositoryProvider).undoDelete(deletion);

@@ -1,6 +1,8 @@
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'people_controller.g.dart';
@@ -38,8 +40,10 @@ class PeopleController extends _$PeopleController {
   @override
   void build() {}
 
-  Future<Person> create(PersonDraft draft) =>
-      ref.read(peopleRepositoryProvider).create(draft);
+  Future<Person> create(PersonDraft draft) {
+    ref.countUsage(UsageKey.personAdded);
+    return ref.read(peopleRepositoryProvider).create(draft);
+  }
 
   Future<void> update(String id, PersonDraft draft) =>
       ref.read(peopleRepositoryProvider).update(id, draft);

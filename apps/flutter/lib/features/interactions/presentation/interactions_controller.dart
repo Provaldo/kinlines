@@ -3,6 +3,8 @@ import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/interactions/data/drift_interactions_repository.dart';
 import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:circles/features/interactions/domain/interactions_repository.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'interactions_controller.g.dart';
@@ -33,8 +35,10 @@ class InteractionsController extends _$InteractionsController {
 
   InteractionsRepository get _repo => ref.read(interactionsRepositoryProvider);
 
-  Future<Interaction> create(String personId, InteractionDraft draft) =>
-      _repo.create(personId, draft);
+  Future<Interaction> create(String personId, InteractionDraft draft) {
+    ref.countUsage(UsageKey.interactionLogged);
+    return _repo.create(personId, draft);
+  }
 
   Future<void> update(String id, InteractionDraft draft) =>
       _repo.update(id, draft);

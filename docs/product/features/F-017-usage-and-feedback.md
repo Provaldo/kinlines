@@ -1,6 +1,6 @@
 # F-017 — Your usage and feedback
 
-- **Status:** Approved (owner, 2026-12-06)
+- **Status:** In progress (approved by the owner 2026-12-06; part 1 built 2026-12-06: counting and Your usage)
 - **Milestone:** M10
 - **Personas:** P1, P3 (the friends in the test), the owner (product decisions)
 - **Related:** ADR-0023, ADR-0019 (no INTERNET), ADR-0015 (settings), F-013 (backup / delete all),
@@ -37,7 +37,9 @@ can help without giving up my privacy.
   preview: (1) the numbers are **completely anonymous**: no names, no notes, nothing about the people in the app;
   (2) the user **sees exactly what gets sent** before it is sent, and nothing goes without their tap; (3) they are
   used **only to find out how to make the app more useful** for them; (4) the developer **would really appreciate
-  their support** in this. Warm and short, no pressure, no guilt (positioning: "no shame").
+  their support** in this; (5) only **how many times** something happened is counted, never the thing itself: "the
+  number of gift ideas you added, not the ideas themselves" (owner, 2026-12-06), so no one thinks their ideas or notes
+  are collected. Warm and short, no pressure, no guilt (positioning: "no shame").
 - **The 2-month invitation** (owner, 2026-12-06): 60 days after counting started, one card on Reach out. Draft copy:
   **"Help make the app better for you"** — "Would you share how you use the app and what you think? It's completely
   anonymous: no names, no notes, only numbers like 'opened 5 days this week'. You'll see exactly what gets sent
@@ -58,7 +60,8 @@ can help without giving up my privacy.
 ## UX
 - Settings: new tile **Your usage and feedback** ("Only on this phone") after Backup & data.
 - Your usage screen, top to bottom:
-  1. Intro line + switch **Count my usage** + "Counting since 6 Dec 2026".
+  1. Intro line, the installed version ("App version 0.1.0 (1)", owner 2026-12-06), switch **Count my usage** +
+     "Counting since 6 Dec 2026". The version is also the first line of the shared summary.
   2. **Days used**: one row per week since counting started ("Week 1 · 5 of 7 days"), newest first.
   3. **Most used**: tabs in order with counts; top 5 features; top 3 settings changed.
   4. **Not used yet**: the features with 0, in words.
@@ -112,7 +115,8 @@ BR-USAGE-01 … BR-USAGE-06.
 - [ ] **AC9** — The tour's sample pages count nothing. Migration v16 → v17 keeps all data.
 - [ ] **AC10** — ADR-0013: TalkBack, 200% text, light / dark, Greek.
 - [ ] **AC11** — The invitation card, the top of Your usage and the preview each say: completely anonymous, you see
-  exactly what is sent, used only to make the app more useful, and the developer would appreciate the help (en, el).
+  exactly what is sent, used only to make the app more useful, the developer would appreciate the help, and only
+  counts are kept, never the items (en, el).
 
 ## Test plan
 - Unit (clock pinned): the key list, week grouping, most used / never used, the share text (no names: generated from
@@ -134,3 +138,20 @@ BR-USAGE-01 … BR-USAGE-06.
 
 ## Open questions
 - None.
+
+## Implementation notes (part 1)
+- Domain `features/usage/domain`: `UsageKey` (the fixed list, BR-USAGE-01; stored keys never change), `weeksUsed`,
+  `mostUsed`, `neverUsed`. Data: `DriftUsageRepository` (one upsert per count, only while on). The tour's sandbox
+  has its own database, so sample pages count there, not in the user's data (AC9).
+- Counted from: `UsageListener` around the home shell (app to the foreground, tab changes, opening a profile,
+  timeline, Plan your week, my card(s), Backup & data, Share a person); controllers for actions and settings
+  (`ref.countUsage(...)`, never throws or waits).
+- The features list as built: people added / imported, profiles and timelines opened, contacts logged, reconnects
+  added / done, dates, facts, important people, gift ideas added / given, contact details saved, calls and messages
+  from the app, personal goals set, Plan your week opened / weeks planned, my card opened, cards received, people
+  shared, Backup & data opened, tour replayed. Settings: language, phone region, reminders, weekly planning, circles,
+  contact goals, Upcoming view. (Search and notifications opened are not counted: no single place to hook them
+  without counting keystrokes.)
+- The version comes from the platform (`app.circles/device` channel, `appVersion`: Android `PackageManager`, iOS
+  `CFBundleShortVersionString` + `CFBundleVersion`), so no package is added.
+- Part 2: feedback form, preview + share text (with sizes), the 2-month invitation.

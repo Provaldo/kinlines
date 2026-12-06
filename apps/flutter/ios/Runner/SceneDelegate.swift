@@ -78,6 +78,12 @@ final class PrivacyCover {
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { return result(nil) }
       switch call.method {
+      case "appVersion":
+        // F-017: the installed version, e.g. "0.1.0 (1)".
+        let info = Bundle.main.infoDictionary
+        let name = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        result("\(name) (\(build))")
       case "setHideInRecents":
         self.enabled = (call.arguments as? Bool) ?? false
         if !self.enabled { self.hide() }

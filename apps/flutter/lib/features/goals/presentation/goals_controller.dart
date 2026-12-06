@@ -9,6 +9,8 @@ import 'package:circles/features/goals/domain/goals_repository.dart';
 import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'goals_controller.g.dart';
@@ -123,10 +125,14 @@ class GoalsController extends _$GoalsController {
   @override
   void build() {}
 
-  Future<void> setCircleGoal(String circleId, CommunicationGoal goal) =>
-      ref.read(goalsRepositoryProvider).setCircleGoal(circleId, goal);
+  Future<void> setCircleGoal(String circleId, CommunicationGoal goal) {
+    ref.countUsage(UsageKey.settingContactGoals);
+    return ref.read(goalsRepositoryProvider).setCircleGoal(circleId, goal);
+  }
 
   /// `null` = follow the circle.
-  Future<void> setPersonGoal(String personId, CommunicationGoal? goal) =>
-      ref.read(goalsRepositoryProvider).setPersonGoal(personId, goal);
+  Future<void> setPersonGoal(String personId, CommunicationGoal? goal) {
+    ref.countUsage(UsageKey.personGoalSet);
+    return ref.read(goalsRepositoryProvider).setPersonGoal(personId, goal);
+  }
 }

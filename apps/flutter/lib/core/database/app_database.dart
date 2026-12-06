@@ -30,13 +30,14 @@ part 'app_database.g.dart';
     ContactMethods,
     MyCards,
     GiftIdeas,
+    UsageCounts,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -211,6 +212,10 @@ class AppDatabase extends _$AppDatabase {
       from15To16: (m, schema) async {
         await m.createTable(schema.giftIdeas);
         await m.createIndex(schema.giftIdeasPerson);
+      },
+      // v17: usage counts (F-017, ADR-0023).
+      from16To17: (m, schema) async {
+        await m.createTable(schema.usageCounts);
       },
     ),
     beforeOpen: (details) async {

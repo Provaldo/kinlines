@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'language_controller.g.dart';
@@ -33,6 +35,8 @@ class LanguageController extends _$LanguageController {
   void build() {}
 
   /// null = the phone's language.
-  Future<void> set(String? languageCode) =>
-      ref.read(settingsRepositoryProvider).saveLanguage(languageCode);
+  Future<void> set(String? languageCode) {
+    ref.countUsage(UsageKey.settingLanguage);
+    return ref.read(settingsRepositoryProvider).saveLanguage(languageCode);
+  }
 }

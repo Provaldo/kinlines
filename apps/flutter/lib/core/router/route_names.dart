@@ -26,6 +26,7 @@ abstract final class RouteNames {
   static const phoneRegion = 'phone-region';
   static const security = 'security';
   static const backup = 'backup';
+  static const usage = 'usage';
   static const language = 'language';
 }
 
@@ -75,6 +76,7 @@ abstract final class RoutePaths {
   static const phoneRegion = 'phone-region';
   static const security = 'security';
   static const backup = 'backup';
+  static const usage = 'usage';
   static const language = 'language';
 }
 

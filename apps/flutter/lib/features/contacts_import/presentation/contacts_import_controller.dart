@@ -8,6 +8,8 @@ import 'package:circles/features/dates/presentation/dates_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/settings/presentation/phone_region_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'contacts_import_controller.g.dart';
@@ -61,6 +63,7 @@ class ContactsImportController extends _$ContactsImportController {
   /// birthday and link. Contacts already in Circles are skipped
   /// (BR-CONTACT-02). Returns how many people were added.
   Future<int> importContacts(List<String> contactIds, String circleId) async {
+    ref.countUsage(UsageKey.personImported);
     final source = ref.read(contactsSourceProvider);
     final linked = await ref
         .read(peopleRepositoryProvider)
@@ -108,6 +111,7 @@ class ContactsImportController extends _$ContactsImportController {
     required List<ContactMethodDraft> methods,
     StoredDate? birthday,
   }) async {
+    ref.countUsage(UsageKey.personImported);
     if (methods.isNotEmpty) {
       await ref
           .read(contactMethodsRepositoryProvider)

@@ -216,3 +216,12 @@ CREATE TABLE gift_ideas (
   given_on    TEXT                           -- local YYYY-MM-DD it was given; NULL = still an idea
 );
 CREATE INDEX gift_ideas_person ON gift_ideas (person_id);
+
+-- Version 17 (F-017, ADR-0023) ---------------------------------------------------
+
+CREATE TABLE usage_counts (
+  day    TEXT    NOT NULL,                   -- local YYYY-MM-DD
+  key    TEXT    NOT NULL,                   -- from the fixed list only (BR-USAGE-01), e.g. tab.people
+  count  INTEGER NOT NULL,
+  PRIMARY KEY (day, key)
+);                                           -- device data: never in a backup (BR-USAGE-05)

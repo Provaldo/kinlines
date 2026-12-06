@@ -48,6 +48,8 @@ class BackupEngine {
         'DELETE FROM backup.app_settings WHERE key IN '
         '(${_list(deviceOnlySettingKeys)})',
       );
+      // BR-USAGE-05: usage counts stay on this phone (F-017).
+      await _db.customStatement('DELETE FROM backup.usage_counts');
       final counts = {for (final t in dataTables) t: await _count('main', t)};
       await _db.customStatement(
         'CREATE TABLE backup.backup_info (key TEXT NOT NULL PRIMARY KEY, '

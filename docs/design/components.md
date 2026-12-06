@@ -129,6 +129,12 @@ Settings → Circles row: goal line `circle-goal-<id>` ("Goal: 1 per week" / "No
 `circle-goal-menu-<id>` opens the goal sheet `sheet-circle-goal`, whose switch is `switch-goal-on`. People filter
 chips carry their count: "Friends (20)" (BR-PERSON-08).
 
+## Your usage (F-017)
+Settings tile `settings-usage` → `screen-usage`: switch `switch-usage`; sections `section-usage-days` (rows
+`usage-week-<n>`), `section-usage-tabs`, `section-usage-features`, `section-usage-settings` (rows
+`usage-item-<key>`, e.g. `usage-item-tab.people`), `section-usage-never` (`usage-never`); `btn-usage-reset` with
+`btn-usage-reset-confirm` / `btn-usage-reset-cancel`.
+
 ## Gift ideas (F-022)
 Profile section `section-gift-ideas` (after Facts): `btn-add-gift-idea` opens the gift idea sheet; rows
 `gift-idea-<id>` with checkbox `gift-given-<id>` and ⋮ `gift-menu-<id>` (`gift-edit-<id>`, `gift-delete-<id>`, Undo

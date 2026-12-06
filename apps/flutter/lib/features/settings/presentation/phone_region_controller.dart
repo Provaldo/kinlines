@@ -1,5 +1,7 @@
 import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'phone_region_controller.g.dart';
@@ -37,6 +39,8 @@ class PhoneRegionController extends _$PhoneRegionController {
   }
 
   /// null = Automatic.
-  Future<void> set(String? region) =>
-      ref.read(settingsRepositoryProvider).savePhoneRegion(region);
+  Future<void> set(String? region) {
+    ref.countUsage(UsageKey.settingPhoneRegion);
+    return ref.read(settingsRepositoryProvider).savePhoneRegion(region);
+  }
 }

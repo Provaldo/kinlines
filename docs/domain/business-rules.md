@@ -302,7 +302,8 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   runs only after the user types the localized confirmation word (compared ignoring case and accents) and passes the
   app lock if on. It deletes all current data and imports the backup's.
 - **BR-BACKUP-05** (Approved, F-013): Security and device settings are never exported or imported: app lock settings,
-  PIN, lock counters, `hide_in_recents`, `install_id`, `last_backup_at`, `reminder_permission_asked`. Replace
+  PIN, lock counters, `hide_in_recents`, `install_id`, `last_backup_at`, `reminder_permission_asked`, and the usage
+  counts and settings (BR-USAGE-05). Replace
   imports the other settings; Merge imports none.
 - **BR-BACKUP-06** (Approved, F-013): A backup with an older schema is upgraded with the app's migrations before
   import; one with a newer schema or unknown `format_version` is refused.

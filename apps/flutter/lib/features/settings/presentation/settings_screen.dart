@@ -92,6 +92,13 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.goNamed(RouteNames.backup),
               ),
               _Row(
+                id: 'settings-usage',
+                icon: Icons.insights_outlined,
+                title: l10n.settings_usage,
+                info: l10n.settings_usageInfo,
+                onTap: () => context.goNamed(RouteNames.usage),
+              ),
+              _Row(
                 id: 'settings-language',
                 icon: Icons.translate_rounded,
                 title: l10n.settings_language,

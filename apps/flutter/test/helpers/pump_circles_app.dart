@@ -18,6 +18,7 @@ import 'package:circles/features/interactions/presentation/interactions_controll
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:circles/features/tour/data/tour_providers.dart';
+import 'package:circles/features/usage/data/usage_providers.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,6 +44,7 @@ import 'fake_people_repository.dart';
 import 'fake_settings_repository.dart';
 import 'fake_sharer.dart';
 import 'fake_tour.dart';
+import 'fake_usage_repository.dart';
 
 /// Pumps the whole app (router, theme, l10n) on fake repositories.
 Future<void> pumpCirclesApp(
@@ -79,6 +81,9 @@ Future<void> pumpCirclesApp(
   /// Onboarding tour (F-014): already seen unless a repository says otherwise.
   FakeTourRepository? tour,
   FakeTourData? tourData,
+
+  /// Usage counts (F-017).
+  FakeUsageRepository? usage,
 
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
@@ -140,6 +145,7 @@ Future<void> pumpCirclesApp(
         ),
         // BR-CONTACT-04: the device is Greek in tests unless said otherwise.
         deviceRegionProvider.overrideWith((ref) async => deviceRegion),
+        appVersionProvider.overrideWith((ref) async => '1.2.3 (45)'),
         settingsRepositoryProvider.overrideWithValue(
           settings ?? FakeSettingsRepository(),
         ),
@@ -150,6 +156,9 @@ Future<void> pumpCirclesApp(
         backupFilesProvider.overrideWithValue(files),
         tourRepositoryProvider.overrideWithValue(tour ?? FakeTourRepository()),
         tourDataProvider.overrideWithValue((tourData ?? FakeTourData()).call),
+        usageRepositoryProvider.overrideWithValue(
+          usage ?? FakeUsageRepository(),
+        ),
         ...appLockOverrides(
           repository: lock,
           authenticator: authenticator,

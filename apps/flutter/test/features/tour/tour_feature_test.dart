@@ -1,5 +1,6 @@
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/tour/domain/tour_parts.dart';
+import 'package:circles/features/usage/domain/usage.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../helpers/a11y.dart';
 import '../../helpers/fake_people_repository.dart';
 import '../../helpers/fake_tour.dart';
+import '../../helpers/fake_usage_repository.dart';
 import '../../helpers/pump_circles_app.dart';
 import '../../helpers/settle.dart';
 
@@ -16,6 +18,7 @@ void main() {
   late FakeTourRepository tour;
   late FakeTourData tourData;
   late FakePeopleRepository people;
+  late FakeUsageRepository usage;
   final now = DateTime(2027, 3, 10, 12);
 
   /// Parts A + B; null = a centred card (no spotlight).
@@ -48,6 +51,7 @@ void main() {
     tour = FakeTourRepository(completed: false);
     tourData = FakeTourData();
     people = FakePeopleRepository()..now = DateTime.utc(2027);
+    usage = FakeUsageRepository();
   });
 
   Future<void> pump(WidgetTester tester, {String? at}) async {
@@ -57,6 +61,7 @@ void main() {
       people: people,
       tour: tour,
       tourData: tourData,
+      usage: usage,
       now: now,
       initialLocation: at ?? RoutePaths.reachOut,
     );
@@ -187,6 +192,17 @@ void main() {
 
     // The real data is back, and nothing of the tour was written to it.
     expect(people.all.map((p) => p.firstName), ['Real']);
+    // F-017 AC9: the sample pages counted into the sandbox, not the user's
+    // counts; only the replay itself is counted.
+    expect(usage.total(UsageKey.tourReplayed), 1);
+    for (final k in [
+      UsageKey.tabPeople,
+      UsageKey.tabUpcoming,
+      UsageKey.personOpened,
+    ]) {
+      expect(usage.total(k), 0, reason: k.key);
+    }
+    expect(tourData.sandboxUsage.total(UsageKey.tabUpcoming), greaterThan(0));
     await tapKey(tester, 'tab-people');
     expect(find.text('Real Person'), findsOneWidget);
     expect(find.text('Anna Berg'), findsNothing);

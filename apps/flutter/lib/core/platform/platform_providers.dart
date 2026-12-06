@@ -71,6 +71,21 @@ Future<String?> readSimCountry() async {
   }
 }
 
+/// The installed app version, e.g. `0.1.0 (1)` (F-017: shown on Your usage
+/// and in the shared summary); null when it can't be read. Overridden in
+/// tests.
+@Riverpod(keepAlive: true)
+Future<String?> appVersion(Ref ref) async {
+  try {
+    return await _deviceChannel.invokeMethod<String>('appVersion');
+  } on MissingPluginException {
+    return null;
+  } on PlatformException catch (e) {
+    AppLogger.error('device: app version lookup failed', error: e);
+    return null;
+  }
+}
+
 /// "Automatic" region for phone numbers (ADR-0018): the SIM / network
 /// country, else the device locale's country. Overridden in tests.
 @Riverpod(keepAlive: true)

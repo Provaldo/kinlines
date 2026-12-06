@@ -19,6 +19,9 @@ const deviceOnlySettingKeys = {
   'install_id',
   'last_backup_at',
   'reminder_permission_asked',
+  // BR-USAGE-05: usage counting is device data (F-017).
+  'usage_enabled',
+  'usage_since',
 };
 
 /// File name for a backup made on [day], e.g.

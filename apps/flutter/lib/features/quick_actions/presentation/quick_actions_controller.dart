@@ -7,6 +7,8 @@ import 'package:circles/features/quick_actions/domain/quick_action.dart';
 import 'package:circles/features/quick_actions/domain/quick_action_links.dart';
 import 'package:circles/features/quick_actions/domain/quick_action_rules.dart';
 import 'package:circles/features/settings/presentation/phone_region_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -72,6 +74,7 @@ class QuickActionsController extends _$QuickActionsController {
     Person person,
     ScaffoldMessengerState messenger,
   ) async {
+    ref.countUsage(UsageKey.quickAction);
     final uri = const QuickActionLinks().open(action.kind, action.target);
     _pending = PendingAction(
       person: person,
