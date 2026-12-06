@@ -245,6 +245,37 @@ void main() {
     });
 
     test(
+      'ISSUE-017: open then merge, twice, leaves nothing attached',
+      () async {
+        await addPerson(phoneA, 'p1', 'Ann');
+        final f = await backupOfA();
+        final engine = BackupEngine(phoneB);
+        for (var i = 0; i < 2; i++) {
+          await engine.inspect(f, pw);
+          await engine.merge(f, pw, installId: 'B');
+          expect(await engine.isAttached('restore'), isFalse);
+        }
+        expect(await person(phoneB, 'p1'), isNotNull);
+      },
+    );
+
+    test(
+      'ISSUE-017: a backup left attached does not block the merge',
+      () async {
+        await addPerson(phoneA, 'p1', 'Ann');
+        final f = await backupOfA();
+        await phoneB.customStatement('ATTACH DATABASE ? AS restore KEY ?', [
+          f.path,
+          pw,
+        ]);
+
+        final r = await BackupEngine(phoneB).merge(f, pw, installId: 'B');
+        expect(r.peopleAdded, 1);
+        expect(await BackupEngine(phoneB).isAttached('restore'), isFalse);
+      },
+    );
+
+    test(
       "AC6: another install: phone links dropped, this phone's kept",
       () async {
         final later = t0.add(const Duration(days: 1));

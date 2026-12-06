@@ -18,6 +18,8 @@ class Rule {
 
 bool _notTokens(String p) => !p.startsWith('lib/core/design_system/tokens/');
 
+bool _notLogger(String p) => p != 'lib/core/logging/app_logger.dart';
+
 bool _notDesignSystem(String p) => !p.startsWith('lib/core/design_system/');
 
 bool _uiCode(String p) =>
@@ -40,6 +42,7 @@ final rules = [
     'no-print',
     RegExp(r'\b(print|debugPrint)\('),
     'Log via AppLogger (and never log personal data).',
+    appliesTo: _notLogger,
   ),
   Rule(
     'no-raw-snackbar',
