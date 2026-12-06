@@ -3799,5 +3799,217 @@
   "goal_on": "Goal on",
   "@goal_on": {
     "description": "Circle goal sheet: switch that turns the circle's contact goal on or off (F-008)."
+  },
+  "settings_usage": "Your usage and feedback",
+  "@settings_usage": {
+    "description": "Settings tile (F-017)."
+  },
+  "settings_usageInfo": "Only numbers, counted on this phone. Nothing is sent unless you share it.",
+  "@settings_usageInfo": {
+    "description": "Settings tile info (F-017)."
+  },
+  "usage_title": "Your usage",
+  "@usage_title": {
+    "description": "Your usage screen title (F-017)."
+  },
+  "usage_intro": "Completely anonymous: only numbers, never names or notes. Nothing is sent unless you share it, and you see exactly what goes. It's used only to make the app more useful for you, and your help is really appreciated.",
+  "@usage_intro": {
+    "description": "Your usage intro: anonymous, see what is sent, only to improve the app, help appreciated (F-017 AC11)."
+  },
+  "usage_switch": "Count my usage",
+  "@usage_switch": {
+    "description": "Switch (BR-USAGE-04)."
+  },
+  "usage_since": "Counting since {date}",
+  "@usage_since": {
+    "description": "Under the switch.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usage_offNote": "Counting is off. The numbers so far are kept.",
+  "@usage_offNote": {
+    "description": "Under the switch while off (BR-USAGE-04)."
+  },
+  "usage_empty": "Nothing counted yet.",
+  "@usage_empty": {
+    "description": "Empty state."
+  },
+  "usage_days": "Days used",
+  "@usage_days": {
+    "description": "Section header."
+  },
+  "usage_week": "Week {number}",
+  "@usage_week": {
+    "description": "Row title in Days used.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "usage_weekDays": "{used} of {days} days",
+  "@usage_weekDays": {
+    "description": "Row value in Days used.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "usage_tabs": "Tabs",
+  "@usage_tabs": {
+    "description": "Section header: most visited tabs."
+  },
+  "usage_features": "Most used",
+  "@usage_features": {
+    "description": "Section header: top features."
+  },
+  "usage_settingsChanged": "Settings changed",
+  "@usage_settingsChanged": {
+    "description": "Section header."
+  },
+  "usage_never": "Not used yet",
+  "@usage_never": {
+    "description": "Section header."
+  },
+  "usage_times": "{count, plural, =1{1 time} other{{count} times}}",
+  "@usage_times": {
+    "description": "Count next to an item; read in full by TalkBack.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usage_reset": "Reset counts",
+  "@usage_reset": {
+    "description": "Text button (BR-USAGE-04)."
+  },
+  "usage_resetTitle": "Reset the counts?",
+  "@usage_resetTitle": {
+    "description": "Confirm dialog title."
+  },
+  "usage_resetBody": "Every number counted so far is deleted, and counting starts again today.",
+  "@usage_resetBody": {
+    "description": "Confirm dialog body."
+  },
+  "usageKey_personAdded": "People added",
+  "@usageKey_personAdded": {
+    "description": "Counted feature (F-017)."
+  },
+  "usageKey_personImported": "People imported from contacts",
+  "@usageKey_personImported": {
+    "description": "Counted feature."
+  },
+  "usageKey_personOpened": "Profiles opened",
+  "@usageKey_personOpened": {
+    "description": "Counted feature."
+  },
+  "usageKey_timelineOpened": "Timelines opened",
+  "@usageKey_timelineOpened": {
+    "description": "Counted feature."
+  },
+  "usageKey_interactionLogged": "Contacts logged",
+  "@usageKey_interactionLogged": {
+    "description": "Counted feature: interactions logged."
+  },
+  "usageKey_followUpAdded": "Reconnects added",
+  "@usageKey_followUpAdded": {
+    "description": "Counted feature: follow-ups added."
+  },
+  "usageKey_followUpDone": "Reconnects done",
+  "@usageKey_followUpDone": {
+    "description": "Counted feature."
+  },
+  "usageKey_dateAdded": "Dates added",
+  "@usageKey_dateAdded": {
+    "description": "Counted feature."
+  },
+  "usageKey_factAdded": "Facts added",
+  "@usageKey_factAdded": {
+    "description": "Counted feature."
+  },
+  "usageKey_importantPersonAdded": "Important people added",
+  "@usageKey_importantPersonAdded": {
+    "description": "Counted feature."
+  },
+  "usageKey_giftIdeaAdded": "Gift ideas added",
+  "@usageKey_giftIdeaAdded": {
+    "description": "Counted feature."
+  },
+  "usageKey_giftIdeaGiven": "Gifts given",
+  "@usageKey_giftIdeaGiven": {
+    "description": "Counted feature."
+  },
+  "usageKey_contactDetailsSaved": "Contact details saved",
+  "@usageKey_contactDetailsSaved": {
+    "description": "Counted feature."
+  },
+  "usageKey_quickAction": "Calls and messages from the app",
+  "@usageKey_quickAction": {
+    "description": "Counted feature: quick actions."
+  },
+  "usageKey_personGoalSet": "Personal contact goals set",
+  "@usageKey_personGoalSet": {
+    "description": "Counted feature."
+  },
+  "usageKey_weeklyPlanOpened": "Plan your week opened",
+  "@usageKey_weeklyPlanOpened": {
+    "description": "Counted feature."
+  },
+  "usageKey_weeklyPlanSaved": "Weeks planned",
+  "@usageKey_weeklyPlanSaved": {
+    "description": "Counted feature."
+  },
+  "usageKey_myCardOpened": "My card opened",
+  "@usageKey_myCardOpened": {
+    "description": "Counted feature."
+  },
+  "usageKey_cardReceived": "Cards received",
+  "@usageKey_cardReceived": {
+    "description": "Counted feature."
+  },
+  "usageKey_personShared": "People shared",
+  "@usageKey_personShared": {
+    "description": "Counted feature."
+  },
+  "usageKey_backupOpened": "Backup & data opened",
+  "@usageKey_backupOpened": {
+    "description": "Counted feature."
+  },
+  "usageKey_tourReplayed": "Tour replayed",
+  "@usageKey_tourReplayed": {
+    "description": "Counted feature."
+  },
+  "usageKey_settingReminders": "Reminders",
+  "@usageKey_settingReminders": {
+    "description": "Counted setting."
+  },
+  "usageKey_settingWeeklyPlan": "Weekly planning",
+  "@usageKey_settingWeeklyPlan": {
+    "description": "Counted setting."
+  },
+  "usageKey_settingUpcomingView": "Upcoming: calendar or list",
+  "@usageKey_settingUpcomingView": {
+    "description": "Counted setting."
+  },
+  "usage_appVersion": "App version {version}",
+  "@usage_appVersion": {
+    "description": "Your usage: the installed version, e.g. \"App version 0.1.0 (1)\" (F-017).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "usage_countsOnly": "We count how many times things happen, never what they are: for example, the number of gift ideas you added, not the ideas themselves.",
+  "@usage_countsOnly": {
+    "description": "Your usage, invitation and preview: only counts are kept, never the items (owner 2026-12-06, F-017 AC11)."
   }
 }

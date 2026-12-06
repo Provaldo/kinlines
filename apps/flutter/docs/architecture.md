@@ -32,6 +32,7 @@ lib/
    ├─ reach_out/                     # (M5)
    ├─ backup/                        # F-013 BackupEngine (SQLCipher ATTACH: export, merge, replace), BackupService, Backup & data / restore / typed-confirm screens
    ├─ app_lock/                      # F-012 lock settings, PIN hash, AppLock controller, AppLockGate (in MaterialApp.router's builder), lock / set-PIN / Security screens
+   ├─ usage/                        # F-017 on-device usage counts (ADR-0023): UsageKey list, repository, UsageListener, Your usage
    ├─ tour/                          # F-014 onboarding tour: TourGate (sandbox ProviderContainer + second Router, ADR-0022), sample data, spotlight overlay, steps
    └─ settings/                      # Settings tab (M1: entry to Circles)
 test/   mirrors lib/ (same paths, `_test.dart`)

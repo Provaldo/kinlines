@@ -59,6 +59,11 @@ like | dislike | health | important_info | other), `title?`, `body`, `pinned`, `
 `id`, `person_id`, `text` (trimmed, 1–200, BR-GIFT-01), `given_on?` (local day `YYYY-MM-DD`; NULL = still an idea),
 timestamps. Private: never in notifications or logs (BR-GIFT-04). Index on `person_id`. Schema v16.
 
+### UsageCount (F-017, ADR-0023)
+`day` (local `YYYY-MM-DD`), `key` (from the fixed list in the domain layer, BR-USAGE-01: `app.open`, `tab.*`,
+feature keys such as `interaction.log`, `setting.*`), `count`; primary key (`day`, `key`). No names, ids or values.
+Device data: not in backups, cleared by Delete all data (BR-USAGE-05). Schema v17.
+
 ### PersonLink (important people)
 `id`, `person_id`, `related_person_id?`, `name?` (when not a Person in the app), `relation`
 (partner | parent | child | sibling | friend | colleague | boss | employee | pet | other), `notes?`, timestamps.
@@ -94,7 +99,8 @@ default manual).
 (comma list of the tour parts seen: `welcome`, `map`, `reach_out`, `people`, `person`, `upcoming`, `settings`;
 F-014 change 1, BR-TOUR-01), `tour_completed` (v1: the whole tour was finished or skipped; read as all seen). F-016: `weekly_plan_enabled`,
 `weekly_plan_day` (ISO weekday 1–7), `weekly_plan_time` (HH:MM), `weekly_plan_last_saved`, `weekly_plan_card_dismissed`
-(each the week's Monday). F-021: `upcoming_view` (`calendar` | `list`; absent = calendar). `weekly_plan_card_dismissed` now
+(each the week's Monday). F-021: `upcoming_view` (`calendar` | `list`; absent = calendar). F-017: `usage_enabled` (`false` = counting off;
+absent = on), `usage_since` (local day counting started or was reset); both device-only (BR-BACKUP-05). `weekly_plan_card_dismissed` now
 hides Reach out's planning-day nudge (BR-UP-04).
 No schema change for M8. The PIN hash and lock counters live in secure storage, not in the database (ADR-0020).
 

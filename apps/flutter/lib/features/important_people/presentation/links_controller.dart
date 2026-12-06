@@ -4,6 +4,8 @@ import 'package:circles/features/important_people/data/drift_links_repository.da
 import 'package:circles/features/important_people/domain/link_rules.dart';
 import 'package:circles/features/important_people/domain/links_repository.dart';
 import 'package:circles/features/important_people/domain/person_link.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'links_controller.g.dart';
@@ -40,8 +42,10 @@ class LinksController extends _$LinksController {
     return validateLink(viewerId, draft, existing, editingId: editing?.linkId);
   }
 
-  Future<void> create(String viewerId, LinkDraft draft) =>
-      _repo.create(viewerId, draft);
+  Future<void> create(String viewerId, LinkDraft draft) {
+    ref.countUsage(UsageKey.importantPersonAdded);
+    return _repo.create(viewerId, draft);
+  }
 
   Future<void> update(
     String viewerId,

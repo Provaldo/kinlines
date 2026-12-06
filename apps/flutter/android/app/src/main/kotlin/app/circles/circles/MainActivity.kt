@@ -76,6 +76,8 @@ class MainActivity : FlutterFragmentActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "simCountry" -> result.success(simCountry())
+                    // F-017: the installed version, e.g. "0.1.0 (1)".
+                    "appVersion" -> result.success(appVersion())
                     // ADR-0020 / F-012: hide the content in recent apps.
                     "setHideInRecents" -> {
                         setHideInRecents(call.arguments == true)
@@ -190,6 +192,17 @@ class MainActivity : FlutterFragmentActivity() {
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         }
+    }
+
+    private fun appVersion(): String {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            info.longVersionCode
+        } else {
+            @Suppress("DEPRECATION")
+            info.versionCode.toLong()
+        }
+        return "${info.versionName} ($code)"
     }
 
     private fun simCountry(): String? {

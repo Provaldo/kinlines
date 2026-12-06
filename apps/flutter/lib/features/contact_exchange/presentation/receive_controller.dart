@@ -7,6 +7,8 @@ import 'package:circles/features/facts/presentation/facts_controller.dart';
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/settings/presentation/phone_region_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'receive_controller.g.dart';
@@ -50,6 +52,7 @@ class ReceiveController extends _$ReceiveController {
     required DateTime metOn,
     String? metWhere,
   }) async {
+    ref.countUsage(UsageKey.cardReceived);
     final r = receivedPerson(
       card,
       circleId: circleId,

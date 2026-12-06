@@ -20,6 +20,8 @@ import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:circles/features/reminders/domain/reminders.dart';
 import 'package:circles/features/reminders/domain/settings_repository.dart';
 import 'package:circles/features/settings/presentation/language_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -228,8 +230,10 @@ class RemindersController extends _$RemindersController {
   Future<ReminderSettings> _current() =>
       ref.read(reminderSettingsProvider.future);
 
-  Future<void> save(ReminderSettings s) =>
-      ref.read(settingsRepositoryProvider).saveReminderSettings(s);
+  Future<void> save(ReminderSettings s) {
+    ref.countUsage(UsageKey.settingReminders);
+    return ref.read(settingsRepositoryProvider).saveReminderSettings(s);
+  }
 
   Future<void> setEnabled({required bool enabled}) async {
     await save((await _current()).copyWith(enabled: enabled));

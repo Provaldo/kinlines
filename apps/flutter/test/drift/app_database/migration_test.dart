@@ -13,6 +13,7 @@ import 'generated/schema_v12.dart' as v12;
 import 'generated/schema_v13.dart' as v13;
 import 'generated/schema_v14.dart' as v14;
 import 'generated/schema_v15.dart' as v15;
+import 'generated/schema_v16.dart' as v16;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
@@ -476,6 +477,29 @@ void main() {
       await verifier.migrateAndValidate(db, 16);
       expect((await db.select(db.people).get()).single.firstName, 'Ann');
       expect(await db.select(db.giftIdeas).get(), isEmpty);
+      await db.close();
+    },
+  );
+
+  test(
+    'v16 -> v17 keeps people and adds an empty usage_counts (F-017 AC9)',
+    () async {
+      final schema = await verifier.schemaAt(16);
+      final v16db = v16.DatabaseAtV16(schema.newConnection());
+      await v16db.customStatement(
+        'INSERT INTO circles (id, created_at, updated_at, color_token, '
+        "sort_order) VALUES ('c1', '$_t', '$_t', 'sky', 0)",
+      );
+      await v16db.customStatement(
+        'INSERT INTO people (id, created_at, updated_at, circle_id, '
+        "first_name) VALUES ('p1', '$_t', '$_t', 'c1', 'Ann')",
+      );
+      await v16db.close();
+
+      final db = AppDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(db, 17);
+      expect((await db.select(db.people).get()).single.firstName, 'Ann');
+      expect(await db.select(db.usageCounts).get(), isEmpty);
       await db.close();
     },
   );

@@ -16,6 +16,7 @@ import 'package:circles/features/reminders/presentation/reminders_controller.dar
 import 'package:circles/features/tour/data/tour_providers.dart';
 import 'package:circles/features/tour/domain/tour_parts.dart';
 import 'package:circles/features/tour/domain/tour_repository.dart';
+import 'package:circles/features/usage/data/usage_providers.dart';
 import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 
 import 'fake_app_lock.dart';
@@ -32,6 +33,7 @@ import 'fake_links_repository.dart';
 import 'fake_my_cards_repository.dart';
 import 'fake_people_repository.dart';
 import 'fake_settings_repository.dart';
+import 'fake_usage_repository.dart';
 
 class FakeTourRepository implements TourRepository {
   /// [completed]: every part seen (a finished v1 tour), the default so other
@@ -63,6 +65,9 @@ class FakeTourData {
   final sandboxes = <FakePeopleRepository>[];
   int closed = 0;
 
+  /// What the sandbox pages counted (F-017; never the user's store).
+  final sandboxUsage = FakeUsageRepository();
+
   Future<TourData> call() async {
     final people = FakePeopleRepository();
     sandboxes.add(people);
@@ -91,6 +96,8 @@ class FakeTourData {
       lockRepositoryProvider.overrideWithValue(FakeLockRepository()),
       backupServiceProvider.overrideWithValue(FakeBackupService()),
       deviceRegionProvider.overrideWith((ref) async => 'GR'),
+      // The sandbox counts into its own store (BR-USAGE-02).
+      usageRepositoryProvider.overrideWithValue(sandboxUsage),
     ], () async => closed++);
   }
 }

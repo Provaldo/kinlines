@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:circles/core/database/app_database.dart';
 import 'package:circles/features/backup/data/backup_engine.dart';
 import 'package:circles/features/backup/domain/backup_rules.dart';
+import 'package:circles/features/usage/data/drift_usage_repository.dart';
+import 'package:circles/features/usage/domain/usage.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -130,6 +132,24 @@ void main() {
       expect(s['reminder_time'], '08:30');
       expect(s['app_lock_enabled'], 'false');
       expect(s.containsKey('install_id'), isFalse);
+    });
+
+    test('F-017 AC8 / BR-USAGE-05: usage counts and settings stay on the '
+        'phone', () async {
+      await DriftUsageRepository(phoneA)
+          .increment(UsageKey.tabPeople, DateTime.utc(2026, 12, 7));
+      await setting(phoneA, 'usage_enabled', 'false');
+      final f = await backupOfA();
+      await DriftUsageRepository(phoneB)
+          .increment(UsageKey.interactionLogged, DateTime.utc(2026, 12, 8));
+      await BackupEngine(phoneB).replace(f, pw, installId: 'install-B');
+
+      // B keeps its own counts and nothing of A's arrives.
+      final rows = await phoneB.select(phoneB.usageCounts).get();
+      expect(rows.map((r) => r.key), ['interaction.log']);
+      final s = await settings(phoneB);
+      expect(s.containsKey('usage_enabled'), isFalse);
+      expect(s['usage_since'], '2026-12-08');
     });
 
     test('AC9: a backup from a newer app is refused', () async {

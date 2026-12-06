@@ -6,6 +6,8 @@ import 'package:circles/features/interactions/presentation/interactions_controll
 import 'package:circles/features/people/data/people_providers.dart';
 import 'package:circles/features/people/domain/person.dart';
 import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -86,8 +88,10 @@ class WeeklyPlanController extends _$WeeklyPlanController {
   Future<WeeklyPlanSettings> _settings() =>
       ref.read(weeklyPlanSettingsProvider.future);
 
-  Future<void> saveSettings(WeeklyPlanSettings s) =>
-      ref.read(settingsRepositoryProvider).saveWeeklyPlanSettings(s);
+  Future<void> saveSettings(WeeklyPlanSettings s) {
+    ref.countUsage(UsageKey.settingWeeklyPlan);
+    return ref.read(settingsRepositoryProvider).saveWeeklyPlanSettings(s);
+  }
 
   /// BR-PLAN-03: applies the plan for the current plan week. [moved] are
   /// older planned items now part of [chosen] (they are updated, not
@@ -98,6 +102,7 @@ class WeeklyPlanController extends _$WeeklyPlanController {
     Map<String, FollowUp> moved = const {},
     Set<String> letGo = const {},
   }) async {
+    ref.countUsage(UsageKey.weeklyPlanSaved);
     final repo = ref.read(followUpsRepositoryProvider);
     final changes = diffPlan({...moved, ...current}, chosen);
     for (final (personId, draft) in changes.create) {

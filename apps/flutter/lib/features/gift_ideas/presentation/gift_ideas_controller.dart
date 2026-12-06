@@ -4,6 +4,8 @@ import 'package:circles/features/gift_ideas/data/drift_gift_ideas_repository.dar
 import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
 import 'package:circles/features/gift_ideas/domain/gift_idea_rules.dart';
 import 'package:circles/features/gift_ideas/domain/gift_ideas_repository.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'gift_ideas_controller.g.dart';
@@ -38,14 +40,18 @@ class GiftIdeasController extends _$GiftIdeasController {
 
   GiftIdeasRepository get _repo => ref.read(giftIdeasRepositoryProvider);
 
-  Future<GiftIdea> create(String personId, String text) =>
-      _repo.create(personId, text);
+  Future<GiftIdea> create(String personId, String text) {
+    ref.countUsage(UsageKey.giftIdeaAdded);
+    return _repo.create(personId, text);
+  }
 
   Future<void> updateText(String id, String text) => _repo.updateText(id, text);
 
   /// BR-GIFT-01: given today, or back to an idea.
-  Future<void> setGiven(String id, {required bool given}) =>
-      _repo.setGiven(id, given ? ref.read(todayProvider) : null);
+  Future<void> setGiven(String id, {required bool given}) {
+    if (given) ref.countUsage(UsageKey.giftIdeaGiven);
+    return _repo.setGiven(id, given ? ref.read(todayProvider) : null);
+  }
 
   Future<void> delete(String id) => _repo.delete(id);
 

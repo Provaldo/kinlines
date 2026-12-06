@@ -5,6 +5,8 @@ import 'package:circles/features/dates/domain/date_rules.dart';
 import 'package:circles/features/dates/domain/dates_repository.dart';
 import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'dates_controller.g.dart';
@@ -42,8 +44,10 @@ class DatesController extends _$DatesController {
 
   DatesRepository get _repo => ref.read(datesRepositoryProvider);
 
-  Future<void> create(String personId, DateDraft draft) =>
-      _repo.create(personId, draft);
+  Future<void> create(String personId, DateDraft draft) {
+    ref.countUsage(UsageKey.dateAdded);
+    return _repo.create(personId, draft);
+  }
 
   Future<void> update(String id, DateDraft draft) => _repo.update(id, draft);
 

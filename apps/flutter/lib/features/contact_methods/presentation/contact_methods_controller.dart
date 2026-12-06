@@ -3,6 +3,8 @@ import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/contact_methods/data/drift_contact_methods_repository.dart';
 import 'package:circles/features/contact_methods/domain/contact_method.dart';
 import 'package:circles/features/contact_methods/domain/contact_methods_repository.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'contact_methods_controller.g.dart';
@@ -25,6 +27,8 @@ class ContactMethodsController extends _$ContactMethodsController {
   @override
   void build() {}
 
-  Future<void> saveAll(String personId, List<ContactMethodDraft> drafts) =>
-      ref.read(contactMethodsRepositoryProvider).saveAll(personId, drafts);
+  Future<void> saveAll(String personId, List<ContactMethodDraft> drafts) {
+    ref.countUsage(UsageKey.contactDetailsSaved);
+    return ref.read(contactMethodsRepositoryProvider).saveAll(personId, drafts);
+  }
 }

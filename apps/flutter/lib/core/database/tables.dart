@@ -234,3 +234,17 @@ class GiftIdeas extends Table with BaseColumns {
   /// Local day `YYYY-MM-DD` it was given; NULL = still an idea.
   TextColumn get givenOn => text().nullable()();
 }
+
+/// `UsageCount` in data-model.md (F-017, ADR-0023): how many times a key from
+/// the fixed list (BR-USAGE-01) happened on a local day. Device data: never
+/// in a backup (BR-USAGE-05).
+@DataClassName('UsageCountRow')
+class UsageCounts extends Table {
+  /// Local day `YYYY-MM-DD`.
+  TextColumn get day => text()();
+  TextColumn get key => text()();
+  IntColumn get count => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {day, key};
+}

@@ -3,6 +3,8 @@ import 'package:circles/core/utils/clock_provider.dart';
 import 'package:circles/features/facts/data/drift_facts_repository.dart';
 import 'package:circles/features/facts/domain/fact.dart';
 import 'package:circles/features/facts/domain/facts_repository.dart';
+import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'facts_controller.g.dart';
@@ -24,8 +26,10 @@ class FactsController extends _$FactsController {
   @override
   void build() {}
 
-  Future<Fact> create(String personId, FactDraft draft) =>
-      ref.read(factsRepositoryProvider).create(personId, draft);
+  Future<Fact> create(String personId, FactDraft draft) {
+    ref.countUsage(UsageKey.factAdded);
+    return ref.read(factsRepositoryProvider).create(personId, draft);
+  }
 
   Future<void> update(String id, FactDraft draft) =>
       ref.read(factsRepositoryProvider).update(id, draft);
