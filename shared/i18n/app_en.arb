@@ -2606,7 +2606,7 @@
   "@lock_confirmReason": {
     "description": "System prompt reason for sensitive actions (F-012)."
   },
-  "lock_forgotReason": "Confirm it's you to choose a new PIN",
+  "lock_forgotReason": "Use your phone's fingerprint or screen lock to confirm it's you, then choose a new PIN",
   "@lock_forgotReason": {
     "description": "System prompt reason for Forgot PIN (F-012)."
   },
@@ -3109,6 +3109,22 @@
   "tour_settingsRemindersBody": "When reminders arrive.",
   "@tour_settingsRemindersBody": {
     "description": "Settings tour: Reminders. (F-014 change 1)"
+  },
+  "tour_settingsSecurityTitle": "Keep it private",
+  "@tour_settingsSecurityTitle": {
+    "description": "Settings tour: Security. (F-014 change 2)"
+  },
+  "tour_settingsSecurityBody": "Lock Circles with a PIN or your fingerprint.",
+  "@tour_settingsSecurityBody": {
+    "description": "Settings tour: Security. (F-014 change 2)"
+  },
+  "tour_settingsBackupTitle": "Keep a copy",
+  "@tour_settingsBackupTitle": {
+    "description": "Settings tour: Backup & data. (F-014 change 2)"
+  },
+  "tour_settingsBackupBody": "Back up your data with a password and restore it on a new phone.",
+  "@tour_settingsBackupBody": {
+    "description": "Settings tour: Backup & data. (F-014 change 2)"
   },
   "tour_settingsTourTitle": "Any time",
   "@tour_settingsTourTitle": {

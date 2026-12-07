@@ -1,6 +1,6 @@
 # F-016 — Weekly planning ("Plan your week")
 
-- **Status:** In progress (built 2026-12-01; device check pending)
+- **Status:** Done (phone checks passed 2026-12-07)
 - **Milestone:** M10
 - **Personas:** P1 (many people, wants to choose who to see), P3 (busy, needs one calm moment a week)
 - **Related:** BR-PLAN-01…05 (new), BR-FU-*, BR-REM-03/05/06, F-006 (follow-ups), F-007 (reminders), F-009 (reach out),

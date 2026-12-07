@@ -172,6 +172,18 @@ List<TourStep> tourPartSteps(
       ),
       step(
         RoutePaths.settings,
+        'settings-security',
+        l10n.tour_settingsSecurityTitle,
+        l10n.tour_settingsSecurityBody,
+      ),
+      step(
+        RoutePaths.settings,
+        'settings-backup',
+        l10n.tour_settingsBackupTitle,
+        l10n.tour_settingsBackupBody,
+      ),
+      step(
+        RoutePaths.settings,
         'settings-tour',
         l10n.tour_settingsTourTitle,
         l10n.tour_settingsTourBody,

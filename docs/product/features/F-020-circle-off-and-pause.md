@@ -1,6 +1,6 @@
 # F-020 — Turn a circle off, pause a circle
 
-- **Status:** In progress (built 2026-12-05; phone check pending)
+- **Status:** Done (phone checks 2026-12-05/06)
 - **Milestone:** M10 (phone polish pass, finding #17)
 - **Personas:** P1 (a circle that matters less for a while, e.g. "Work" while on leave), P2
 - **Related:** F-002 (circles), F-007 (reminders), F-008 (goals), F-009 (Reach out), BR-CIRCLE-01, BR-GOAL-02,

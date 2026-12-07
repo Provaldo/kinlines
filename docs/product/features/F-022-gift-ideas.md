@@ -1,6 +1,6 @@
 # F-022 — Gift ideas
 
-- **Status:** In progress (built 2026-12-05; phone check pending)
+- **Status:** Done (phone checks passed 2026-12-07)
 - **Milestone:** M10 (phone polish pass, finding #23)
 - **Personas:** P1 (birthdays of close friends and family)
 - **Related:** F-003 (facts: `like` facts are the person's interests), F-004 (birthdays), BR-DATA-01, BR-FU-05
@@ -64,8 +64,8 @@ day), `created_at`, `updated_at`, `deleted_at?`.
   is unchanged. (BR-GIFT-03)
 - [x] **AC4** — Delete has Undo; backup round-trip keeps ideas and given days. (BR-DATA-01)
 - [x] **AC5** — Nothing about gift ideas appears in notifications or logs. (BR-GIFT-04)
-- [ ] **AC6** — ADR-0013: TalkBack, 200% text, light/dark, Greek. (Tests: 200%, light/dark, Greek, a11y guidelines;
-  TalkBack on the phone still to do.)
+- [x] **AC6** — ADR-0013: TalkBack, 200% text, light/dark, Greek. (Phone 2026-12-07: TalkBack said "collapsed" on an
+  open "Given (n)"; fixed: the button reports its open state, widget-tested.)
 
 ## Test plan
 - Unit: validation, ordering, suggestion ranking (normalising, the 3-letter rule, de-duplication, no cap).
