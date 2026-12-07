@@ -93,7 +93,22 @@ void main() {
     await tapKey(tester, 'gift-given-${idea.id}');
     expect(gifts.of(ann.id).single.givenOn, DateTime.utc(2026, 12, 5));
     expect(find.text('Hiking boots'), findsNothing); // collapsed
+    final history = find.byKey(const Key('btn-gift-history'));
+    expect(
+      tester.getSemantics(history),
+      isSemantics(
+        isButton: true,
+        hasTapAction: true,
+        hasExpandedState: true,
+        isExpanded: false,
+        label: 'Given (1)',
+      ),
+    );
     await tapKey(tester, 'btn-gift-history');
+    expect(
+      tester.getSemantics(history),
+      isSemantics(hasExpandedState: true, isExpanded: true),
+    );
     expect(find.text('Given (1)'), findsOneWidget);
     expect(find.text('Hiking boots'), findsOneWidget);
     expect(find.text('Given Dec 5, 2026'), findsOneWidget);

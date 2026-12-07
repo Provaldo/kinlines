@@ -39,7 +39,13 @@ void main() {
       'Plan the next time',
     ],
     TourPart.upcoming: ['Your month', 'Plan ahead', 'Add a reconnect'],
-    TourPart.settings: ['Contact goals', 'Reminders', 'Any time'],
+    TourPart.settings: [
+      'Contact goals',
+      'Reminders',
+      'Keep it private',
+      'Keep a copy',
+      'Any time',
+    ],
   };
   final whole = [
     ...intro,

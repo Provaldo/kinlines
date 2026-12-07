@@ -59,14 +59,20 @@ class _GiftIdeasSectionState extends ConsumerState<GiftIdeasSection> {
           if (ideas.given.isNotEmpty) ...[
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: AppButton(
-                testId: 'btn-gift-history',
-                label: l10n.giftIdeas_history(ideas.given.length),
-                icon: _showGiven
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
-                variant: AppButtonVariant.text,
-                onPressed: () => setState(() => _showGiven = !_showGiven),
+              // TalkBack: say whether the history is open (F-022 AC6).
+              child: MergeSemantics(
+                child: Semantics(
+                  expanded: _showGiven,
+                  child: AppButton(
+                    testId: 'btn-gift-history',
+                    label: l10n.giftIdeas_history(ideas.given.length),
+                    icon: _showGiven
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                    variant: AppButtonVariant.text,
+                    onPressed: () => setState(() => _showGiven = !_showGiven),
+                  ),
+                ),
               ),
             ),
             if (_showGiven)
