@@ -19,12 +19,18 @@ const deviceOnlySettingKeys = {
   'install_id',
   'last_backup_at',
   'reminder_permission_asked',
-  // BR-USAGE-05: usage counting is device data (F-017).
+  // The random report id is per install (F-017 change 6).
+  'usage_report_id',
+};
+
+/// BR-USAGE-05: usage settings, in the backup with `usage_counts` and
+/// restored with them only when the user ticks Usage numbers (never with
+/// Settings).
+const usageSettingKeys = {
   'usage_enabled',
   'usage_since',
   'usage_invite',
   'usage_invite_later',
-  'usage_report_id',
 };
 
 /// File name for a backup made on [day], e.g.
@@ -60,6 +66,7 @@ class BackupInfo {
     required this.createdAt,
     required this.installId,
     required this.counts,
+    this.hasUsage = false,
   });
 
   final int formatVersion;
@@ -73,6 +80,9 @@ class BackupInfo {
   final Map<String, int> counts;
 
   int count(String table) => counts[table] ?? 0;
+
+  /// The backup holds usage numbers (BR-USAGE-05); older ones don't.
+  final bool hasUsage;
 }
 
 /// Why a backup can't be restored (BR-BACKUP-06).

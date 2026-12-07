@@ -49,7 +49,7 @@ can help without giving up my privacy.
   notification. Nothing is sent from the card.
 - Turning counting off stops it but **keeps** the counts so far, still shown and shareable (BR-USAGE-04). Reset
   deletes them and starts again today.
-- Usage counts are device data: not in backups, cleared by Delete all data (BR-USAGE-05).
+- Usage counts are in backups, restored only when chosen (change 6); cleared by Delete all data (BR-USAGE-05).
 
 **Out (later):**
 - Sending anything automatically, analytics services, crash reporting (would need INTERNET: ADR-0019).
@@ -111,7 +111,8 @@ BR-USAGE-01 … BR-USAGE-06.
   carries on from them. Reset asks, then deletes and restarts. (BR-USAGE-04)
 - [ ] **AC7** — Day 60 after `usage_since`: the invitation card shows on Reach out; Review opens Your usage; Not now
   and Don't ask again hide it as in BR-USAGE-06; it never shows while counting is off.
-- [ ] **AC8** — A backup doesn't contain usage counts or usage settings; Delete all data clears them. (BR-USAGE-05)
+- [x] ~~**AC8** — A backup doesn't contain usage counts or usage settings~~ (replaced by AC16, change 6); Delete all
+  data clears them. (BR-USAGE-05)
 - [ ] **AC9** — The tour's sample pages count nothing. Migration v16 → v17 keeps all data.
 - [ ] **AC10** — ADR-0013: TalkBack, 200% text, light / dark, Greek.
 - [ ] **AC11** — The invitation card, the top of Your usage and the preview each say: nothing about the people in
@@ -222,3 +223,15 @@ BR-USAGE-01 … BR-USAGE-06.
   (`AppDurations.medium`); with the phone's "Remove animations" on, it changes at once.
 - **No jump to the missing parts:** tapping Preview with parts missing only shows the warning and the "!" marks, so the
   user can read why; it no longer scrolls up.
+
+## Change 6 (owner, phone check 2026-12-07): usage numbers in backups
+- A backup now holds the usage counts and usage settings (counting on/off, the start day, the invitation's state).
+  The random report id stays on the phone.
+- After Merge or Replace, the restore question (F-013 change 2) has a **Usage numbers** checkbox, unticked, shown
+  only when the backup has usage numbers (older backups don't).
+- Ticked: the backup's numbers **replace** this phone's, on Merge too. Counts are never added up: restoring a
+  phone's own backup would double them. Unticked: this phone's numbers stay as they are.
+- [x] **AC16** — Phone A with "People 3 times" backs up; phone B with "Contacts logged 1" restores with Usage numbers
+  ticked → B shows A's numbers and A's start day, and no "Contacts logged". Unticked → B keeps its own.
+- [x] **AC17** — An older backup without usage numbers: the checkbox isn't shown.
+- ADR-0023 amendment; BR-BACKUP-05, BR-USAGE-05.

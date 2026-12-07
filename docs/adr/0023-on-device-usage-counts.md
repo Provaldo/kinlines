@@ -37,3 +37,11 @@ sheet (`share_plus`, ADR-0019): no new package, no new permission.
   mail rule and a script.
 - Follow-ups: counts are device data, excluded from backups (BR-BACKUP-05 grows) and cleared by Delete all data;
   privacy policy (M9) describes this screen.
+
+## Amendment (owner, 2026-12-07): usage numbers travel in the backup
+A new phone started the usage page from zero, so a friend who moved phones looked like a new user. Backups now
+include `usage_counts` and the usage settings (not `usage_report_id`, which stays per install). They are restored
+only when the user ticks **Usage numbers** in the restore question, and then replace this phone's, on Merge too:
+adding counts up would double them when a phone restores its own backup. The backup stays encrypted with the
+user's password and leaves the phone only when the user saves or shares it (BR-BACKUP-01), so the promise of this
+ADR holds. Rules: BR-BACKUP-05, BR-USAGE-05. The "excluded from backups" follow-up above no longer applies.

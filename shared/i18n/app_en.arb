@@ -2801,21 +2801,33 @@
       }
     }
   },
-  "restore_settingsTitle": "Restore your settings too?",
-  "@restore_settingsTitle": {
-    "description": "Restore: settings question (F-013 change 1, BR-BACKUP-05)."
+  "restore_extrasTitle": "What else to restore?",
+  "@restore_extrasTitle": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
   },
-  "restore_settingsBody": "Settings are things like the language, reminder times and the weekly plan. Security settings on this phone (app lock, PIN) never change. Your circles count as data, so they always come with it.",
-  "@restore_settingsBody": {
-    "description": "Restore: settings question (F-013 change 1, BR-BACKUP-05)."
+  "restore_extrasBody": "Your data always comes back, circles included. Tick what else you want from the backup.",
+  "@restore_extrasBody": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
   },
-  "restore_dataOnly": "Data only",
-  "@restore_dataOnly": {
-    "description": "Restore: settings question (F-013 change 1, BR-BACKUP-05)."
+  "restore_extrasSettings": "Settings",
+  "@restore_extrasSettings": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
   },
-  "restore_withSettings": "Data and settings",
-  "@restore_withSettings": {
-    "description": "Restore: settings question (F-013 change 1, BR-BACKUP-05)."
+  "restore_extrasSettingsHint": "Language, reminder times, the weekly plan. This phone's app lock and PIN never change.",
+  "@restore_extrasSettingsHint": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
+  },
+  "restore_extrasUsage": "Usage numbers",
+  "@restore_extrasUsage": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
+  },
+  "restore_extrasUsageHint": "The backup's numbers in Your usage replace this phone's.",
+  "@restore_extrasUsageHint": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
+  },
+  "restore_extrasGo": "Restore",
+  "@restore_extrasGo": {
+    "description": "Restore: what else to restore (F-013 change 2, BR-BACKUP-05, BR-USAGE-05)."
   },
   "restore_mergeHelp": "Merging adds people and notes from the backup and keeps everything you have now. If something was changed in both places, the newer version is kept.",
   "@restore_mergeHelp": {

@@ -314,11 +314,13 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   runs only after the user types the localized confirmation word (compared ignoring case and accents) and passes the
   app lock if on. It deletes all current data and imports the backup's.
 - **BR-BACKUP-05** (Approved, F-013): Security and device settings are never exported or imported: app lock settings,
-  PIN, lock counters, `hide_in_recents`, `install_id`, `last_backup_at`, `reminder_permission_asked`, and the usage
-  counts and settings (BR-USAGE-05). After Merge or Replace is chosen the app asks "Restore your settings too?"
-  (Data only / Data and settings; dismissing restores nothing). Data only keeps all of this phone's settings. Data
-  and settings: Replace replaces the other settings with the backup's; Merge takes the backup's value for each
-  setting it has and keeps the rest. Circles (on/off, paused) are data, never settings (owner, 2026-12-06).
+  PIN, lock counters, `hide_in_recents`, `install_id`, `last_backup_at`, `reminder_permission_asked` and
+  `usage_report_id`. After Merge or Replace is chosen the app asks "Also restore:" with two checkboxes, both unticked:
+  **Settings** and **Usage numbers** (the second only when the backup has them); **Restore** goes on, dismissing or
+  Cancel restores nothing (owner, 2026-12-07). Settings unticked keeps all of this phone's settings. Settings ticked:
+  Replace replaces the other settings with the backup's; Merge takes the backup's value for each setting it has and
+  keeps the rest. Usage numbers follow BR-USAGE-05. Circles (on/off, paused) are data, never settings (owner,
+  2026-12-06).
 - **BR-BACKUP-06** (Approved, F-013): A backup with an older schema is upgraded with the app's migrations before
   import; one with a newer schema or unknown `format_version` is refused.
 - **BR-BACKUP-07** (Approved, F-013): A restore is all or nothing: any error leaves the data as it was. Reminders are
@@ -338,8 +340,10 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   2026-12-06).
 - **BR-USAGE-04** (Approved, F-017): Counting is on by default. Turning it off stops counting and keeps the counts
   so far (still shown and shareable); turning it on carries on from them. Reset (after confirming) deletes the counts and sets `usage_since` to today.
-- **BR-USAGE-05** (Approved, F-017): Usage counts and usage settings are device data: never in a backup (BR-BACKUP-05),
-  cleared by Delete all data (BR-DATA-02).
+- **BR-USAGE-05** (Approved, F-017): A backup holds the usage counts and usage settings (`usage_enabled`,
+  `usage_since`, `usage_invite`, `usage_invite_later`; not `usage_report_id`). They are restored only when the user
+  ticks **Usage numbers** (BR-BACKUP-05), and then, on Merge as on Replace, the backup's replace this phone's: counts
+  are never added up or mixed (owner, 2026-12-07). Delete all data clears them (BR-DATA-02).
 - **BR-USAGE-06** (Approved, F-017): The invitation card shows on Reach out from 60 days after `usage_since`, only while
   counting is on. Review opens Your usage; Not now hides it for 30 days; Don't ask again hides it
   for good. A card only, never a notification. Sharing from Your usage also hides it for good.
