@@ -53,43 +53,25 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
     }
   }
 
-  /// BR-BACKUP-05: "Restore your settings too?" — null when dismissed.
-  Future<bool?> _askSettings() {
-    final l10n = context.l10n;
-    return showDialog<bool>(
-      context: context,
-      builder: (dialog) => TestId(
-        'dialog-restore-settings',
-        child: AlertDialog(
-          title: Text(l10n.restore_settingsTitle),
-          content: Text(l10n.restore_settingsBody),
-          actions: [
-            AppButton(
-              testId: 'btn-restore-data-only',
-              label: l10n.restore_dataOnly,
-              variant: AppButtonVariant.text,
-              onPressed: () => Navigator.of(dialog).pop(false),
-            ),
-            AppButton(
-              testId: 'btn-restore-with-settings',
-              label: l10n.restore_withSettings,
-              variant: AppButtonVariant.text,
-              onPressed: () => Navigator.of(dialog).pop(true),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  /// BR-BACKUP-05: what else to restore — null when dismissed or cancelled.
+  Future<_Extras?> _askExtras() => showDialog<_Extras>(
+    context: context,
+    builder: (_) => _ExtrasDialog(hasUsage: widget.backup.info.hasUsage),
+  );
 
   Future<void> _merge() async {
-    final withSettings = await _askSettings();
-    if (withSettings == null || !mounted) return;
+    final extras = await _askExtras();
+    if (extras == null || !mounted) return;
     final b = widget.backup;
     await _run(
       () => ref
           .read(backupServiceProvider)
-          .merge(b.file, b.password, withSettings: withSettings),
+          .merge(
+            b.file,
+            b.password,
+            withSettings: extras.settings,
+            withUsage: extras.usage,
+          ),
     );
   }
 
@@ -111,11 +93,16 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
     );
     if (!confirmed || !mounted) return;
     if (!await confirmIdentity(context, ref) || !mounted) return;
-    final withSettings = await _askSettings();
-    if (withSettings == null || !mounted) return;
+    final extras = await _askExtras();
+    if (extras == null || !mounted) return;
     final b = widget.backup;
     await _run(
-      () => service.replace(b.file, b.password, withSettings: withSettings),
+      () => service.replace(
+        b.file,
+        b.password,
+        withSettings: extras.settings,
+        withUsage: extras.usage,
+      ),
     );
   }
 
@@ -177,6 +164,84 @@ class _RestoreScreenState extends ConsumerState<RestoreScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+typedef _Extras = ({bool settings, bool usage});
+
+/// BR-BACKUP-05 / BR-USAGE-05: "What else to restore?" with Settings and,
+/// when the backup has them, Usage numbers; both start unticked.
+/// Test ids: `dialog-restore-settings`, `check-restore-settings`,
+/// `check-restore-usage`, `btn-restore-extras-cancel`, `btn-restore-go`.
+class _ExtrasDialog extends StatefulWidget {
+  const new({required this.hasUsage});
+
+  final bool hasUsage;
+
+  @override
+  State<_ExtrasDialog> createState() => _ExtrasDialogState();
+}
+
+class _ExtrasDialogState extends State<_ExtrasDialog> {
+  var _settings = false;
+  var _usage = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return TestId(
+      'dialog-restore-settings',
+      child: AlertDialog(
+        title: Text(l10n.restore_extrasTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.restore_extrasBody),
+              const SizedBox(height: AppSpacing.sm),
+              TestId(
+                'check-restore-settings',
+                child: CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.restore_extrasSettings),
+                  subtitle: Text(l10n.restore_extrasSettingsHint),
+                  value: _settings,
+                  onChanged: (v) => setState(() => _settings = v ?? false),
+                ),
+              ),
+              if (widget.hasUsage)
+                TestId(
+                  'check-restore-usage',
+                  child: CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.restore_extrasUsage),
+                    subtitle: Text(l10n.restore_extrasUsageHint),
+                    value: _usage,
+                    onChanged: (v) => setState(() => _usage = v ?? false),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          AppButton(
+            testId: 'btn-restore-extras-cancel',
+            label: l10n.common_cancel,
+            variant: AppButtonVariant.text,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          AppButton(
+            testId: 'btn-restore-go',
+            label: l10n.restore_extrasGo,
+            variant: AppButtonVariant.text,
+            onPressed: () =>
+                Navigator.of(context)
+                    .pop<_Extras>((settings: _settings, usage: _usage)),
+          ),
+        ],
       ),
     );
   }

@@ -135,22 +135,86 @@ void main() {
       expect(s.containsKey('install_id'), isFalse);
     });
 
-    test('F-017 AC8 / BR-USAGE-05: usage counts and settings stay on the '
-        'phone', () async {
-      await DriftUsageRepository(phoneA)
-          .increment(UsageKey.tabPeople, DateTime.utc(2026, 12, 7));
-      await setting(phoneA, 'usage_enabled', 'false');
-      final f = await backupOfA();
-      await DriftUsageRepository(phoneB)
-          .increment(UsageKey.interactionLogged, DateTime.utc(2026, 12, 8));
-      await BackupEngine(phoneB).replace(f, pw, installId: 'install-B');
+    group('F-017 change 6 / BR-USAGE-05: usage numbers', () {
+      Future<File> usageBackupOfA() async {
+        final usageA = DriftUsageRepository(phoneA);
+        await usageA.increment(UsageKey.tabPeople, DateTime.utc(2026, 12, 7));
+        await usageA.increment(UsageKey.tabPeople, DateTime.utc(2026, 12, 7));
+        await setting(phoneA, 'usage_report_id', 'report-A');
+        await setting(phoneA, 'reminder_time', '08:30');
+        final f = await backupOfA();
+        await DriftUsageRepository(phoneB)
+            .increment(UsageKey.interactionLogged, DateTime.utc(2026, 12, 8));
+        await setting(phoneB, 'usage_report_id', 'report-B');
+        return f;
+      }
 
-      // B keeps its own counts and nothing of A's arrives.
-      final rows = await phoneB.select(phoneB.usageCounts).get();
-      expect(rows.map((r) => r.key), ['interaction.log']);
-      final s = await settings(phoneB);
-      expect(s.containsKey('usage_enabled'), isFalse);
-      expect(s['usage_since'], '2026-12-08');
+      Future<List<(String, int)>> countsOfB() async => [
+        for (final r in await phoneB.select(phoneB.usageCounts).get())
+          (r.key, r.count),
+      ];
+
+      test('the backup says it has them; unticked, B keeps its own', () async {
+        final f = await usageBackupOfA();
+        expect((await BackupEngine(phoneB).inspect(f, pw)).hasUsage, isTrue);
+        await BackupEngine(phoneB)
+            .replace(f, pw, installId: 'install-B', withSettings: true);
+        expect(await countsOfB(), [('interaction.log', 1)]);
+        final s = await settings(phoneB);
+        expect(s['usage_since'], '2026-12-08');
+        expect(s['reminder_time'], '08:30'); // Settings don't bring usage.
+      });
+
+      for (final replace in [false, true]) {
+        test("ticked, ${replace ? 'Replace' : 'Merge'}: the backup's numbers "
+            "replace this phone's, never added up", () async {
+          final f = await usageBackupOfA();
+          final engine = BackupEngine(phoneB);
+          if (replace) {
+            await engine.replace(
+              f,
+              pw,
+              installId: 'install-B',
+              withUsage: true,
+            );
+          } else {
+            await engine.merge(f, pw, installId: 'install-B', withUsage: true);
+            // A second merge of the same backup changes nothing.
+            await engine.merge(f, pw, installId: 'install-B', withUsage: true);
+          }
+          expect(await countsOfB(), [('tab.people', 2)]);
+          final s = await settings(phoneB);
+          expect(s['usage_since'], '2026-12-07');
+          expect(s['usage_report_id'], 'report-B'); // per install
+          expect(s.containsKey('reminder_time'), isFalse); // not ticked
+        });
+      }
+
+      test('AC17: an older backup has none; ticking changes nothing', () async {
+        await setting(phoneA, 'reminder_time', '08:30');
+        final f = await backupOfA();
+        // Made before change 6: no usage numbers in it.
+        final raw = AppDatabase(
+          NativeDatabase(
+            f,
+            setup: (db) =>
+                db.execute("PRAGMA key = '${pw.replaceAll("'", "''")}'"),
+          ),
+        );
+        await raw.customStatement('DELETE FROM usage_counts');
+        await raw.customStatement(
+          "DELETE FROM app_settings WHERE key LIKE 'usage_%'",
+        );
+        await raw.close();
+        await DriftUsageRepository(phoneB)
+            .increment(UsageKey.interactionLogged, DateTime.utc(2026, 12, 8));
+
+        expect((await BackupEngine(phoneB).inspect(f, pw)).hasUsage, isFalse);
+        await BackupEngine(phoneB)
+            .merge(f, pw, installId: 'install-B', withUsage: true);
+        expect(await countsOfB(), [('interaction.log', 1)]);
+        expect((await settings(phoneB))['usage_since'], '2026-12-08');
+      });
     });
 
     test('AC9: a backup from a newer app is refused', () async {

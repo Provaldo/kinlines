@@ -71,6 +71,7 @@ class BackupService {
     File file,
     String password, {
     required bool withSettings,
+    bool withUsage = false,
   }) async {
     final id = await installId();
     return await _engine.merge(
@@ -78,6 +79,7 @@ class BackupService {
       password,
       installId: id,
       withSettings: withSettings,
+      withUsage: withUsage,
     );
   }
 
@@ -85,6 +87,7 @@ class BackupService {
     File file,
     String password, {
     required bool withSettings,
+    bool withUsage = false,
   }) async {
     final id = await installId();
     return await _engine.replace(
@@ -92,6 +95,7 @@ class BackupService {
       password,
       installId: id,
       withSettings: withSettings,
+      withUsage: withUsage,
     );
   }
 

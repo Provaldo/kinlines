@@ -62,7 +62,8 @@ timestamps. Private: never in notifications or logs (BR-GIFT-04). Index on `pers
 ### UsageCount (F-017, ADR-0023)
 `day` (local `YYYY-MM-DD`), `key` (from the fixed list in the domain layer, BR-USAGE-01: `app.open`, `tab.*`,
 feature keys such as `interaction.log`, `setting.*`), `count`; primary key (`day`, `key`). No names, ids or values.
-Device data: not in backups, cleared by Delete all data (BR-USAGE-05). Schema v17.
+In backups, restored only when the user ticks Usage numbers (F-017 change 6); cleared by Delete all data
+(BR-USAGE-05). Schema v17.
 
 ### PersonLink (important people)
 `id`, `person_id`, `related_person_id?`, `name?` (when not a Person in the app), `relation`

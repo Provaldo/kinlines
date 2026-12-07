@@ -224,4 +224,4 @@ CREATE TABLE usage_counts (
   key    TEXT    NOT NULL,                   -- from the fixed list only (BR-USAGE-01), e.g. tab.people
   count  INTEGER NOT NULL,
   PRIMARY KEY (day, key)
-);                                           -- device data: never in a backup (BR-USAGE-05)
+);                                           -- in backups, restored only when chosen (BR-USAGE-05)

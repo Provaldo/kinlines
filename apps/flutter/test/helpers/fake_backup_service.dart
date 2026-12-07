@@ -29,6 +29,9 @@ class FakeBackupService implements BackupService {
   /// When set, inspect throws this.
   BackupProblem? openProblem;
 
+  static String _call(String name, bool settings, bool usage) =>
+      '$name${settings ? '+settings' : ''}${usage ? '+usage' : ''}';
+
   /// When true, merge / replace fail (and change nothing).
   bool restoreFails = false;
 
@@ -80,8 +83,9 @@ class FakeBackupService implements BackupService {
     File file,
     String password, {
     required bool withSettings,
+    bool withUsage = false,
   }) async {
-    calls.add(withSettings ? 'merge+settings' : 'merge');
+    calls.add(_call('merge', withSettings, withUsage));
     if (restoreFails) throw StateError('boom');
     return const RestoreSummary(peopleAdded: 120, peopleUpdated: 4);
   }
@@ -91,8 +95,9 @@ class FakeBackupService implements BackupService {
     File file,
     String password, {
     required bool withSettings,
+    bool withUsage = false,
   }) async {
-    calls.add(withSettings ? 'replace+settings' : 'replace');
+    calls.add(_call('replace', withSettings, withUsage));
     if (restoreFails) throw StateError('boom');
     return const RestoreSummary(peopleAdded: 312, peopleUpdated: 0);
   }

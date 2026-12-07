@@ -137,3 +137,12 @@ BR-BACKUP-01 … 07 (Approved), BR-DATA-02 (Approved, replaces the "delete all d
   is off on B.
 - [x] **AC15** — Merge → Data and settings → the backup's reminder time and language; this phone's lock unchanged.
   Replace → Data only → this phone's settings unchanged.
+
+## Change 2 (owner, phone check 2026-12-07): one restore question, two checkboxes
+- The question after Merge, or after Replace's typed word and lock, becomes **"Also restore:"** (`dialog-restore-settings`)
+  with two checkboxes, both unticked: **Settings** (`check-restore-settings`; language, reminder times, the weekly
+  plan; never this phone's security settings) and **Usage numbers** (`check-restore-usage`; F-017 change 6; only
+  when the backup has them). **Restore** (`btn-restore-go`) goes on; **Cancel** (`btn-restore-extras-cancel`) or
+  dismissing restores nothing (BR-BACKUP-05).
+- [x] **AC16** — Merge → nothing ticked → data only, as before; Settings ticked → AC15 behaviour; Usage numbers ticked
+  → the backup's usage numbers replace this phone's.

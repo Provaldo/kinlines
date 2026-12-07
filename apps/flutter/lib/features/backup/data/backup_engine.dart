@@ -34,7 +34,8 @@ class BackupEngine {
     'phone_contact_synced_at',
   };
 
-  /// Writes a backup of everything to [out] (BR-BACKUP-01, -05).
+  /// Writes a backup of everything to [out] (BR-BACKUP-01, -05), usage
+  /// numbers included (BR-USAGE-05).
   Future<void> export(
     File out,
     String password, {
@@ -49,8 +50,6 @@ class BackupEngine {
         'DELETE FROM backup.app_settings WHERE key IN '
         '(${_list(deviceOnlySettingKeys)})',
       );
-      // BR-USAGE-05: usage counts stay on this phone (F-017).
-      await _db.customStatement('DELETE FROM backup.usage_counts');
       final counts = {for (final t in dataTables) t: await _count('main', t)};
       await _db.customStatement(
         'CREATE TABLE backup.backup_info (key TEXT NOT NULL PRIMARY KEY, '
@@ -90,33 +89,39 @@ class BackupEngine {
 
   /// BR-BACKUP-03. [file] must be a private copy: it is changed (circle ids
   /// remapped, phone links dropped) before the merge. [withSettings]: the
-  /// backup's settings too (BR-BACKUP-05).
+  /// backup's settings too (BR-BACKUP-05); [withUsage]: its usage numbers
+  /// instead of this phone's (BR-USAGE-05).
   Future<RestoreSummary> merge(
     File file,
     String password, {
     required String installId,
     bool withSettings = false,
+    bool withUsage = false,
   }) => _restore(
     file,
     password,
     installId: installId,
     replace: false,
     withSettings: withSettings,
+    withUsage: withUsage,
   );
 
   /// BR-BACKUP-04: all current data replaced by the backup's. [withSettings]:
-  /// this phone's settings replaced too (BR-BACKUP-05).
+  /// this phone's settings replaced too (BR-BACKUP-05); [withUsage]: its
+  /// usage numbers too (BR-USAGE-05).
   Future<RestoreSummary> replace(
     File file,
     String password, {
     required String installId,
     bool withSettings = false,
+    bool withUsage = false,
   }) => _restore(
     file,
     password,
     installId: installId,
     replace: true,
     withSettings: withSettings,
+    withUsage: withUsage,
   );
 
   Future<RestoreSummary> _restore(
@@ -125,6 +130,7 @@ class BackupEngine {
     required String installId,
     required bool replace,
     required bool withSettings,
+    required bool withUsage,
   }) async {
     final work = await _upgradedIfOld(file, password);
     await _attach(work, password, 'restore');
@@ -145,6 +151,7 @@ class BackupEngine {
             ? await _replaceAll()
             : await _mergeAll(keepPhoneLinks: foreign);
         if (withSettings) await _restoreSettings(replace: replace);
+        if (withUsage && info.hasUsage) await _restoreUsage();
       });
       _db.markTablesUpdated(_db.allTables);
       return summary;
@@ -170,9 +177,9 @@ class BackupEngine {
 
   /// BR-BACKUP-05: the backup's settings, never this phone's security /
   /// device ones. Replace drops the other current settings first; Merge keeps
-  /// those the backup doesn't have.
+  /// those the backup doesn't have. Usage settings go with the usage numbers.
   Future<void> _restoreSettings({required bool replace}) async {
-    final deviceOnly = _list(deviceOnlySettingKeys);
+    final deviceOnly = _list({...deviceOnlySettingKeys, ...usageSettingKeys});
     if (replace) {
       await _db.customStatement(
         'DELETE FROM main.app_settings WHERE key NOT IN ($deviceOnly)',
@@ -182,6 +189,23 @@ class BackupEngine {
       'INSERT OR REPLACE INTO main.app_settings (key, value) '
       'SELECT key, value FROM restore.app_settings '
       'WHERE key NOT IN ($deviceOnly)',
+    );
+  }
+
+  /// BR-USAGE-05: the backup's usage numbers replace this phone's, on Merge
+  /// too (adding them up would double a phone's own backup).
+  Future<void> _restoreUsage() async {
+    final keys = _list(usageSettingKeys);
+    await _db.customStatement('DELETE FROM main.usage_counts');
+    await _db.customStatement(
+      'INSERT INTO main.usage_counts SELECT * FROM restore.usage_counts',
+    );
+    await _db.customStatement(
+      'DELETE FROM main.app_settings WHERE key IN ($keys)',
+    );
+    await _db.customStatement(
+      'INSERT INTO main.app_settings (key, value) '
+      'SELECT key, value FROM restore.app_settings WHERE key IN ($keys)',
     );
   }
 
@@ -324,7 +348,24 @@ class BackupEngine {
       createdAt: created.toUtc(),
       installId: map['install_id'] ?? '',
       counts: counts,
+      hasUsage: await _hasUsage(),
     );
+  }
+
+  /// BR-USAGE-05: backups made before F-017 change 6 have no usage numbers
+  /// (no `usage_since`; older schemas no usage table at all).
+  Future<bool> _hasUsage() async {
+    try {
+      final row = await _db
+          .customSelect(
+            'SELECT 1 FROM restore.app_settings '
+            "WHERE key = 'usage_since' LIMIT 1",
+          )
+          .getSingleOrNull();
+      return row != null;
+    } on SqliteException {
+      return false;
+    }
   }
 
   Future<void> _attach(File file, String password, String name) async {
