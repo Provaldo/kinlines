@@ -3094,11 +3094,19 @@
   "@tour_upcomingAddBody": {
     "description": "Upcoming tour: the + button. (F-014 change 1)"
   },
+  "tour_settingsCirclesTitle": "Circles",
+  "@tour_settingsCirclesTitle": {
+    "description": "Settings tour: Circles. (F-014 change 3)"
+  },
+  "tour_settingsCirclesBody": "Who belongs together: friends, family, work. Add, rename, turn off or pause a circle.",
+  "@tour_settingsCirclesBody": {
+    "description": "Settings tour: Circles. (F-014 change 3)"
+  },
   "tour_settingsGoalsTitle": "Contact goals",
   "@tour_settingsGoalsTitle": {
     "description": "Settings tour: Contact goals. (F-014 change 1)"
   },
-  "tour_settingsGoalsBody": "How often per circle.",
+  "tour_settingsGoalsBody": "How often you want to be in touch with each circle.",
   "@tour_settingsGoalsBody": {
     "description": "Settings tour: Contact goals. (F-014 change 1)"
   },

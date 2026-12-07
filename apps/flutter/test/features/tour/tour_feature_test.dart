@@ -40,6 +40,7 @@ void main() {
     ],
     TourPart.upcoming: ['Your month', 'Plan ahead', 'Add a reconnect'],
     TourPart.settings: [
+      'Circles',
       'Contact goals',
       'Reminders',
       'Keep it private',
