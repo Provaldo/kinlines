@@ -1,8 +1,7 @@
 # F-014 — Onboarding tour
 
-- **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25). **Change 1 (tour v2): Approved
-  (owner, 2026-12-03); built 2026-12-06, phone check passed 2026-12-07. Change 2: Approved (owner, 2026-12-07),
-  phone check pending**
+- **Status:** Done (approved 2026-11-23; tour v2 and changes 2–3 passed on the phone 2026-12-07;
+  iPhone with the M9 release)
 - **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
 - **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013, ADR-0022,
@@ -41,13 +40,13 @@ Built in-house (an overlay + a painter cutting the hole around a target widget's
 App setting `tour_completed` (true once Done or Skipped). No other storage; sample data lives in memory.
 
 ## Acceptance criteria
-- [ ] **AC1** — First launch starts the tour; after Done or a confirmed Skip it never starts again by itself.
-- [ ] **AC2** — Each step dims the page, spotlights its element and shows its tip; only Next / Skip respond.
-- [ ] **AC3** — Skip asks for confirmation; "Continue tour" returns to the same step.
-- [ ] **AC4** — The tour shows sample people; the real database is untouched (no rows read or written).
-- [ ] **AC5** — Settings → Take the tour replays it; leaving shows the real data again.
-- [ ] **AC6** — The Contact goals step explains per-circle goals, on/off and frequency.
-- [ ] **AC7** — ADR-0013: TalkBack, 200% text, light/dark, Greek, reduced motion.
+- [x] **AC1** — First launch starts the tour; after Done or a confirmed Skip it never starts again by itself.
+- [x] **AC2** — Each step dims the page, spotlights its element and shows its tip; only Next / Skip respond.
+- [x] **AC3** — Skip asks for confirmation; "Continue tour" returns to the same step.
+- [x] **AC4** — The tour shows sample people; the real database is untouched (no rows read or written).
+- [x] **AC5** — Settings → Take the tour replays it; leaving shows the real data again.
+- [x] **AC6** — The Contact goals step explains per-circle goals, on/off and frequency.
+- [x] **AC7** — ADR-0013: TalkBack, 200% text, light/dark, Greek, reduced motion.
 
 ## Steps (draft for owner review)
 12 steps, each on the real page with the sample data (Anna Berg — close friends, overdue, birthday in 5 days, a
