@@ -111,11 +111,12 @@ l10n pass.
 | C Upcoming | 1 | Calendar | Your month / Ο μήνας σου | Dots show what's on each day; tap a day to see it. / Οι τελείες δείχνουν τι έχει κάθε μέρα· πάτα μια μέρα για να τη δεις. |
 | | 2 | Plan your week | Plan ahead / Σχεδίασε από πριν | Choose who to see this week. / Διάλεξε ποιους θα δεις αυτή την εβδομάδα. |
 | | 3 | + | Add a reconnect / Πρόσθεσε επανασύνδεση | Pick someone and a day. / Διάλεξε άτομο και μέρα. |
-| C Settings | 1 | Contact goals | Contact goals / Στόχοι επικοινωνίας | How often per circle. / Πόσο συχνά ανά κύκλο. |
-| | 2 | Reminders | Reminders / Υπενθυμίσεις | When reminders arrive. / Πότε έρχονται οι υπενθυμίσεις. |
-| | 3 | Security | Keep it private / Κράτα τα για σένα | Lock Circles with a PIN or your fingerprint. / Κλείδωσε το Circles με PIN ή με το δακτυλικό σου αποτύπωμα. |
-| | 4 | Backup & data | Keep a copy / Κράτα αντίγραφο | Back up your data with a password and restore it on a new phone. / Κάνε αντίγραφο των δεδομένων σου με κωδικό και επανάφερέ τα σε νέο κινητό. |
-| | 5 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
+| C Settings | 1 | Circles | Circles / Κύκλοι | Who belongs together: friends, family, work. Add, rename, turn off or pause a circle. / Ποιοι ανήκουν μαζί: φίλοι, οικογένεια, δουλειά. Πρόσθεσε, μετονόμασε, απενεργοποίησε ή βάλε σε παύση έναν κύκλο. |
+| | 2 | Contact goals | Contact goals / Στόχοι επικοινωνίας | How often you want to be in touch with each circle. / Πόσο συχνά θέλεις να τα λέτε με κάθε κύκλο. |
+| | 3 | Reminders | Reminders / Υπενθυμίσεις | When reminders arrive. / Πότε έρχονται οι υπενθυμίσεις. |
+| | 4 | Security | Keep it private / Κράτα τα για σένα | Lock Circles with a PIN or your fingerprint. / Κλείδωσε το Circles με PIN ή με το δακτυλικό σου αποτύπωμα. |
+| | 5 | Backup & data | Keep a copy / Κράτα αντίγραφο | Back up your data with a password and restore it on a new phone. / Κάνε αντίγραφο των δεδομένων σου με κωδικό και επανάφερέ τα σε νέο κινητό. |
+| | 6 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
 
 **Data:** `tour_completed` becomes a set of seen parts (`tour_seen`: `welcome`, `map`, `reach_out`, `people`, `person`,
 `upcoming`, `settings`); an existing `tour_completed = true` counts as all seen (no tours pop up for current users).
@@ -148,3 +149,9 @@ user's data in it too: **Security** (`settings-security`) and **Backup & data** 
 (table above); "Any time" moves to step 5. Other Settings rows keep their (i) info buttons (polish #16).
 - [x] **AC13** — Settings' part has 5 steps: Contact goals, Reminders, Keep it private, Keep a copy, Any time; each
   spotlights its row.
+
+## Change 3 (owner, phone check 2026-12-07): Circles first in the Settings part
+Circles is one of the most important settings, and seeing it right before Contact goals makes the difference clear:
+a circle is *who* belongs together, its goal is *how often* to be in touch. Circles (`settings-circles`) becomes step 1
+of the Settings part (6 steps); the Contact goals text says "with each circle".
+- [x] **AC14** — Settings' part: Circles, Contact goals, Reminders, Keep it private, Keep a copy, Any time.

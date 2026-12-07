@@ -160,6 +160,12 @@ List<TourStep> tourPartSteps(
     TourPart.settings => [
       step(
         RoutePaths.settings,
+        'settings-circles',
+        l10n.tour_settingsCirclesTitle,
+        l10n.tour_settingsCirclesBody,
+      ),
+      step(
+        RoutePaths.settings,
         'settings-goals',
         l10n.tour_settingsGoalsTitle,
         l10n.tour_settingsGoalsBody,
