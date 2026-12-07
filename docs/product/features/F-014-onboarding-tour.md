@@ -1,7 +1,8 @@
 # F-014 — Onboarding tour
 
 - **Status:** In progress (approved by the owner 2026-11-23; built 2026-11-25). **Change 1 (tour v2): Approved
-  (owner, 2026-12-03); built 2026-12-06, phone check pending**
+  (owner, 2026-12-03); built 2026-12-06, phone check passed 2026-12-07. Change 2: Approved (owner, 2026-12-07),
+  phone check pending**
 - **Milestone:** M9 (can move earlier; it doesn't depend on M6–M8)
 - **Personas:** P1, P2
 - **Related:** F-008 (Contact goals page), F-009 (Reach out), design/reference-app.md, ADR-0013, ADR-0022,
@@ -112,7 +113,9 @@ l10n pass.
 | | 3 | + | Add a reconnect / Πρόσθεσε επανασύνδεση | Pick someone and a day. / Διάλεξε άτομο και μέρα. |
 | C Settings | 1 | Contact goals | Contact goals / Στόχοι επικοινωνίας | How often per circle. / Πόσο συχνά ανά κύκλο. |
 | | 2 | Reminders | Reminders / Υπενθυμίσεις | When reminders arrive. / Πότε έρχονται οι υπενθυμίσεις. |
-| | 3 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
+| | 3 | Security | Keep it private / Κράτα τα για σένα | Lock Circles with a PIN or your fingerprint. / Κλείδωσε το Circles με PIN ή με το δακτυλικό σου αποτύπωμα. |
+| | 4 | Backup & data | Keep a copy / Κράτα αντίγραφο | Back up your data with a password and restore it on a new phone. / Κάνε αντίγραφο των δεδομένων σου με κωδικό και επανάφερέ τα σε νέο κινητό. |
+| | 5 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
 
 **Data:** `tour_completed` becomes a set of seen parts (`tour_seen`: `welcome`, `map`, `reach_out`, `people`, `person`,
 `upcoming`, `settings`); an existing `tour_completed = true` counts as all seen (no tours pop up for current users).
@@ -121,11 +124,11 @@ l10n pass.
 the first time its page opens after the map, until seen; Skip marks only that part as seen.
 
 **Acceptance criteria (change 1):**
-- [ ] **AC8** — First launch shows Welcome + the map (6 steps) and nothing else.
-- [ ] **AC9** — Opening People for the first time afterwards starts its 3 steps; the second time, nothing.
-- [ ] **AC10** — Settings → Take the tour → People replays only the People part.
-- [ ] **AC11** — Users who already finished the old tour see no tour after the update.
-- [ ] **AC12** — ADR-0013 as AC7.
+- [x] **AC8** — First launch shows Welcome + the map (6 steps) and nothing else.
+- [x] **AC9** — Opening People for the first time afterwards starts its 3 steps; the second time, nothing.
+- [x] **AC10** — Settings → Take the tour → People replays only the People part.
+- [x] **AC11** — Users who already finished the old tour see no tour after the update.
+- [x] **AC12** — ADR-0013 as AC7.
 
 **Decisions (owner, 2026-12-03):** each tab's part starts by itself on the first visit; the texts are fine. The
 Upcoming part follows F-021 (calendar, Plan your week, +).
@@ -138,3 +141,10 @@ Upcoming part follows F-021 (calendar, Plan your week, +).
 - A person's part shows the sample person (Anna), not the page that was opened.
 - Sample data: Anna's reconnect is due today (not in 2 days), so her Reach out card has the ⋮ for step C-3.
 - "Plan your week" only shows while the weekly plan is on (a fresh install's default, as in the sandbox).
+
+## Change 2 (owner, phone check 2026-12-07): Security and Backup in the Settings part
+The Settings part explained only Contact goals and Reminders. The owner wants the two sections that protect the
+user's data in it too: **Security** (`settings-security`) and **Backup & data** (`settings-backup`), as steps 3 and 4
+(table above); "Any time" moves to step 5. Other Settings rows keep their (i) info buttons (polish #16).
+- [x] **AC13** — Settings' part has 5 steps: Contact goals, Reminders, Keep it private, Keep a copy, Any time; each
+  spotlights its row.

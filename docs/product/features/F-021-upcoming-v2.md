@@ -1,6 +1,6 @@
 # F-021 — Upcoming v2: "act now" vs "plan ahead", same look, calendar first
 
-- **Status:** In progress (built 2026-12-03; phone check pending)
+- **Status:** Done (phone checks 2026-12-05/06)
 - **Milestone:** M10 (phone polish pass, findings #20 and #30)
 - **Personas:** P1, P2
 - **Related:** F-004 (Upcoming), F-006 (follow-ups, BR-FU-03, BR-FU-06), F-009 (Reach out), F-016 (weekly planning),
