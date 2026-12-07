@@ -1,6 +1,6 @@
 # F-017 — Your usage and feedback
 
-- **Status:** In progress (approved by the owner 2026-12-06; built 2026-12-06 in two parts; phone check pending)
+- **Status:** Done (approved 2026-12-06; phone checks passed 2026-12-07)
 - **Milestone:** M10
 - **Personas:** P1, P3 (the friends in the test), the owner (product decisions)
 - **Related:** ADR-0023, ADR-0019 (no INTERNET), ADR-0015 (settings), F-013 (backup / delete all),
@@ -99,23 +99,23 @@ can help without giving up my privacy.
 BR-USAGE-01 … BR-USAGE-06.
 
 ## Acceptance criteria
-- [ ] **AC1** — Opening the app on 3 different days and visiting People twice shows "3 days" in its week and People
+- [x] **AC1** — Opening the app on 3 different days and visiting People twice shows "3 days" in its week and People
   with 2. (BR-USAGE-01/02)
-- [ ] **AC2** — Logging an interaction for Ann adds 1 to "interaction logged"; nothing stored or shown contains "Ann"
+- [x] **AC2** — Logging an interaction for Ann adds 1 to "interaction logged"; nothing stored or shown contains "Ann"
   or any other name, note or date. (BR-USAGE-01)
-- [ ] **AC3** — Changing the language adds 1 to "language" under settings changed, without the language picked.
-- [ ] **AC4** — Features with no count since counting started are listed under Not used yet.
-- [ ] **AC5** — Preview shows the whole text to be shared; Share opens the share sheet with exactly that text; the
+- [x] **AC3** — Changing the language adds 1 to "language" under settings changed, without the language picked.
+- [x] ~~**AC4** — Features with no count since counting started are listed under Not used yet.~~ (removed by change 3)
+- [x] **AC5** — Preview shows the whole text to be shared; Share opens the share sheet with exactly that text; the
   app has no INTERNET permission and sends nothing itself. (BR-USAGE-03)
-- [ ] **AC6** — Count my usage off → nothing more is counted, the counts so far stay and can still be shared; on again
+- [x] **AC6** — Count my usage off → nothing more is counted, the counts so far stay and can still be shared; on again
   carries on from them. Reset asks, then deletes and restarts. (BR-USAGE-04)
-- [ ] **AC7** — Day 60 after `usage_since`: the invitation card shows on Reach out; Review opens Your usage; Not now
+- [x] **AC7** — Day 60 after `usage_since`: the invitation card shows on Reach out; Review opens Your usage; Not now
   and Don't ask again hide it as in BR-USAGE-06; it never shows while counting is off.
 - [x] ~~**AC8** — A backup doesn't contain usage counts or usage settings~~ (replaced by AC16, change 6); Delete all
   data clears them. (BR-USAGE-05)
-- [ ] **AC9** — The tour's sample pages count nothing. Migration v16 → v17 keeps all data.
-- [ ] **AC10** — ADR-0013: TalkBack, 200% text, light / dark, Greek.
-- [ ] **AC11** — The invitation card, the top of Your usage and the preview each say: nothing about the people in
+- [x] **AC9** — The tour's sample pages count nothing. Migration v16 → v17 keeps all data.
+- [x] **AC10** — ADR-0013: TalkBack, 200% text, light / dark, Greek.
+- [x] **AC11** — The invitation card, the top of Your usage and the preview each say: nothing about the people in
   your app (change 2: not "completely anonymous"; an email shows the sender), you see
   exactly what is sent, used only to make the app more useful, the developer would appreciate the help, and only
   counts are kept, never the items (en, el).

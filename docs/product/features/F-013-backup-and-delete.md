@@ -1,6 +1,6 @@
 # F-013 — Backup, restore and delete all data
 
-- **Status:** In progress
+- **Status:** Done (phone checks passed 2026-12-07; iPhone checks with the M9 release)
 - **Milestone:** M8
 - **Personas:** P1, P2
 - **Related:** ADR-0021, ADR-0003 (local-first), ADR-0009 (encrypted DB), ADR-0019 (no INTERNET, incoming files),
@@ -87,29 +87,29 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
 BR-BACKUP-01 … 07 (Approved), BR-DATA-02 (Approved, replaces the "delete all data" part of BR-DATA-01).
 
 ## Acceptance criteria
-- [ ] **AC1** — Back up now with a matching ≥ 8-character password creates a `.circlesbackup` file that can be saved
+- [x] **AC1** — Back up now with a matching ≥ 8-character password creates a `.circlesbackup` file that can be saved
   to device or shared; `last_backup_at` updates; the temporary copy is deleted. (BR-BACKUP-01/02)
-- [ ] **AC2** — The file can't be opened without the password (it isn't a readable SQLite file and no plain text
+- [x] **AC2** — The file can't be opened without the password (it isn't a readable SQLite file and no plain text
   from the data appears in its bytes — test with a known name).
-- [ ] **AC3** — Restoring a backup with the right password shows its date and counts; a wrong password or another
+- [x] **AC3** — Restoring a backup with the right password shows its date and counts; a wrong password or another
   file says so and changes nothing.
-- [ ] **AC4** — Merge into an empty app gives exactly the backup's data (round trip of every table, Greek text).
-- [ ] **AC5** — Merge into existing data: rows only in the backup are added; rows in both keep the newer
+- [x] **AC4** — Merge into an empty app gives exactly the backup's data (round trip of every table, Greek text).
+- [x] **AC5** — Merge into existing data: rows only in the backup are added; rows in both keep the newer
   `updated_at`; rows only here are kept; deletions newer in the backup are applied; default circles are matched by
   their key; nothing is duplicated when the same backup is merged twice. (BR-BACKUP-03)
-- [ ] **AC6** — A merged backup from another install drops its people's phone-contact links (F-010) and keeps this
+- [x] **AC6** — A merged backup from another install drops its people's phone-contact links (F-010) and keeps this
   phone's settings; one from this install keeps the links. (BR-BACKUP-03/05)
-- [ ] **AC7** — Replace is reachable only through *Replace my data instead…* and enabled only after typing the
+- [x] **AC7** — Replace is reachable only through *Replace my data instead…* and enabled only after typing the
   confirmation word; Cancel has default focus; it replaces all data and keeps this phone's security / device
   settings. (BR-BACKUP-04/05)
-- [ ] **AC8** — A failed or interrupted restore (bad file, error halfway, app killed) leaves the data exactly as
+- [x] **AC8** — A failed or interrupted restore (bad file, error halfway, app killed) leaves the data exactly as
   before. (BR-BACKUP-07)
-- [ ] **AC9** — An older backup restores after upgrading; a newer one is refused with "Update the app". (BR-BACKUP-06)
-- [ ] **AC10** — After a restore, reminders match the restored data (F-007).
-- [ ] **AC11** — Delete all data, after typing the word (and the app lock if on), leaves an app identical to a fresh
+- [x] **AC9** — An older backup restores after upgrading; a newer one is refused with "Update the app". (BR-BACKUP-06)
+- [x] **AC10** — After a restore, reminders match the restored data (F-007).
+- [x] **AC11** — Delete all data, after typing the word (and the app lock if on), leaves an app identical to a fresh
   install: seeded circles only, no settings, no PIN, no scheduled notifications, a new database key. (BR-DATA-02)
-- [ ] **AC12** — Back up, Replace and Delete all ask for the app lock first when it's on. (BR-LOCK-06)
-- [ ] **AC13** — ADR-0013: TalkBack, 200% text, light/dark, Greek on all new screens.
+- [x] **AC12** — Back up, Replace and Delete all ask for the app lock first when it's on. (BR-LOCK-06)
+- [x] **AC13** — ADR-0013: TalkBack, 200% text, light/dark, Greek on all new screens.
 
 ## Test plan
 - Unit: merge rules (BR-BACKUP-03) table by table on in-memory databases; confirmation-word matching (Greek accents,
