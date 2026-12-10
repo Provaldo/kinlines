@@ -28,3 +28,4 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0021](0021-backup-format.md) | Backup file format and saving / opening files | Product + Flutter | Accepted |
 | [0022](0022-tour-sandbox.md) | Onboarding tour: real pages in a sandbox with sample data | Product + Flutter | Accepted |
 | [0023](0023-on-device-usage-counts.md) | On-device usage counts, shared only by the user | Product + Flutter | Accepted |
+| [0024](0024-usage-reports-to-own-endpoint.md) | Usage reports sent by the app to our own endpoint | Product + Flutter + service | Proposed |
