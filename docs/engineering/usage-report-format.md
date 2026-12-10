@@ -75,7 +75,16 @@ parts from the lists above; `comment` at most 2 000 characters. Anything else is
 as received, one row per (`report`, `until`), without the IP; each row is deleted 6 months after it arrived.
 Totals without the report id are kept (threat model Q4).
 
+The comment is the only free text (threat model T19, T21):
+- Cleaned, not refused: Unicode NFC; control characters removed except line breaks; bidi controls
+  (U+202A–U+202E, U+2066–U+2069) and zero-width spaces removed (the zero-width joiner stays); then the 2 000 limit.
+- Flagged, not refused: a `flags` column lists `markup`, `formula`, `script` or `prompt` when the comment looks like
+  one. The sender gets 201 either way.
+- The `400 invalid` answer's body is `{"code":"invalid","message":"Please don't do that. You know what you did. :)"}`.
+  The app never sends an invalid report, so users never see it.
+
 ## Processing
 An insights script on the owner's computer reads the stored reports and writes a report: weeks still active, use
-per feature, never used, ratings per part and how they change, all comments. Cells starting with `= + - @` are
-escaped (threat model T19).
+per feature, never used, ratings per part and how they change, all comments (flagged ones marked). Cells
+starting with `= + - @`, tab or CR are escaped; HTML output escapes the text (threat model T19). If an AI
+summarises comments, it follows T21: quoted data, no tools or accounts, the owner reads the result.

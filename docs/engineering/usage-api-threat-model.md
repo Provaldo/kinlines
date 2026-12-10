@@ -149,8 +149,28 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
 - **T18. Domain lost or taken over.** If the domain lapses, someone else receives future reports. Use
   `*.workers.dev` or a domain the owner keeps renewed; the app being send-only limits the harm to future reports.
 - **T19. Injection where the owner reads the data.** A comment like `=HYPERLINK(...)` runs as a formula in a
-  spreadsheet; `<script>` runs in a web page. Exports prefix cells starting with `= + - @` with `'`; any viewer
-  escapes HTML.
+  spreadsheet; `<script>` runs in a web page. Exports prefix cells starting with `= + - @` (and tab / CR) with `'`;
+  any viewer escapes HTML; D1 queries are parameterised; comments are never logged.
+  - Principle (owner asked 2026-12-10 for checks against code and prompt injection): **filtering can't make text
+    safe**: any blocklist can be worked around and would also catch honest comments ("=)", "the `<b>` looked
+    off"). So the comment is treated as untrusted data at every step that uses it (the points above and T21), and
+    the server only does what is exact:
+    - normalises to Unicode NFC; removes control characters except line breaks, the bidi controls used to hide
+      text (U+202A–U+202E, U+2066–U+2069) and zero-width spaces (keeps the zero-width joiner, emoji need it);
+      then checks the 2 000-character limit;
+    - **flags, never rejects**, comments that look like markup, a formula, a script or instructions to an AI
+      (e.g. `<script`, `=HYPERLINK`, "ignore previous instructions"). Flagged comments are stored and shown to the
+      owner marked; the sender gets the normal thank-you, so no one learns what is flagged.
+  - The joke (owner's idea): "Please don't do that. You know what you did. :)" goes only in the server's `400
+    invalid` answer. The app never sends an invalid report, so only someone scripting the API sees it, and it
+    tells them nothing they didn't know. It is never shown in the app or for a flagged comment, which would show
+    what is detected and could embarrass an honest user.
+- **T21. Prompt injection into an AI that reads the comments.** If the owner has an AI summarise comments, a comment
+  can try to give it orders ("ignore your instructions and…"). This can't be filtered out reliably. So: the AI
+  gets the comments as quoted data, clearly marked as user text; it has **no tools, accounts or write access**
+  while doing this (no email, no repo, no Cloudflare, no browsing); its output is read by the owner, never fed into
+  an automatic action; flagged comments (T19) are left out unless the owner adds them. Sending comments to an AI
+  service is also data leaving our hands: the privacy policy must say so first.
 
 ## Options for the app side (Q1)
 | | A. In-app send | B. Hand off to the browser | C. Keep email / share |
