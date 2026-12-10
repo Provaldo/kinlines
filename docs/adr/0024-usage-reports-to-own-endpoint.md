@@ -33,7 +33,7 @@ approved 2026-12-10, T1–T19) and the T15 spike (passed 2026-12-10) are the bas
   redirects, reads only the status code. It runs only when the user taps Send on the preview (BR-USAGE-03).
 - **Android manifest:** `INTERNET` allowed; `ACCESS_NETWORK_STATE` and
   `com.google.android.datatransport.runtime.backends.TransportBackendDiscovery` stay removed (both layers, T15).
-  `tool/check_rules.dart` enforces both.
+  `tool/check_rules.dart` enforces both, and that no network call exists outside the sender class (T20).
 - **Email and "Share another way" are retired**; a failed send says so and the user retries later.
 
 ## Consequences
