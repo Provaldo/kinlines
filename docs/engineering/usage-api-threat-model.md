@@ -1,6 +1,6 @@
 # Threat model — sending usage reports to a server (F-017)
 
-- **Status:** Approved by the owner (2026-12-10). T15 spike passed (2026-12-10). Next: the ADR.
+- **Status:** Approved by the owner (2026-12-10). T15 spike passed (2026-12-10). Decided in ADR-0024.
 - **Date:** 2026-12-07
 - **Related:** F-017 (changes 1–2), ADR-0019 (no `INTERNET`), ADR-0023, BR-USAGE-03,
   [usage-report-format](usage-report-format.md), [security-privacy](security-privacy.md)
@@ -89,6 +89,7 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
   to nothing, deleted by Delete all data, and not in backups. Keep it that way; never add device ids.
 - **T9. Personal data in the comment.** The preview already shows it. Add a hint under the comment field ("Please
   don't write names or private details"). Stored as is, readable only by the owner.
+  Encrypting it in the app for the owner only was offered and not chosen (owner, 2026-12-10): HTTPS only.
 - **T10. Reading the data back.** The Worker has **no read endpoint**. Owner reads D1 through Cloudflare
   (dashboard or `wrangler`) with 2FA, or a page behind Cloudflare Access. Nothing public.
 - **T11. Responses leaking details.** Errors return a status and a short code (`invalid`, `too_large`,
@@ -134,6 +135,13 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
     it goes in the QA checklist of the feature.
   - iOS: ML Kit isn't used there (Apple Vision), but iOS has no network permission to remove, so every new
     package is checked for network code before it's added (already ADR-0019 policy).
+- **T20. `INTERNET` raises the stakes of any other bug.** Without it, even a fully compromised app (say, a
+  malicious QR or `.vcf` exploiting a parser bug) could not send anything off the phone. With it, it could.
+  Mitigations: parsers stay in pure Dart (no native parsing of untrusted input), new packages are checked for
+  network code (ADR-0019 policy), `tool/check_rules.dart` flags any second network call site outside the one
+  sender class. The manifest blocks (T15) are build settings, not running code: nothing on the phone can switch
+  them back on; only a change to our build (T17, caught in review and CI) or a library update (caught by
+  `check_rules.dart`) could.
 - **T16. HTTP code supply chain.** Use `dart:io` `HttpClient` (no new package). Worker: no npm runtime
   dependencies beyond Cloudflare's own types; lockfile and Dependabot.
 - **T17. Account takeover (A7).** 2FA on Cloudflare and GitHub; a scoped API token for deploys, stored as a GitHub
