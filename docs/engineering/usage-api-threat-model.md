@@ -135,8 +135,15 @@ log; the page reads it with JavaScript. A report is ~1–3 KB, well within URL l
 (Q2) and the signature travels with it, so the page can't change it unnoticed. The page removes the fragment
 from the address bar and browser history (`history.replaceState`) as soon as it has read it.
 
-Recommendation: **B** if keeping "the app has no internet" matters for the product promise; **A** otherwise, with
-T15's spike as a hard gate.
+With B the user *can* edit the link, but an edited report no longer matches its signature and the server rejects
+it. The page itself is a second target: it must show the report as text only (the comment could hold HTML), load
+no other scripts, and have a strict Content-Security-Policy. That is easy for one static page, but it is one more
+thing to keep safe, and the user can still close the tab, share the link or never tap Send.
+
+Recommendation (updated 2026-12-10, after the owner asked for seamless and least exposure): **A**. One tap, nothing
+the user can get wrong, nothing extra to host. Its one real risk is T15, so the T15 spike is a hard gate, and
+`tool/check_rules.dart` keeps `ACCESS_NETWORK_STATE` and the telemetry transport removed. The app's network code is
+one send-only class with one address, which is easy to show and audit in place of "no `INTERNET`".
 
 ## Privacy and legal
 - The privacy policy (M9) must say: what a report contains, that it goes to Cloudflare (US company, EU data
@@ -155,14 +162,20 @@ T15's spike as a hard gate.
 - **Q6 — Email and "Share another way" are retired** once the server works. If sending fails, the app says so and
   the user tries again later; no fallback.
 
+- **Q3 — `*.workers.dev`**, free (owner, 2026-12-10: likely ≤ 10 users). Moving to an own domain later is a new app
+  version with the new address; the old Worker keeps running until every install has updated.
+- **Q4 — Every report is kept, each for 6 months** after it arrives, so ratings, comments and sizes (which a report
+  only holds for "now") can be compared over time. Aggregated numbers with no report id are kept for good (not
+  personal data). A scheduled Worker job deletes expired rows daily.
+- **Q5 — An insights script first**: pulls D1 and writes a report (weeks still active, used / never used per
+  feature, ratings per part and how they change, all comments). A private dashboard later only if needed. Its
+  output follows T19 and stays on the owner's computer.
+- **Privacy policy** on GitHub Pages (as for the owner's other app). The Circles repo is private, and Pages on
+  the free plan needs a public repo, so it goes in a small separate public repo (e.g. `circles-privacy`).
+
 **Still open:**
-1. **Q1 — In-app send (A) or browser hand-off (B)?**
-2. **Q3 — Address:** `*.workers.dev` or an own domain.
-3. **Q4 — Retention.** Proposed: keep only the **latest report per install** (each report already holds the whole
-   history since `since`), delete an install's report 12 months after it was last sent; keep aggregated numbers
-   with no report id for good (not personal data).
-4. **Q5 — Reading the data.** Proposed: start with a script that pulls D1 and writes an insights report
-   (week-3 retention, used / never used, ratings, comments); a private dashboard later if needed.
+1. **Q1 — In-app send (A) or browser hand-off (B)?** Owner prefers seamless, least exposure; recommendation now
+   **A** (see below), waiting for confirmation.
 
 ## Next steps after approval
 1. Spike for T15 (only if Q1 = A).
