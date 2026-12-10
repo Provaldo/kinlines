@@ -21,3 +21,7 @@ Option 1. On-device SQLite encrypted at rest, key in the platform keystore. The 
 ## Consequences
 - No network code in v1, and the simplest privacy policy ("data never leaves your device unless you export it").
 - Backup/export (F-013) is essential before public release.
+
+## Amendment (2026-12-10): ADR-0024
+"No network code in v1" now has one exception: the usage report, sent to our own endpoint only when the user
+taps Send (ADR-0024). People's data still never leaves the device unless the user exports it.

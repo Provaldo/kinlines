@@ -1,20 +1,30 @@
 # Usage report format (F-017)
 
-What a user sends from Settings → Your usage (ADR-0023, BR-USAGE-03). Framework-agnostic: any app version or
+What a user sends from Settings → Your usage (ADR-0023, ADR-0024, BR-USAGE-03). Framework-agnostic: any app version or
 port must produce exactly this. The Flutter builder is `features/usage/domain/usage_report.dart`, with a contract
 test (`test/features/usage/domain/usage_report_test.dart`).
 
-## The message
-- **Subject** (email): always `[Circles usage] v1` — English, whatever the app language, so a mail rule can pick
-  reports out. `v1` is the format version below.
-- **Body**: the JSON between two marker lines, nothing else:
-  ```
-  ----- BEGIN CIRCLES USAGE -----
-  { ...JSON... }
-  ----- END CIRCLES USAGE -----
-  ```
-  The same body goes through "Share another way" (WhatsApp, etc.), so a script can find a report in any message.
-- Sent by email to `provaldo.code@gmail.com` (the user's email app, `mailto:`); the user taps Send there.
+## How it is sent (ADR-0024, F-017 change 7)
+- **Request:** `POST https://<usage server>/v1/reports` over HTTPS only, after the user taps Send.
+  - Body: the JSON below, UTF-8, exactly the bytes shown under "Show the exact data". At most 16 KB.
+  - `Content-Type: application/json`
+  - `X-Circles-Key`: this install's public key, ECDSA P-256, SubjectPublicKeyInfo DER, base64 (standard
+    alphabet, `=` padding).
+  - `X-Circles-Signature`: ECDSA P-256 with SHA-256 over the exact body bytes, DER-encoded, base64.
+- **Key:** made once per install in secure hardware (Android Keystore, iOS Secure Enclave), never exported or
+  backed up; Delete all data deletes it. The server stores the public key with the first report of a `report` id
+  (trust on first use) and refuses later reports for that id signed by another key.
+- **Answer:** the app reads the status code only, follows no redirects.
+  | Status | Body `code` | Meaning | App shows |
+  |---|---|---|---|
+  | 201 | — | Stored (or replaced the same `report` + `until`) | Thank you |
+  | 400 | `invalid` | Not format 1, a field out of range, unknown top-level field | Couldn't send |
+  | 401 | `bad_signature` | Signature doesn't match the body, or the key isn't the one registered for this id | Couldn't send |
+  | 413 | `too_large` | Body over 16 KB | Couldn't send |
+  | 429 | `rate_limited` | Too many reports from this connection, or the daily cap is reached | Couldn't send |
+  | other / no answer | — | Server or network down | Couldn't send |
+- Email (`[Circles usage] v1` subject, BEGIN / END marker lines) was the transport before change 7; readers of old
+  emailed reports can still find the JSON between the markers.
 
 ## JSON, format 1
 | Field | Type | Meaning |
@@ -58,6 +68,14 @@ ignore keys they don't know).
 }
 ```
 
-## Processing (later)
-A Gmail filter on the subject plus a script that parses the JSON between the markers into a sheet (one row per
-report, one row per report × week × key) is planned but not built yet (owner, 2026-12-06).
+## Validation and storage (the server)
+Format 1 only; `report` a UUID; `since` / `until` real dates, `since` ≤ `until`; `weeks` in order with
+`0 ≤ days ≤ of ≤ 7`; keys match `^[a-z_]+(\.[a-z_]+)*$`; counts are whole numbers from 0 to 10 000; ratings and
+parts from the lists above; `comment` at most 2 000 characters. Anything else is refused, never repaired. Stored
+as received, one row per (`report`, `until`), without the IP; each row is deleted 6 months after it arrived.
+Totals without the report id are kept (threat model Q4).
+
+## Processing
+An insights script on the owner's computer reads the stored reports and writes a report: weeks still active, use
+per feature, never used, ratings per part and how they change, all comments. Cells starting with `= + - @` are
+escaped (threat model T19).

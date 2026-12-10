@@ -45,3 +45,7 @@ only when the user ticks **Usage numbers** in the restore question, and then rep
 adding counts up would double them when a phone restores its own backup. The backup stays encrypted with the
 user's password and leaves the phone only when the user saves or shares it (BR-BACKUP-01), so the promise of this
 ADR holds. Rules: BR-BACKUP-05, BR-USAGE-05. The "excluded from backups" follow-up above no longer applies.
+
+## Amendment (2026-12-10): ADR-0024
+Reports no longer go through email or the share sheet: the app sends them to our own endpoint when the user taps
+Send (ADR-0024). Counting, the fixed key list and "nothing leaves without the user's tap" are unchanged.

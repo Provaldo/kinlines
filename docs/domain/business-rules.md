@@ -332,10 +332,12 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   setting values or any other content.
 - **BR-USAGE-02** (Approved, F-017): A day counts as "used" when the app came to the foreground that day. Weeks are
   counted from `usage_since` (week 1 = its first 7 days). The tour's sample pages count nothing.
-- **BR-USAGE-03** (Approved, F-017): Nothing leaves the phone except through the share sheet after the user taps Share
-  on the preview, which shows the exact data. The report (JSON, format in `engineering/usage-report-format.md`) is
-  built from the counts, sizes (numbers of people, circles, open follow-ups), the version, a random report id and
-  the user's own answers; the comment is the user's own text. Feedback answers are not kept after sharing. A report
+- **BR-USAGE-03** (Approved, F-017, ADR-0024): Nothing leaves the phone except when the user taps Send on the
+  preview, which shows the exact data; the app then sends that report once, over HTTPS, to the usage server, signed
+  with this install's key. Nothing is sent in the background or retried by itself. The report (JSON, format in
+  `engineering/usage-report-format.md`) is built from the counts, sizes (numbers of people, circles, open
+  follow-ups), the version, a random report id and the user's own answers; the comment is the user's own text
+  (at most 2 000 characters). Feedback answers are cleared after a successful send and kept if it fails. A report
   needs an answer for every part ("Not sure" and "Haven't tried it" count); the comment stays optional (owner,
   2026-12-06).
 - **BR-USAGE-04** (Approved, F-017): Counting is on by default. Turning it off stops counting and keeps the counts
