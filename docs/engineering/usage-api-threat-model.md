@@ -57,7 +57,7 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
 - **T1. Anyone can post reports.** The URL is in the APK. A secret in the app can be extracted in minutes, so it
   only stops casual scripts. Real device attestation (Play Integrity, App Attest) needs Google / Apple network
   calls from the app and the server: a new third party and more data leaving the phone, against ADR-0023.
-  - Mitigation options (owner decides, Q2):
+  - Mitigation options (owner chose the per-install key, Q2):
     - **Invite codes** for the friends test: the owner gives each friend a short code; the server only accepts
       reports with a known code. Strongest and simple, but a code links a report to a person the owner knows
       (the reports stop being anonymous to the owner, as with email today).
@@ -131,7 +131,9 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
 | Work | Small app change + Worker | Worker + one static page, app opens a URL (`url_launcher`, already used) | None |
 
 The report travels in the URL **fragment** (`#…`), which browsers never send to the server, so it isn't in any
-log; the page reads it with JavaScript. A report is ~1–3 KB, well within URL limits.
+log; the page reads it with JavaScript. A report is ~1–3 KB, well within URL limits. The app signs the report
+(Q2) and the signature travels with it, so the page can't change it unnoticed. The page removes the fragment
+from the address bar and browser history (`history.replaceState`) as soon as it has read it.
 
 Recommendation: **B** if keeping "the app has no internet" matters for the product promise; **A** otherwise, with
 T15's spike as a hard gate.
@@ -145,16 +147,22 @@ T15's spike as a hard gate.
   the people in your app").
 - Play Store Data safety form changes from "no data collected" to "app activity, optional, not shared".
 
-## Decisions needed from the owner
-1. **Q1 — In-app send (A) or browser hand-off (B)?** (Trade-off: one tap vs. keeping the app offline.)
-2. **Q2 — Who may send?** Invite codes for the friends test, open to every user with the checks in T1, or both
-   (codes now, open later).
-3. **Q3 — Address:** `*.workers.dev` (free, nothing to renew) or an own domain?
-4. **Q4 — Retention:** e.g. delete reports older than 12 months?
-5. **Q5 — How you read the data:** D1 console / export script to a spreadsheet, or a small private page behind
-   Cloudflare Access?
-6. **Q6 — Email and "Share another way"** are removed when the server works (agreed 2026-12-06). Keep email as a
-   fallback when sending fails, or only "try later"?
+## Decisions
+**Made (owner, 2026-12-10):**
+- **Q2 — Per-install key, trust on first use** (T1). The key is made in the phone's secure hardware (Android
+  Keystore, iOS Secure Enclave) and can't be read out, so a user can't sign an edited report either. Works with A
+  and B. How it's built (own platform channel vs. a package) goes in the ADR.
+- **Q6 — Email and "Share another way" are retired** once the server works. If sending fails, the app says so and
+  the user tries again later; no fallback.
+
+**Still open:**
+1. **Q1 — In-app send (A) or browser hand-off (B)?**
+2. **Q3 — Address:** `*.workers.dev` or an own domain.
+3. **Q4 — Retention.** Proposed: keep only the **latest report per install** (each report already holds the whole
+   history since `since`), delete an install's report 12 months after it was last sent; keep aggregated numbers
+   with no report id for good (not personal data).
+4. **Q5 — Reading the data.** Proposed: start with a script that pulls D1 and writes an insights report
+   (week-3 retention, used / never used, ratings, comments); a private dashboard later if needed.
 
 ## Next steps after approval
 1. Spike for T15 (only if Q1 = A).
