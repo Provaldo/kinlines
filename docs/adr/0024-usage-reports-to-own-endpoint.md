@@ -34,6 +34,10 @@ approved 2026-12-10, T1–T19) and the T15 spike (passed 2026-12-10) are the bas
 - **Android manifest:** `INTERNET` allowed; `ACCESS_NETWORK_STATE` and
   `com.google.android.datatransport.runtime.backends.TransportBackendDiscovery` stay removed (both layers, T15).
   `tool/check_rules.dart` enforces both, and that no network call exists outside the sender class (T20).
+- **Encryption:** HTTPS in transit only (owner, 2026-12-10). The Worker reads and validates the report and D1
+  stores it readable (Cloudflare encrypts its storage; confirm when building). Encrypting the comment or the
+  whole report in the app with the owner's public key was considered and not chosen: the data is low-risk, and
+  the server must read it to validate it. Revisit if reports ever carry more than counts and a short comment.
 - **Email and "Share another way" are retired**; a failed send says so and the user retries later.
 
 ## Consequences

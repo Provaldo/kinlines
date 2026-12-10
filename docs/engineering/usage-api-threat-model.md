@@ -89,6 +89,7 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
   to nothing, deleted by Delete all data, and not in backups. Keep it that way; never add device ids.
 - **T9. Personal data in the comment.** The preview already shows it. Add a hint under the comment field ("Please
   don't write names or private details"). Stored as is, readable only by the owner.
+  Encrypting it in the app for the owner only was offered and not chosen (owner, 2026-12-10): HTTPS only.
 - **T10. Reading the data back.** The Worker has **no read endpoint**. Owner reads D1 through Cloudflare
   (dashboard or `wrangler`) with 2FA, or a page behind Cloudflare Access. Nothing public.
 - **T11. Responses leaking details.** Errors return a status and a short code (`invalid`, `too_large`,
