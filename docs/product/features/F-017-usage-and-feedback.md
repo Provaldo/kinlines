@@ -1,9 +1,10 @@
 # F-017 — Your usage and feedback
 
-- **Status:** Done (approved 2026-12-06; phone checks passed 2026-12-07)
+- **Status:** Done (approved 2026-12-06; phone checks passed 2026-12-07). **Change 7** (send to our own server):
+  ADR-0024 accepted 2026-12-10; wording waiting for the owner; not built yet.
 - **Milestone:** M10
 - **Personas:** P1, P3 (the friends in the test), the owner (product decisions)
-- **Related:** ADR-0023, ADR-0019 (no INTERNET), ADR-0015 (settings), F-013 (backup / delete all),
+- **Related:** ADR-0023, ADR-0024 (own endpoint), ADR-0019, ADR-0015 (settings), F-013 (backup / delete all),
   F-015 (share sheet), BR-USAGE-*, positioning.md (validation plan)
 
 ## Problem / user story
@@ -52,7 +53,7 @@ can help without giving up my privacy.
 - Usage counts are in backups, restored only when chosen (change 6); cleared by Delete all data (BR-USAGE-05).
 
 **Out (later):**
-- Sending anything automatically, analytics services, crash reporting (would need INTERNET: ADR-0019).
+- Sending anything without the user tapping Send, analytics services, crash reporting.
 - Time spent per screen, taps, scrolls, or anything finer than "how many times per day".
 - Counting while the onboarding tour runs (it uses sample data; tour replays are counted once as "tour part replayed").
 - Themes (device-polish #22): when they exist, the chosen theme becomes a counted setting.
@@ -165,7 +166,7 @@ BR-USAGE-01 … BR-USAGE-06.
   invitation never shows again (BR-USAGE-06).
 - Invitation: `showUsageInvite` (domain), a card at the top of Reach out (also when Reach out is otherwise empty).
 
-## Change 1 (owner, 2026-12-06): send by email to the developer
+## Change 1 (owner, 2026-12-06): send by email to the developer (replaced by change 7)
 - The preview's main button is **Send by email**: it opens the user's email app with the summary filled in, addressed
   to **provaldo.code@gmail.com** (`developerEmail`), subject "Usage and feedback · app 0.1.0 (1)". The user taps Send
   in their email app. **Share another way** keeps the share sheet. No email app: the share sheet opens instead.
@@ -235,3 +236,39 @@ BR-USAGE-01 … BR-USAGE-06.
   ticked → B shows A's numbers and A's start day, and no "Contacts logged". Unticked → B keeps its own.
 - [x] **AC17** — An older backup without usage numbers: the checkbox isn't shown.
 - ADR-0023 amendment; BR-BACKUP-05, BR-USAGE-05.
+
+## Change 7 (owner, 2026-12-10): sent by the app to our own server
+Why: an emailed report can be edited, the mailbox accepts anything, and the user leaves the app. Decided in
+ADR-0024 after the [threat model](../../engineering/usage-api-threat-model.md).
+- The preview's main button is **Send**. The app sends the report itself over HTTPS to the Circles usage server,
+  only after that tap; nothing is ever sent in the background or retried by itself (BR-USAGE-03).
+- **Send by email** and **Share another way** are removed, and so is the email address on the screens.
+- While sending: the button shows progress and can't be tapped twice. Sent: the thank-you dialog (change 3), the
+  answers are cleared, the invitation never shows again (BR-USAGE-06). Not sent (no internet, server busy or
+  refused): a message, the answers stay, the user can tap Send again later.
+- Each install signs its reports with its own key, made in the phone's secure hardware and never shown or backed up
+  (ADR-0024). Delete all data deletes it; the next report starts a new install.
+- The report itself is unchanged (format 1, [usage-report-format](../../engineering/usage-report-format.md));
+  **Show the exact data** still shows it, including the report id.
+- The comment is limited to 2 000 characters.
+- **Wording (draft, waiting for the owner; en, Greek to match):**
+  - Intro: "Nothing about the people in your app: only numbers, never names or notes. Nothing is sent unless you
+    tap Send, and you see exactly what goes. It's used only to make the app more useful for you, and your help is
+    really appreciated." (drops the email sentence)
+  - Preview note: "Nothing about the people in your app: only numbers and your own answers. Tapping Send sends
+    this to the developer over a secure connection. Nothing else leaves your phone."
+  - Comment hint: "What would make the app better for you? Please don't write names or private details."
+  - Not sent: "Couldn't send it. Check your internet connection and try again later. Your answers are kept."
+- [ ] **AC18** — Preview → Send: one request to the usage server with exactly the data under "Show the exact data";
+  the thank-you dialog; nothing else is sent, before or after. (BR-USAGE-03)
+- [ ] **AC19** — No internet (or the server refuses): the "Couldn't send" message, the answers stay, nothing is
+  retried by itself; Send again works once online.
+- [ ] **AC20** — The preview has no email or share options and no email address.
+- [ ] **AC21** — A report with a changed number or someone else's report id is refused by the server (signature,
+  first-use key; server tests).
+- [ ] **AC22** — Release build on a real phone with a per-app traffic monitor: while scanning a card, using the app
+  and sending a report, the only connection is to the usage server (ADR-0024, T15).
+- [ ] **AC23** — A comment with hidden characters (bidi controls, zero-width spaces) is stored cleaned; one that
+  looks like code or instructions to an AI is stored and flagged; the user sees the normal thank-you either way
+  (server tests; threat model T19, T21).
+

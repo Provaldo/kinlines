@@ -75,3 +75,8 @@ Scratch app with `mobile_scanner` 7.5.0 (bundled ML Kit) and `qr` 4.0.1, release
 - App size grows by the bundled ML Kit model on Android.
 - Privacy policy (M9): cards are exchanged device to device; Circles uploads nothing.
 - NFC stays out until an ADR revisits it.
+
+## Amendment (2026-12-10): ADR-0024
+The release app may now hold `INTERNET` for the usage report (ADR-0024). `ACCESS_NETWORK_STATE` and ML Kit's
+telemetry backend (`TransportBackendDiscovery`) stay removed; the T15 spike showed each one blocks the telemetry
+on its own. `tool/check_rules.dart` checks those two instead of `INTERNET`.
