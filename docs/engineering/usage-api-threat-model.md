@@ -1,6 +1,6 @@
 # Threat model — sending usage reports to a server (F-017)
 
-- **Status:** Approved by the owner (2026-12-10). Next: the T15 spike, then the ADR.
+- **Status:** Approved by the owner (2026-12-10). T15 spike passed (2026-12-10). Next: the ADR.
 - **Date:** 2026-12-07
 - **Related:** F-017 (changes 1–2), ADR-0019 (no `INTERNET`), ADR-0023, BR-USAGE-03,
   [usage-report-format](usage-report-format.md), [security-privacy](security-privacy.md)
@@ -111,6 +111,29 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
   - Mitigation: keep `ACCESS_NETWORK_STATE` removed, also remove the transport's services / receivers from the
     merged manifest, and **prove with a spike** (release build, network capture) that only our endpoint is
     contacted. Add a check to `tool/check_rules.dart` for these removals. Or avoid `INTERNET` altogether (Q1).
+  - **Spike result (2026-12-10): passed with both layers.** Release builds (`dev` flavor, x86_64) on the Pixel 8
+    emulator (Android 17, 4 GB, DNS 8.8.8.8), clean install each time, the same scripted run: skip the tour, open
+    Scan a card, camera on for 25 s with ML Kit loaded, then force-run the app's scheduled jobs and wait 20 s. A
+    spike-only entry point made one HTTPS request standing in for our endpoint.
+
+    | Build | Manifest | Our request | ML Kit telemetry |
+    |---|---|---|---|
+    | V0 (control) | `INTERNET` + `ACCESS_NETWORK_STATE` | 200 | **Sent**: 2 batches to `firebaselogging.googleapis.com/v0cc/log/batch`, Google answered 200 |
+    | V1a | `INTERNET`; `ACCESS_NETWORK_STATE` removed | 200 | Not sent: "Error scheduling event … ACCESS_NETWORK_STATE", 0 events stored, 0 requests |
+    | V1b | V1a + `TransportBackendDiscovery` service removed | 200 | Not sent: "returning empty list of transport backends", 0 events stored, 0 requests |
+
+    No crash in any build; scanning worked. So the risk is real (V0), and each layer blocks it on its own. **Use
+    both** (V1b): if a library update ever brings back the permission, the missing backend still stops the upload,
+    and the other way round. `tool/check_rules.dart` then requires `ACCESS_NETWORK_STATE` and
+    `com.google.android.datatransport.runtime.backends.TransportBackendDiscovery` removed (and no longer
+    `INTERNET`).
+  - Evidence is the transport library's own log, which logs every upload (`CctTransportBackend: Making request
+    to …`); V0 proves those lines appear when it sends. The emulator's `-tcpdump` capture missed the app's
+    traffic entirely (not even our own request showed), so it couldn't be used. Before release, a check on a real
+    phone with an on-device per-app traffic monitor (e.g. PCAPdroid, no root needed) confirms it independently;
+    it goes in the QA checklist of the feature.
+  - iOS: ML Kit isn't used there (Apple Vision), but iOS has no network permission to remove, so every new
+    package is checked for network code before it's added (already ADR-0019 policy).
 - **T16. HTTP code supply chain.** Use `dart:io` `HttpClient` (no new package). Worker: no npm runtime
   dependencies beyond Cloudflare's own types; lockfile and Dependabot.
 - **T17. Account takeover (A7).** 2FA on Cloudflare and GitHub; a scoped API token for deploys, stored as a GitHub
@@ -177,7 +200,7 @@ one send-only class with one address, which is easy to show and audit in place o
   spike.
 
 ## Next steps after approval
-1. Spike for T15 (hard gate for A).
+1. ~~Spike for T15 (hard gate for A).~~ Passed 2026-12-10 (T15).
 2. ADR: "Usage reports sent to own endpoint" (supersedes parts of ADR-0019 / ADR-0023).
 3. Update F-017 (change 7), BR-USAGE-03, usage-report-format (transport section), security-privacy (threat table).
 4. Build `services/usage-api/` with tests for every validation rule in T5, then the app side.
