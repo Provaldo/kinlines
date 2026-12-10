@@ -40,6 +40,26 @@ approved 2026-12-10, T1–T19) and the T15 spike (passed 2026-12-10) are the bas
   the server must read it to validate it. Revisit if reports ever carry more than counts and a short comment.
 - **Email and "Share another way" are retired**; a failed send says so and the user retries later.
 
+### Where the server runs (added 2026-12-10)
+Needs: free with no card at ~10 users; nothing for the owner to patch; a database in the same account; rate limits
+and a scheduled job built in; few moving parts for an owner new to running servers.
+
+| Host | Why not chosen |
+|---|---|
+| **Cloudflare Workers + D1** (chosen) | Meets all of the above on the free plan; over the limits it stops, it doesn't bill. |
+| Firebase (Functions + Firestore) | Functions need the paid Blaze plan with a card; pulls toward Google SDKs, the telemetry T15 blocked. |
+| Supabase | Free projects pause after a week idle, bad for rare reports; larger surface (auth, public DB API). |
+| AWS Lambda + DynamoDB | Card required; IAM easy to get wrong; a setup mistake can cost money. |
+| Google Cloud Run / Azure Functions | Same as AWS: card, billing setup, many settings. |
+| Vercel / Netlify functions | Website hosts; need a separate database service and a second account. |
+| Deno Deploy | Closest alternative; its database (Deno KV) is less mature than D1. |
+| Own VPS (~€4–5/month) | The owner becomes the system administrator (updates, firewall, certificates, backups); largest surface. |
+
+Trade-offs of the choice: one vendor (a free-plan change would mean moving); `workers.dev` is blocked by some
+strict networks; data in Cloudflare's region (named as a processor in the privacy policy). Moving is cheap: only
+`src/store.ts` (database) and `src/index.ts` (entry point) are Cloudflare-specific; validation, signatures and
+comment checks are web-standard code, and the app only changes its one address.
+
 ## Consequences
 - Positive: one tap; reports can't be edited or forged for an existing install; no new package; no data stored
   that identifies a person.
