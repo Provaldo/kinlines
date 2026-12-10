@@ -5,6 +5,7 @@ D1 database, on the free plan. **Write-only**: one endpoint, `POST /v1/reports`;
 
 - What a request looks like, the checks and the answers: [usage-report-format](../../docs/engineering/usage-report-format.md)
 - Why it is built this way: [usage-api-threat-model](../../docs/engineering/usage-api-threat-model.md), ADR-0024, ADR-0025
+- For the account owner (setup, upkeep, what to do when): [OWNER-GUIDE](OWNER-GUIDE.md)
 
 ## Layout
 | Path | What |

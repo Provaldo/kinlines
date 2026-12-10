@@ -1,6 +1,6 @@
 # ADR-0025 — Usage API: TypeScript, Wrangler and Vitest
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Deciders:** Owner
 - **Scope:** Service (`services/usage-api/`)
