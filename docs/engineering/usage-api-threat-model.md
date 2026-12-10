@@ -1,6 +1,6 @@
 # Threat model — sending usage reports to a server (F-017)
 
-- **Status:** Draft, waiting for the owner's review. No ADR and no code until this is approved.
+- **Status:** Approved by the owner (2026-12-10). Next: the T15 spike, then the ADR.
 - **Date:** 2026-12-07
 - **Related:** F-017 (changes 1–2), ADR-0019 (no `INTERNET`), ADR-0023, BR-USAGE-03,
   [usage-report-format](usage-report-format.md), [security-privacy](security-privacy.md)
@@ -173,12 +173,11 @@ one send-only class with one address, which is easy to show and audit in place o
 - **Privacy policy** on GitHub Pages (as for the owner's other app). The Circles repo is private, and Pages on
   the free plan needs a public repo, so it goes in a small separate public repo (e.g. `circles-privacy`).
 
-**Still open:**
-1. **Q1 — In-app send (A) or browser hand-off (B)?** Owner prefers seamless, least exposure; recommendation now
-   **A** (see below), waiting for confirmation.
+- **Q1 — A, in-app send** (owner, 2026-12-10): seamless, least exposure, nothing extra to host. Gated on the T15
+  spike.
 
 ## Next steps after approval
-1. Spike for T15 (only if Q1 = A).
+1. Spike for T15 (hard gate for A).
 2. ADR: "Usage reports sent to own endpoint" (supersedes parts of ADR-0019 / ADR-0023).
 3. Update F-017 (change 7), BR-USAGE-03, usage-report-format (transport section), security-privacy (threat table).
 4. Build `services/usage-api/` with tests for every validation rule in T5, then the app side.
