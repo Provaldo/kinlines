@@ -1,6 +1,6 @@
 # Threat model — sending usage reports to a server (F-017)
 
-- **Status:** Approved by the owner (2026-12-10). T15 spike passed (2026-12-10). Next: the ADR.
+- **Status:** Approved by the owner (2026-12-10). T15 spike passed (2026-12-10). Decided in ADR-0024.
 - **Date:** 2026-12-07
 - **Related:** F-017 (changes 1–2), ADR-0019 (no `INTERNET`), ADR-0023, BR-USAGE-03,
   [usage-report-format](usage-report-format.md), [security-privacy](security-privacy.md)

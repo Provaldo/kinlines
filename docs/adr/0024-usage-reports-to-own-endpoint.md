@@ -1,6 +1,6 @@
 # ADR-0024 — Usage reports sent by the app to our own endpoint
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Deciders:** Owner (threat model decisions 2026-12-10)
 - **Scope:** Product + Flutter + service
