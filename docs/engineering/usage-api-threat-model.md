@@ -96,8 +96,8 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
   `rate_limited`), never stack traces or the stored data.
 
 ### Denial of service / cost
-- **T12. Flooding.** Cloudflare rate limiting per IP (e.g. 10 requests / hour), body size limit, and a daily cap on
-  inserts in the Worker. Stay on the **free plan**: when a limit is reached requests fail, nothing is billed. If a
+- **T12. Flooding.** Cloudflare rate limiting per IP (built: 3 requests / minute, the Workers limiter's longest
+  window), body size limit, and a daily cap on new rows in the Worker (built: 1 000). Stay on the **free plan**: when a limit is reached requests fail, nothing is billed. If a
   paid plan is ever used, set a spending alert.
 - **T13. Storage filling up.** Retention (Q4) and a row cap; the app shows "Couldn't send, try later" and keeps
   nothing extra.

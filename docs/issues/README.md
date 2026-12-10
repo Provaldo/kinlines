@@ -26,3 +26,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-019](ISSUE-019-people-red-screen-after-circle-off.md) | People tab red screen "Bad state: No element" after turning its selected circle off | ui / flutter | Resolved |
 | [ISSUE-020](ISSUE-020-talkback-announces-state-of-new-nodes.md) | TalkBack said "collapsed" after opening Given gifts (Flutter reports new nodes as changed) | ui / a11y / flutter | Open |
 | [ISSUE-021](ISSUE-021-emulator-network-for-traffic-checks.md) | Emulator network checks: DNS drops out (WARP), `-tcpdump` misses app traffic, low-memory kills | tooling / emulator | Resolved |
+| [ISSUE-022](ISSUE-022-wrangler-dev-leftover-processes-windows.md) | `wrangler dev` hangs after "Ready" on Windows: leftover `workerd` / `node` processes hold the port and local D1 | tooling / usage-api | Resolved |

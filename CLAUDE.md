@@ -6,6 +6,7 @@ It is local-first, privacy-first, built in **Flutter** (`apps/flutter`), and may
 ## Where things live
 - `docs/` — **framework-agnostic** truth: product specs, domain model, business rules, design, ADRs, processes.
 - `apps/flutter/` — the Flutter implementation. Read `apps/flutter/CLAUDE.md` before touching Dart code.
+- `services/usage-api/` — the usage reports API (Cloudflare Worker, ADR-0024/0025). Read its `README.md` first.
 - `shared/` — framework-agnostic assets: design tokens, canonical DB schema, source strings.
 - `e2e/maestro/` — end-to-end flows (framework-agnostic YAML).
 - Index of all docs: `docs/README.md`.

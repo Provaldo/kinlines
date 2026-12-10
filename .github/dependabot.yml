@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Usage API dev tools (ADR-0025). Updates are reviewed like any change; no auto-merge.
+  - package-ecosystem: npm
+    directory: /services/usage-api
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
