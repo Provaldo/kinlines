@@ -268,4 +268,7 @@ ADR-0024 after the [threat model](../../engineering/usage-api-threat-model.md).
   first-use key; server tests).
 - [ ] **AC22** — Release build on a real phone with a per-app traffic monitor: while scanning a card, using the app
   and sending a report, the only connection is to the usage server (ADR-0024, T15).
+- [ ] **AC23** — A comment with hidden characters (bidi controls, zero-width spaces) is stored cleaned; one that
+  looks like code or instructions to an AI is stored and flagged; the user sees the normal thank-you either way
+  (server tests; threat model T19, T21).
 
