@@ -34,14 +34,4 @@ class SharePlusSharer implements Sharer {
       AppLogger.error('share: sharing a card failed', error: e);
     }
   }
-
-  @override
-  Future<void> shareText(String text) async {
-    try {
-      await SharePlus.instance.share(ShareParams(text: text));
-    } on Object catch (e) {
-      // No summary text in the log.
-      AppLogger.error('share: sharing text failed', error: e);
-    }
-  }
 }

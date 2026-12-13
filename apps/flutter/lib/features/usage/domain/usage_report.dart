@@ -7,14 +7,6 @@ import 'package:circles/features/usage/domain/usage_rules.dart';
 /// Bump it with any change to the shape, and update the doc.
 const usageReportFormat = 1;
 
-/// The email subject: always the same, in English, so mail rules can pick
-/// reports out (owner, 2026-12-06).
-const usageReportSubject = '[Circles usage] v$usageReportFormat';
-
-/// Lines around the JSON, so a script can find it in any message.
-const usageReportBegin = '----- BEGIN CIRCLES USAGE -----';
-const usageReportEnd = '----- END CIRCLES USAGE -----';
-
 String _day(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-'
     '${d.month.toString().padLeft(2, '0')}-'
@@ -64,7 +56,12 @@ Map<String, Object?> usageReport({
       });
     }
   }
-  final trimmed = comment.trim();
+  // The server's limit is in code points; the text field's is in
+  // characters, so an emoji-heavy comment is cut here (and the preview shows
+  // exactly what goes).
+  final trimmed = String.fromCharCodes(
+    comment.trim().runes.take(usageCommentMaxLength),
+  ).trim();
   return {
     'format': usageReportFormat,
     'report': reportId,
@@ -88,9 +85,7 @@ Map<String, Object?> usageReport({
   };
 }
 
-/// What is sent (email body or share sheet): the JSON between the markers.
-String usageReportBody(Map<String, Object?> report) => [
-  usageReportBegin,
-  const JsonEncoder.withIndent('  ').convert(report),
-  usageReportEnd,
-].join('\n');
+/// What is sent and shown under "Show the exact data": the report's JSON,
+/// indented so it reads well (F-017 change 7). Sent as these exact bytes.
+String usageReportJson(Map<String, Object?> report) =>
+    const JsonEncoder.withIndent('  ').convert(report);

@@ -88,6 +88,9 @@ final class PrivacyCover {
         self.enabled = (call.arguments as? Bool) ?? false
         if !self.enabled { self.hide() }
         result(nil)
+      case "installKeyPublic", "installKeySign", "installKeyDelete":
+        // ADR-0024: the install key for signing usage reports.
+        InstallKey.handle(call, result: result)
       default:
         // simCountry is Android only (ADR-0018): Dart falls back to the locale.
         result(FlutterMethodNotImplemented)
@@ -207,5 +210,101 @@ final class BackupFiles: NSObject, UIDocumentPickerDelegate {
     guard let result = pendingResult else { return }
     pendingResult = nil
     result(saving ? false : nil)
+  }
+}
+
+/// ADR-0024: this install's ECDSA P-256 key for signing usage reports, made in the Secure
+/// Enclave (a software keychain key on the simulator, which has none). The private key never
+/// leaves the phone, is never backed up (ThisDeviceOnly) and is deleted with "Delete all data".
+/// Only the public key (SPKI DER, base64) and signatures (DER, base64) reach Dart.
+enum InstallKey {
+  private static let tag = Data("app.kinlines.usage.install-key".utf8)
+  private static let queue = DispatchQueue(label: "app.kinlines.install-key")
+  /// SubjectPublicKeyInfo header for an uncompressed P-256 point (id-ecPublicKey, prime256v1).
+  private static let spkiHeader: [UInt8] = [
+    0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x02, 0x01, 0x06, 0x08,
+    0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x03, 0x01, 0x07, 0x03, 0x42, 0x00,
+  ]
+
+  static func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    queue.async {
+      let value: Result<Any?, Error>
+      switch call.method {
+      case "installKeyPublic":
+        value = Result { try publicKey() }
+      case "installKeySign":
+        guard let data = (call.arguments as? FlutterStandardTypedData)?.data else {
+          DispatchQueue.main.async { result(FlutterError(code: "bad_args", message: nil, details: nil)) }
+          return
+        }
+        value = Result { try sign(data) }
+      default:
+        value = Result { delete(); return nil }
+      }
+      DispatchQueue.main.async {
+        switch value {
+        case .success(let v): result(v)
+        // The error's type only: no data, no key material.
+        case .failure(let e): result(FlutterError(code: "install_key", message: String(describing: type(of: e)), details: nil))
+        }
+      }
+    }
+  }
+
+  private struct KeyError: Error {}
+
+  private static func existing() -> SecKey? {
+    let query: [String: Any] = [
+      kSecClass as String: kSecClassKey,
+      kSecAttrApplicationTag as String: tag,
+      kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
+      kSecReturnRef as String: true,
+    ]
+    var item: CFTypeRef?
+    guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess, let item else { return nil }
+    return (item as! SecKey)
+  }
+
+  private static func create(secureEnclave: Bool) -> SecKey? {
+    var flags: SecAccessControlCreateFlags = []
+    if secureEnclave { flags.insert(.privateKeyUsage) }
+    guard let access = SecAccessControlCreateWithFlags(
+      nil, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly, flags, nil
+    ) else { return nil }
+    var attributes: [String: Any] = [
+      kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
+      kSecAttrKeySizeInBits as String: 256,
+      kSecPrivateKeyAttrs as String: [
+        kSecAttrIsPermanent as String: true,
+        kSecAttrApplicationTag as String: tag,
+        kSecAttrAccessControl as String: access,
+      ] as [String: Any],
+    ]
+    if secureEnclave { attributes[kSecAttrTokenID as String] = kSecAttrTokenIDSecureEnclave }
+    return SecKeyCreateRandomKey(attributes as CFDictionary, nil)
+  }
+
+  private static func privateKey() throws -> SecKey {
+    if let key = existing() { return key }
+    guard let key = create(secureEnclave: true) ?? create(secureEnclave: false) else { throw KeyError() }
+    return key
+  }
+
+  private static func publicKey() throws -> String {
+    guard let pub = SecKeyCopyPublicKey(try privateKey()),
+          let raw = SecKeyCopyExternalRepresentation(pub, nil) as Data? else { throw KeyError() }
+    return (Data(spkiHeader) + raw).base64EncodedString()
+  }
+
+  private static func sign(_ data: Data) throws -> String {
+    guard let signature = SecKeyCreateSignature(
+      try privateKey(), .ecdsaSignatureMessageX962SHA256, data as CFData, nil
+    ) as Data? else { throw KeyError() }
+    return signature.base64EncodedString()
+  }
+
+  private static func delete() {
+    let query: [String: Any] = [kSecClass as String: kSecClassKey, kSecAttrApplicationTag as String: tag]
+    SecItemDelete(query as CFDictionary)
   }
 }

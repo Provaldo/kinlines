@@ -1,7 +1,7 @@
 # F-017 — Your usage and feedback
 
 - **Status:** Done (approved 2026-12-06; phone checks passed 2026-12-07). **Change 7** (send to our own server):
-  ADR-0024 accepted 2026-12-10; wording waiting for the owner; not built yet.
+  ADR-0024 accepted 2026-12-10; wording approved 2026-12-10; built 2026-12-13 (server live; AC22 phone check open).
 - **Milestone:** M10
 - **Personas:** P1, P3 (the friends in the test), the owner (product decisions)
 - **Related:** ADR-0023, ADR-0024 (own endpoint), ADR-0019, ADR-0015 (settings), F-013 (backup / delete all),
@@ -251,7 +251,7 @@ ADR-0024 after the [threat model](../../engineering/usage-api-threat-model.md).
 - The report itself is unchanged (format 1, [usage-report-format](../../engineering/usage-report-format.md));
   **Show the exact data** still shows it, including the report id.
 - The comment is limited to 2 000 characters.
-- **Wording (draft, waiting for the owner; en, Greek to match):**
+- **Wording (approved by the owner 2026-12-10; Greek to match):**
   - Intro: "Nothing about the people in your app: only numbers, never names or notes. Nothing is sent unless you
     tap Send, and you see exactly what goes. It's used only to make the app more useful for you, and your help is
     really appreciated." (drops the email sentence)
@@ -259,16 +259,16 @@ ADR-0024 after the [threat model](../../engineering/usage-api-threat-model.md).
     this to the developer over a secure connection. Nothing else leaves your phone."
   - Comment hint: "What would make the app better for you? Please don't write names or private details."
   - Not sent: "Couldn't send it. Check your internet connection and try again later. Your answers are kept."
-- [ ] **AC18** — Preview → Send: one request to the usage server with exactly the data under "Show the exact data";
+- [x] **AC18** — Preview → Send: one request to the usage server with exactly the data under "Show the exact data";
   the thank-you dialog; nothing else is sent, before or after. (BR-USAGE-03)
-- [ ] **AC19** — No internet (or the server refuses): the "Couldn't send" message, the answers stay, nothing is
+- [x] **AC19** — No internet (or the server refuses): the "Couldn't send" message, the answers stay, nothing is
   retried by itself; Send again works once online.
-- [ ] **AC20** — The preview has no email or share options and no email address.
-- [ ] **AC21** — A report with a changed number or someone else's report id is refused by the server (signature,
+- [x] **AC20** — The preview has no email or share options and no email address.
+- [x] **AC21** — A report with a changed number or someone else's report id is refused by the server (signature,
   first-use key; server tests).
 - [ ] **AC22** — Release build on a real phone with a per-app traffic monitor: while scanning a card, using the app
   and sending a report, the only connection is to the usage server (ADR-0024, T15).
-- [ ] **AC23** — A comment with hidden characters (bidi controls, zero-width spaces) is stored cleaned; one that
+- [x] **AC23** — A comment with hidden characters (bidi controls, zero-width spaces) is stored cleaned; one that
   looks like code or instructions to an AI is stored and flagged; the user sees the normal thank-you either way
   (server tests; threat model T19, T21).
 

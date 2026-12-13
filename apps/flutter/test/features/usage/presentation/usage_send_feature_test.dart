@@ -2,31 +2,29 @@ import 'dart:convert';
 
 import 'package:circles/core/router/route_names.dart';
 import 'package:circles/features/usage/domain/usage.dart';
+import 'package:circles/features/usage/domain/usage_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';
-import '../../../helpers/fake_launcher.dart';
 import '../../../helpers/fake_people_repository.dart';
-import '../../../helpers/fake_sharer.dart';
 import '../../../helpers/fake_usage_repository.dart';
+import '../../../helpers/fake_usage_sender.dart';
 import '../../../helpers/pump_circles_app.dart';
 import '../../../helpers/settle.dart';
 
-/// F-017 part 2: feedback, preview and share, the invitation.
+/// F-017 part 2 and change 7: feedback, preview and Send, the invitation.
 void main() {
   late FakePeopleRepository people;
   late FakeUsageRepository usage;
-  late FakeSharer sharer;
-  late FakeLauncher launcher;
+  late FakeUsageSender sender;
   final now = DateTime(2027, 2, 9, 10);
   final today = DateTime.utc(2027, 2, 9);
 
   setUp(() {
     people = FakePeopleRepository()..now = DateTime.utc(2026, 12);
     usage = FakeUsageRepository();
-    sharer = FakeSharer();
-    launcher = FakeLauncher();
+    sender = FakeUsageSender();
   });
 
   Future<void> pump(
@@ -37,8 +35,7 @@ void main() {
       tester,
       people: people,
       usage: usage,
-      sharer: sharer,
-      launcher: launcher,
+      usageSender: sender,
       now: now,
       initialLocation: at,
     );
@@ -108,14 +105,9 @@ void main() {
         .data!;
   }
 
-  /// The JSON between the markers.
-  Map<String, Object?> parse(String body) {
-    final lines = body.split('\n');
-    expect(lines.first, '----- BEGIN CIRCLES USAGE -----');
-    expect(lines.last, '----- END CIRCLES USAGE -----');
-    return jsonDecode(lines.sublist(1, lines.length - 1).join('\n'))
-        as Map<String, Object?>;
-  }
+  /// The report: plain JSON (usage-report-format.md).
+  Map<String, Object?> parse(String body) =>
+      jsonDecode(body) as Map<String, Object?>;
 
   /// Two months of use, so the invitation is due.
   void twoMonths() => usage.seed([
@@ -131,8 +123,8 @@ void main() {
     ),
   ], since: DateTime.utc(2026, 12, 7));
 
-  testWidgets('AC5 BR-USAGE-03 the preview shows the exact text; Share sends '
-      'it, with sizes, version, answers and comment, and no names', (
+  testWidgets('AC5 AC18 BR-USAGE-03 the preview shows the exact text; Send '
+      'sends it, with sizes, version, answers and comment, and no names', (
     tester,
   ) async {
     twoMonths();
@@ -228,16 +220,17 @@ void main() {
     expect(data, isNot(contains('Ann')));
 
     // Cancel sends nothing; the answers stay for the next try.
-    await tapKey(tester, 'btn-usage-share-cancel');
-    expect(sharer.texts, isEmpty);
+    await tapKey(tester, 'btn-usage-send-cancel');
+    expect(sender.sent, isEmpty);
 
     await openFeedback(tester);
     // All answered: every part closed with a tick.
     expect(find.byKey(const Key('feedback-myCard-done')), findsOneWidget);
     expect(find.byKey(const Key('feedback-myCard-notTried')), findsNothing);
     await tapKey(tester, 'btn-feedback-next');
-    await tapKey(tester, 'btn-usage-share');
-    expect(sharer.texts, [data]);
+    await tapKey(tester, 'btn-usage-send');
+    // AC18: one request with exactly the data shown.
+    expect(sender.sent, [data]);
     // BR-USAGE-06: no more invitation.
     expect(usage.state.inviteNever, isTrue);
     // Change 3: the thanks stay until Close.
@@ -255,38 +248,68 @@ void main() {
     expect(find.byKey(const Key('field-feedback-comment')), findsNothing);
   });
 
-  testWidgets('Send by email opens the email app addressed to the developer '
-      'with the exact text; the user sends it there', (tester) async {
+  testWidgets('AC20 the preview has no email or share options and no '
+      'email address; it says how the report travels', (tester) async {
+    twoMonths();
+    await pump(tester);
+    await tapKey(tester, 'settings-usage');
+    expect(find.textContaining('unless you tap Send'), findsOneWidget);
+    await feedbackThenPreview(tester);
+    expect(find.byKey(const Key('btn-usage-email')), findsNothing);
+    expect(find.byKey(const Key('btn-usage-share')), findsNothing);
+    expect(find.textContaining('@'), findsNothing);
+    expect(find.textContaining('over a secure connection'), findsOneWidget);
+    expect(find.byKey(const Key('btn-usage-send')), findsOneWidget);
+  });
+
+  testWidgets('AC19 not sent: the message, the answers stay, nothing is '
+      'retried by itself; Send again works', (tester) async {
+    sender.results.addAll([UsageSendResult.offline, UsageSendResult.busy]);
     twoMonths();
     await pump(tester);
     await tapKey(tester, 'settings-usage');
     await feedbackThenPreview(tester);
-    final data = await exactData(tester);
-    expect(find.textContaining('provaldo.code@gmail.com'), findsOneWidget);
-    expect(find.textContaining('Your address shows as the sender'), findsOne);
 
-    await tapKey(tester, 'btn-usage-email');
-    final mail = launcher.opened.single;
-    expect(mail.scheme, 'mailto');
-    expect(mail.path, 'provaldo.code@gmail.com');
-    final [subject, body] = mail.query.split('&body=');
-    // Always the same subject, for mail rules (owner, 2026-12-06).
-    expect(Uri.decodeComponent(subject), 'subject=[Circles usage] v1');
-    expect(Uri.decodeComponent(body), data);
-    expect(sharer.texts, isEmpty);
+    await tapKey(tester, 'btn-usage-send');
+    expect(sender.sent, hasLength(1));
+    expect(find.byKey(const Key('usage-not-sent')), findsOneWidget);
+    expect(find.textContaining("Couldn't send it"), findsOneWidget);
+    // Still on the preview; no thanks, the invitation stays.
+    expect(find.byKey(const Key('sheet-usage-preview')), findsOneWidget);
+    expect(find.byKey(const Key('dialog-usage-thanks')), findsNothing);
+    expect(usage.state.inviteNever, isFalse);
+    await tester.pump(const Duration(minutes: 5));
+    expect(sender.sent, hasLength(1), reason: 'never retried by itself');
+
+    // Busy server: the same message.
+    await tapKey(tester, 'btn-usage-send');
+    expect(sender.sent, hasLength(2));
+    expect(find.byKey(const Key('usage-not-sent')), findsOneWidget);
+
+    // Closed and opened again: the answers are still there.
+    await tapKey(tester, 'btn-usage-send-cancel');
+    await openFeedback(tester);
+    expect(find.byKey(const Key('feedback-reachOut-done')), findsOneWidget);
+    await tapKey(tester, 'btn-feedback-next');
+    await tapKey(tester, 'btn-usage-send');
+    expect(sender.sent, hasLength(3));
+    expect(find.byKey(const Key('dialog-usage-thanks')), findsOneWidget);
     expect(usage.state.inviteNever, isTrue);
   });
 
-  testWidgets('no email app: Send by email falls back to the share sheet', (
-    tester,
-  ) async {
-    launcher.opens = false;
+  testWidgets('the comment stops at 2000 characters', (tester) async {
     twoMonths();
     await pump(tester);
     await tapKey(tester, 'settings-usage');
-    await feedbackThenPreview(tester);
-    await tapKey(tester, 'btn-usage-email');
-    expect(sharer.texts, hasLength(1));
+    await openFeedback(tester);
+    await answerRest(tester);
+    await tapKey(tester, 'feedback-comment-toggle');
+    final field = find.descendant(
+      of: find.byKey(const Key('field-feedback-comment')),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(field, 'a' * 2100);
+    expect(tester.widget<EditableText>(field).controller.text, hasLength(2000));
   });
 
   testWidgets('AC7 BR-USAGE-06 day 60: the invitation on Reach out; Review '
@@ -305,7 +328,7 @@ void main() {
 
     await tapKey(tester, 'btn-invite-review');
     expect(find.byKey(const Key('screen-usage')), findsOneWidget);
-    expect(sharer.texts, isEmpty); // nothing sent from the card
+    expect(sender.sent, isEmpty); // nothing sent from the card
 
     await tapKey(tester, 'tab-reach-out');
     await tapKey(tester, 'btn-invite-later');
@@ -351,7 +374,7 @@ void main() {
       await answerRest(tester);
       await tapKey(tester, 'btn-feedback-next');
       await expectMeetsA11yGuidelines(tester);
-      await tapKey(tester, 'btn-usage-share');
+      await tapKey(tester, 'btn-usage-send');
       await expectMeetsA11yGuidelines(tester); // the thanks dialog
     });
   }
@@ -363,7 +386,7 @@ void main() {
     await pump(tester, at: RoutePaths.reachOut);
     await tapKey(tester, 'btn-invite-review');
     await feedbackThenPreview(tester);
-    await reveal(tester, 'btn-usage-share');
+    await reveal(tester, 'btn-usage-send');
     expect(tester.takeException(), isNull);
   });
 }

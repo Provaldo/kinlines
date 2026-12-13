@@ -1,6 +1,9 @@
 import 'package:circles/core/database/database_providers.dart';
+import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/features/usage/data/drift_usage_repository.dart';
+import 'package:circles/features/usage/data/http_usage_sender.dart';
 import 'package:circles/features/usage/domain/usage_repository.dart';
+import 'package:circles/features/usage/domain/usage_sender.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'usage_providers.g.dart';
@@ -10,3 +13,9 @@ part 'usage_providers.g.dart';
 @Riverpod(keepAlive: true)
 UsageRepository usageRepository(Ref ref) =>
     DriftUsageRepository(ref.watch(appDatabaseProvider));
+
+/// F-017 change 7 (ADR-0024): sends a report when the user taps Send.
+/// Overridden in tests with a fake.
+@Riverpod(keepAlive: true)
+UsageSender usageSender(Ref ref) =>
+    HttpUsageSender(key: ref.watch(installKeyProvider));

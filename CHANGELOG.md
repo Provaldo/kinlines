@@ -4,6 +4,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 ### Changed
+- F-017 change 7 (ADR-0024): **Send** sends the usage report to our own server (`kinlines-usage.provaldo.workers.dev`)
+  over HTTPS, signed with this install's key from the Android Keystore / iOS Secure Enclave. Send by email and Share
+  another way are gone. Not sent: a message, the answers stay, nothing is retried by itself. The comment stops at
+  2,000 characters. The app now has INTERNET; ML Kit's telemetry stays blocked (ACCESS_NETWORK_STATE and
+  TransportBackendDiscovery removed), and `check_rules` allows network code only in the sender. Delete all data
+  forgets the key.
 - New app icon and brand mark (owner, 2026-12-13): many threads braid into a lit trunk and open into a dotted crown.
   Android adaptive + themed (monochrome) icon, a DEV-labelled icon for the dev build, iOS icon set; source and
   generator in `shared/brand/`.
