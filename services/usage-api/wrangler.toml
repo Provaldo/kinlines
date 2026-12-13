@@ -1,5 +1,5 @@
 # Circles usage API (ADR-0024). Write-only: POST /v1/reports.
-name = "circles-usage-api"
+name = "kinlines-usage"
 main = "src/index.ts"
 compatibility_date = "2026-11-24"
 workers_dev = true
