@@ -31,16 +31,17 @@ person does the caring; the app makes it easier.
 | | English | Greek |
 |---|---|---|
 | App name (under the icon) | Kinlines | Kinlines (not translated) |
-| Store title (≤ 30) | Kinlines: Keep in touch | Kinlines: Μείνε σε επαφή |
-| Store short description (≤ 80) | Keep in touch and remember what matters to your people. Private, on your phone. | Μείνε σε επαφή με τους ανθρώπους σου, θυμήσου αυτά που μετράνε. Μόνο στο κινητό. |
+| Store title (≤ 30) | Kinlines: Keep in touch | Kinlines: Κράτα επαφές |
+| Store short description (≤ 80) | Keep in touch and remember what matters to your people. Private, on your phone. | Κράτα επαφή με τους δικούς σου, θυμήσου αυτά που μετράνε. Μόνο στο κινητό σου. |
 | Tagline (website, privacy page) | Keep your lifelines strong. | — (to write with the website) |
 
-The owner's longer Greek line ("…με τους δικούς σου ανθρώπους, θυμήσου αυτά που μετράνε. Μόνο στο κινητό σου.",
-91 characters) is over the 80 limit; it goes into the store's full description, where the limit is 4,000.
+Greek uses the natural "Κράτα επαφές", not a translation of "Keep in touch" (owner). The short description (78)
+is the owner's line shortened to fit 80; the longer "…με τους δικούς σου ανθρώπους…" goes into the full description.
 
 **What changes (everything a user or the stores see):**
-- **Package id:** `app.kinlines` (Android `applicationId`, iOS bundle id), matching the domain to buy
-  (`kinlines.app`). The dev flavor stays `<id>.dev`. If `kinlines.com` is bought instead, the id is `com.kinlines`.
+- **Package id:** `app.kinlines` (Android `applicationId`, iOS bundle id); the dev flavor is `app.kinlines.dev`.
+  The stores need it unique, not backed by a domain, so no domain is bought now (owner, 2026-12-13). If one is
+  bought later, `kinlines.app` matches the id; another domain changes nothing.
 - **Display name and user-facing text:** `app_title` in en/el, iOS `CFBundleDisplayName`/`CFBundleName` and the
   permission texts in `Info.plist`, any string that says "Circles" meaning the app.
 - **Backup files:** new files are `kinlines-backup-YYYY-MM-DD.kinlinesbackup`; opening still accepts
@@ -62,7 +63,7 @@ notification channel id, the `X-Circles-*` headers, the database file and its ta
 - Negative / trade-offs: a new package id is a new app on the phone: the owner's test install must be backed up,
   the new app installed, and the backup restored (the old one then uninstalled). Old and new names coexist inside
   the code. Pronunciation in Greek ("Κίνλαϊνς") is a little foreign.
-- Follow-ups: buy the domain (it decides `app.kinlines` vs `com.kinlines`); EU trademark search on TMview before
+- Follow-ups: a domain only when a website or email needs one (the privacy policy can live on GitHub Pages); EU trademark search on TMview before
   launch (registration optional, later); the rename PR (ids, strings, backup name, docs); rename the Worker and the
   account subdomain, then put the address in the app; the logo (three curved lines); the privacy policy page under
   the new name.
