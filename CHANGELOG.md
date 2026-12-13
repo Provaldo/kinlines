@@ -4,6 +4,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 ### Changed
+- New app icon and brand mark (owner, 2026-12-13): many threads braid into a lit trunk and open into a dotted crown.
+  Android adaptive + themed (monochrome) icon, a DEV-labelled icon for the dev build, iOS icon set; source and
+  generator in `shared/brand/`.
 - The app is now **Kinlines** (ADR-0026): app id `app.kinlines` (dev `app.kinlines.dev`), name under the icon,
   every text that names the app (en, el), iOS permission texts. New backups are `kinlines-backup-….kinlinesbackup`;
   old `.circlesbackup` files still restore. Being a new app id, it installs next to the old app: back up there and
