@@ -14,7 +14,7 @@ nothing can be read from it over the internet. The live server only changes when
 - [ ] Turn on **two-factor login** (authenticator app) on Cloudflare, and check it's on for GitHub too.
 - [ ] In Claude Code, type `! npx wrangler login` from `services/usage-api` and approve in the browser.
 - [ ] With Claude: create the database, put its id in `wrangler.toml`, set up the tables, deploy (README, "Deploy").
-- [ ] Note the address (`https://circles-usage-api.<account>.workers.dev`): it goes into the app.
+- [ ] Note the address (`https://kinlines-usage.provaldo.workers.dev`): it goes into the app.
 - [ ] Check: opening `<address>/v1/reports` in a browser shows **405**. That is the right answer: it only accepts
       reports.
 

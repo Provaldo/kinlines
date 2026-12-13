@@ -63,5 +63,16 @@ const key = await installKey();
 await send('new report stored', report, key, 201);
 await send('repeat replaces', { ...report, comment: 'Changed' }, key, 201);
 await send('same id, other key', report, await installKey(), 401);
-await send('4th request in a minute from this IP', report, key, 429);
+// The limiter is approximate (counted per Cloudflare location, eventually consistent): a few extra requests can
+// pass before it refuses, so check that one of the next ten is refused rather than exactly the 4th.
+{
+  const seen = [];
+  for (let i = 0; i < 10 && !seen.includes(429); i++) {
+    const res = await fetch(`${base}/v1/reports`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    seen.push(res.status);
+  }
+  const ok = seen.includes(429);
+  console.log(`${ok ? 'PASS' : 'FAIL'} limiter refuses a burst from this IP: ${seen.join(' ')}`);
+  if (!ok) process.exitCode = 1;
+}
 console.log(`report id: ${report.report}`);
