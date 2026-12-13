@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kinlines icon background (shared/brand/generate.mjs, palette.dark.bg). -->
+    <color name="ic_launcher_background">#0E0F18</color>
+</resources>
