@@ -84,12 +84,4 @@ void main() {
       expect(showUsageInvite(later, day(91)), isTrue);
     });
   });
-
-  test('the email link: to the developer, subject and body intact', () {
-    final uri = usageEmailUri(subject: 'Usage · app 1.0', body: 'A & B\nC=1');
-    expect(uri.scheme, 'mailto');
-    expect(uri.path, 'provaldo.code@gmail.com');
-    expect(uri.toString(), contains('subject=Usage%20%C2%B7%20app%201.0'));
-    expect(Uri.decodeComponent(uri.query.split('&body=').last), 'A & B\nC=1');
-  });
 }

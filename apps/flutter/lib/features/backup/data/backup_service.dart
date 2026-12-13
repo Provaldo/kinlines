@@ -17,6 +17,7 @@ class BackupService {
     required this._files,
     required this._clock,
     required this._rotateKey,
+    this._forgetInstallKey,
   }) : _db = db,
        _engine = BackupEngine(db);
 
@@ -24,6 +25,7 @@ class BackupService {
   final BackupFiles _files;
   final Clock _clock;
   final Future<void> Function() _rotateKey;
+  final Future<void> Function()? _forgetInstallKey;
   final BackupEngine _engine;
 
   static const _installKey = 'install_id';
@@ -110,6 +112,13 @@ class BackupService {
     await _db.resetToFreshInstall();
     await _rotateKey();
     await cleanUp();
+    // ADR-0024: the usage-report signing key goes too; the next report is
+    // a new install. Failing here never stops Delete all data.
+    try {
+      await _forgetInstallKey?.call();
+    } on Exception catch (e) {
+      AppLogger.error('backup: forgetting the install key failed', error: e);
+    }
   }
 
   /// BR-BACKUP-02: no backup copy is left behind.

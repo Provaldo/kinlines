@@ -7,6 +7,7 @@ import 'package:circles/core/platform/card_scanner.dart';
 import 'package:circles/core/platform/contacts_source.dart';
 import 'package:circles/core/platform/flutter_contacts_source.dart';
 import 'package:circles/core/platform/incoming_cards.dart';
+import 'package:circles/core/platform/install_key.dart';
 import 'package:circles/core/platform/launcher.dart';
 import 'package:circles/core/platform/privacy_screen.dart';
 import 'package:circles/core/platform/secret_store.dart';
@@ -50,6 +51,10 @@ BackupFiles backupFiles(Ref ref) => const ChannelBackupFiles();
 /// Hiding content in recent apps (ADR-0020). Overridden in tests.
 @Riverpod(keepAlive: true)
 PrivacyScreen privacyScreen(Ref ref) => const ChannelPrivacyScreen();
+
+/// The usage-report signing key (ADR-0024). Overridden in tests.
+@Riverpod(keepAlive: true)
+InstallKey installKey(Ref ref) => const ChannelInstallKey();
 
 /// The platform keystore (ADR-0020). Overridden in tests.
 @Riverpod(keepAlive: true)

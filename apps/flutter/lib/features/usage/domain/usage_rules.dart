@@ -73,15 +73,6 @@ bool showUsageInvite(UsageState state, DateTime today) {
       today.difference(later).inDays >= usageInviteLaterDays;
 }
 
-/// Where "Send by email" addresses the summary (owner, 2026-12-06).
-const developerEmail = 'provaldo.code@gmail.com';
-
-/// A `mailto:` link that opens the user's email app with the summary filled
-/// in; the user sends it (BR-USAGE-03). Spaces stay `%20`, not `+`.
-Uri usageEmailUri({required String subject, required String body}) => Uri(
-  scheme: 'mailto',
-  path: developerEmail,
-  query:
-      'subject=${Uri.encodeComponent(subject)}'
-      '&body=${Uri.encodeComponent(body)}',
-);
+/// Longest comment, in characters (Unicode code points), as the usage
+/// server allows (F-017 change 7, usage-report-format.md).
+const usageCommentMaxLength = 2000;

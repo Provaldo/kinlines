@@ -23,7 +23,8 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-014](F-014-onboarding-tour.md) | Onboarding tour | Done |
 | [F-015](F-015-contact-exchange.md) | My card and contact exchange | Done |
 | [F-016](F-016-weekly-planning.md) | Weekly planning ("Plan your week") | Done |
-| [F-017](F-017-usage-and-feedback.md) | Your usage and feedback (on-device counts, share by choice) | Done; change 7 (own server) specified |
+| [F-017](F-017-usage-and-feedback.md) | Your usage and feedback (on-device counts, share by choice) | Done; change 7 (own server) built, AC22 phone check open |
 | [F-020](F-020-circle-off-and-pause.md) | Turn a circle off, pause a circle | Done |
 | [F-021](F-021-upcoming-v2.md) | Upcoming v2: one job per tab, same look, calendar view | Done |
 | [F-022](F-022-gift-ideas.md) | Gift ideas | Done |
+| [F-023](F-023-export.md) | Export: dates, contacts, notes and interactions, by circle | Approved |

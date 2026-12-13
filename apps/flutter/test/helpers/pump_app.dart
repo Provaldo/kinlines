@@ -12,6 +12,7 @@ extension PumpApp on WidgetTester {
     List<Override> overrides = const [],
     ThemeMode themeMode = ThemeMode.light,
     bool settle = true,
+    Locale? locale,
   }) async {
     await pumpWidget(
       ProviderScope(
@@ -22,6 +23,7 @@ extension PumpApp on WidgetTester {
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: themeMode,
+            locale: locale,
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: widget,

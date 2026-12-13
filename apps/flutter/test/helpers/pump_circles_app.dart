@@ -46,6 +46,7 @@ import 'fake_settings_repository.dart';
 import 'fake_sharer.dart';
 import 'fake_tour.dart';
 import 'fake_usage_repository.dart';
+import 'fake_usage_sender.dart';
 
 /// Pumps the whole app (router, theme, l10n) on fake repositories.
 Future<void> pumpCirclesApp(
@@ -85,6 +86,7 @@ Future<void> pumpCirclesApp(
 
   /// Usage counts (F-017).
   FakeUsageRepository? usage,
+  FakeUsageSender? usageSender,
 
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
@@ -157,6 +159,7 @@ Future<void> pumpCirclesApp(
         backupFilesProvider.overrideWithValue(files),
         tourRepositoryProvider.overrideWithValue(tour ?? FakeTourRepository()),
         tourDataProvider.overrideWithValue((tourData ?? FakeTourData()).call),
+        usageSenderProvider.overrideWithValue(usageSender ?? FakeUsageSender()),
         usageRepositoryProvider.overrideWithValue(
           usage ?? FakeUsageRepository(),
         ),

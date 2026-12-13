@@ -22,6 +22,11 @@ bool _notLogger(String p) => p != 'lib/core/logging/app_logger.dart';
 
 bool _notDesignSystem(String p) => !p.startsWith('lib/core/design_system/');
 
+/// ADR-0024: the one class allowed to open a network connection.
+const usageSenderPath = 'lib/features/usage/data/http_usage_sender.dart';
+
+bool _notUsageSender(String p) => p != usageSenderPath;
+
 bool _uiCode(String p) =>
     (p.startsWith('lib/features/') && p.contains('/presentation/')) ||
     p.startsWith('lib/core/design_system/components/');
@@ -66,6 +71,15 @@ final rules = [
     'no-gen-l10n-delegates',
     RegExp(r'AppLocalizations\.localizationsDelegates'),
     'Use appLocalizationsDelegates from core/l10n/l10n.dart (ISSUE-004).',
+  ),
+  Rule(
+    'network-only-in-sender',
+    RegExp(
+      r'\bHttpClient\(|\b(Raw)?(Secure)?Socket\.(connect|startConnect)|'
+      r'\bWebSocket\.connect|package:http/|package:dio/',
+    ),
+    'No network calls outside $usageSenderPath (ADR-0024, threat model T20).',
+    appliesTo: _notUsageSender,
   ),
   Rule(
     'search-field',
@@ -122,7 +136,7 @@ void main() {
     }
   }
 
-  violations += _checkNoNetwork();
+  violations += _checkNetworkBlocks();
 
   if (violations > 0) {
     print('\n$violations project-rule violation(s).');
@@ -131,23 +145,28 @@ void main() {
   print('Project rules: OK');
 }
 
-/// ADR-0019: the release app has no network access. Libraries (ML Kit's
-/// telemetry transport) add INTERNET / ACCESS_NETWORK_STATE through manifest
-/// merging, so the app manifest must remove both.
-int _checkNoNetwork() {
+/// ADR-0024: the app may use INTERNET for the usage report only. Libraries
+/// must not send by themselves: ML Kit's telemetry transport needs
+/// ACCESS_NETWORK_STATE and its TransportBackendDiscovery service, so the app
+/// manifest removes both (T15 spike: either one alone stops it).
+int _checkNetworkBlocks() {
   const path = 'android/app/src/main/AndroidManifest.xml';
   final manifest = File(path).readAsStringSync();
+  final blocks = {
+    'uses-permission android.permission.ACCESS_NETWORK_STATE':
+        r'android:name="android\.permission\.ACCESS_NETWORK_STATE"\s+'
+        'tools:node="remove"',
+    'service ...datatransport.runtime.backends.TransportBackendDiscovery':
+        r'<service\s+android:name="com\.google\.android\.datatransport\.'
+        r'runtime\.backends\.TransportBackendDiscovery"\s+tools:node="remove"',
+  };
   var violations = 0;
-  for (final permission in ['INTERNET', 'ACCESS_NETWORK_STATE']) {
-    final removed = RegExp(
-      'android:name="android\\.permission\\.$permission"\\s+'
-      'tools:node="remove"',
-    ).hasMatch(manifest);
-    if (!removed) {
+  for (final entry in blocks.entries) {
+    if (!RegExp(entry.value).hasMatch(manifest)) {
       violations++;
       print(
-        '$path: [no-network] android.permission.$permission must be '
-        'removed with tools:node="remove" (ADR-0019).',
+        '$path: [network-blocks] ${entry.key} must be removed with '
+        'tools:node="remove" (ADR-0024, T15).',
       );
     }
   }

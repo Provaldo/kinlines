@@ -3905,7 +3905,7 @@
   "@usage_title": {
     "description": "Your usage screen title (F-017)."
   },
-  "usage_intro": "Nothing about the people in your app: only numbers, never names or notes. Nothing is sent unless you share it, and you see exactly what goes. If you send it by email, your address shows as the sender. It's used only to make the app more useful for you, and your help is really appreciated.",
+  "usage_intro": "Nothing about the people in your app: only numbers, never names or notes. Nothing is sent unless you tap Send, and you see exactly what goes. It's used only to make the app more useful for you, and your help is really appreciated.",
   "@usage_intro": {
     "description": "Your usage intro: nothing about people, see what is sent, email shows the sender, only to improve the app, help appreciated (F-017 AC11)."
   },
@@ -4212,11 +4212,11 @@
   "@feedback_comment": {
     "description": "Comment field label."
   },
-  "feedback_commentHint": "What would make the app better for you?",
+  "feedback_commentHint": "What would make the app better for you? Please don't write names or private details.",
   "@feedback_commentHint": {
     "description": "Comment field hint."
   },
-  "usage_preview": "Preview and share",
+  "usage_preview": "Preview and send",
   "@usage_preview": {
     "description": "Primary button (BR-USAGE-03)."
   },
@@ -4224,7 +4224,19 @@
   "@preview_title": {
     "description": "Preview sheet title."
   },
-  "preview_note": "Nothing about the people in your app: only numbers and your own answers. Nothing leaves your phone until you send it, and you choose where it goes.",
+  "preview_send": "Send",
+  "@preview_send": {
+    "description": "Preview: sends the report to the usage server (F-017 change 7, BR-USAGE-03)."
+  },
+  "preview_sending": "Sending…",
+  "@preview_sending": {
+    "description": "Screen-reader label while the report is being sent."
+  },
+  "preview_notSent": "Couldn't send it. Check your internet connection and try again later. Your answers are kept.",
+  "@preview_notSent": {
+    "description": "Shown when sending failed (no internet, server busy or refused); the user can tap Send again."
+  },
+  "preview_note": "Nothing about the people in your app: only numbers and your own answers. Tapping Send sends this to the developer over a secure connection. Nothing else leaves your phone.",
   "@preview_note": {
     "description": "Preview sheet note (F-017 AC11)."
   },
@@ -4359,23 +4371,6 @@
   "invite_never": "Don't ask again",
   "@invite_never": {
     "description": "Invitation: hides it for good."
-  },
-  "preview_email": "Send by email",
-  "@preview_email": {
-    "description": "Preview: opens the email app with the summary filled in (F-017)."
-  },
-  "preview_shareOther": "Share another way",
-  "@preview_shareOther": {
-    "description": "Preview: the share sheet instead (WhatsApp, etc.)."
-  },
-  "preview_emailNote": "Send by email opens your email app with everything filled in, addressed to {email}. Your address shows as the sender. Nothing is sent until you tap Send there.",
-  "@preview_emailNote": {
-    "description": "Preview note about the email.",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
   },
   "preview_showData": "Show the exact data",
   "@preview_showData": {

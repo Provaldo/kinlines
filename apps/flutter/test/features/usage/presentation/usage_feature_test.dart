@@ -237,7 +237,9 @@ void main() {
     expect(intro, findsOneWidget);
     final text = tester.widget<Text>(intro).data!;
     expect(text, contains('you see exactly what goes'));
-    expect(text, contains('your address shows as the sender'));
+    // Change 7: sent only on Send; no email any more.
+    expect(text, contains('unless you tap Send'));
+    expect(text, isNot(contains('email')));
     expect(text, contains('only to make the app more useful'));
     expect(text, contains('really appreciated'));
   });
