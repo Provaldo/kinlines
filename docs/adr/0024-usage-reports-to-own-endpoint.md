@@ -56,7 +56,7 @@ and a scheduled job built in; few moving parts for an owner new to running serve
 | Own VPS (~€4–5/month) | The owner becomes the system administrator (updates, firewall, certificates, backups); largest surface. |
 
 Trade-offs of the choice: one vendor (a free-plan change would mean moving); `workers.dev` is blocked by some
-strict networks; data in Cloudflare's region (named as a processor in the privacy policy). Moving is cheap: only
+strict networks; data kept in the EU (D1 created with `--jurisdiction eu`; Cloudflare named as a processor in the privacy policy). Moving is cheap: only
 `src/store.ts` (database) and `src/index.ts` (entry point) are Cloudflare-specific; validation, signatures and
 comment checks are web-standard code, and the app only changes its one address.
 

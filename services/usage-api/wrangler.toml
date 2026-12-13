@@ -12,8 +12,8 @@ enabled = false
 [[d1_databases]]
 binding = "DB"
 database_name = "circles-usage"
-# Set after `wrangler d1 create circles-usage` (README, "Deploy").
-database_id = "00000000-0000-0000-0000-000000000000"
+# Created 2026-12-13 with --jurisdiction eu (data stays in the EU). Not a secret: using it needs the account login.
+database_id = "bee07f8b-680a-4cd3-9576-9b6e98acc03e"
 migrations_dir = "migrations"
 
 # Per-IP limit (T12). The IP is only the counter's key here; it is never stored.

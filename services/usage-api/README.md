@@ -34,7 +34,7 @@ the local database and make the next run hang after "Ready" (ISSUE-022). Stop th
 ## Deploy (owner, once)
 1. Cloudflare account with **two-factor login** on (T17).
 2. `npx wrangler login`
-3. `npx wrangler d1 create circles-usage` → put the printed `database_id` in `wrangler.toml`.
+3. `npx wrangler d1 create circles-usage --jurisdiction eu` (data stays in the EU; can't be changed later) → put the printed `database_id` in `wrangler.toml`.
 4. `npx wrangler d1 migrations apply circles-usage --remote`
 5. `npm run deploy` → note the `https://circles-usage-api.<account>.workers.dev` address; it goes into the app.
 6. Check: `curl -i https://…/v1/reports` answers `405`.
