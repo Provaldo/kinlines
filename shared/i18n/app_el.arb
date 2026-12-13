@@ -2,6 +2,7 @@
   "@@locale": "el",
   "app_title": "Kinlines",
   "common_loading": "Φόρτωση",
+  "search_clear": "Καθαρισμός αναζήτησης",
   "common_cancel": "Άκυρο",
   "common_save": "Αποθήκευση",
   "common_error": "Κάτι πήγε στραβά",

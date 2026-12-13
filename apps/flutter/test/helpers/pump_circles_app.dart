@@ -1,5 +1,6 @@
 import 'package:circles/app/app.dart';
 import 'package:circles/app/flavor.dart';
+import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/platform/platform_providers.dart';
 import 'package:circles/core/router/app_router.dart';
 import 'package:circles/core/router/route_names.dart';
@@ -172,7 +173,8 @@ Future<void> pumpCirclesApp(
         else if (now != null)
           clockProvider.overrideWithValue(Clock.fixed(now)),
       ],
-      child: const App(),
+      // Searches run at once in tests (no 300 ms wait).
+      child: const SearchDebounce(duration: Duration.zero, child: App()),
     ),
   );
   await tester.pumpAndSettle();

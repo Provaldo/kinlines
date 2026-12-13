@@ -8,6 +8,10 @@
   "@common_loading": {
     "description": "Screen-reader label for a button or area that is busy."
   },
+  "search_clear": "Clear search",
+  "@search_clear": {
+    "description": "Tooltip / screen-reader label of the ✕ that clears a search box."
+  },
   "common_cancel": "Cancel",
   "@common_cancel": {
     "description": "Button that closes a dialog or sheet without changes."

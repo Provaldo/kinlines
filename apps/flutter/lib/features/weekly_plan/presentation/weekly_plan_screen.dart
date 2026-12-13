@@ -267,10 +267,10 @@ class _PlanFormState extends ConsumerState<_PlanForm> {
             AppSpacing.lg,
             AppSpacing.xs,
           ),
-          child: AppTextField(
+          child: AppSearchField(
             testId: 'field-plan-search',
             label: l10n.plan_search,
-            prefixIcon: Icons.person_search_rounded,
+            icon: Icons.person_search_rounded,
             onChanged: (v) => setState(() => _search = v),
           ),
         ),

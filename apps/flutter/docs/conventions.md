@@ -60,6 +60,16 @@
   time (`onPressed: isValid ? _save : null`).
 - Leaving a form with changes asks to discard (`PopScope` + dialog); saving sets a "leaving" flag first.
 
+## Text inputs (owner, 2026-12-13)
+- **Anything that searches or filters as you type uses `AppSearchField`**, never `AppTextField` / `TextField`. It
+  waits for a 300 ms pause in typing (`appSearchDebounce`), searches at once on the keyboard's search key, and has a ✕
+  at the far right that clears the text. `check_rules` (`search-field`) flags a search key or search icon on any
+  other field.
+- Other inputs (forms) don't debounce: they act on Save. Any other input that does work on every keystroke (a lookup,
+  a count) waits `appSearchDebounce` too.
+- Widget tests run searches at once: `pumpApp` / `pumpCirclesApp` wrap the app in `SearchDebounce(duration:
+  Duration.zero)`. Test the wait itself only in the component's own test.
+
 ## Strings & l10n
 - All user-facing text in `/shared/i18n/app_en.arb`, accessed via `context.l10n` (Greek `app_el.arb` later). Keys are `feature_context_meaning`.
 

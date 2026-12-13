@@ -214,12 +214,10 @@ class _ContactList extends ConsumerWidget {
             AppSpacing.lg,
             AppSpacing.sm,
           ),
-          child: AppTextField(
+          child: AppSearchField(
             testId: 'field-import-search',
             label: l10n.import_search,
-            prefixIcon: Icons.search_rounded,
             controller: search,
-            textInputAction: TextInputAction.search,
             onChanged: (_) => onSearch(),
           ),
         ),

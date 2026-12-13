@@ -82,6 +82,13 @@ final rules = [
     appliesTo: _notUsageSender,
   ),
   Rule(
+    'search-field',
+    RegExp(r'TextInputAction\.search|prefixIcon:\s*Icons\.\w*search'),
+    'Search / filter-as-you-type boxes use AppSearchField (debounce + clear '
+        'button; conventions.md "Text inputs").',
+    appliesTo: _notDesignSystem,
+  ),
+  Rule(
     'no-literal-text',
     RegExp(r'''\bText\(\s*['"]'''),
     'User-facing strings come from context.l10n.',
