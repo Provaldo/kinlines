@@ -64,7 +64,7 @@ Read only; no schema change. Person (names, `notes`, `circle_id`, `archived_at`)
 Soft-deleted rows are never exported.
 
 ## Business rules
-New, Draft (in `business-rules.md`):
+New, Approved (in `business-rules.md`):
 - **BR-EXPORT-01**: what can be exported, the formats, and which people count (circle choice; archived people and
   people in turned-off circles).
 - **BR-EXPORT-02**: the calendar file.
