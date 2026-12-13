@@ -10,10 +10,4 @@ class FakeSharer implements Sharer {
     required String fileName,
     required String text,
   }) async => shared.add((vcard: vcard, fileName: fileName, text: text));
-
-  /// Plain texts shared (F-017).
-  final texts = <String>[];
-
-  @override
-  Future<void> shareText(String text) async => texts.add(text);
 }

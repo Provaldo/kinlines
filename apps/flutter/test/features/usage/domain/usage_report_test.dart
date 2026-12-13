@@ -86,16 +86,24 @@ void main() {
     expect(r['feedback'], isEmpty);
   });
 
-  test('the body: the JSON between the markers', () {
-    final body = usageReportBody(report());
-    final lines = body.split('\n');
-    expect(lines.first, usageReportBegin);
-    expect(lines.last, usageReportEnd);
-    final json = jsonDecode(lines.sublist(1, lines.length - 1).join('\n'));
-    expect(json, report());
+  test('the JSON: what is shown is what is sent', () {
+    final json = usageReportJson(report());
+    expect(jsonDecode(json), report());
+    expect(json, startsWith('{\n  "format": 1,'));
   });
 
-  test('the subject never changes', () {
-    expect(usageReportSubject, '[Circles usage] v1');
+  test('the comment is cut at 2000 code points, emoji counted as one each', () {
+    final long = usageReport(
+      state: UsageState(since: DateTime.utc(2026, 12, 7)),
+      today: DateTime.utc(2026, 12, 16),
+      reportId: 'r',
+      appVersion: null,
+      platform: 'android',
+      language: 'en',
+      sizes: (people: 0, circles: 0, followUps: 0),
+      feedback: const {},
+      comment: '😀' * 2100,
+    );
+    expect((long['comment']! as String).runes, hasLength(2000));
   });
 }

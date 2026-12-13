@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:circles/core/design_system/design_system.dart';
 import 'package:circles/core/l10n/l10n.dart';
@@ -8,6 +9,7 @@ import 'package:circles/features/usage/data/usage_providers.dart';
 import 'package:circles/features/usage/domain/usage.dart';
 import 'package:circles/features/usage/domain/usage_report.dart';
 import 'package:circles/features/usage/domain/usage_rules.dart';
+import 'package:circles/features/usage/domain/usage_sender.dart';
 import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:circles/features/usage/presentation/usage_presentation.dart';
 import 'package:circles/features/usage/presentation/usage_summary.dart';
@@ -23,7 +25,7 @@ const _topFeatures = 5;
 const _topSettings = 3;
 
 /// Settings → Your usage and feedback (F-017). Test id: `screen-usage`.
-/// The feedback answers live only here: forgotten after sharing or leaving.
+/// The feedback answers live only here: forgotten after sending or leaving.
 class UsageScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -41,8 +43,9 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
     super.dispose();
   }
 
-  /// BR-USAGE-03: the exact text first; it leaves only on Share.
-  Future<void> _previewAndShare(
+  /// BR-USAGE-03, F-017 change 7: the exact data first; it leaves only on
+  /// Send, as one signed request to the usage server (ADR-0024).
+  Future<void> _previewAndSend(
     UsageState state,
     String? version,
     UsageSizes sizes,
@@ -60,7 +63,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
     final reportId = await ref.read(usageRepositoryProvider).reportId();
     if (!mounted) return;
     // What is sent: the JSON (docs/engineering/usage-report-format.md).
-    final body = usageReportBody(
+    final data = usageReportJson(
       usageReport(
         state: state,
         today: today,
@@ -73,19 +76,18 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
         comment: _comment.text,
       ),
     );
-    final how = await showGuardedSheet<_SendBy>(
+    final sender = ref.read(usageSenderProvider);
+    final sent = await showGuardedSheet<bool>(
       context: context,
-      builder: (_) => _PreviewSheet(summary: summary, data: body),
+      builder: (_) => _PreviewSheet(
+        summary: summary,
+        data: data,
+        send: () async =>
+            await sender.send(utf8.encode(data)) == UsageSendResult.sent,
+      ),
     );
-    if (how == null) return;
-    final emailed =
-        how == _SendBy.email &&
-        await ref
-            .read(launcherProvider)
-            .open(usageEmailUri(subject: usageReportSubject, body: body));
-    // No email app (or "Share another way"): the share sheet.
-    if (!emailed) await ref.read(sharerProvider).shareText(body);
-    // Shared: no more invitation (BR-USAGE-06); the answers are forgotten.
+    if (sent != true) return;
+    // Sent: no more invitation (BR-USAGE-06); the answers are forgotten.
     await ref.read(usageControllerProvider.notifier).inviteNever();
     if (!mounted) return;
     setState(() {
@@ -119,7 +121,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
   );
 
   /// F-017 change 3: every part answered (BR-USAGE-03), then the preview.
-  Future<void> _feedbackThenShare(
+  Future<void> _feedbackThenSend(
     UsageState state,
     String? version,
     UsageSizes sizes,
@@ -130,7 +132,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
     );
     if (mounted) setState(() {}); // the answers so far stay on this page
     if (next != true || !mounted) return;
-    await _previewAndShare(state, version, sizes);
+    await _previewAndSend(state, version, sizes);
   }
 
   @override
@@ -298,7 +300,7 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
                 label: l10n.feedback_send,
                 icon: Icons.rate_review_outlined,
                 expand: true,
-                onPressed: () => _feedbackThenShare(state, version, sizes),
+                onPressed: () => _feedbackThenSend(state, version, sizes),
               ),
             ),
             if (since != null)
@@ -594,6 +596,7 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
                     label: l10n.feedback_commentHint,
                     controller: widget.comment,
                     multiline: true,
+                    maxLength: usageCommentMaxLength,
                   ),
                 ],
               ),
@@ -624,7 +627,7 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
             AppButton(
               testId: 'btn-feedback-next',
               label: l10n.usage_preview,
-              icon: Icons.ios_share_rounded,
+              icon: Icons.arrow_forward_rounded,
               expand: true,
               onPressed: _preview,
             ),
@@ -643,19 +646,46 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
   }
 }
 
-/// How the user chose to send the summary.
-enum _SendBy { email, share }
-
-/// BR-USAGE-03: a readable summary, the exact data that is sent, then Send
-/// by email (to [developerEmail]) / Share another way / Cancel.
-class _PreviewSheet extends StatelessWidget {
-  const new({required this.summary, required this.data});
+/// BR-USAGE-03, F-017 change 7: a readable summary, the exact data that is
+/// sent, then Send / Cancel. Send stays here while sending; it closes the
+/// sheet (true) only when the report was stored, else says so and lets the
+/// user try again. Nothing is retried by itself.
+class _PreviewSheet extends StatefulWidget {
+  const new({required this.summary, required this.data, required this.send});
 
   /// In the app's language, for the user.
   final String summary;
 
   /// Exactly what is sent.
   final String data;
+
+  /// Sends [data]; true when the server stored it.
+  final Future<bool> Function() send;
+
+  @override
+  State<_PreviewSheet> createState() => _PreviewSheetState();
+}
+
+class _PreviewSheetState extends State<_PreviewSheet> {
+  var _sending = false;
+  var _failed = false;
+
+  Future<void> _send() async {
+    setState(() {
+      _sending = true;
+      _failed = false;
+    });
+    final sent = await widget.send();
+    if (!mounted) return;
+    if (sent) {
+      Navigator.of(context).pop(true);
+      return;
+    }
+    setState(() {
+      _sending = false;
+      _failed = true;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -683,12 +713,10 @@ class _PreviewSheet extends StatelessWidget {
             Text(l10n.preview_note, style: muted),
             const SizedBox(height: AppSpacing.xs),
             Text(l10n.usage_countsOnly, style: muted),
-            const SizedBox(height: AppSpacing.xs),
-            Text(l10n.preview_emailNote(developerEmail), style: muted),
             const SizedBox(height: AppSpacing.lg),
             AppCard(
               testId: 'usage-preview-text',
-              child: SelectableText(summary),
+              child: SelectableText(widget.summary),
             ),
             const SizedBox(height: AppSpacing.sm),
             TestId(
@@ -700,7 +728,7 @@ class _PreviewSheet extends StatelessWidget {
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: SelectableText(
-                      data,
+                      widget.data,
                       key: const Key('usage-preview-json'),
                       style: theme.textTheme.bodySmall,
                     ),
@@ -709,29 +737,45 @@ class _PreviewSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
+            if (_failed) ...[
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  key: const Key('usage-not-sent'),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.cloud_off_rounded,
+                      color: theme.colorScheme.error,
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        l10n.preview_notSent,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+            ],
             AppButton(
-              testId: 'btn-usage-email',
-              label: l10n.preview_email,
-              icon: Icons.email_outlined,
+              testId: 'btn-usage-send',
+              label: l10n.preview_send,
+              semanticLabel: _sending ? l10n.preview_sending : null,
+              icon: Icons.send_rounded,
+              isLoading: _sending,
               expand: true,
-              onPressed: () => Navigator.of(context).pop(_SendBy.email),
+              onPressed: _send,
             ),
             const SizedBox(height: AppSpacing.sm),
             AppButton(
-              testId: 'btn-usage-share',
-              label: l10n.preview_shareOther,
-              icon: Icons.ios_share_rounded,
-              variant: AppButtonVariant.secondary,
-              expand: true,
-              onPressed: () => Navigator.of(context).pop(_SendBy.share),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            AppButton(
-              testId: 'btn-usage-share-cancel',
+              testId: 'btn-usage-send-cancel',
               label: l10n.common_cancel,
               variant: AppButtonVariant.text,
               expand: true,
-              onPressed: () => Navigator.of(context).pop(),
+              onPressed: _sending ? null : () => Navigator.of(context).pop(),
             ),
           ],
         ),

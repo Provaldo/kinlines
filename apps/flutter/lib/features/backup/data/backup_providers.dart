@@ -15,6 +15,7 @@ BackupService backupService(Ref ref) {
     files: ref.watch(backupFilesProvider),
     clock: ref.watch(clockProvider),
     rotateKey: () => keyStore.rotate((key) => rekeyDatabase(db, key)),
+    forgetInstallKey: ref.watch(installKeyProvider).delete,
   );
 }
 

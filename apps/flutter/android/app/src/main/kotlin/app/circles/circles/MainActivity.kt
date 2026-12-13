@@ -74,6 +74,8 @@ class MainActivity : FlutterFragmentActivity() {
         // No permission needed; no number or carrier name leaves this method.
         MethodChannel(messenger, "app.circles/device")
             .setMethodCallHandler { call, result ->
+                // ADR-0024: the install key for signing usage reports.
+                if (InstallKey.handle(call.method, call.arguments, result)) return@setMethodCallHandler
                 when (call.method) {
                     "simCountry" -> result.success(simCountry())
                     // F-017: the installed version, e.g. "0.1.0 (1)".
