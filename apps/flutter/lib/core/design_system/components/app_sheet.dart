@@ -24,18 +24,33 @@ Future<bool> askDiscardChanges(BuildContext context) async {
     context: context,
     builder: (dialog) => AlertDialog(
       title: Text(l10n.form_discardTitle),
+      // Owner, 2026-12-13: side by side, sharing the width; a long label
+      // (Greek "Keep editing") wraps instead of stacking the buttons.
       actions: [
-        AppButton(
-          testId: 'btn-keep-editing',
-          label: l10n.form_keepEditing,
-          variant: AppButtonVariant.text,
-          onPressed: () => Navigator.of(dialog).pop(false),
-        ),
-        AppButton(
-          testId: 'btn-discard',
-          label: l10n.form_discard,
-          variant: AppButtonVariant.destructive,
-          onPressed: () => Navigator.of(dialog).pop(true),
+        Row(
+          children: [
+            Expanded(
+              child: AppButton(
+                testId: 'btn-keep-editing',
+                label: l10n.form_keepEditing,
+                variant: AppButtonVariant.text,
+                dense: true,
+                expand: true,
+                onPressed: () => Navigator.of(dialog).pop(false),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: AppButton(
+                testId: 'btn-discard',
+                label: l10n.form_discard,
+                variant: AppButtonVariant.destructive,
+                dense: true,
+                expand: true,
+                onPressed: () => Navigator.of(dialog).pop(true),
+              ),
+            ),
+          ],
         ),
       ],
     ),

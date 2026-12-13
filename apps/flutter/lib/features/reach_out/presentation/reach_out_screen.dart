@@ -343,30 +343,42 @@ class _PlanNudge extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    // Owner, 2026-12-13: was cramped. Same margins as the other cards on
+    // this tab; the line and the link stacked, with room around them.
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.lg,
         AppSpacing.md,
-        AppSpacing.xs,
+        AppSpacing.lg,
         0,
       ),
       child: AppCard(
         testId: 'reach-out-plan-nudge',
-        padding: const EdgeInsets.only(left: AppSpacing.lg),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.xs,
+          AppSpacing.sm,
+        ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.event_note_rounded, size: AppSizes.iconSm),
-            const SizedBox(width: AppSpacing.sm),
-            // Wraps at 200% text (ADR-0013).
+            const Padding(
+              padding: EdgeInsets.only(top: AppSpacing.xxs),
+              child: Icon(Icons.event_note_rounded, size: AppSizes.iconSm),
+            ),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(l10n.reachOut_planNudge, style: text.bodyMedium),
+                  const SizedBox(height: AppSpacing.xs),
                   AppButton(
                     testId: 'btn-plan-nudge-open',
                     label: l10n.reachOut_planLink,
                     variant: AppButtonVariant.text,
+                    dense: true,
                     onPressed: () => context.goNamed(RouteNames.weeklyPlan),
                   ),
                 ],
