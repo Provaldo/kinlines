@@ -278,7 +278,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   never wiped because of wrong tries.
 - **BR-LOCK-05** (Approved, F-012): Forgot PIN: biometrics (if chosen and available), else the phone's own screen lock,
   then a new PIN. Without either, only "Delete all data" is offered.
-- **BR-LOCK-06** (Approved, F-012/F-013; Export added, Draft, F-023): While the lock is on, turning it off, changing
+- **BR-LOCK-06** (Approved, F-012/F-013; Export added by F-023): While the lock is on, turning it off, changing
   the PIN or method, backing up, exporting, replacing data and deleting all data ask to unlock again first.
 - **BR-LOCK-07** (Approved, F-012): "Hide content in recent apps" (on by default when the lock is turned on) replaces
   the app-switcher preview with a plain screen. On Android 13+ it doesn't block screenshots.
@@ -327,20 +327,21 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   re-scheduled afterwards.
 
 ## Export
-- **BR-EXPORT-01** (Draft, F-023): The user can export Birthdays, Name days, Important dates (other kinds), Contacts,
-  Notes and Interactions, one or more at a time, for all circles (default) or the chosen ones. Dates go into one
-  calendar file (`.ics`), Notes into a `.csv` (owner, 2026-12-13); Contacts and Interactions formats pending (F-023
-  open questions). Soft-deleted rows are never exported; archived people and turned-off circles pending (F-023).
-- **BR-EXPORT-02** (Draft, F-023): Calendar file (iCalendar, RFC 5545): one all-day `VEVENT` per date, titled
+- **BR-EXPORT-01** (Approved, F-023): The user can export Birthdays, Name days, Important dates (other kinds),
+  Contacts, Notes and Interactions, one or more at a time, for all circles (default) or the chosen ones. Dates go
+  into one calendar file (`.ics`), Contacts into a `.vcf` (vCard 3.0), Notes (each person's Notes field plus facts;
+  sensitive facts only when ticked) and Interactions into `.csv` files. Soft-deleted rows and archived people are
+  never exported; people in a turned-off circle only when that circle is chosen (owner, 2026-12-13).
+- **BR-EXPORT-02** (Approved, F-023): Calendar file (iCalendar, RFC 5545): one all-day `VEVENT` per date, titled
   "<display name>'s birthday / name day / <label>" in the app language; yearly dates get `RRULE:FREQ=YEARLY`
   (29 February → 28 February in other years, BR-REM-02); a date without a year starts in the current year; one-off
   dates have no rule. Each event's `UID` is derived from the date's id, so exporting again gives the same UIDs.
-  Text is escaped and lines are folded as RFC 5545 requires. No alarms (pending, F-023).
-- **BR-EXPORT-03** (Draft, F-023): CSV files are UTF-8 with a byte-order mark (so Greek opens in Excel), comma
+  Text is escaped and lines are folded as RFC 5545 requires. No alarms (owner, 2026-12-13).
+- **BR-EXPORT-03** (Approved, F-023): CSV files are UTF-8 with a byte-order mark (so Greek opens in Excel), comma
   separated, a header row in the app language, RFC 4180 quoting (fields with `,` `"` or line breaks are quoted, `"`
   doubled), dates as `YYYY-MM-DD`. A field starting with `=`, `+`, `-`, `@`, tab or carriage return gets a leading
   `'` so spreadsheets show it as text instead of running it (formula injection).
-- **BR-EXPORT-04** (Draft, F-023): While the app lock is on, Export asks to unlock first (BR-LOCK-06). The screen says
+- **BR-EXPORT-04** (Approved, F-023): While the app lock is on, Export asks to unlock first (BR-LOCK-06). The screen says
   the files are not encrypted. Files leave the app only by Save to device or Share; Kinlines sends nothing itself;
   temporary files are deleted after saving / sharing / cancelling and at start-up (as BR-BACKUP-02).
 

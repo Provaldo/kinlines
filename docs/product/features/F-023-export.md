@@ -1,6 +1,6 @@
 # F-023 — Export
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-12-13: decisions and every proposal accepted)
 - **Milestone:** M10
 - **Personas:** P1, P2
 - **Related:** F-013 (backup: files leave the app the same way), F-012 / BR-LOCK-06 (unlock again), F-015
@@ -20,7 +20,12 @@ plain, standard files that other apps open, for the parts the user picks.
 - **Choose what** (one or more): Birthdays · Name days · Important dates · Contacts · Notes · Interactions.
 - **Choose circles:** all (default) or some, with the circle chips used elsewhere (BR-PERSON-08).
 - **Formats** (owner, 2026-12-13): the three date kinds → one **calendar file** (`.ics`), every date a yearly
-  all-day event where it repeats; Notes → **`.csv`**. Contacts and Interactions: proposal below (open questions).
+  all-day event where it repeats; Contacts → a **contacts file** (`.vcf`, vCard 3.0, F-015's codec: name, phone
+  numbers, emails, messaging handles, birthday); Notes → **`.csv`**: each person's Notes field plus their facts as
+  more rows with a type column; facts marked sensitive only when "Include sensitive facts" is ticked;
+  Interactions → **`.csv`** (date, person, circle, how, who reached out, notes).
+- **Which people** (owner): archived people are left out; people in a turned-off circle only when that circle is
+  chosen on purpose (not under "All circles").
 - **Unlock again** first when the app lock is on (owner, 2026-12-13; BR-LOCK-06 extended), and a short warning that
   the files are not encrypted.
 - The files leave the app only as the user chooses: **Save to device** or **Share** (as backups, F-013); temporary
@@ -31,18 +36,22 @@ plain, standard files that other apps open, for the parts the user picks.
 - Facts, gift ideas, reconnects, goals, important people, my cards (could follow later; not asked for).
 - Automatic or scheduled exports, syncing with a calendar, writing into the phone's calendar or contacts directly
   (no calendar / contacts write permission; the user opens the file in the app of their choice).
-- Reminders inside the calendar file (the calendar app's own defaults apply; open question 5).
+- Reminders inside the calendar file (owner: none; the calendar app's defaults apply, and Kinlines already
+  reminds, so no alert comes twice).
 
 ## UX
 - **Settings → Backup & data → Export** (`settings-export`) → if the lock is on, unlock (biometric or PIN) → the
   **Export** screen (`screen-export`):
   - **What to export**: six checkboxes (`export-kind-<kind>`), none ticked at first. Under each, the count for the
     current circle choice ("12 birthdays", "45 people"), so the user sees what's in it.
-  - **Circles**: "All circles" chip (`export-circle-all`, selected) and one chip per circle (`export-circle-<id>`).
+  - Under Notes, when ticked: **Include sensitive facts** (`export-notes-sensitive`, off).
+  - **Circles**: "All circles" chip (`export-circle-all`, selected) and one chip per circle (`export-circle-<id>`;
+    turned-off circles at the end, greyed, as in Settings → Circles).
   - A note: "These files are not encrypted. Anyone with the file can read it." (muted, with a lock-open icon)
   - **Export** (primary, `btn-export`), disabled until something with a count above zero is ticked.
 - **Export** → the app makes one file per format (below) → the same bottom sheet as backups: **Save to device** ·
-  **Share** · Cancel. Share sends all files at once; Save to device asks for each file's place in turn.
+  **Share** · Cancel. Share sends all files at once; Save to device asks for each file's place in turn (owner: no
+  `.zip`, so Calendar and Contacts can open the files directly).
 - **Nothing to export** (every ticked kind is 0 for these circles): the button stays disabled; the counts say why.
 - **Errors** (a file couldn't be written or saved): a snackbar "Couldn't export. Try again."; nothing is left behind.
 - File names: `kinlines-dates-2026-12-13.ics`, `kinlines-contacts-2026-12-13.vcf`,
@@ -50,7 +59,8 @@ plain, standard files that other apps open, for the parts the user picks.
 
 ## Data
 Read only; no schema change. Person (names, `notes`, `circle_id`, `archived_at`), ImportantDate (`kind`, `label`,
-`date`, `recurrence`), ContactMethod, Interaction (`occurred_at`, `medium`, `initiated_by`, `notes`), Circle (names).
+`date`, `recurrence`), ContactMethod, Fact (`type`, `title`, `body`, `sensitive`), Interaction (`occurred_at`,
+`medium`, `initiated_by`, `notes`), Circle (names, `off_at`).
 Soft-deleted rows are never exported.
 
 ## Business rules
@@ -76,15 +86,21 @@ BR-PERSON-08 (circle chips).
   Calendar import it without errors (manual QA). (BR-EXPORT-02)
 - [ ] **AC5** — Exporting the same dates twice gives each event the same identifier, so a calendar that updates by
   identifier doesn't duplicate them. (BR-EXPORT-02)
-- [ ] **AC6** — Notes → `.csv` with a header row, one row per person with notes, UTF-8 so Greek opens correctly in
-  Excel and Google Sheets. (BR-EXPORT-03)
+- [ ] **AC6** — Notes → `.csv` with a header row (person, circle, type, title, text): a "Notes" row per person with
+  notes, then one row per fact; sensitive facts only with "Include sensitive facts" ticked. UTF-8 so Greek opens
+  correctly in Excel and Google Sheets. (BR-EXPORT-03)
 - [ ] **AC7** — A note or interaction text starting with `=`, `+`, `-`, `@`, a tab or a return is written so a
   spreadsheet shows it as text, never runs it as a formula; commas, quotes and line breaks survive. (BR-EXPORT-03)
 - [ ] **AC8** — Save to device and Share work as for backups; Cancel exports nothing; no temporary file is left
   after saving, sharing, cancelling or a restart. (BR-EXPORT-04, BR-BACKUP-02)
 - [ ] **AC9** — The screen meets ADR-0013 (labels, contrast, 200 % text, TalkBack reads each checkbox with its
   count) in light and dark, English and Greek.
-- [ ] AC10, AC11 — Contacts and Interactions: written once their formats are decided (open questions 1–2).
+- [ ] **AC10** — Contacts → one `.vcf` with a card per person (name, phone numbers with their labels, emails,
+  messaging handles, birthday); the phone's Contacts and Google Contacts import it (manual QA). (BR-EXPORT-01)
+- [ ] **AC11** — Interactions → `.csv` (date `YYYY-MM-DD HH:MM`, person, circle, how, who reached out, notes),
+  newest first, in the app language. (BR-EXPORT-03)
+- [ ] **AC12** — Archived people are never exported; people in a turned-off circle only when that circle is chosen;
+  the calendar file has no alarms. (BR-EXPORT-01, BR-EXPORT-02)
 
 ## Test plan
 - Unit (domain, pure): calendar encoder (yearly / one-off, unknown year, 29 Feb, line folding at 75 octets, escaping
@@ -96,19 +112,7 @@ BR-PERSON-08 (circle chips).
 - Manual QA: `docs/qa/F-023.md`: open the `.ics` in Google Calendar and Samsung Calendar, the `.csv` in Excel and
   Google Sheets, the `.vcf` in Contacts, in English and Greek.
 
-## Open questions
-1. **Contacts format.** Not decided yet. Proposal: a contacts file (`.vcf`, vCard 3.0, the same codec as sharing a
-   card in F-015): name, phone numbers, emails, messaging handles, birthday. It opens in the phone's Contacts or
-   Google Contacts.
-2. **Interactions format.** Proposal: a `.csv` like the notes: date, person, circle, how (call, message…), who
-   reached out, notes.
-3. **What are "notes"?** The free-text *Notes* field on each person only, or also the facts (likes, dislikes,
-   inside jokes…) and the important people? Proposal: the person's Notes field, plus facts as more rows, with a
-   "type" column (sensitive facts left out unless a box is ticked).
-4. **Which people count?** Proposal: archived people left out; people in a turned-off circle left out unless that
-   circle is chosen on purpose.
-5. **Reminders in the calendar file?** Proposal: none; the calendar app uses its own default reminders, so nobody gets
-   alerts twice (Kinlines already reminds them).
-6. **Several files at once.** With dates, notes and contacts ticked, the user gets three files. Proposal: Share sends
-   all three together; Save to device asks for each in turn. Alternative: one `.zip` (one save, but the phone must
-   unzip it before Calendar or Contacts can open the files).
+## Decisions (owner, 2026-12-13)
+All six proposals accepted: contacts as `.vcf`; interactions as `.csv`; "notes" = the Notes field plus facts
+(sensitive only when ticked); archived people out, turned-off circles only when chosen; no alarms in the calendar
+file; several files shared together or saved one by one (no `.zip`).
