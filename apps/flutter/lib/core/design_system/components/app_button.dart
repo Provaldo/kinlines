@@ -32,6 +32,7 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expand = false,
+    this.dense = false,
     this.semanticLabel,
     super.key,
   });
@@ -50,6 +51,10 @@ class AppButton extends StatelessWidget {
   /// Fills the available width.
   final bool expand;
 
+  /// Less side padding, for two buttons side by side in a narrow place
+  /// (dialog actions).
+  final bool dense;
+
   /// What screen readers say instead of [label], e.g. "Log an interaction
   /// with Ann" for a short "Log". The test id stays on the same node.
   final String? semanticLabel;
@@ -59,11 +64,15 @@ class AppButton extends StatelessWidget {
     final enabled = onPressed != null && !isLoading;
     final callback = enabled ? onPressed : null;
     final c = context.tokens.colors;
+    final padding = dense
+        ? const EdgeInsets.symmetric(horizontal: AppSpacing.md)
+        : null;
 
     final button = switch (variant) {
       AppButtonVariant.primary => _GradientButton(
         onPressed: callback,
         dimmed: onPressed == null,
+        padding: padding,
         child: _content(context, c.onGradient),
       ),
       AppButtonVariant.secondary => FilledButton.tonal(
@@ -71,16 +80,18 @@ class AppButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: c.primaryContainer,
           foregroundColor: c.onPrimaryContainer,
+          padding: padding,
         ),
         child: _content(context, c.onPrimaryContainer),
       ),
       AppButtonVariant.text => TextButton(
         onPressed: callback,
+        style: TextButton.styleFrom(padding: padding),
         child: _content(context, c.primary),
       ),
       AppButtonVariant.destructiveText => TextButton(
         onPressed: callback,
-        style: TextButton.styleFrom(foregroundColor: c.error),
+        style: TextButton.styleFrom(foregroundColor: c.error, padding: padding),
         child: _content(context, c.error),
       ),
       AppButtonVariant.destructive => FilledButton(
@@ -88,6 +99,7 @@ class AppButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: c.errorContainer,
           foregroundColor: c.onErrorContainer,
+          padding: padding,
         ),
         child: _content(context, c.onErrorContainer),
       ),
@@ -121,13 +133,13 @@ class AppButton extends StatelessWidget {
       label: semanticLabel,
       excludeSemantics: semanticLabel != null,
       child: leading == null
-          ? Text(label)
+          ? Text(label, textAlign: TextAlign.center)
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 leading,
                 const SizedBox(width: AppSpacing.sm),
-                Flexible(child: Text(label)),
+                Flexible(child: Text(label, textAlign: TextAlign.center)),
               ],
             ),
     );
@@ -139,6 +151,7 @@ class _GradientButton extends StatelessWidget {
     required this.onPressed,
     required this.dimmed,
     required this.child,
+    this.padding,
   });
 
   final VoidCallback? onPressed;
@@ -146,6 +159,7 @@ class _GradientButton extends StatelessWidget {
   /// Disabled look. A loading button ignores taps but stays at full color.
   final bool dimmed;
   final Widget child;
+  final EdgeInsetsGeometry? padding;
 
   static const _disabledOpacity = 0.38;
 
@@ -167,6 +181,7 @@ class _GradientButton extends StatelessWidget {
             foregroundColor: c.onGradient,
             disabledForegroundColor: c.onGradient,
             shadowColor: Colors.transparent,
+            padding: padding,
           ),
           child: child,
         ),

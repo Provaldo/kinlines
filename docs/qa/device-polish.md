@@ -51,3 +51,5 @@ Scheduled in M10 after the F-016 merge and before F-017. Every finding gets a ro
 | 34 | 2026-12-05 | Upcoming "+" | Read "Add a reconnect", but it adds a reconnect or a date | wording | Fixed: "Add a reconnect or date" |
 | 35 | 2026-12-05 | TalkBack, Plan your week | "Sun 6" read literally | a11y | Fixed (ISSUE-016): short dates read in full |
 | 36 | 2026-12-05 | TalkBack (phone setup) | Greek spelled letter by letter, even TalkBack's own hints | phone setting | Not the app: install Google's Greek text-to-speech voice (accessibility.md) |
+| 37 | 2026-12-13 | "Discard changes?" | Buttons stacked one above the other; the red one too padded | layout | Fixed: side by side sharing the width, less side padding (`AppButton.dense`); long labels wrap, centred |
+| 38 | 2026-12-13 | Reach out, "Plan your week" card | Text cramped in its card | layout | Fixed: same margins as the other cards, padding inside, line and link stacked |
