@@ -6,7 +6,7 @@
 - **Related:** ADR-0016 (phone contacts), BR-CONTACT-*, F-001 (people), F-004 (dates), F-011 (quick actions)
 
 ## Problem / user story
-As P1, I want my people's numbers, emails and messaging handles in Circles, and to bring people in from my phone's
+As P1, I want my people's numbers, emails and messaging handles in Kinlines, and to bring people in from my phone's
 contacts in one go, so that I don't type everything twice and can reach them from the app (F-011).
 
 ## Scope
@@ -20,12 +20,12 @@ contacts in one go, so that I don't type everything twice and can reach them fro
 - **Import from phone contacts** (owner decision 2026-11-24):
   - People tab "+" → **Import from contacts**: asks for the contacts permission once (explainer first, like
     reminders), then a searchable list of phone contacts with checkboxes, a circle picker for the selection and
-    **Import**. Contacts already in Circles are marked "Already in Circles" and can't be picked twice.
+    **Import**. Contacts already in Kinlines are marked "Already in Kinlines" and can't be picked twice.
   - "Add person" form: **Import from phone** fills the form from one contact.
   - What's copied: first / last name, nickname, phone numbers, emails, **birthday** (as an important date, BR-DATE-*),
     and — on Android, if the contact has them — entries that WhatsApp / Viber / Signal / Telegram add to it, which
     mark those apps for that number. A **link** to the phone contact is remembered.
-  - **Copy + remember link** (owner decision): Circles keeps its own encrypted copy; it keeps working if the phone
+  - **Copy + remember link** (owner decision): Kinlines keeps its own encrypted copy; it keeps working if the phone
     contact is deleted or the permission is revoked. Person page menu → **Update from phone** merges new numbers and
     emails in (BR-CONTACT-03).
 - Denied permission: import isn't available; a short explanation links to system settings. Manual entry always works.
@@ -36,12 +36,12 @@ contacts in one go, so that I don't type everything twice and can reach them fro
 **Out (later):**
 - Two-way sync (writing back to the phone's contacts); automatic background sync; contact photos (later, with an ADR
   on storing images).
-- Merging duplicate people inside Circles.
+- Merging duplicate people inside Kinlines.
 
 ## UX
 - Person form: "Contact" group with "+ Phone", "+ Email", "+ Other app" rows; each row has a label chip and remove.
 - Person page: "Contact" section listing methods (tap → the matching quick action, F-011; long-press → copy).
-- Import screen (`screen-import-contacts`): search field, list (name + first number), checkbox, "Already in Circles"
+- Import screen (`screen-import-contacts`): search field, list (name + first number), checkbox, "Already in Kinlines"
   rows disabled; bottom bar "Add 3 people to [Friends ▾]" → Import → snackbar "3 people added".
 
 ## Data
@@ -60,9 +60,9 @@ BR-CONTACT-01 … 04 (new).
   stored encrypted like the rest (ADR-0009).
 - [ ] **AC2** — Import asks for permission after an explainer; denied → explanation + link to settings, nothing breaks.
 - [ ] **AC3** — Picking 3 contacts and a circle adds 3 people with names, numbers, emails and birthdays; contacts
-  already in Circles show "Already in Circles". (BR-CONTACT-01/02)
+  already in Kinlines show "Already in Kinlines". (BR-CONTACT-01/02)
 - [ ] **AC4** — "Import from phone" on the Add person form fills it from one contact.
-- [ ] **AC5** — Update from phone adds new numbers/emails and never deletes or overwrites what was edited in Circles.
+- [ ] **AC5** — Update from phone adds new numbers/emails and never deletes or overwrites what was edited in Kinlines.
   (BR-CONTACT-03)
 - [ ] **AC6** — Deleting the phone contact or revoking the permission leaves the person and their methods intact.
 - [ ] **AC7** — Numbers are normalized for links (+30 69… from 69… with the phone's region) but shown as entered.

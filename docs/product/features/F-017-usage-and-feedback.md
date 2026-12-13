@@ -240,7 +240,7 @@ BR-USAGE-01 … BR-USAGE-06.
 ## Change 7 (owner, 2026-12-10): sent by the app to our own server
 Why: an emailed report can be edited, the mailbox accepts anything, and the user leaves the app. Decided in
 ADR-0024 after the [threat model](../../engineering/usage-api-threat-model.md).
-- The preview's main button is **Send**. The app sends the report itself over HTTPS to the Circles usage server,
+- The preview's main button is **Send**. The app sends the report itself over HTTPS to the Kinlines usage server,
   only after that tap; nothing is ever sent in the background or retried by itself (BR-USAGE-03).
 - **Send by email** and **Share another way** are removed, and so is the email address on the screens.
 - While sending: the button shows progress and can't be tapped twice. Sent: the thank-you dialog (change 3), the

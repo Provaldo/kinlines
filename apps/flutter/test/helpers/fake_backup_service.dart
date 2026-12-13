@@ -57,7 +57,7 @@ class FakeBackupService implements BackupService {
     createdWith = password;
     // A real (tiny) file, written with sync IO (testWidgets' fake time).
     final dir = Directory.systemTemp.createTempSync('fake_backup');
-    return File('${dir.path}/circles-backup-2026-11-25.circlesbackup')
+    return File('${dir.path}/kinlines-backup-2026-11-25.kinlinesbackup')
       ..writeAsStringSync('encrypted');
   }
 

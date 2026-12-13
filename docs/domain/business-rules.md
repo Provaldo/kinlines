@@ -192,7 +192,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   (clamped to the month's last day). Hours fire at 00:00 local on the date minus `n` hours. At most 5 per date, no
   duplicates; an empty set means Off.
 - **BR-REM-07** (Approved, F-009): Daily reach-out summary: on each of the next 7 days, at the reminder time, one
-  notification "Circles · N people to reach out to" where N = people Overdue or Due today on that day assuming no new
+  notification "Kinlines · N people to reach out to" where N = people Overdue or Due today on that day assuming no new
   contact; none when N = 0. No names. On by default (`reach_out_summary`), off with its switch or the master switch.
   It counts toward the 60-notification cap (BR-REM-05) and is kept only after date and follow-up reminders of the same
   day.
@@ -225,9 +225,9 @@ Status: **Draft** rules are proposals until the related feature spec is approved
   birthday important date, BR-DATE-02) of each picked phone contact, and stores the phone contact id. Only picked
   contacts are stored.
 - **BR-CONTACT-02** (Approved, F-010): A phone contact already linked to a (non-deleted) person can't be imported again;
-  the list shows it as "Already in Circles".
+  the list shows it as "Already in Kinlines".
 - **BR-CONTACT-03** (Approved, F-010): Update from phone adds numbers and emails that aren't there yet (compared by
-  normalized value) and a birthday if none exists; it never deletes or changes anything already in Circles.
+  normalized value) and a birthday if none exists; it never deletes or changes anything already in Kinlines.
 - **BR-CONTACT-04** (Approved, F-010): Numbers are stored as entered and normalized to international format (E.164) for
   links and comparisons, using the phone's region when the number has no country code. The region is the country
   picked in Settings → Country for phone numbers, else (Automatic) the SIM / network country on Android, else the
@@ -237,19 +237,19 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-QA-01** (Approved, F-011): An action is shown when the person has what it needs (a number for call / SMS / number
   apps, an email, or a handle) and its app can be opened on this phone. Order: the person's preferred ways (F-008)
   first, then call, SMS, email, chat apps A–Z.
-- **BR-QA-02** (Approved, F-011): Returning to Circles after an action prompts once to log it, with the medium mapped:
+- **BR-QA-02** (Approved, F-011): Returning to Kinlines after an action prompts once to log it, with the medium mapped:
   call → call; SMS and chat apps → message; Instagram / Facebook / LinkedIn → social media; email → email. Logging uses
   the current time.
-- **BR-QA-03** (Approved, F-011): Circles sends nothing itself; actions only open the other app with the number or handle.
+- **BR-QA-03** (Approved, F-011): Kinlines sends nothing itself; actions only open the other app with the number or handle.
 
 ## Contact exchange
 - **BR-CARD-01** (Approved, F-015): A shared card holds only what the user chose: name, title, company, note (My card
   only) and the ticked numbers / emails / handles. Never notes, facts, dates, interactions, important people or circle.
 - **BR-CARD-02** (Approved, F-015): Exchange is direct: a QR code holds the vCard itself, files go through the phone's
-  share sheet. Circles uploads and hosts nothing.
+  share sheet. Kinlines uploads and hosts nothing.
 - **BR-CARD-03** (Approved, F-015): A received card becomes a person with its name, methods (as received,
   BR-CONTACT-04) and title / company as an occupation fact. If a non-deleted person shares a normalized number or a
-  case-insensitive email, Circles offers to update them (BR-CONTACT-03) instead of adding a duplicate.
+  case-insensitive email, Kinlines offers to update them (BR-CONTACT-03) instead of adding a duplicate.
 - **BR-CARD-04** (Approved, F-015): "Met on" defaults to today (local day, injected clock); "Met at" is optional free
   text (max 100 characters).
 - **BR-CARD-05** (Approved, F-015): Cards are vCard 3.0. A card larger than a readable QR code (to be measured; target
@@ -300,7 +300,7 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 ## Backup & restore
 - **BR-BACKUP-01** (Approved, F-013): A backup holds all database tables (soft-deleted rows included, so deletions can be
   merged) plus `backup_info`, encrypted with a key derived from the user's password (≥ 8 characters, entered twice,
-  never stored). Circles never sends it anywhere itself: the user saves or shares it.
+  never stored). Kinlines never sends it anywhere itself: the user saves or shares it.
 - **BR-BACKUP-02** (Approved, F-013): The temporary backup file is deleted after saving / sharing and at start-up;
   `last_backup_at` records the time of the last successful backup.
 - **BR-BACKUP-03** (Approved, F-013): **Merge** (the default) matches rows by ID: rows only in the backup are added;

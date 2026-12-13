@@ -110,7 +110,7 @@ No schema change for M8. The PIN hash and lock counters live in secure storage, 
 ### Backup file (F-013, ADR-0021)
 A SQLCipher database encrypted with a key derived from the backup password: copies of all tables above at the
 app's schema version, plus `backup_info` (`format_version`, `schema_version`, `created_at`,
-`install_id`, row counts). Extension `.circlesbackup`.
+`install_id`, row counts). Extension `.kinlinesbackup` (`.circlesbackup` before ADR-0026; still restores, opening never checks the extension).
 
 ### CommunicationGoal
 `id`, `owner_type` (circle | person), `owner_id` (unique with `owner_type`), `cadence_count` (1–10),

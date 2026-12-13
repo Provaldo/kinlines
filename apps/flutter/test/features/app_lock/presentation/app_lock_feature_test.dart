@@ -79,7 +79,7 @@ void main() {
       repo = FakeLockRepository.locked();
       await pump(tester);
       expect(key('screen-lock'), findsOneWidget);
-      expect(find.text('Circles is locked'), findsOneWidget);
+      expect(find.text('Kinlines is locked'), findsOneWidget);
       expect(key('screen-people'), findsNothing);
       expect(
         find.byKey(const Key('screen-people'), skipOffstage: false),

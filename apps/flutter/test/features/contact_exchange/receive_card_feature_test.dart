@@ -186,7 +186,7 @@ void main() {
     methods.seed(m.id, ContactKind.phone, '691 234 5678', primary: true);
     await pump(tester);
     await scan(tester);
-    expect(find.text('Maria is already in Circles'), findsOneWidget);
+    expect(find.text('Maria is already in Kinlines'), findsOneWidget);
     await tapKey(tester, 'btn-received-update');
 
     expect(people.all, hasLength(1));
@@ -231,7 +231,7 @@ void main() {
     incoming.open('not a card');
     await settleAsync(tester);
     expect(
-      find.text('This file isn’t a contact card Circles can read'),
+      find.text('This file isn’t a contact card Kinlines can read'),
       findsOneWidget,
     );
   });

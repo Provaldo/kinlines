@@ -1,5 +1,5 @@
 # F-001 search: accent/case-insensitive, Greek. Uses the dev seed (200 fake people).
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

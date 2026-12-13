@@ -1,6 +1,6 @@
-# CLAUDE.md — Circles
+# CLAUDE.md — Kinlines
 
-Circles is a personal relationship manager (a "personal CRM" for friends, family, flirts, business contacts).
+Kinlines (formerly Circles, ADR-0026) is a personal relationship manager (a "personal CRM" for friends, family, flirts, business contacts).
 It is local-first, privacy-first, built in **Flutter** (`apps/flutter`), and may be ported to React Native later.
 
 ## Where things live

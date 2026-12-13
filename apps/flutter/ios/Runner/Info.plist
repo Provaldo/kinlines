@@ -26,7 +26,7 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Circles uses the camera only to scan a contact card's QR code. Nothing is recorded or uploaded.</string>
+	<string>Kinlines uses the camera only to scan a contact card's QR code. Nothing is recorded or uploaded.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>
@@ -42,11 +42,11 @@
 		<string>linkedin</string>
 	</array>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Circles can use Face ID to unlock the app, if you turn on the app lock.</string>
+	<string>Kinlines can use Face ID to unlock the app, if you turn on the app lock.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Circles copies the contacts you pick (names, numbers, emails, birthdays) into its encrypted storage on this phone. Nothing is uploaded.</string>
+	<string>Kinlines copies the contacts you pick (names, numbers, emails, birthdays) into its encrypted storage on this phone. Nothing is uploaded.</string>
 	<key>CFBundleDisplayName</key>
-	<string>Circles</string>
+	<string>Kinlines</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -54,7 +54,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>circles</string>
+	<string>kinlines</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

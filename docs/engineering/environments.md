@@ -2,8 +2,8 @@
 
 | Flavor | App ID | Name on device | Purpose |
 |---|---|---|---|
-| `dev` | `app.circles.dev` (placeholder) | Circles Dev | Development, seeded fake data, debug tools |
-| `prod` | `app.circles` (placeholder) | Circles | Store builds and the owner's real personal data |
+| `dev` | `app.kinlines.dev` | Kinlines Dev | Development, seeded fake data, debug tools |
+| `prod` | `app.kinlines` (ADR-0026; can never change after the first store release) | Kinlines | Store builds and the owner's real personal data |
 
 - Separate app IDs → both can be installed side by side; **real personal data never lives in the dev app**.
 - Fake seed data is generated (never real people).

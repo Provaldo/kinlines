@@ -1,4 +1,4 @@
-# Circles usage API
+# Kinlines usage API
 
 Receives the F-017 usage reports the app sends when the user taps **Send** (ADR-0024). A Cloudflare Worker with a
 D1 database, on the free plan. **Write-only**: one endpoint, `POST /v1/reports`; nothing can be read back over HTTP.

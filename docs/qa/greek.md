@@ -23,7 +23,7 @@ that file; the tests check keys and placeholders, not wording.
 | Confirmation words | ΑΝΤΙΚΑΤΑΣΤΑΣΗ, ΔΙΑΓΡΑΦΗ | typed ignoring case and accents |
 
 - **Gender:** written to avoid it where possible (*Αγαπημένο* = the person, *Του/της αρέσει*, *Εκείνος/η*).
-- **Kept in English:** app and service names (Circles, WhatsApp, Viber, Email, SMS, Social media), "Tech meetup" in the
+- **Kept in English:** app and service names (Kinlines, WhatsApp, Viber, Email, SMS, Social media), "Tech meetup" in the
   tour's sample data.
 
 ## Checklist

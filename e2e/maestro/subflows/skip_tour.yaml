@@ -2,7 +2,7 @@
 # Used with `runFlow: subflows/skip_tour.yaml` right after `launchApp: clearState: true`.
 # Tour v2 (change 1): skipping Welcome + map leaves each page's own part for its first visit, so this also replays
 # the whole tour from Settings and skips it (a skipped run marks all its parts as seen). Ends on Reach out.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - tapOn:
     id: btn-tour-skip

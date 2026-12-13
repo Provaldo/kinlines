@@ -1,5 +1,5 @@
 # F-003: add a fact (sensitive Health), link two people, see the reverse link.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

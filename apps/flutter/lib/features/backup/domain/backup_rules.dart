@@ -4,7 +4,7 @@ import 'package:circles/core/utils/text_normalize.dart';
 const backupFormatVersion = 1;
 
 /// File extension of a backup (F-013).
-const backupExtension = 'circlesbackup';
+const backupExtension = 'kinlinesbackup';
 
 /// BR-BACKUP-01: shortest backup password.
 const minBackupPasswordLength = 8;
@@ -34,10 +34,11 @@ const usageSettingKeys = {
 };
 
 /// File name for a backup made on [day], e.g.
-/// `circles-backup-2026-11-25.circlesbackup`.
+/// `kinlines-backup-2026-11-25.kinlinesbackup`. Opening never checks the
+/// extension, so files from before ADR-0026 (`.circlesbackup`) still restore.
 String backupFileName(DateTime day) {
   String two(int n) => n.toString().padLeft(2, '0');
-  return 'circles-backup-${day.year}-${two(day.month)}-${two(day.day)}'
+  return 'kinlines-backup-${day.year}-${two(day.month)}-${two(day.day)}'
       '.$backupExtension';
 }
 
@@ -87,10 +88,10 @@ class BackupInfo {
 
 /// Why a backup can't be restored (BR-BACKUP-06).
 enum BackupProblem {
-  /// Wrong password, or not a Circles backup at all.
+  /// Wrong password, or not a Kinlines backup at all.
   unreadable,
 
-  /// Made by a newer Circles: update the app first.
+  /// Made by a newer Kinlines: update the app first.
   tooNew,
 }
 

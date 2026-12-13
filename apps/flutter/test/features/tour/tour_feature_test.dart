@@ -23,7 +23,7 @@ void main() {
 
   /// Parts A + B; null = a centred card (no spotlight).
   const intro = [
-    ('Welcome to Circles', false),
+    ('Welcome to Kinlines', false),
     ('Reach out', true),
     ('People', true),
     ('Upcoming', true),
@@ -273,7 +273,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Skip the tour?'), findsNothing);
-    expect(inTip('Welcome to Circles'), findsOneWidget);
+    expect(inTip('Welcome to Kinlines'), findsOneWidget);
   });
 
   testWidgets('BR-TOUR-03: Android is told the app handles back during the '
@@ -296,7 +296,7 @@ void main() {
     );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await pump(tester);
-    expect(inTip('Welcome to Circles'), findsOneWidget);
+    expect(inTip('Welcome to Kinlines'), findsOneWidget);
     expect(handlesBack.last, isTrue);
 
     for (var i = 0; i < 4; i++) {

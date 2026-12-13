@@ -27,13 +27,13 @@ last one used that day), Met on = today, optional follow-up → Add → person p
 Upcoming and Reach out.
 
 ## Flow 0 — First launch (F-014)
-Open Circles → the tour starts on Reach out with sample people: each step dims the page, circles one element and
+Open Kinlines → the tour starts on Reach out with sample people: each step dims the page, circles one element and
 explains it (Next / Skip) → Reach out, People, a person, Upcoming, Settings, Contact goals, Reminders → Done → the
 real, empty app. Skip asks first. Settings → Take the tour replays it.
 
 ## Flow 6 — New phone (F-013)
 Old phone: Settings → Backup & data → Back up now → password → Save to device (Drive) or Share (email to myself).
-New phone: install Circles → Settings → Backup & data → Restore from a backup → pick the file → password → Merge
+New phone: install Kinlines → Settings → Backup & data → Restore from a backup → pick the file → password → Merge
 into my data → reminders are scheduled again. Turn the app lock back on (it's never in the backup).
 
 _Flows are refined in each feature spec; wireframes are added once the visual direction is set._

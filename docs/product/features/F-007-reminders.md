@@ -26,7 +26,7 @@ showing on my lock screen.
 - **Settings → Reminders:** master switch, reminder time, and the notification permission state ("Notifications are
   off in system settings" + button to open them).
 - **Permission** asked in context the first time something with a reminder is saved (not on first launch).
-- **Lock screen** (decided): content is hidden when locked ("Circles · 1 reminder"); unlocked it shows
+- **Lock screen** (decided): content is hidden when locked ("Kinlines · 1 reminder"); unlocked it shows
   "Maria's birthday today", "Maria's birthday in 1 week", "Follow up with Nikos today". Never notes, facts or topics.
 - **Tap** opens that person's page.
 - Several reminders at the same time are grouped ("3 reminders today").
@@ -43,7 +43,7 @@ showing on my lock screen.
   Follow-ups row (On · Off), pre-set to the app defaults; "Reset to defaults".
 - **Date editor** (F-004): new "Remind me" choice: **Circle default (…)** · Off · On the day · 1 week before + on the
   day.
-- **Permission explainer** (before the OS dialog): "Circles can remind you of birthdays and follow-ups. Reminders stay
+- **Permission explainer** (before the OS dialog): "Kinlines can remind you of birthdays and follow-ups. Reminders stay
   on your phone." Buttons Allow / Not now.
 
 ## Data
@@ -72,7 +72,7 @@ Updated / new (Draft): BR-REM-01 (defaults + reminder time), BR-REM-02 (Feb 29),
   after changes and at midnight. (BR-REM-05)
 - [ ] **AC5** — Notification text contains only the event type and when, never a name (changed 2026-12-01, ISSUE-013),
   notes, facts, topics or labels; the
-  lock screen shows only "Circles" and hides the text (Android `visibility: private`: "Contents hidden"; iOS:
+  lock screen shows only "Kinlines" and hides the text (Android `visibility: private`: "Contents hidden"; iOS:
   previews hidden when locked, the system default). (BR-REM-03)
 - [ ] **AC6** — Tapping a notification opens the person's page.
 - [ ] **AC7** — The permission explainer appears the first time a reminder-worthy item is saved; "Not now" doesn't ask

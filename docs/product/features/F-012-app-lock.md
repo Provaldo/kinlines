@@ -7,7 +7,7 @@
   F-011 (quick actions), F-013 (delete all data), F-015 (incoming files)
 
 ## Problem / user story
-As someone who writes private notes about the people in my life, I want Circles to ask for my fingerprint, face or a
+As someone who writes private notes about the people in my life, I want Kinlines to ask for my fingerprint, face or a
 PIN when I open it, so that someone holding my unlocked phone (a partner, a child, a colleague) can't read it.
 
 Owner direction (2026-11-25): the **PIN works on its own** (not only as a fallback); the user **chooses the method**
@@ -25,7 +25,7 @@ in Settings; the app **locks again after 1 minute in the background by default**
   - **Hide content in recent apps** (on by default once the lock is turned on; can be used without the lock).
 - **Turning the lock on:** set a PIN (entered twice) → choose *Unlock with* → done. A PIN is always set, so there is
   always a way in when biometrics fail (wet finger, mask, sensor broken, fingerprints removed).
-- **Lock screen:** Circles logo and name, nothing personal. With *Fingerprint or face*, the system prompt opens
+- **Lock screen:** Kinlines logo and name, nothing personal. With *Fingerprint or face*, the system prompt opens
   automatically; **Use PIN** is always visible. With *PIN only*, a PIN pad.
 - **When it locks:** every cold start, and on return after the app was in the background for at least the
   *Lock after* time (BR-LOCK-02).
@@ -37,7 +37,7 @@ in Settings; the app **locks again after 1 minute in the background by default**
   way back in.
 - **Asks again for sensitive actions** while the lock is on: turning the lock off, changing PIN or method, exporting
   a backup, replacing data from a backup, deleting all data (BR-LOCK-06).
-- **Things that open Circles while locked** (a reminder notification, an incoming `.vcf`, a backup file) show the
+- **Things that open Kinlines while locked** (a reminder notification, an incoming `.vcf`, a backup file) show the
   lock screen first, then continue where they were going.
 
 **Out (later):**
@@ -52,10 +52,10 @@ in Settings; the app **locks again after 1 minute in the background by default**
   "Fingerprint or face · after 1 minute" / "PIN · immediately".
 - **Set PIN screen:** 4–8 digits, entered twice, "Next" enabled from 4 digits. Rejects all-same digits (`1111`) and
   straight runs (`1234`, `9876`) with "Choose a harder PIN" (BR-LOCK-03).
-- **Lock screen:** centered logo, "Circles is locked", the fingerprint / face button (re-opens the system prompt)
+- **Lock screen:** centered logo, "Kinlines is locked", the fingerprint / face button (re-opens the system prompt)
   and **Use PIN**; PIN pad with large keys, a delete key and dots for entered digits. Wrong PIN → the dots shake,
   "Wrong PIN, 3 tries left before a short wait". During a wait: "Try again in 0:30" and the pad is disabled.
-- **Recent apps:** with *Hide content* on, the app switcher shows a plain screen with the Circles logo.
+- **Recent apps:** with *Hide content* on, the app switcher shows a plain screen with the Kinlines logo.
 - The lock screen respects light/dark, 200% text and TalkBack/VoiceOver (keys are labelled digits; the result of
   each try is announced).
 
@@ -89,7 +89,7 @@ BR-LOCK-01 … 07 (Approved).
   a new PIN; with no phone screen lock → only Delete all data is offered. (BR-LOCK-05)
 - [ ] **AC9** — Turning the lock off, changing PIN or method, export, replace and delete all data ask to unlock again
   first. (BR-LOCK-06)
-- [ ] **AC10** — With *Hide content in recent apps* on, the app switcher doesn't show Circles' content (manual QA:
+- [ ] **AC10** — With *Hide content in recent apps* on, the app switcher doesn't show Kinlines' content (manual QA:
   Android and iPhone). Screenshots inside the app still work on Android 13+. (BR-LOCK-07)
 - [ ] **AC11** — A reminder notification tapped, or a `.vcf` opened, while locked shows the lock screen and then
   goes to the right place.

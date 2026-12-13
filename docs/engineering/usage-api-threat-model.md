@@ -43,7 +43,7 @@ client can't prove it is a genuine install (see T1). We make it costly, visible 
 
 ## How the data would flow
 ```
- Phone (Circles)                     Cloudflare                       Owner
+ Phone (Kinlines)                     Cloudflare                       Owner
  ───────────────                     ──────────                       ─────
  counts → report JSON ──HTTPS POST──▶ Worker ──INSERT──▶ D1  ──read──▶ export script / dashboard
        (user taps Send)              (validate, limit)          (Cloudflare login, 2FA)

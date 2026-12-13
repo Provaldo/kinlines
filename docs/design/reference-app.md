@@ -19,7 +19,7 @@ with a brand character (the script CTA font), copy or assets.
 - **Semantic accents are bright and saturated** against the dark background: mint green = yes/accept/online,
   coral-pink = no/reject, orange = a second category color, gold = a selection/picker accent, pink = like/heart.
 - **Category color coding:** each section has its own color. The section label is a pill in that color, and the
-  selected card gets a 2 px outline in the same color. This fits Circles well (see mapping below).
+  selected card gets a 2 px outline in the same color. This fits Kinlines well (see mapping below).
 - Store-listing background: deep navy → purple vertical gradient (marketing only, not in-app).
 
 ### Typography
@@ -44,8 +44,8 @@ with a brand character (the script CTA font), copy or assets.
 ### Motion & micro-interactions
 Not visible in screenshots. Assume: subtle, quick (150–250 ms), respects reduce-motion (ADR-0013).
 
-## What we adopt → where it goes in Circles
-| Reference pattern | Circles use |
+## What we adopt → where it goes in Kinlines
+| Reference pattern | Kinlines use |
 |---|---|
 | Dark, violet-tinted surfaces, three tone steps | Dark theme surfaces. Light theme derived with the same hue family. |
 | Violet/indigo brand + magenta→indigo gradient CTA | Brand color; gradient only on the one primary action per screen ("Reach out", "Log interaction"). |

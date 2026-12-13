@@ -174,7 +174,7 @@ void main() {
     await openImport(tester);
 
     expect(enabled(tester, '5'), isFalse);
-    expect(find.text('Already in Circles'), findsOneWidget);
+    expect(find.text('Already in Kinlines'), findsOneWidget);
     expect(enabled(tester, '6'), isTrue);
   });
 

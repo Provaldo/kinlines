@@ -1,6 +1,6 @@
 # F-001 People: add a person, see them in the list, edit, favorite, archive and undo.
 # Run: build + install the dev flavor, then `maestro test e2e/maestro/add_person.yaml`.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

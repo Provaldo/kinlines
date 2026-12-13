@@ -3,6 +3,12 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
 ## [Unreleased]
+### Changed
+- The app is now **Kinlines** (ADR-0026): app id `app.kinlines` (dev `app.kinlines.dev`), name under the icon,
+  every text that names the app (en, el), iOS permission texts. New backups are `kinlines-backup-….kinlinesbackup`;
+  old `.circlesbackup` files still restore. Being a new app id, it installs next to the old app: back up there and
+  restore in Kinlines. Code, folders and the circles feature keep their names.
+
 ### Added
 - Project foundation: documentation structure, ADRs 0001–0011, AI development rules.
 - Flutter app skeleton: dev/prod flavors (Android), Riverpod, go_router, l10n from `/shared/i18n`, placeholder theme,
