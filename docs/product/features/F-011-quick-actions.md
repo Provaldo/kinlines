@@ -7,20 +7,20 @@
   out), F-010 (contact methods), design/ux-flows.md Flow 1
 
 ## Problem / user story
-As P1, when Circles tells me to reach out to someone, I want to call or message them in one tap with the app we
+As P1, when Kinlines tells me to reach out to someone, I want to call or message them in one tap with the app we
 actually use, and have the contact logged without typing, so that keeping in touch takes under a minute (vision G1).
 
 ## Scope
 **In:**
 - **Actions:** Call, SMS, Email, and chat in **WhatsApp, Viber, Signal, Telegram** (by number), **Instagram,
-  Messenger, Facebook, Telegram, LinkedIn** (by handle/link) — each opens the phone's own app; Circles sends nothing.
+  Messenger, Facebook, Telegram, LinkedIn** (by handle/link) — each opens the phone's own app; Kinlines sends nothing.
 - A button appears only when the person has what the action needs **and** the app is installed on this phone
   (BR-QA-01). Order: the person's preferred ways (F-008) first, then the rest.
 - **Where** (owner decision 2026-11-24):
   - **Person page:** a row of round buttons under the name (`QuickActionBar`), scrolling if there are many.
   - **Reach out cards:** the preferred ways become buttons next to Log (others under "More").
   - **People list:** long-press a row → a sheet with the actions.
-- **Log this?** (owner decision): when the user comes back to Circles after an action, a prompt asks "Log this call
+- **Log this?** (owner decision): when the user comes back to Kinlines after an action, a prompt asks "Log this call
   with Ann?" / "Log this message with Ann?" with the medium prefilled (BR-QA-02): **Log** (one tap; then the usual
   follow-up prompts of F-006) or **Not now**. Opens the full log sheet on "Edit".
 
@@ -43,7 +43,7 @@ BR-QA-01 … 03 (new).
 ## Acceptance criteria
 - [ ] **AC1** — With a mobile number and WhatsApp installed, the person page shows Call · SMS · WhatsApp; without
   WhatsApp installed, no WhatsApp button. (BR-QA-01)
-- [ ] **AC2** — Each action opens the right app with the right person/number (manual QA per app); Circles makes no
+- [ ] **AC2** — Each action opens the right app with the right person/number (manual QA per app); Kinlines makes no
   network call.
 - [ ] **AC3** — Preferred ways come first on the person page and are the buttons on Reach out cards.
 - [ ] **AC4** — Long-press on a People row opens the actions sheet.

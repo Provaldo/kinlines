@@ -1,6 +1,6 @@
 # F-002 Circles: create, rename, reorder (accessible menu), delete with undo.
 # Run: build + install the dev flavor, then `maestro test e2e/maestro/circles_manage.yaml`.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

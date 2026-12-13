@@ -1,4 +1,4 @@
-# Circles: Flutter app
+# Kinlines: Flutter app
 
 Read [`CLAUDE.md`](CLAUDE.md) and [`docs/`](docs/) first. Setup: [`/docs/engineering/setup.md`](../../docs/engineering/setup.md).
 

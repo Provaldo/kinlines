@@ -1,5 +1,5 @@
 # F-006: add a follow-up, see it in Upcoming, log an interaction and mark it done.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

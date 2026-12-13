@@ -23,7 +23,7 @@ takes under a minute a day (vision G1).
   "Follow-up: ask about the exam" — topics shown in the app only).
 - Card actions: tap → person page (on top of Reach out; Back returns there); **Log** button → log interaction for that person (F-005 sheet), after which they
   leave the list (and the follow-up prompt from F-006 still applies).
-- **Daily summary notification** (owner decision 2026-11-23): at the reminder time, "Circles · N people to reach out
+- **Daily summary notification** (owner decision 2026-11-23): at the reminder time, "Kinlines · N people to reach out
   to" when N ≥ 1 (Overdue + Due today on that day, assuming no new contact). No names (BR-REM-03). On by default;
   switch "Daily reach-out summary" in Settings → Reminders, also off when the master switch is off. Tap opens Reach
   out. Scheduled for the next 7 days, re-synced like other reminders (BR-REM-05).

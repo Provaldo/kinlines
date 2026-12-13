@@ -5,7 +5,7 @@ void main() {
   test('file name has the local day', () {
     expect(
       backupFileName(DateTime(2026, 3, 5)),
-      'circles-backup-2026-03-05.circlesbackup',
+      'kinlines-backup-2026-03-05.kinlinesbackup',
     );
   });
 

@@ -1,5 +1,5 @@
 # Shared step: skip the tour part on screen (F-014).
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - tapOn:
     id: btn-tour-skip

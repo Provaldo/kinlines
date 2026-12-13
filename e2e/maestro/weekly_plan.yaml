@@ -1,7 +1,7 @@
 # F-016 / F-021: Upcoming → "Plan your week" → plan someone → they show on
 # Upcoming's list as Planned. (Reach out's nudge only appears on the planning
 # day, Sunday.)
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

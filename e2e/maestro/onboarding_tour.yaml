@@ -1,7 +1,7 @@
 # F-014 Onboarding tour (change 1, tour v2): a fresh install shows Welcome + the map; Skip asks first; each page
 # shows its own part on the first visit, once; Settings > Take the tour replays one part.
 # Ids: docs/design/components.md.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

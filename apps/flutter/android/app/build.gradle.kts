@@ -21,7 +21,7 @@ android {
     defaultConfig {
         // Placeholder ID; the final one is chosen with the app name before the first store upload
         // (docs/engineering/environments.md).
-        applicationId = "app.circles"
+        applicationId = "app.kinlines"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -45,11 +45,11 @@ android {
         create("dev") {
             dimension = "env"
             applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "Circles Dev")
+            resValue("string", "app_name", "Kinlines Dev")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "Circles")
+            resValue("string", "app_name", "Kinlines")
         }
     }
 

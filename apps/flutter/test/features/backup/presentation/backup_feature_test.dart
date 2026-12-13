@@ -170,7 +170,7 @@ void main() {
       await type(tester, 'field-restore-password', 'nope nope');
       await tapKey(tester, 'btn-restore-open');
       expect(
-        find.text('Wrong password or not a Circles backup'),
+        find.text('Wrong password or not a Kinlines backup'),
         findsOneWidget,
       );
 

@@ -1,5 +1,5 @@
 # F-005: log "call, now" in 3 taps, then log via the + menu; sort by longest since contact.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

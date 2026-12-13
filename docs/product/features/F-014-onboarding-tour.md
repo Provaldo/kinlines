@@ -13,7 +13,7 @@ I know what the app can do and how to set it up (especially contact goals) witho
 
 ## Scope
 **In:**
-- Runs on first launch (Circles has no account) and can be replayed from **Settings → Take the tour**.
+- Runs on first launch (Kinlines has no account) and can be replayed from **Settings → Take the tour**.
 - **Read-only tour mode** (owner request, modelled on the reference app): the tour walks through the real pages one by
   one. Each step:
   - dims the whole page with a semi-transparent dark overlay;
@@ -92,7 +92,7 @@ l10n pass.
 
 | Part | # | Spotlight | Title | Text |
 |---|---|---|---|---|
-| A | 1 | — | Welcome to Circles / Καλώς ήρθες | Stay close to the people who matter. Circles remembers the details and nudges you at the right moment, so you can just be there. / Μείνε κοντά στους ανθρώπους που μετράνε. Το Circles θυμάται τις λεπτομέρειες και σου θυμίζει την κατάλληλη στιγμή, ώστε εσύ απλώς να είσαι εκεί. |
+| A | 1 | — | Welcome to Kinlines / Καλώς ήρθες | Stay close to the people who matter. Kinlines remembers the details and nudges you at the right moment, so you can just be there. / Μείνε κοντά στους ανθρώπους που μετράνε. Το Kinlines θυμάται τις λεπτομέρειες και σου θυμίζει την κατάλληλη στιγμή, ώστε εσύ απλώς να είσαι εκεί. |
 | B | 2 | Reach out tab | Reach out / Επανασύνδεση | Today: who to get in touch with, and why. / Σήμερα: με ποιον να έρθεις σε επαφή και γιατί. |
 | B | 3 | People tab | People / Άτομα | Everyone you care about, by circle, with what you know about them. / Όλοι όσοι νοιάζεσαι, ανά κύκλο, μαζί με όσα ξέρεις γι' αυτούς. |
 | B | 4 | Upcoming tab | Upcoming / Προσεχώς | Your calendar and plans: birthdays, name days, reconnects, planning your week. / Το ημερολόγιο και τα σχέδιά σου: γενέθλια, γιορτές, επανασυνδέσεις, πλάνο εβδομάδας. |
@@ -113,7 +113,7 @@ l10n pass.
 | C Settings | 1 | Circles | Circles / Κύκλοι | Who belongs together: friends, family, work. Add, rename, turn off or pause a circle. / Ποιοι ανήκουν μαζί: φίλοι, οικογένεια, δουλειά. Πρόσθεσε, μετονόμασε, απενεργοποίησε ή βάλε σε παύση έναν κύκλο. |
 | | 2 | Contact goals | Contact goals / Στόχοι επικοινωνίας | How often you want to be in touch with each circle. / Πόσο συχνά θέλεις να τα λέτε με κάθε κύκλο. |
 | | 3 | Reminders | Reminders / Υπενθυμίσεις | When reminders arrive. / Πότε έρχονται οι υπενθυμίσεις. |
-| | 4 | Security | Keep it private / Κράτα τα για σένα | Lock Circles with a PIN or your fingerprint. / Κλείδωσε το Circles με PIN ή με το δακτυλικό σου αποτύπωμα. |
+| | 4 | Security | Keep it private / Κράτα τα για σένα | Lock Kinlines with a PIN or your fingerprint. / Κλείδωσε το Kinlines με PIN ή με το δακτυλικό σου αποτύπωμα. |
 | | 5 | Backup & data | Keep a copy / Κράτα αντίγραφο | Back up your data with a password and restore it on a new phone. / Κάνε αντίγραφο των δεδομένων σου με κωδικό και επανάφερέ τα σε νέο κινητό. |
 | | 6 | Take the tour | Any time / Όποτε θες | Replay any part from here. / Ξαναδές οποιοδήποτε κομμάτι από εδώ. |
 

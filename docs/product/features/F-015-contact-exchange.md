@@ -8,11 +8,11 @@
 
 ## Problem / user story
 As P2, when I meet someone (an event, a meeting, a client visit), I want to swap contact details in a few seconds
-and have them land in Circles with **where and when we met**, so that the relationship starts with context and
-Circles reminds me to follow up. As P1, I want to send a friend's number to someone who asks for it without
+and have them land in Kinlines with **where and when we met**, so that the relationship starts with context and
+Kinlines reminds me to follow up. As P1, I want to send a friend's number to someone who asks for it without
 copying it by hand.
 
-Owner direction (2026-11-24): Circles stays **personal first, with P2 co-primary**; contact exchange is the entry
+Owner direction (2026-11-24): Kinlines stays **personal first, with P2 co-primary**; contact exchange is the entry
 point for professional use. **NFC is deferred.** This is a new **M7**, before security.
 
 ## Scope
@@ -22,19 +22,19 @@ point for professional use. **NFC is deferred.** This is a new **M7**, before se
   "Work" and "Personal"), one marked default.
 - **Share my card:**
   - **QR code** on screen, holding the card itself as a vCard (any phone camera can read it and add the contact,
-    with or without Circles). Screen stays on and at full brightness while shown.
+    with or without Kinlines). Screen stays on and at full brightness while shown.
   - **Share sheet:** a `.vcf` file plus a plain-text version, through any app the phone offers (WhatsApp, Viber,
     email, SMS…).
 - **Share a person** (person page menu → Share contact): pick which of their numbers / emails / handles to include,
   **confirm** ("You're about to share Ann's details with someone else", owner decision 2026-11-24), then QR or share
   sheet. Only contact details are shared (BR-CARD-01).
 - **Receive a card:**
-  - **Scan** in Circles (People "+" → Scan a card): camera, asked in context with an explainer like F-010.
-  - **Open a `.vcf`** that someone sent (from WhatsApp, email, files…): Circles appears in the phone's "Open with"
+  - **Scan** in Kinlines (People "+" → Scan a card): camera, asked in context with an explainer like F-010.
+  - **Open a `.vcf`** that someone sent (from WhatsApp, email, files…): Kinlines appears in the phone's "Open with"
     / share list.
   - A **"New contact" screen** shows what was received; the user picks the circle, adds **Met at** (free text,
     e.g. "Web Summit") and **Met on** (default today), and optionally a first **follow-up** (F-006); then **Add**.
-  - **Already in Circles** (same number or email, BR-CONTACT-04): offer **Update <name>** (adds what's new,
+  - **Already in Kinlines** (same number or email, BR-CONTACT-04): offer **Update <name>** (adds what's new,
     BR-CONTACT-03) instead of a duplicate.
 - **Met at / Met on** on every person: shown on the person page ("Met at Web Summit · 12 Nov 2026") and editable in
   the person form (also for people added by hand or imported).
@@ -80,7 +80,7 @@ BR-CARD-01 … 06 (Approved).
   from).
 - [ ] **AC7** — Add creates the person with the circle, methods, occupation fact, Met at / Met on and the optional
   follow-up, and opens their page. (BR-CARD-03/04)
-- [ ] **AC8** — A card whose number or email matches someone in Circles offers Update instead; updating adds only
+- [ ] **AC8** — A card whose number or email matches someone in Kinlines offers Update instead; updating adds only
   what's new. (BR-CARD-03, BR-CONTACT-03)
 - [ ] **AC9** — Met at / Met on can be set on any person and show on their page.
 - [ ] **AC10** — A card too big for a readable QR says so and offers sharing as a file. (BR-CARD-05)
@@ -92,7 +92,7 @@ BR-CARD-01 … 06 (Approved).
 - Drift: `my_cards` repository, v10 → v11 migration.
 - Widget: acceptance tests with fake scanner / share / incoming-file services.
 - Manual QA: `docs/qa/F-015.md`: QR read by the stock camera on Android and iPhone; `.vcf` via WhatsApp, Viber,
-  email; Circles ↔ Circles on two devices.
+  email; Kinlines ↔ Kinlines on two devices.
 
 ## Open questions
 - ~~Several cards or one?~~ Several from the start (owner, 2026-11-24).

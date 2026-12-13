@@ -9,10 +9,10 @@
 ## Problem / user story
 As someone whose relationship notes live only on my phone, I want to save an encrypted copy of everything and bring
 it back on a new or reset phone, so that I don't lose years of notes. And I want to be able to erase everything in
-Circles in one go.
+Kinlines in one go.
 
-Circles has no cloud and no INTERNET permission (ADR-0019), so the backup is a **file the user keeps** (in Drive,
-iCloud Files, a computer, an email to themselves). Circles never sends it anywhere itself.
+Kinlines has no cloud and no INTERNET permission (ADR-0019), so the backup is a **file the user keeps** (in Drive,
+iCloud Files, a computer, an email to themselves). Kinlines never sends it anywhere itself.
 
 Owner direction (2026-11-25): restoring **merges into existing data by default**; the user is asked whether they'd
 rather **replace** their data, and replace must be **hard to press by mistake**.
@@ -49,17 +49,17 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
 
 ## UX
 - **Back up now** → *Set a backup password* (password, repeat, warning) → **Create backup** (progress) → bottom
-  sheet: **Save to device** · **Share** · Cancel. The file is named `circles-backup-2026-11-25.circlesbackup`. The
+  sheet: **Save to device** · **Share** · Cancel. The file is named `kinlines-backup-2026-11-25.kinlinesbackup` (ADR-0026; older `.circlesbackup` files still restore). The
   temporary copy is deleted once the save or share finishes (and on the next start, if the app was killed).
 - **Restore from a backup** → file picker → *Enter the backup password* (wrong password: "Wrong password or not a
-  Circles backup"; the file stays selected) → **Restore screen**:
+  Kinlines backup"; the file stays selected) → **Restore screen**:
   - "Backup from 25 Nov 2026, 18:40", counts ("312 people · 1,204 interactions · 87 follow-ups …").
   - Explanation: "Merging adds people and notes from the backup and keeps everything you have now. If something was
     changed in both places, the newer version is kept."
   - Primary button **Merge into my data**.
   - Far below, after a divider, a low-emphasis text button in the error color: **Replace my data instead…**
 - **Replace confirmation** (a full-screen dialog, not a small alert):
-  - Title "Replace all your data?"; "Everything now in Circles (312 people, 1,204 interactions…) will be
+  - Title "Replace all your data?"; "Everything now in Kinlines (312 people, 1,204 interactions…) will be
     permanently deleted and replaced by the backup. This can't be undone."
   - A link **Back up my current data first** (runs Back up now, then returns here).
   - A text field: **Type REPLACE to confirm** (the word is localized, e.g. Greek «ΑΝΤΙΚΑΤΑΣΤΑΣΗ»; case- and
@@ -70,13 +70,13 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
 - **Delete all data** (Settings → Backup & data, at the bottom, error color) → full-screen dialog like Replace:
   what will be erased, **Back up first**, **Type DELETE to confirm** (localized «ΔΙΑΓΡΑΦΗ»), Cancel / Delete → app
   lock if on → the app restarts on its first screen.
-- **Newer backup:** a backup from a newer Circles version says "This backup was made with a newer version of
-  Circles. Update the app to restore it." Older backups are upgraded on the fly (BR-BACKUP-06).
+- **Newer backup:** a backup from a newer Kinlines version says "This backup was made with a newer version of
+  Kinlines. Update the app to restore it." Older backups are upgraded on the fly (BR-BACKUP-06).
 - Flow: `design/ux-flows.md` Flow 6 (new phone) is added with this spec.
 
 ## Data
 - **Backup file** (ADR-0021): a SQLCipher database encrypted with a key derived from the backup password, extension
-  `.circlesbackup`. It holds a copy of the app's tables at the current schema version plus a `backup_info` table:
+  `.kinlinesbackup`. It holds a copy of the app's tables at the current schema version plus a `backup_info` table:
   `format_version`, `schema_version`, `created_at` (UTC), `install_id`, row counts. (No app version: reading it
   needs a new package, and the schema version is what restoring depends on.)
 - `app_settings` new keys (no schema change): `install_id` (random UUID made on first start; tells whether a backup
@@ -87,7 +87,7 @@ rather **replace** their data, and replace must be **hard to press by mistake**.
 BR-BACKUP-01 … 07 (Approved), BR-DATA-02 (Approved, replaces the "delete all data" part of BR-DATA-01).
 
 ## Acceptance criteria
-- [x] **AC1** — Back up now with a matching ≥ 8-character password creates a `.circlesbackup` file that can be saved
+- [x] **AC1** — Back up now with a matching ≥ 8-character password creates a `.kinlinesbackup` file that can be saved
   to device or shared; `last_backup_at` updates; the temporary copy is deleted. (BR-BACKUP-01/02)
 - [x] **AC2** — The file can't be opened without the password (it isn't a readable SQLite file and no plain text
   from the data appears in its bytes — test with a known name).

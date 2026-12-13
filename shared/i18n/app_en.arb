@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "app_title": "Circles",
+  "app_title": "Kinlines",
   "@app_title": {
     "description": "App name shown in the title bar and task switcher."
   },
@@ -1208,7 +1208,7 @@
   "@reminders_time": {
     "description": "Row that opens a time picker."
   },
-  "reminders_permissionOff": "Notifications are off for Circles",
+  "reminders_permissionOff": "Notifications are off for Kinlines",
   "@reminders_permissionOff": {
     "description": "Shown when the system permission is not granted."
   },
@@ -1224,7 +1224,7 @@
   "@permission_title": {
     "description": "Title of the dialog shown before the system permission prompt."
   },
-  "permission_body": "Circles can remind you of birthdays and reconnects. Reminders stay on your phone.",
+  "permission_body": "Kinlines can remind you of birthdays and reconnects. Reminders stay on your phone.",
   "@permission_body": {
     "description": "Explains why notifications are needed."
   },
@@ -1889,7 +1889,7 @@
   "@import_search": {
     "description": "Search field of the import list."
   },
-  "import_already": "Already in Circles",
+  "import_already": "Already in Kinlines",
   "@import_already": {
     "description": "Shown on a phone contact that was already imported (BR-CONTACT-02)."
   },
@@ -1924,7 +1924,7 @@
   "@import_explainTitle": {
     "description": "Explainer before asking for the contacts permission (F-010 AC2)."
   },
-  "import_explainBody": "Circles reads your contacts only to show this list. Only the people you pick are copied, encrypted, on this phone. Nothing is uploaded.",
+  "import_explainBody": "Kinlines reads your contacts only to show this list. Only the people you pick are copied, encrypted, on this phone. Nothing is uploaded.",
   "@import_explainBody": {
     "description": "Explainer body."
   },
@@ -1936,7 +1936,7 @@
   "@import_blockedTitle": {
     "description": "Import screen when the contacts permission is denied."
   },
-  "import_blockedBody": "To import, allow Contacts for Circles in the phone settings. You can always add people by hand.",
+  "import_blockedBody": "To import, allow Contacts for Kinlines in the phone settings. You can always add people by hand.",
   "@import_blockedBody": {
     "description": "Import screen when the contacts permission is denied."
   },
@@ -2280,7 +2280,7 @@
       }
     }
   },
-  "share_contactHelp": "Only what you tick is shared. Notes, facts and history never leave Circles.",
+  "share_contactHelp": "Only what you tick is shared. Notes, facts and history never leave Kinlines.",
   "@share_contactHelp": {
     "description": "Share contact screen explanation (BR-CARD-01)."
   },
@@ -2322,7 +2322,7 @@
   "@scan_explainTitle": {
     "description": "Camera explainer title (F-015 AC5)."
   },
-  "scan_explainBody": "Circles uses the camera only to read the code, on this phone. Nothing is recorded or uploaded.",
+  "scan_explainBody": "Kinlines uses the camera only to read the code, on this phone. Nothing is recorded or uploaded.",
   "@scan_explainBody": {
     "description": "Camera explainer body."
   },
@@ -2342,7 +2342,7 @@
   "@scan_deniedTitle": {
     "description": "When the camera permission is refused."
   },
-  "scan_deniedBody": "Allow the camera for Circles in the phone settings, or ask them to send their card as a file and open it with Circles.",
+  "scan_deniedBody": "Allow the camera for Kinlines in the phone settings, or ask them to send their card as a file and open it with Kinlines.",
   "@scan_deniedBody": {
     "description": "Camera denied explanation (AC5)."
   },
@@ -2375,7 +2375,7 @@
   "@received_followUp": {
     "description": "Switch: open the follow-up sheet after adding (F-006)."
   },
-  "received_add": "Add to Circles",
+  "received_add": "Add to Kinlines",
   "@received_add": {
     "description": "Adds the received contact."
   },
@@ -2388,7 +2388,7 @@
       }
     }
   },
-  "received_match": "{name} is already in Circles",
+  "received_match": "{name} is already in Kinlines",
   "@received_match": {
     "description": "When the card matches someone (BR-CARD-03, AC8).",
     "placeholders": {
@@ -2422,7 +2422,7 @@
       }
     }
   },
-  "received_unreadable": "This file isn’t a contact card Circles can read",
+  "received_unreadable": "This file isn’t a contact card Kinlines can read",
   "@received_unreadable": {
     "description": "Snackbar when an opened file has no contact."
   },
@@ -2454,7 +2454,7 @@
   "@security_appLock": {
     "description": "Switch (F-012)."
   },
-  "security_appLockHelp": "Ask for your fingerprint, face or PIN to open Circles",
+  "security_appLockHelp": "Ask for your fingerprint, face or PIN to open Kinlines",
   "@security_appLockHelp": {
     "description": "Switch subtitle (F-012)."
   },
@@ -2478,7 +2478,7 @@
   "@security_methodPin": {
     "description": "Unlock method (F-012)."
   },
-  "security_biometricFallback": "Fingerprint or face isn't available on this phone right now, so Circles asks for your PIN.",
+  "security_biometricFallback": "Fingerprint or face isn't available on this phone right now, so Kinlines asks for your PIN.",
   "@security_biometricFallback": {
     "description": "AC7 note (F-012)."
   },
@@ -2486,7 +2486,7 @@
   "@security_lockAfter": {
     "description": "Row title (F-012)."
   },
-  "security_lockAfterHelp": "How long Circles can be in the background before it locks again",
+  "security_lockAfterHelp": "How long Kinlines can be in the background before it locks again",
   "@security_lockAfterHelp": {
     "description": "Dialog text (F-012)."
   },
@@ -2582,7 +2582,7 @@
       }
     }
   },
-  "lock_title": "Circles is locked",
+  "lock_title": "Kinlines is locked",
   "@lock_title": {
     "description": "Lock screen title (F-012)."
   },
@@ -2598,7 +2598,7 @@
   "@lock_useBiometrics": {
     "description": "Lock screen button (F-012)."
   },
-  "lock_reason": "Unlock Circles",
+  "lock_reason": "Unlock Kinlines",
   "@lock_reason": {
     "description": "System biometric prompt reason (F-012)."
   },
@@ -2685,7 +2685,7 @@
   "@backup_deleteAll": {
     "description": "Row (destructive) (F-013)."
   },
-  "backup_deleteAllHelp": "Erase everything in Circles on this phone",
+  "backup_deleteAllHelp": "Erase everything in Kinlines on this phone",
   "@backup_deleteAllHelp": {
     "description": "Row help (F-013)."
   },
@@ -2757,11 +2757,11 @@
   "@backup_enterPasswordTitle": {
     "description": "Dialog title (F-013)."
   },
-  "backup_wrongPassword": "Wrong password or not a Circles backup",
+  "backup_wrongPassword": "Wrong password or not a Kinlines backup",
   "@backup_wrongPassword": {
     "description": "Error (F-013)."
   },
-  "backup_tooNew": "This backup was made with a newer version of Circles. Update the app to restore it.",
+  "backup_tooNew": "This backup was made with a newer version of Kinlines. Update the app to restore it.",
   "@backup_tooNew": {
     "description": "Error (F-013)."
   },
@@ -2861,7 +2861,7 @@
   "@replace_title": {
     "description": "Confirm screen (F-013)."
   },
-  "replace_body": "Everything now in Circles ({people} people, {interactions} interactions) will be permanently deleted and replaced by the backup. This can't be undone.",
+  "replace_body": "Everything now in Kinlines ({people} people, {interactions} interactions) will be permanently deleted and replaced by the backup. This can't be undone.",
   "@replace_body": {
     "description": "Confirm screen (F-013).",
     "placeholders": {
@@ -2898,7 +2898,7 @@
   "@deleteAll_title": {
     "description": "Confirm screen (BR-DATA-02) (F-013)."
   },
-  "deleteAll_body": "Everything in Circles will be erased from this phone: people, notes, dates, interactions, reconnects, goals, your cards, settings and the app lock. This can't be undone.",
+  "deleteAll_body": "Everything in Kinlines will be erased from this phone: people, notes, dates, interactions, reconnects, goals, your cards, settings and the app lock. This can't be undone.",
   "@deleteAll_body": {
     "description": "Confirm screen (F-013)."
   },
@@ -2914,7 +2914,7 @@
   "@lock_deleteAll": {
     "description": "Button in the can't-reset dialog (BR-LOCK-05) (F-013)."
   },
-  "lock_noRecoveryDelete": "This phone has no screen lock, so Circles can't confirm it's you. The only way back in is to delete all of Circles' data.",
+  "lock_noRecoveryDelete": "This phone has no screen lock, so Kinlines can't confirm it's you. The only way back in is to delete all of Kinlines' data.",
   "@lock_noRecoveryDelete": {
     "description": "Dialog text (F-013)."
   },
@@ -2922,7 +2922,7 @@
   "@settings_tour": {
     "description": "Settings row that replays the onboarding tour. (F-014)"
   },
-  "settings_tourSubtitle": "A quick look at what Circles can do",
+  "settings_tourSubtitle": "A quick look at what Kinlines can do",
   "@settings_tourSubtitle": {
     "description": "Subtitle of the Take the tour row. (F-014)"
   },
@@ -2966,11 +2966,11 @@
   "@tour_continue": {
     "description": "Confirmation dialog button that returns to the same step. (F-014)"
   },
-  "tour_welcomeTitle": "Welcome to Circles",
+  "tour_welcomeTitle": "Welcome to Kinlines",
   "@tour_welcomeTitle": {
     "description": "Tour part A: welcome card title. (F-014 change 1)"
   },
-  "tour_welcomeBody": "Stay close to the people who matter. Circles remembers the details and nudges you at the right moment, so you can just be there.",
+  "tour_welcomeBody": "Stay close to the people who matter. Kinlines remembers the details and nudges you at the right moment, so you can just be there.",
   "@tour_welcomeBody": {
     "description": "Tour part A: welcome card text. (F-014 change 1)"
   },
@@ -3122,7 +3122,7 @@
   "@tour_settingsSecurityTitle": {
     "description": "Settings tour: Security. (F-014 change 2)"
   },
-  "tour_settingsSecurityBody": "Lock Circles with a PIN or your fingerprint.",
+  "tour_settingsSecurityBody": "Lock Kinlines with a PIN or your fingerprint.",
   "@tour_settingsSecurityBody": {
     "description": "Settings tour: Security. (F-014 change 2)"
   },
@@ -3414,7 +3414,7 @@
       }
     }
   },
-  "settings_securityInfo": "Lock Circles with your fingerprint, face or a PIN, and choose when it locks again.",
+  "settings_securityInfo": "Lock Kinlines with your fingerprint, face or a PIN, and choose when it locks again.",
   "@settings_securityInfo": {
     "description": "Settings info dialog text."
   },
@@ -3422,7 +3422,7 @@
   "@settings_backupInfo": {
     "description": "Settings info dialog text."
   },
-  "settings_languageInfo": "The language Circles uses.",
+  "settings_languageInfo": "The language Kinlines uses.",
   "@settings_languageInfo": {
     "description": "Settings info dialog text."
   },
@@ -3889,7 +3889,7 @@
   "@thanks_title": {
     "description": "Dialog after sending. Usage page (F-017 change 3)."
   },
-  "thanks_body": "Your help means a lot. Every answer goes into making Circles more useful for you.",
+  "thanks_body": "Your help means a lot. Every answer goes into making Kinlines more useful for you.",
   "@thanks_body": {
     "description": "Dialog after sending. Usage page (F-017 change 3)."
   },

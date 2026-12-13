@@ -1,5 +1,5 @@
 # F-012 app lock: turn it on with a PIN, restart, unlock, turn it off.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true

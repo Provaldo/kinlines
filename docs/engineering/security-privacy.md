@@ -7,7 +7,7 @@ The app holds sensitive data about the user **and about third parties** who neve
 2. **On-device by default** (ADR-0003). No network calls without an ADR. The only one is the usage report, sent
    when the user taps Send (ADR-0024); threats and decisions in [usage-api-threat-model](usage-api-threat-model.md).
 3. **Encryption at rest**: SQLCipher DB (ADR-0009), key in Keystore/Keychain. Backups are SQLCipher files encrypted
-   with the user's password (ADR-0021); Circles never sends them anywhere itself.
+   with the user's password (ADR-0021); Kinlines never sends them anywhere itself.
 4. **No PII in logs, crash reports, notifications or analytics** (BR-REM-03). Logger has a release-mode filter.
 5. **App lock** (F-012, ADR-0020): optional; biometrics or PIN (user's choice), re-locks after a set time in the
    background (default 1 min); hides content in the app switcher. It's an access gate against someone holding the

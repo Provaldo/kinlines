@@ -25,7 +25,7 @@ profile, so that the next conversation picks up where the last one left off.
 **Out (later):**
 - Fact attachments/photos, fact history.
 - Searching people by fact contents (could come later with a privacy review).
-- Auto-creating a Person from a free-text important person (later: "Add Marco to Circles").
+- Auto-creating a Person from a free-text important person (later: "Add Marco to Kinlines").
 
 ## UX
 - **Facts section:** list of `FactCard`s (type icon + type label, title if any, text; pin icon if pinned; sensitive

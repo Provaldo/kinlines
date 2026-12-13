@@ -1,6 +1,6 @@
 # F-004: add a birthday (no year) and see it in the Upcoming tab.
 # Note: the expected countdown depends on the device date; the flow only checks presence.
-appId: app.circles.dev
+appId: app.kinlines.dev
 ---
 - launchApp:
     clearState: true
