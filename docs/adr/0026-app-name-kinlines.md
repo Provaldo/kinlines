@@ -1,6 +1,6 @@
 # ADR-0026 — The app is named Kinlines
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-13
 - **Deciders:** Owner
 - **Scope:** Product + Flutter + service
