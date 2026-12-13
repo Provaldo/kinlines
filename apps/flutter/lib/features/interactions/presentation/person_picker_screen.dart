@@ -129,10 +129,9 @@ class _PickerState extends ConsumerState<PersonPickerScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
-              child: AppTextField(
+              child: AppSearchField(
                 testId: 'field-picker-search',
                 label: l10n.people_search,
-                prefixIcon: Icons.search_rounded,
                 autofocus: true,
                 onChanged: (v) => setState(() => _search = v),
               ),

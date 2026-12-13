@@ -195,10 +195,9 @@ class _LinkEditorSheetState extends ConsumerState<LinkEditorSheet> {
                       ),
               )
             else ...[
-              AppTextField(
+              AppSearchField(
                 testId: 'field-link-search',
                 label: l10n.link_who,
-                prefixIcon: Icons.search_rounded,
                 controller: _search,
                 textCapitalization: TextCapitalization.words,
                 onChanged: (v) => setState(() => _query = v),

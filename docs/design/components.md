@@ -7,6 +7,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 |---|---|---|---|---|
 | `AppButton` | Primary/secondary/text actions | primary, secondary, text, destructive, destructiveText (error-colored text, F-013); loading, disabled | `btn-<action>` | ✅ |
 | `AppTextField` | Text input | single/multi-line, error, disabled | `field-<name>` | ✅ |
+| `AppSearchField` | Search / filter-as-you-type box: 300 ms debounce, search key searches at once, ✕ clears (owner, 2026-12-13) | empty, with text (✕ shown) | `field-<name>`, clear `field-<name>-clear` | ✅ |
 | `AppPasswordField` | `AppTextField`'s password variant: hidden text, show / hide button, no suggestions (F-013) | hidden, shown, error | `field-<name>`, toggle `field-<name>-toggle` | ✅ |
 | `PersonAvatar` | Photo or initials with circle color ring, optional status dot (always paired with text) | sizes S/M/L | `avatar-<personId>` | ✅ |
 | `PersonTile` | Person row in lists | with status chip, last-contacted | `person-<personId>` | ✅ |

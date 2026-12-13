@@ -213,12 +213,10 @@ class _PeopleScreenState extends ConsumerState<PeopleScreen> {
                 AppSpacing.lg,
                 0,
               ),
-              child: AppTextField(
+              child: AppSearchField(
                 testId: 'field-people-search',
                 label: l10n.people_search,
-                prefixIcon: Icons.search_rounded,
                 controller: _searchController,
-                textInputAction: TextInputAction.search,
                 onChanged: (v) => setState(() => _search = v),
               ),
             ),
