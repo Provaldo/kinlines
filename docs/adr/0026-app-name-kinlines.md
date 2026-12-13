@@ -32,11 +32,11 @@ person does the caring; the app makes it easier.
 |---|---|---|
 | App name (under the icon) | Kinlines | Kinlines (not translated) |
 | Store title (≤ 30) | Kinlines: Keep in touch | Kinlines: Κράτα επαφές |
-| Store short description (≤ 80) | Keep in touch and remember what matters to your people. Private, on your phone. | Κράτα επαφή με τους δικούς σου, θυμήσου αυτά που μετράνε. Μόνο στο κινητό σου. |
+| Store short description (≤ 80) | Keep in touch and remember what matters to your people. Private, on your phone. | Κράτα επαφή με τους ανθρώπους σου, θυμήσου ό,τι μετράει. Μόνο στο κινητό σου. |
 | Tagline (website, privacy page) | Keep your lifelines strong. | — (to write with the website) |
 
-Greek uses the natural "Κράτα επαφές", not a translation of "Keep in touch" (owner). The short description (78)
-is the owner's line shortened to fit 80; the longer "…με τους δικούς σου ανθρώπους…" goes into the full description.
+Greek uses the natural "Κράτα επαφές", not a translation of "Keep in touch" (owner). The short description (77
+characters) is the owner's wording.
 
 **What changes (everything a user or the stores see):**
 - **Package id:** `app.kinlines` (Android `applicationId`, iOS bundle id); the dev flavor is `app.kinlines.dev`.
