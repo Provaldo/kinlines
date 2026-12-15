@@ -31,3 +31,4 @@ Create new ones from [`0000-template.md`](0000-template.md) (or with `/adr`). Nu
 | [0024](0024-usage-reports-to-own-endpoint.md) | Usage reports sent by the app to our own endpoint | Product + Flutter + service | Accepted |
 | [0025](0025-usage-api-tooling.md) | Usage API: TypeScript, Wrangler and Vitest | Service | Accepted |
 | [0026](0026-app-name-kinlines.md) | The app is named Kinlines | Product + Flutter + service | Accepted |
+| [0027](0027-swipeable-tab-container.md) | Tabs in a swipeable pager | Product + Flutter | Accepted |

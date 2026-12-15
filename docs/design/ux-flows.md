@@ -1,6 +1,7 @@
 # UX flows
 
 Navigation (target): bottom navigation with **Reach out** (home) · **People** · **Upcoming** (dates & follow-ups) · **Settings**.
+On a tab's main page, a sideways swipe also moves to the next tab (F-024).
 Tabs appear when their milestone ships: M1 showed **People · Settings** (F-001); M2 adds **Upcoming** (F-004);
 M5 adds **Reach out** as the first tab and home (F-009).
 A "+" action on the People tab opens: Add person / Log interaction (F-005); Add follow-up joins in M4.
