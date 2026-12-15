@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:kinlines/app/home_shell.dart';
+import 'package:kinlines/app/swipe_tabs.dart';
 import 'package:kinlines/core/router/route_names.dart';
 import 'package:kinlines/features/app_lock/presentation/security_screen.dart';
 import 'package:kinlines/features/backup/presentation/backup_screen.dart';
@@ -50,10 +51,14 @@ GoRouter appRouter(Ref ref) {
     navigatorKey: ref.watch(rootNavigatorKeyProvider),
     initialLocation: ref.watch(initialLocationProvider),
     routes: [
-      StatefulShellRoute.indexedStack(
+      // F-024 / ADR-0027: the tabs sit in a pager (swipe between them).
+      StatefulShellRoute(
         builder: (context, state, shell) => HomeShell(shell: shell),
+        navigatorContainerBuilder: (context, shell, children) =>
+            SwipeTabs(shell: shell, children: children),
         branches: [
           StatefulShellBranch(
+            preload: true,
             routes: [
               GoRoute(
                 name: RouteNames.reachOut,
@@ -63,6 +68,7 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
           StatefulShellBranch(
+            preload: true,
             routes: [
               GoRoute(
                 name: RouteNames.people,
@@ -144,6 +150,7 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
           StatefulShellBranch(
+            preload: true,
             routes: [
               GoRoute(
                 name: RouteNames.upcoming,
@@ -177,6 +184,7 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
           StatefulShellBranch(
+            preload: true,
             routes: [
               GoRoute(
                 name: RouteNames.settings,

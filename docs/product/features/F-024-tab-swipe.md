@@ -1,6 +1,6 @@
 # F-024 — Swipe between tabs
 
-- **Status:** Approved (owner 2026-12-15)
+- **Status:** Done (owner phone check on the A55, 2026-12-15)
 - **Milestone:** M10 (phone polish, [device-polish.md](../../qa/device-polish.md) row 15)
 - **Personas:** P1, P2
 - **Related:** ADR-0027, ADR-0013 (bottom navigation), F-017 (usage counts), F-014 (tour), F-021 (calendar)
@@ -25,8 +25,9 @@ tab to the first; a setting to turn swiping off (can come later if the friends t
   wrap-around: at Reach out (first) and Settings (last) the page only stretches at the edge (Android's usual
   overscroll).
 - **Feel:** the page follows the finger and the next tab slides in beside it. Let go past halfway, or with a quick
-  flick, and the switch completes; otherwise it snaps back. The bottom bar's selection changes when the switch
-  completes.
+  flick, and the switch completes; otherwise it snaps back. The bottom bar's selection (and the switch itself)
+  changes as soon as the finger lifts and the swipe is decided, while the page still slides; a new swipe can start
+  right away, also by catching the sliding page, so swipes chain (owner, phone check 2026-12-15).
 - **Same as tapping the tab:** the tab shows where you left it (scroll position, search, filters, calendar or list
   view); a snackbar from the tab you left is removed; the keyboard closes.
 - **Tapping the bar is unchanged:** it switches at once, without sliding through the tabs in between. Tapping the
@@ -49,6 +50,8 @@ None (navigation only; no domain logic).
 
 ## Acceptance criteria
 - [ ] AC1 — Given Reach out's main page, when I swipe left past halfway, then People shows and the bar selects People.
+  The bar selects People as soon as the finger lifts; swiping again while the page still slides carries on to
+  Upcoming.
 - [ ] AC2 — Given People's main page, when I swipe right, then Reach out shows.
 - [ ] AC3 — Given a tab's main page, when I drag a little sideways and let go slowly, then it snaps back and the tab
   stays.

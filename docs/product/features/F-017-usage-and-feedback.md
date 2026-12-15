@@ -152,7 +152,7 @@ BR-USAGE-01 … BR-USAGE-06.
 - The features list as built: people added / imported, profiles and timelines opened, contacts logged, reconnects
   added / done, dates, facts, important people, gift ideas added / given, contact details saved, calls and messages
   from the app, personal goals set, Plan your week opened / weeks planned, my card opened, cards received, people
-  shared, Backup & data opened, tour replayed. Settings: language, phone region, reminders, weekly planning, circles,
+  shared, Backup & data opened, tour replayed, swipe between tabs (F-024). Settings: language, phone region, reminders, weekly planning, circles,
   contact goals, Upcoming view. (Search and notifications opened are not counted: no single place to hook them
   without counting keystrokes.)
 - The version comes from the platform (`app.kinlines/device` channel, `appVersion`: Android `PackageManager`, iOS

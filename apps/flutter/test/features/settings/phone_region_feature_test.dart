@@ -94,7 +94,17 @@ void main() {
     await pump(tester);
     await tapKey(tester, 'settings-phone-region');
     // The list is lazy: scroll to Greece first.
-    await tester.scrollUntilVisible(find.byKey(const Key('region-GR')), 300);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('region-GR')),
+      300,
+      // The page's list, not the tabs' pager (F-024).
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('screen-phone-region')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tapKey(tester, 'region-GR');
     expect(settings.phoneRegion, 'GR');
     await pageBack(tester);

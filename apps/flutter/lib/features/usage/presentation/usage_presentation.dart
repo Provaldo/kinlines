@@ -34,6 +34,7 @@ extension UsageLabels on BuildContext {
       UsageKey.personShared => l10n.usageKey_personShared,
       UsageKey.backupOpened => l10n.usageKey_backupOpened,
       UsageKey.tourReplayed => l10n.usageKey_tourReplayed,
+      UsageKey.tabSwiped => l10n.usageKey_tabSwiped,
       UsageKey.settingLanguage => l10n.settings_language,
       UsageKey.settingPhoneRegion => l10n.settings_phoneRegion,
       UsageKey.settingReminders => l10n.usageKey_settingReminders,

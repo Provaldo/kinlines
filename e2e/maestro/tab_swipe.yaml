@@ -1,0 +1,39 @@
+# F-024 swipe between tabs: through the four tabs and back; no wrap-around.
+# Ids: docs/design/components.md.
+appId: app.kinlines.dev
+---
+- launchApp:
+    clearState: true
+- runFlow: subflows/skip_tour.yaml
+- assertVisible:
+    id: screen-reach-out
+# No wrap-around: right on the first tab stays.
+- swipe:
+    direction: RIGHT
+- assertVisible:
+    id: screen-reach-out
+- swipe:
+    direction: LEFT
+- assertVisible:
+    id: screen-people
+- swipe:
+    direction: LEFT
+- assertVisible:
+    id: screen-upcoming
+- swipe:
+    direction: LEFT
+- assertVisible:
+    id: screen-settings
+# No wrap-around: left on the last tab stays.
+- swipe:
+    direction: LEFT
+- assertVisible:
+    id: screen-settings
+- swipe:
+    direction: RIGHT
+- swipe:
+    direction: RIGHT
+- swipe:
+    direction: RIGHT
+- assertVisible:
+    id: screen-reach-out

@@ -59,7 +59,8 @@ theme + l10n). `AppLockGate` (F-012) wraps the router in `MaterialApp.router`'s 
 the app isn't built; later locks keep it offstage. A custom back-button dispatcher stops Android back from popping
 pages hidden under the lock. `TourGate` (F-014, ADR-0022) sits inside it: while the onboarding tour runs, the real
 app is offstage and a second `Router` shows the same pages from a sandbox `ProviderContainer` (in-memory database
-with sample data, no-op platform services). Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`).
+with sample data, no-op platform services). Navigation: `StatefulShellRoute` with one branch per bottom tab (`app/home_shell.dart`); the branches sit in a
+`PageView` (`app/swipe_tabs.dart`, F-024 / ADR-0027), all preloaded, swipeable on the tabs' main pages only.
 
 ## Errors
 Repositories throw typed `AppException`s; controllers expose `AsyncValue`; the UI renders `AsyncValue.when` with
