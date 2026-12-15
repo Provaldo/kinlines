@@ -276,6 +276,68 @@ void main() {
     expect(tab(tester), 1);
   });
 
+  testWidgets('AC1 the bar changes as soon as the finger lifts, while the '
+      'page still slides', (tester) async {
+    await pump(tester);
+    await tester.fling(body('screen-reach-out'), const Offset(-300, 0), 1500);
+    await tester.pump(); // the release frame
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(tab(tester), 1);
+    expect(usage.total(UsageKey.tabPeople), 1);
+    expect(usage.total(UsageKey.tabSwiped), 1);
+    // Still sliding: both pages on screen.
+    expect(key('screen-reach-out'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(key('screen-people'), findsOneWidget);
+    expect(key('screen-reach-out'), findsNothing);
+  });
+
+  testWidgets('AC1 chained swipes: a new swipe while the page still slides '
+      'carries on to the next tab', (tester) async {
+    await pump(tester);
+    final start = tester.getCenter(key('swipe-tabs'));
+    await tester.flingFrom(start, const Offset(-300, 0), 1500);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(tab(tester), 1);
+
+    // Catch the sliding page and swipe again.
+    await tester.flingFrom(start, const Offset(-300, 0), 1500);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(tab(tester), 2);
+    await tester.pumpAndSettle();
+
+    expect(tab(tester), 2);
+    expect(key('screen-upcoming'), findsOneWidget);
+    expect(usage.total(UsageKey.tabSwiped), 2);
+    expect(usage.total(UsageKey.tabPeople), 1);
+    expect(usage.total(UsageKey.tabUpcoming), 1);
+  });
+
+  testWidgets('AC3 a drag released back toward its tab does not switch', (
+    tester,
+  ) async {
+    await pump(tester);
+    final gesture = await tester.startGesture(
+      tester.getCenter(key('swipe-tabs')),
+    );
+    // Past halfway, then a flick back.
+    for (var i = 0; i < 10; i++) {
+      await gesture.moveBy(const Offset(-30, 0));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    for (var i = 0; i < 4; i++) {
+      await gesture.moveBy(const Offset(60, 0));
+      await tester.pump(const Duration(milliseconds: 8));
+    }
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(tab(tester), 0);
+    expect(key('screen-reach-out'), findsOneWidget);
+    expect(usage.total(UsageKey.tabSwiped), 0);
+  });
+
   testWidgets('AC14 opened on another tab, swiping works from there', (
     tester,
   ) async {

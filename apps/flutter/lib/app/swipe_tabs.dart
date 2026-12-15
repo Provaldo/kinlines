@@ -37,9 +37,18 @@ class SwipeTabs extends ConsumerStatefulWidget {
 class _SwipeTabsState extends ConsumerState<SwipeTabs> {
   late final _pages = PageController(initialPage: widget.shell.currentIndex);
 
-  /// True while the pager moves (a drag and its settling): then the tabs on
-  /// screen beside the current one may animate too.
+  /// True from a finger's drag until the pager rests on a page: then the
+  /// tabs on screen beside the current one may animate too, and the pager
+  /// may move.
   var _moving = false;
+
+  /// True while the finger is down and dragging; false once it lifted and
+  /// the page slides on by itself.
+  var _dragging = false;
+
+  /// The tab a swipe switched to, until the shell shows it: that change is
+  /// ours, so the pager carries on sliding (no jump).
+  int? _swipedIndex;
 
   /// True while the pager follows a tap or other navigation.
   var _jumping = false;
@@ -49,14 +58,16 @@ class _SwipeTabsState extends ConsumerState<SwipeTabs> {
   @override
   void didUpdateWidget(SwipeTabs old) {
     super.didUpdateWidget(old);
-    if (!_pages.hasClients) return;
-    final shown = _pages.page?.round();
-    if (shown == _current) return;
+    final changed = _current != old.shell.currentIndex;
+    if (!changed || !_pages.hasClients) return;
+    if (_current == _swipedIndex) {
+      // Our own swipe: the page is already on its way there.
+      _swipedIndex = null;
+      return;
+    }
     // A tap on the bar (or a link): show the tab at once, no slide through
-    // the tabs in between (AC11).
-    _jumping = true;
-    _pages.jumpToPage(_current);
-    _jumping = false;
+    // the tabs in between (AC11). It wins over a swipe in progress.
+    _jump();
   }
 
   @override
@@ -71,20 +82,49 @@ class _SwipeTabsState extends ConsumerState<SwipeTabs> {
       return false;
     }
     if (n is ScrollStartNotification && n.dragDetails != null) {
-      // A finger on a tab's main page: the page follows it.
-      setState(() => _moving = true);
+      // A finger on a tab's main page (or catching a sliding one): the page
+      // follows it.
+      _dragging = true;
+      if (!_moving) setState(() => _moving = true);
     } else if (!_moving) {
       // Not a swipe: "reveal this" (Scrollable.ensureVisible, a text
       // field's caret, a screen reader's focus) scrolls every scrollable
       // above a widget, the pager too. Undo it before the frame is drawn,
-      // or it would land between tabs or switch them.
+      // or it would land between tabs or switch them (ISSUE-023).
       _snapBack();
+    } else if (n is ScrollUpdateNotification && n.dragDetails != null) {
+      _dragging = true;
+    } else if (n is ScrollUpdateNotification && _dragging) {
+      // The finger lifted and the page slides on: it heads for the page in
+      // the direction it moves. Switch now, so the bar follows at once and
+      // the next swipe can start right away.
+      _dragging = false;
+      final page = _pages.page;
+      final delta = n.scrollDelta ?? 0;
+      if (page != null && delta != 0) {
+        final target = delta > 0 ? page.ceil() : page.floor();
+        _swipedTo(target.clamp(0, widget.children.length - 1));
+      }
     } else if (n is ScrollEndNotification) {
+      _dragging = false;
+      final page = _pages.page;
+      if (page == null || (page - page.round()).abs() > 0.001) {
+        // Caught mid-slide by a finger: more is coming.
+        return false;
+      }
       setState(() => _moving = false);
-      final page = _pages.page?.round();
-      if (page != null && page != _current) _swipedTo(page);
+      // Released exactly on a page, with no slide after it.
+      _swipedTo(page.round());
     }
     return false;
+  }
+
+  void _jump() {
+    _jumping = true;
+    _pages.jumpToPage(_current);
+    _jumping = false;
+    _dragging = false;
+    if (_moving) setState(() => _moving = false);
   }
 
   var _snapBackScheduled = false;
@@ -96,14 +136,15 @@ class _SwipeTabsState extends ConsumerState<SwipeTabs> {
       _snapBackScheduled = false;
       if (!mounted || !_pages.hasClients) return;
       if (_pages.page == _current.toDouble()) return;
-      _jumping = true;
-      _pages.jumpToPage(_current);
-      _jumping = false;
+      _jump();
     });
   }
 
   /// Same as tapping that tab (HomeShell), plus the swipe count (AC13).
+  /// A swipe that ends on the tab it started from changes nothing.
   void _swipedTo(int index) {
+    if (index == (_swipedIndex ?? _current)) return;
+    _swipedIndex = index;
     ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar(); // AC9
     FocusManager.instance.primaryFocus?.unfocus(); // AC10
     ref.countUsage(UsageKey.tabSwiped);
@@ -121,8 +162,11 @@ class _SwipeTabsState extends ConsumerState<SwipeTabs> {
       child: PageView(
         key: const Key('swipe-tabs'),
         controller: _pages,
-        // AC5: an opened page on top doesn't swipe.
-        physics: atRoot ? null : const NeverScrollableScrollPhysics(),
+        // AC5: an opened page on top doesn't swipe. Never changed mid-slide
+        // (a swipe can land on a tab showing an opened page).
+        physics: atRoot || _moving
+            ? null
+            : const NeverScrollableScrollPhysics(),
         children: [
           for (final (i, child) in widget.children.indexed)
             TickerMode(enabled: i == _current || _moving, child: child),
