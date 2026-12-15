@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/app_lock/data/lock_providers.dart';
-import 'package:circles/features/app_lock/domain/lock_repository.dart';
-import 'package:circles/features/app_lock/domain/lock_rules.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/app_lock/data/lock_providers.dart';
+import 'package:kinlines/features/app_lock/domain/lock_repository.dart';
+import 'package:kinlines/features/app_lock/domain/lock_rules.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_lock_controller.freezed.dart';

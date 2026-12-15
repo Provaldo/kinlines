@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/dates/domain/dates_repository.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/dates/domain/dates_repository.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 import 'fake_people_repository.dart';
 

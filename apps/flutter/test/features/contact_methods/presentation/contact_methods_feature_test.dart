@@ -1,7 +1,7 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

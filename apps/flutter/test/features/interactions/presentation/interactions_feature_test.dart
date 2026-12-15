@@ -1,6 +1,6 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

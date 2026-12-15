@@ -1,10 +1,10 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/facts/data/drift_facts_repository.dart';
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/domain/facts_repository.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/facts/data/drift_facts_repository.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/facts_repository.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'facts_controller.g.dart';

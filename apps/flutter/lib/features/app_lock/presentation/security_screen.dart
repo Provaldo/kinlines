@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
-import 'package:circles/features/app_lock/presentation/lock_labels.dart';
-import 'package:circles/features/app_lock/presentation/lock_screen.dart';
-import 'package:circles/features/app_lock/presentation/set_pin_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:kinlines/features/app_lock/presentation/lock_labels.dart';
+import 'package:kinlines/features/app_lock/presentation/lock_screen.dart';
+import 'package:kinlines/features/app_lock/presentation/set_pin_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings → Security (F-012). Test id: `screen-security`.

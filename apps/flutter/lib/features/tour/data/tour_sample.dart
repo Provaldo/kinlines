@@ -1,15 +1,15 @@
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circles_repository.dart';
-import 'package:circles/features/dates/domain/dates_repository.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/domain/facts_repository.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/domain/follow_ups_repository.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/domain/interactions_repository.dart';
-import 'package:circles/features/people/domain/people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circles_repository.dart';
+import 'package:kinlines/features/dates/domain/dates_repository.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/facts_repository.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_ups_repository.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interactions_repository.dart';
+import 'package:kinlines/features/people/domain/people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 /// The words of the sample data, in the user's language (F-014). Made-up
 /// people, never real contacts.

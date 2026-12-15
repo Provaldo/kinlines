@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/sharer.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/sharer.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// [Sharer] on `share_plus` (ADR-0019): the file is built in memory; the OS

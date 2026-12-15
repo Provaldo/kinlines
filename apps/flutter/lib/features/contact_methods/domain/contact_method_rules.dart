@@ -1,5 +1,5 @@
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/phone_regions.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/phone_regions.dart';
 
 const maxMethodValueLength = 200;
 const maxMethodLabelLength = 40;

@@ -1,7 +1,7 @@
-import 'package:circles/core/design_system/components/test_id.dart';
-import 'package:circles/core/design_system/theme/app_theme_tokens.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
-import 'package:circles/core/l10n/l10n.dart';
+import 'package:kinlines/core/design_system/components/test_id.dart';
+import 'package:kinlines/core/design_system/theme/app_theme_tokens.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Visual states of a contact status. Features map their domain status to

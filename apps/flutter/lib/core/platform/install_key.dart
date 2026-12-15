@@ -31,7 +31,7 @@ class InstallKeyException implements Exception {
 class ChannelInstallKey implements InstallKey {
   const new();
 
-  static const _channel = MethodChannel('app.circles/device');
+  static const _channel = MethodChannel('app.kinlines/device');
 
   Future<T> _call<T>(String method, [Object? arguments]) async {
     try {

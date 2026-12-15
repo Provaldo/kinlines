@@ -1,10 +1,10 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/people/domain/people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/people/domain/people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [PeopleRepository] (F-001).

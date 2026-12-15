@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/domain/my_cards_repository.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_cards_repository.dart';
 
 /// In-memory [MyCardsRepository] with the drift one's ordering and default.
 class FakeMyCardsRepository implements MyCardsRepository {

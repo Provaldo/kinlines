@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/router/app_router.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/contact_exchange/data/vcard_codec.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/router/app_router.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/contact_exchange/data/vcard_codec.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens New contact for `.vcf` files opened with Circles (F-015 AC6), at

@@ -1,10 +1,10 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/domain/follow_ups_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/utils/day_time.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_ups_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [FollowUpsRepository] (F-006).

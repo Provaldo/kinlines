@@ -1,8 +1,8 @@
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up_rules.dart';
 
 final _today = DateTime.utc(2027, 3, 10);
 var _seq = 0;

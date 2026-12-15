@@ -1,4 +1,4 @@
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
 
 /// The user's own cards (F-015). Drafts are cleaned with `cleanCard` and
 /// validated with `validateCard` first.

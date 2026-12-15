@@ -1,13 +1,13 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/circles/data/drift_circles_repository.dart';
-import 'package:circles/features/goals/data/drift_goals_repository.dart';
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/people/data/drift_people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/circles/data/drift_circles_repository.dart';
+import 'package:kinlines/features/goals/data/drift_goals_repository.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/people/data/drift_people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 void main() {
   late AppDatabase db;

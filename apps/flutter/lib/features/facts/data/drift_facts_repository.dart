@@ -1,9 +1,9 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/domain/fact_rules.dart';
-import 'package:circles/features/facts/domain/facts_repository.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/fact_rules.dart';
+import 'package:kinlines/features/facts/domain/facts_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [FactsRepository] (F-003).

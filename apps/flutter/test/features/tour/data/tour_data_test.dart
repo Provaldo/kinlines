@@ -1,20 +1,20 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/dates/presentation/dates_controller.dart';
-import 'package:circles/features/facts/presentation/facts_controller.dart';
-import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/goals/presentation/goals_controller.dart';
-import 'package:circles/features/interactions/presentation/interactions_controller.dart';
-import 'package:circles/features/people/data/people_providers.dart';
-import 'package:circles/features/tour/data/drift_tour_repository.dart';
-import 'package:circles/features/tour/data/tour_providers.dart';
-import 'package:circles/features/tour/data/tour_sample.dart';
-import 'package:circles/features/tour/domain/tour_parts.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/dates/presentation/dates_controller.dart';
+import 'package:kinlines/features/facts/presentation/facts_controller.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
+import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
+import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/tour/data/drift_tour_repository.dart';
+import 'package:kinlines/features/tour/data/tour_providers.dart';
+import 'package:kinlines/features/tour/data/tour_sample.dart';
+import 'package:kinlines/features/tour/domain/tour_parts.dart';
 
 const _texts = TourSampleTexts(
   annaFirstName: 'Anna',

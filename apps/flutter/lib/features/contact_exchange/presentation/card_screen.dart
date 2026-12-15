@@ -1,13 +1,13 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/contact_exchange/domain/card_rules.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/presentation/card_qr_panel.dart';
-import 'package:circles/features/contact_exchange/presentation/my_cards_controller.dart';
-import 'package:circles/features/contact_methods/presentation/contact_method_presentation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/contact_exchange/domain/card_rules.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/presentation/card_qr_panel.dart';
+import 'package:kinlines/features/contact_exchange/presentation/my_cards_controller.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_method_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum _Action { edit, setDefault, delete }

@@ -1,9 +1,9 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/platform/install_key.dart';
-import 'package:circles/features/backup/data/backup_service.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/platform/install_key.dart';
+import 'package:kinlines/features/backup/data/backup_service.dart';
 
 import '../../../helpers/fake_backup_files.dart';
 

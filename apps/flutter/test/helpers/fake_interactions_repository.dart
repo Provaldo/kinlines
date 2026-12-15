@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/domain/interaction_rules.dart';
-import 'package:circles/features/interactions/domain/interactions_repository.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction_rules.dart';
+import 'package:kinlines/features/interactions/domain/interactions_repository.dart';
 
 /// In-memory [InteractionsRepository] for widget tests.
 class FakeInteractionsRepository implements InteractionsRepository {

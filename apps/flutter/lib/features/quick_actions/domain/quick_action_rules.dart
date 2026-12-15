@@ -1,7 +1,7 @@
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_method_rules.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/quick_actions/domain/quick_action.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method_rules.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action.dart';
 
 QuickActionKind? _appKind(ContactKind k) => switch (k) {
   ContactKind.whatsapp => QuickActionKind.whatsapp,

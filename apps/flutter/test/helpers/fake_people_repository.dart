@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/people/domain/people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:kinlines/features/people/domain/people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 
 /// In-memory [PeopleRepository] for widget tests. Uses the same domain rules
 /// (search, sorting) as the real repository.

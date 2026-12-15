@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:circles/features/backup/data/backup_service.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
+import 'package:kinlines/features/backup/data/backup_service.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
 
 /// In-memory [BackupService] for widget tests (no real files or database;
 /// the engine has its own tests on real SQLCipher files).

@@ -1,4 +1,4 @@
-import 'package:circles/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
 
 /// Interactions storage (F-005). Drafts are validated with
 /// `validateInteraction` first.

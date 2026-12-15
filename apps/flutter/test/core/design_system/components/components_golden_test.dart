@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:alchemist/alchemist.dart';
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Golden tests for design-system components (ADR-0010/0011/0013):

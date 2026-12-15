@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/domain/fact_rules.dart';
-import 'package:circles/features/facts/domain/facts_repository.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/fact_rules.dart';
+import 'package:kinlines/features/facts/domain/facts_repository.dart';
 
 /// In-memory [FactsRepository] for widget tests.
 class FakeFactsRepository implements FactsRepository {

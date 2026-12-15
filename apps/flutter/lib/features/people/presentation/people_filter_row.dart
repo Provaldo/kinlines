@@ -1,8 +1,8 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The People filter chips with their counts (BR-PERSON-08): All, Favorites,

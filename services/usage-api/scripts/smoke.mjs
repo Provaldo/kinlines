@@ -51,7 +51,7 @@ async function send(name, body, key, expected) {
   const res = await fetch(`${base}/v1/reports`, {
     method: 'POST',
     body: bytes,
-    headers: { 'content-type': 'application/json', 'x-circles-key': key.publicKey, 'x-circles-signature': await key.sign(bytes) },
+    headers: { 'content-type': 'application/json', 'x-kinlines-key': key.publicKey, 'x-kinlines-signature': await key.sign(bytes) },
   });
   const text = await res.text();
   const ok = res.status === expected;

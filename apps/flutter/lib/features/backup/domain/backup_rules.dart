@@ -1,4 +1,4 @@
-import 'package:circles/core/utils/text_normalize.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
 
 /// Backup file format (ADR-0021). Bump only with a reader for the old one.
 const backupFormatVersion = 1;

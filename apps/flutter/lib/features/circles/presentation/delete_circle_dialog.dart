@@ -1,7 +1,7 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Asks where to move the people of a circle being deleted (BR-CIRCLE-02).

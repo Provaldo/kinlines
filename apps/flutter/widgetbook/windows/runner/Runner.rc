@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "app.circles" "\0"
-            VALUE "FileDescription", "circles_widgetbook" "\0"
+            VALUE "CompanyName", "app.kinlines" "\0"
+            VALUE "FileDescription", "kinlines_widgetbook" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "circles_widgetbook" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 app.circles. All rights reserved." "\0"
-            VALUE "OriginalFilename", "circles_widgetbook.exe" "\0"
-            VALUE "ProductName", "circles_widgetbook" "\0"
+            VALUE "InternalName", "kinlines_widgetbook" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 app.kinlines. All rights reserved." "\0"
+            VALUE "OriginalFilename", "kinlines_widgetbook.exe" "\0"
+            VALUE "ProductName", "kinlines_widgetbook" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

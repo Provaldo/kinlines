@@ -1,4 +1,4 @@
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Theme-dependent tokens that Material's ColorScheme has no slot for

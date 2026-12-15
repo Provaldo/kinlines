@@ -1,4 +1,4 @@
-name: circles_widgetbook
+name: kinlines_widgetbook
 description: "Circles design-system catalog (Widgetbook). Dev tool, never shipped."
 publish_to: 'none'
 version: 0.1.0+1
@@ -7,12 +7,12 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
-  circles:
-    path: ..
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  kinlines:
+    path: ..
   material_ui: ^1.1.0
   widgetbook: ^3.25.0
 dev_dependencies:

@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circle_rules.dart';
-import 'package:circles/features/circles/domain/circles_repository.dart';
-import 'package:circles/features/reminders/domain/reminder_rules.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circle_rules.dart';
+import 'package:kinlines/features/circles/domain/circles_repository.dart';
+import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
 
 /// In-memory [CirclesRepository] for widget tests (testing-strategy.md:
 /// prefer fakes). Starts with the 7 default circles, like a fresh install.

@@ -1,7 +1,7 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/features/tour/presentation/tour_overlay.dart';
-import 'package:circles/features/tour/presentation/tour_target.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/features/tour/presentation/tour_overlay.dart';
+import 'package:kinlines/features/tour/presentation/tour_target.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

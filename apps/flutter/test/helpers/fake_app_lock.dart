@@ -1,10 +1,10 @@
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/platform/privacy_screen.dart';
-import 'package:circles/features/app_lock/data/lock_providers.dart';
-import 'package:circles/features/app_lock/domain/lock_repository.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/platform/privacy_screen.dart';
+import 'package:kinlines/features/app_lock/data/lock_providers.dart';
+import 'package:kinlines/features/app_lock/domain/lock_repository.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 /// In-memory [LockRepository] (PIN kept in plain text: tests only).
 class FakeLockRepository implements LockRepository {

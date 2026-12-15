@@ -155,7 +155,7 @@ BR-USAGE-01 … BR-USAGE-06.
   shared, Backup & data opened, tour replayed. Settings: language, phone region, reminders, weekly planning, circles,
   contact goals, Upcoming view. (Search and notifications opened are not counted: no single place to hook them
   without counting keystrokes.)
-- The version comes from the platform (`app.circles/device` channel, `appVersion`: Android `PackageManager`, iOS
+- The version comes from the platform (`app.kinlines/device` channel, `appVersion`: Android `PackageManager`, iOS
   `CFBundleShortVersionString` + `CFBundleVersion`), so no package is added.
 
 ## Implementation notes (part 2)

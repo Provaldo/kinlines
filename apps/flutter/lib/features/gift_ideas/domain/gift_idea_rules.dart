@@ -1,5 +1,5 @@
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
 
 const maxGiftIdeaLength = 200;
 

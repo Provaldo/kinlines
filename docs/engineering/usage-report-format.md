@@ -8,9 +8,9 @@ test (`test/features/usage/domain/usage_report_test.dart`).
 - **Request:** `POST https://<usage server>/v1/reports` over HTTPS only, after the user taps Send.
   - Body: the JSON below, UTF-8, exactly the bytes shown under "Show the exact data". At most 16 KB.
   - `Content-Type: application/json`
-  - `X-Circles-Key`: this install's public key, ECDSA P-256, SubjectPublicKeyInfo DER, base64 (standard
+  - `X-Kinlines-Key`: this install's public key, ECDSA P-256, SubjectPublicKeyInfo DER, base64 (standard
     alphabet, `=` padding).
-  - `X-Circles-Signature`: ECDSA P-256 with SHA-256 over the exact body bytes, DER-encoded, base64.
+  - `X-Kinlines-Signature`: ECDSA P-256 with SHA-256 over the exact body bytes, DER-encoded, base64.
 - **Key:** made once per install in secure hardware (Android Keystore, iOS Secure Enclave), never exported or
   backed up; Delete all data deletes it. The server stores the public key with the first report of a `report` id
   (trust on first use) and refuses later reports for that id signed by another key.

@@ -1,5 +1,5 @@
-import 'package:circles/features/important_people/domain/person_link.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 
 part 'link_rules.freezed.dart';
 

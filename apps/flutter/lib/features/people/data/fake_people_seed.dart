@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:circles/features/people/domain/people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 /// Generated test people for the **dev** build only (F-001 AC15,
 /// environments.md). Names are invented combinations, never real contacts.

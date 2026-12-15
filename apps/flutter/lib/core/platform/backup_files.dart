@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:circles/core/logging/app_logger.dart';
 import 'package:flutter/services.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -25,11 +25,11 @@ abstract interface class BackupFiles {
 
 /// Android: `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` in
 /// `MainActivity.kt`; iOS: `UIDocumentPickerViewController` in
-/// `SceneDelegate.swift`. Channel `app.circles/files`.
+/// `SceneDelegate.swift`. Channel `app.kinlines/files`.
 class ChannelBackupFiles implements BackupFiles {
   const new();
 
-  static const _channel = MethodChannel('app.circles/files');
+  static const _channel = MethodChannel('app.kinlines/files');
 
   @override
   Future<Directory> workDir() async {

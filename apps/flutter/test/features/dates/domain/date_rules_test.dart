@@ -1,6 +1,6 @@
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 
 DateTime _d(int y, int m, int d) => DateTime.utc(y, m, d);
 var _seq = 0;

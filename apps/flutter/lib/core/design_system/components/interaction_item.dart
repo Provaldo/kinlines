@@ -1,6 +1,6 @@
-import 'package:circles/core/design_system/components/test_id.dart';
-import 'package:circles/core/design_system/theme/app_theme_tokens.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/design_system/components/test_id.dart';
+import 'package:kinlines/core/design_system/theme/app_theme_tokens.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A timeline entry as a chat bubble (reference-app mapping). Bubbles the

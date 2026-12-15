@@ -1,21 +1,21 @@
 import 'dart:async';
 
-import 'package:circles/app/app_scroll_behavior.dart';
-import 'package:circles/app/flavor.dart';
-import 'package:circles/core/design_system/theme/app_theme.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/router/app_router.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_gate.dart';
-import 'package:circles/features/backup/data/backup_providers.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/settings/presentation/language_controller.dart';
-import 'package:circles/features/tour/presentation/tour_controller.dart';
-import 'package:circles/features/tour/presentation/tour_gate.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/app/app_scroll_behavior.dart';
+import 'package:kinlines/app/flavor.dart';
+import 'package:kinlines/core/design_system/theme/app_theme.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/router/app_router.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_gate.dart';
+import 'package:kinlines/features/backup/data/backup_providers.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/settings/presentation/language_controller.dart';
+import 'package:kinlines/features/tour/presentation/tour_controller.dart';
+import 'package:kinlines/features/tour/presentation/tour_gate.dart';
 import 'package:material_ui/material_ui.dart';
 
 class App extends ConsumerStatefulWidget {

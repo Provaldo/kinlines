@@ -1,6 +1,6 @@
-import 'package:circles/features/app_lock/domain/lock_rules.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/app_lock/domain/lock_rules.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 void main() {
   final t0 = DateTime.utc(2026, 11, 25, 12);

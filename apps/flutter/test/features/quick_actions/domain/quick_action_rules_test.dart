@@ -1,9 +1,9 @@
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/quick_actions/domain/quick_action.dart';
-import 'package:circles/features/quick_actions/domain/quick_action_links.dart';
-import 'package:circles/features/quick_actions/domain/quick_action_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action_links.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action_rules.dart';
 
 ContactMethod _m(
   ContactKind kind,

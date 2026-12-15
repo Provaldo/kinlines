@@ -69,8 +69,8 @@ export async function signedRequest(
     body,
     headers: {
       'content-type': 'application/json',
-      'x-circles-key': key.publicKey,
-      'x-circles-signature': await key.sign(body),
+      'x-kinlines-key': key.publicKey,
+      'x-kinlines-signature': await key.sign(body),
       ...init.headers,
     },
   });

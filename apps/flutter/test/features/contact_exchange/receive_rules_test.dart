@@ -1,8 +1,8 @@
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/domain/receive_rules.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/facts/domain/fact.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/domain/receive_rules.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
 
 ContactMethod _m(String personId, ContactKind kind, String value) =>
     ContactMethod(

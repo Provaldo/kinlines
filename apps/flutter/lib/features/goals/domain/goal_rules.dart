@@ -1,6 +1,6 @@
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/goals/domain/goal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
 
 part 'goal_rules.freezed.dart';
 

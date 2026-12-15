@@ -1,8 +1,8 @@
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/goals/presentation/goals_controller.dart';
-import 'package:circles/features/people/data/people_providers.dart';
-import 'package:circles/features/reach_out/domain/reach_out.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
+import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/reach_out/domain/reach_out.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'reach_out_controller.g.dart';

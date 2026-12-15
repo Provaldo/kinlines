@@ -1,6 +1,6 @@
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/people/domain/person.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 part 'person_rules.freezed.dart';
 

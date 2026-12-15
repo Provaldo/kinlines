@@ -1,13 +1,13 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/features/reminders/data/drift_settings_repository.dart';
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/settings/presentation/phone_region_controller.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/features/reminders/data/drift_settings_repository.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/settings/presentation/phone_region_controller.dart';
 
 import '../../helpers/fake_settings_repository.dart';
 
@@ -74,7 +74,7 @@ void main() {
   });
 
   group('readSimCountry (Android channel)', () {
-    const channel = MethodChannel('app.circles/device');
+    const channel = MethodChannel('app.kinlines/device');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     tearDown(() => messenger.setMockMethodCallHandler(channel, null));

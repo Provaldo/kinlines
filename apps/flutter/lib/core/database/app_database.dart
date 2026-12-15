@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:circles/core/database/app_database.steps.dart';
-import 'package:circles/core/database/tables.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/goals/domain/goal_rules.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.steps.dart';
+import 'package:kinlines/core/database/tables.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 import 'package:uuid/uuid.dart';
 
 part 'app_database.g.dart';

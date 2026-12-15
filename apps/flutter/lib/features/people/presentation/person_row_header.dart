@@ -1,4 +1,4 @@
-import 'package:circles/core/design_system/design_system.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The top of a person card on Reach out and Upcoming (F-021: the same thing

@@ -1,6 +1,6 @@
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea_rules.dart';
 
 void main() {
   final t0 = DateTime.utc(2026, 12);

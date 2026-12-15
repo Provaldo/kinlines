@@ -1,4 +1,4 @@
-import 'package:circles/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
 
 /// Facts storage (F-003). Drafts are validated with `validateFact` first.
 abstract interface class FactsRepository {

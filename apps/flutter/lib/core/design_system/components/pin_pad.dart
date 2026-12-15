@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:circles/core/design_system/components/test_id.dart';
-import 'package:circles/core/design_system/theme/app_theme_tokens.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/design_system/components/test_id.dart';
+import 'package:kinlines/core/design_system/theme/app_theme_tokens.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A digit pad for PINs (F-012): 1–9, then delete · 0 · OK. Keys are

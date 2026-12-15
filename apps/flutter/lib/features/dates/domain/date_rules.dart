@@ -1,6 +1,6 @@
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 
 part 'date_rules.freezed.dart';
 

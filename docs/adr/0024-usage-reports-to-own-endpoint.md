@@ -27,7 +27,7 @@ approved 2026-12-10, T1–T19) and the T15 spike (passed 2026-12-10) are the bas
   read endpoint); strict format-1 validation; per-IP rate limit and daily insert cap; IPs never stored; each report
   deleted 6 months after it arrives (daily scheduled job), anonymous totals kept.
 - **Authenticity:** a per-install **ECDSA P-256 key** made in secure hardware (Android Keystore, iOS Secure Enclave)
-  through the existing `app.circles/device` channel: no new package. The first report registers the public key
+  through the existing `app.kinlines/device` channel: no new package. The first report registers the public key
   with the report id (trust on first use); every report is signed and the Worker rejects a bad signature.
 - **App:** one send-only class on `dart:io` `HttpClient` (no new package): HTTPS only, one fixed address, no
   redirects, reads only the status code. It runs only when the user taps Send on the preview (BR-USAGE-03).

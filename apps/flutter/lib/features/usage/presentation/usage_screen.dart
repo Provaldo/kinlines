@@ -1,21 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/usage/data/usage_providers.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_report.dart';
-import 'package:circles/features/usage/domain/usage_rules.dart';
-import 'package:circles/features/usage/domain/usage_sender.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
-import 'package:circles/features/usage/presentation/usage_presentation.dart';
-import 'package:circles/features/usage/presentation/usage_summary.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/usage/data/usage_providers.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_report.dart';
+import 'package:kinlines/features/usage/domain/usage_rules.dart';
+import 'package:kinlines/features/usage/domain/usage_sender.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/features/usage/presentation/usage_presentation.dart';
+import 'package:kinlines/features/usage/presentation/usage_summary.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// How many features Most used shows.

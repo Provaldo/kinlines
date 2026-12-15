@@ -1,14 +1,14 @@
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/domain/receive_rules.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
-import 'package:circles/features/contacts_import/domain/import_rules.dart';
-import 'package:circles/features/facts/presentation/facts_controller.dart';
-import 'package:circles/features/people/data/people_providers.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/settings/presentation/phone_region_controller.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/domain/receive_rules.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_methods_controller.dart';
+import 'package:kinlines/features/contacts_import/domain/import_rules.dart';
+import 'package:kinlines/features/facts/presentation/facts_controller.dart';
+import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/settings/presentation/phone_region_controller.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'receive_controller.g.dart';

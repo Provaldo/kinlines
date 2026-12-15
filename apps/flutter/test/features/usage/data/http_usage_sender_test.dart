@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:circles/core/platform/install_key.dart';
-import 'package:circles/features/usage/data/http_usage_sender.dart';
-import 'package:circles/features/usage/domain/usage_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/platform/install_key.dart';
+import 'package:kinlines/features/usage/data/http_usage_sender.dart';
+import 'package:kinlines/features/usage/domain/usage_sender.dart';
 
 class _FakeKey implements InstallKey {
   bool fail = false;
@@ -88,8 +88,8 @@ void main() {
       expect(r.path, '/v1/reports');
       expect(r.body, body);
       expect(r.headers.contentType?.mimeType, 'application/json');
-      expect(r.headers.value('x-circles-key'), 'PUBKEY');
-      expect(r.headers.value('x-circles-signature'), 'SIG${body.length}');
+      expect(r.headers.value('x-kinlines-key'), 'PUBKEY');
+      expect(r.headers.value('x-kinlines-signature'), 'SIG${body.length}');
       expect(key.signed.single, body, reason: 'signed over the exact bytes');
       // Nothing that identifies the phone or app beyond the report itself.
       expect(r.headers.value(HttpHeaders.userAgentHeader), isNull);

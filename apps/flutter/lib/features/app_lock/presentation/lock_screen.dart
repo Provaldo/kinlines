@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/app_lock/domain/lock_rules.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
-import 'package:circles/features/app_lock/presentation/pin_entry.dart';
-import 'package:circles/features/backup/presentation/backup_flows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/app_lock/domain/lock_rules.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:kinlines/features/app_lock/presentation/pin_entry.dart';
+import 'package:kinlines/features/backup/presentation/backup_flows.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The lock screen (F-012), or with [confirm] the "Confirm it's you" screen

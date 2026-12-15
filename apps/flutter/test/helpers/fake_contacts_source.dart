@@ -1,4 +1,4 @@
-import 'package:circles/core/platform/contacts_source.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
 
 /// In-memory phone address book for widget tests (no plugin).
 class FakeContactsSource implements ContactsSource {

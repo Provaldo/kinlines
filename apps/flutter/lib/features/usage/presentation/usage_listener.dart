@@ -1,8 +1,8 @@
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The tab each path belongs to (its first segment).

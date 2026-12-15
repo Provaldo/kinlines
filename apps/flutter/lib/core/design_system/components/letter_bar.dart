@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/components/test_id.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
 import 'package:flutter/services.dart';
+import 'package:kinlines/core/design_system/components/test_id.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The A–Z bar on the right of a people list (F-001 change 2, BR-PERSON-09).

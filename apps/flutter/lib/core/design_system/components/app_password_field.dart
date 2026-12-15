@@ -1,4 +1,4 @@
-import 'package:circles/core/design_system/components/test_id.dart';
+import 'package:kinlines/core/design_system/components/test_id.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// `AppTextField`'s password variant (F-013): hidden text with a show / hide

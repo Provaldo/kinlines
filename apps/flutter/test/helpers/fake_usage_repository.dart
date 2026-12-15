@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_repository.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_repository.dart';
 
 /// In-memory [UsageRepository] (F-017).
 class FakeUsageRepository implements UsageRepository {

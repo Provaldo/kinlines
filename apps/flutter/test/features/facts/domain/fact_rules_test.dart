@@ -1,6 +1,6 @@
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/domain/fact_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/fact_rules.dart';
 
 final _t0 = DateTime.utc(2026);
 var _seq = 0;

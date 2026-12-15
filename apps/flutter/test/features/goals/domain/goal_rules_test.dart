@@ -1,8 +1,8 @@
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/goals/domain/goal_rules.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
 
 const CommunicationGoal weekly = CommunicationGoal(
   count: 1,

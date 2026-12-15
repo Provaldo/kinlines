@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "app.circles.circles"
+    namespace = "app.kinlines"
     // 37: flutter_local_notifications 23 + androidx.core 1.19 need it (ISSUE-006). Compile only;
     // targetSdk (runtime behavior) stays at the Flutter default.
     compileSdk = 37

@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_sender.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_sender.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

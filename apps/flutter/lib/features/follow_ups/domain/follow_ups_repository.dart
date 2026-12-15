@@ -1,5 +1,5 @@
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 /// Follow-ups storage (F-006). Drafts are validated with `validateFollowUp`.
 abstract interface class FollowUpsRepository {

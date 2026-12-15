@@ -1,10 +1,10 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/presentation/my_cards_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/presentation/my_cards_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings → My cards (F-015). Test id: `screen-my-cards`.

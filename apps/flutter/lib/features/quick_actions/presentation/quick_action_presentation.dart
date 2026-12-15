@@ -1,7 +1,7 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/presentation/contact_method_presentation.dart';
-import 'package:circles/features/quick_actions/domain/quick_action.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_method_presentation.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Generic icons and names only, never an app's logo (F-011 UX).

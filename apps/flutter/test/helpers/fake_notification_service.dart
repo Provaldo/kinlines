@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:circles/core/notifications/notification_service.dart';
+import 'package:kinlines/core/notifications/notification_service.dart';
 
 /// Records what would be scheduled; simulates permission and taps.
 class FakeNotificationService implements NotificationService {

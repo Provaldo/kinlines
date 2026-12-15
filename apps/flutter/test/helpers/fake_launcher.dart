@@ -1,4 +1,4 @@
-import 'package:circles/core/platform/launcher.dart';
+import 'package:kinlines/core/platform/launcher.dart';
 
 /// Records opened links and pretends the apps with [installedSchemes] are
 /// installed (F-011 widget tests, ADR-0017).

@@ -1,5 +1,5 @@
-name: circles
-description: "Circles: a local-first, private personal relationship manager."
+name: kinlines
+description: "Kinlines: a local-first, private personal relationship manager."
 publish_to: 'none'
 version: 0.1.0+1
 

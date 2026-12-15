@@ -1,6 +1,6 @@
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/important_people/domain/person_link.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

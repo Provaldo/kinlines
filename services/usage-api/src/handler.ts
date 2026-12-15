@@ -66,8 +66,10 @@ export async function handleRequest(request: Request, deps: Deps): Promise<Respo
 
   const type = request.headers.get('content-type') ?? '';
   if (!/^application\/json(\s*;\s*charset=utf-8)?$/iu.test(type.trim())) return answer(400, 'invalid');
-  const key = request.headers.get('x-circles-key');
-  const signature = request.headers.get('x-circles-signature');
+  // X-Circles-* is the name before ADR-0026; builds made before the rename still send it.
+  // TODO(ADR-0026): drop the fallback once no install sends the old names.
+  const key = request.headers.get('x-kinlines-key') ?? request.headers.get('x-circles-key');
+  const signature = request.headers.get('x-kinlines-signature') ?? request.headers.get('x-circles-signature');
   if (!key || !signature) return answer(401, 'bad_signature');
 
   const body = await readCapped(request);

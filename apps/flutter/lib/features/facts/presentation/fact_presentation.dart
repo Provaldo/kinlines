@@ -1,6 +1,6 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/important_people/domain/person_link.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension FactTypeUi on FactType {

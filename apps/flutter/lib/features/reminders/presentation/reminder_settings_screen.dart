@@ -1,13 +1,13 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/app_router.dart';
-import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
-import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/app_router.dart';
+import 'package:kinlines/core/utils/day_time.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
+import 'package:kinlines/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Whether the OS lets Circles show notifications (re-checked on open).

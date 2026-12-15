@@ -1,5 +1,5 @@
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/launcher.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/launcher.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// [Launcher] on `url_launcher` (ADR-0017). Links open in the other app,

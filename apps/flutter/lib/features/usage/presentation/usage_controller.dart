@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/circles/presentation/circles_controller.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/presentation/people_controller.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/usage/data/usage_providers.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_repository.dart';
-import 'package:circles/features/usage/domain/usage_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/circles/presentation/circles_controller.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/presentation/people_controller.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/usage/data/usage_providers.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_repository.dart';
+import 'package:kinlines/features/usage/domain/usage_rules.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'usage_controller.g.dart';

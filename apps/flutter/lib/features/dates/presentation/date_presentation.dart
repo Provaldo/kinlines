@@ -1,7 +1,7 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension DateKindUi on DateKind {

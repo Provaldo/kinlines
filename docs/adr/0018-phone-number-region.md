@@ -28,7 +28,7 @@ Option 3 (owner, 2026-11-24). The region is, in order:
 3. the device locale's country;
 4. none: numbers without a country code are compared by digits and not turned into links.
 
-Platform code: a `MethodChannel` (`app.circles/device`, method `simCountry`) in `MainActivity.kt`, a few lines of
+Platform code: a `MethodChannel` (`app.kinlines/device`, method `simCountry`) in `MainActivity.kt`, a few lines of
 Kotlin. It needs **no permission** (`READ_PHONE_STATE` is not required for the ISO codes) and returns only a
 two-letter country code, never a number or carrier name. iOS registers no handler; Dart treats the missing
 handler as "unknown". Behind `deviceRegionProvider` (`core/platform`), overridden in tests. No package is added.

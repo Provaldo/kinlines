@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:circles/core/platform/card_scanner.dart';
-import 'package:circles/core/platform/incoming_cards.dart';
+import 'package:kinlines/core/platform/card_scanner.dart';
+import 'package:kinlines/core/platform/incoming_cards.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A "viewfinder" with a button that scans [next] (F-015 widget tests).

@@ -1,5 +1,5 @@
 {
-  "name": "circles-usage-api",
+  "name": "kinlines-usage-api",
   "private": true,
   "type": "module",
   "description": "Receives F-017 usage reports (ADR-0024). Write-only.",

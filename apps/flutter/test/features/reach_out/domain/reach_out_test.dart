@@ -1,10 +1,10 @@
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/goals/domain/goal_rules.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/reach_out/domain/reach_out.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/reach_out/domain/reach_out.dart';
 
 Person _p(String name) => Person(
   id: name,

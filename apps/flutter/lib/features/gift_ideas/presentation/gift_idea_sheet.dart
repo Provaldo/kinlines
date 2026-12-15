@@ -1,11 +1,11 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/presentation/facts_controller.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea_rules.dart';
-import 'package:circles/features/gift_ideas/presentation/gift_ideas_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/presentation/facts_controller.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea_rules.dart';
+import 'package:kinlines/features/gift_ideas/presentation/gift_ideas_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Bottom sheet to add or edit a person's gift idea (F-022). While adding,

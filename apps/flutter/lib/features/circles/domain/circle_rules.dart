@@ -1,6 +1,6 @@
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/circles/domain/circle.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
 
 part 'circle_rules.freezed.dart';
 

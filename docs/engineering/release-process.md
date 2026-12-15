@@ -22,7 +22,7 @@ Pipelines live in `/codemagic.yaml` (ADR-0005).
 | `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point, **started by hand** (Start new build → `main`) when a change touches native iOS code and before each TestFlight upload. Proves the Swift glue, plugins and the SQLCipher hook compile. First green run: 2026-11-25. Codemagic reports the result to GitHub (GitHub App). |
 | `ios-testflight` (to add) | Apple Developer Program + App Store Connect API key in Codemagic, bundle ID decided (environments.md) | Signed build → TestFlight → the owner's iPhone. |
 
-One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/circles` repository (grant the
+One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/kinlines` repository (named `circles` until 2026-12-15) (grant the
 Codemagic GitHub App access to it) → Codemagic finds `codemagic.yaml` → **Start new build** → workflow
 `ios-compile`, branch `main`. Free plan: 500 macOS M2 minutes a month; one compile build takes roughly 10–20.
 To let Claude start builds and read logs, create an API token (Codemagic → Teams / User settings →

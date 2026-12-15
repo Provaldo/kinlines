@@ -1,4 +1,4 @@
-import 'package:circles/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
 
 /// F-017 / ADR-0023: daily usage counts and their settings, on this phone only.
 abstract interface class UsageRepository {

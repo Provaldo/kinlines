@@ -1,10 +1,10 @@
-import 'package:circles/app/app.dart';
-import 'package:circles/app/flavor.dart';
-import 'package:circles/features/backup/data/backup_providers.dart';
-import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/people/data/people_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/app/app.dart';
+import 'package:kinlines/app/flavor.dart';
+import 'package:kinlines/features/backup/data/backup_providers.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/people/data/people_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/a11y.dart';

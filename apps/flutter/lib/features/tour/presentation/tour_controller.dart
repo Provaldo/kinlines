@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/features/tour/data/tour_providers.dart';
-import 'package:circles/features/tour/domain/tour_parts.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
 import 'package:flutter/foundation.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/features/tour/data/tour_providers.dart';
+import 'package:kinlines/features/tour/domain/tour_parts.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'tour_controller.g.dart';

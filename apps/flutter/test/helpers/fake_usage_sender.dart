@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:circles/features/usage/domain/usage_sender.dart';
+import 'package:kinlines/features/usage/domain/usage_sender.dart';
 
 /// Records what would have been sent to the usage server (F-017 change 7)
 /// and answers with [results] in turn, then [result].

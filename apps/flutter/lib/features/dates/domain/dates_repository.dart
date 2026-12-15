@@ -1,5 +1,5 @@
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 /// Important-dates storage (F-004). Drafts are validated with
 /// `validateDate` first.

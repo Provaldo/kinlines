@@ -1,12 +1,12 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/contact_exchange/data/drift_my_cards_repository.dart';
-import 'package:circles/features/contact_exchange/data/vcard_codec.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/domain/my_cards_repository.dart';
-import 'package:circles/features/contact_methods/presentation/contact_method_presentation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/contact_exchange/data/drift_my_cards_repository.dart';
+import 'package:kinlines/features/contact_exchange/data/vcard_codec.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_cards_repository.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_method_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

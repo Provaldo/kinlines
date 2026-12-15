@@ -1,9 +1,9 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/domain/interaction_rules.dart';
-import 'package:circles/features/interactions/domain/interactions_repository.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction_rules.dart';
+import 'package:kinlines/features/interactions/domain/interactions_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [InteractionsRepository] (F-005).

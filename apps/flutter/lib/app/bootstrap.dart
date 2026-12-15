@@ -1,16 +1,16 @@
-import 'package:circles/app/app.dart';
-import 'package:circles/app/flavor.dart';
-import 'package:circles/app/licenses.dart';
-import 'package:circles/core/database/database_key_store.dart';
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/notifications/local_notification_service.dart';
-import 'package:circles/features/reminders/data/drift_settings_repository.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/settings/presentation/language_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:kinlines/app/app.dart';
+import 'package:kinlines/app/flavor.dart';
+import 'package:kinlines/app/licenses.dart';
+import 'package:kinlines/core/database/database_key_store.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/notifications/local_notification_service.dart';
+import 'package:kinlines/features/reminders/data/drift_settings_repository.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/settings/presentation/language_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shared entry point for every flavor.

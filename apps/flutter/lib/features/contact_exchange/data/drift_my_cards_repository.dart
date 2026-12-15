@@ -1,9 +1,9 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/contact_exchange/domain/card_rules.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/domain/my_cards_repository.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/contact_exchange/domain/card_rules.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_cards_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [MyCardsRepository] (F-015).

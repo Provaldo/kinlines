@@ -1,6 +1,6 @@
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 
 final _t0 = DateTime.utc(2026);
 var _seq = 0;

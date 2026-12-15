@@ -1,6 +1,6 @@
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/fake_interactions_repository.dart';

@@ -1,6 +1,6 @@
-import 'package:circles/features/important_people/domain/link_rules.dart';
-import 'package:circles/features/important_people/domain/person_link.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/important_people/domain/link_rules.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 
 PersonLink _link(
   String from,

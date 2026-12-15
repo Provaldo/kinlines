@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/goals/domain/goal_rules.dart';
-import 'package:circles/features/goals/domain/goals_repository.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/goals/domain/goals_repository.dart';
 
 /// In-memory [GoalsRepository]. Starts with the default goals of the default
 /// circles (ids = their keys, like `FakeCirclesRepository`).

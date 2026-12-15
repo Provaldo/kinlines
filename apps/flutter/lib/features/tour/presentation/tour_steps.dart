@@ -1,7 +1,7 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/tour/data/tour_sample.dart';
-import 'package:circles/features/tour/domain/tour_parts.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/tour/data/tour_sample.dart';
+import 'package:kinlines/features/tour/domain/tour_parts.dart';
 
 /// One stop of the tour: a page and the element on it (by test id) that the
 /// spotlight circles (AC2), or no element: a centred card (welcome, the end

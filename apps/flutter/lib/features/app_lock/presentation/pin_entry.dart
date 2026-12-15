@@ -1,6 +1,6 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/app_lock/domain/lock_rules.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/app_lock/domain/lock_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Title, message, dots and pad for entering a PIN (F-012). Owns the

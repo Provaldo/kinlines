@@ -1,4 +1,4 @@
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
 
 /// Gift ideas storage (F-022). Texts are validated with `validateGiftIdea`
 /// first.

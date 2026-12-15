@@ -1,27 +1,27 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/circles/presentation/circles_controller.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/dates/presentation/date_presentation.dart';
-import 'package:circles/features/dates/presentation/dates_controller.dart';
-import 'package:circles/features/dates/presentation/dates_section.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
-import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
-import 'package:circles/features/follow_ups/presentation/follow_up_sheet.dart';
-import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/follow_ups/presentation/reschedule_sheet.dart';
-import 'package:circles/features/gift_ideas/presentation/gift_ideas_controller.dart';
-import 'package:circles/features/people/presentation/people_controller.dart';
-import 'package:circles/features/people/presentation/person_row_header.dart';
-import 'package:circles/features/upcoming/domain/upcoming.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/features/circles/presentation/circles_controller.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/dates/presentation/date_presentation.dart';
+import 'package:kinlines/features/dates/presentation/dates_controller.dart';
+import 'package:kinlines/features/dates/presentation/dates_section.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up_rules.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_up_presentation.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_up_sheet.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/follow_ups/presentation/reschedule_sheet.dart';
+import 'package:kinlines/features/gift_ideas/presentation/gift_ideas_controller.dart';
+import 'package:kinlines/features/people/presentation/people_controller.dart';
+import 'package:kinlines/features/people/presentation/person_row_header.dart';
+import 'package:kinlines/features/upcoming/domain/upcoming.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the ⋮ menu of an Upcoming row does.

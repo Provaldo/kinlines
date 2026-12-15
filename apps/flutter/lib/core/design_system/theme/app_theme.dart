@@ -1,5 +1,5 @@
-import 'package:circles/core/design_system/theme/app_theme_tokens.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/design_system/theme/app_theme_tokens.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Material 3 theme built only from tokens (ADR-0010). Dark is designed

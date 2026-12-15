@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_rules.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_rules.dart';
 
 /// Version of the report's JSON (docs/engineering/usage-report-format.md).
 /// Bump it with any change to the shape, and update the doc.

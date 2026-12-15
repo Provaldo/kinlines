@@ -1,9 +1,9 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_rules.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
-import 'package:circles/features/usage/presentation/usage_presentation.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_rules.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/features/usage/presentation/usage_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// BR-USAGE-03: the plain text that is shared, built only from the counts,

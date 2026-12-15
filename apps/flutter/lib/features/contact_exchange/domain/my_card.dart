@@ -1,5 +1,5 @@
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
 
 part 'my_card.freezed.dart';
 

@@ -1,8 +1,8 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/features/tour/data/drift_tour_repository.dart';
-import 'package:circles/features/tour/domain/tour_repository.dart';
 import 'package:drift/native.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/features/tour/data/drift_tour_repository.dart';
+import 'package:kinlines/features/tour/domain/tour_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'tour_providers.g.dart';

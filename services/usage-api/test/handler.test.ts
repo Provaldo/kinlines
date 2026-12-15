@@ -50,10 +50,21 @@ describe('POST /v1/reports (usage-report-format.md, AC18, AC21, AC23)', () => {
     expect((await handleRequest(tampered, deps())).status).toBe(401);
   });
 
+  it('still accepts the X-Circles-* header names from builds before ADR-0026', async () => {
+    const key = await makeInstallKey();
+    const body = new TextEncoder().encode(JSON.stringify(exampleReport()));
+    const request = new Request('https://usage.example/v1/reports', {
+      method: 'POST',
+      body,
+      headers: { 'content-type': 'application/json', 'x-circles-key': key.publicKey, 'x-circles-signature': await key.sign(body) },
+    });
+    expect((await handleRequest(request, deps())).status).toBe(201);
+  });
+
   it('refuses a report without key or signature', async () => {
     const request = await signedRequest(exampleReport(), await makeInstallKey());
     const headers = new Headers(request.headers);
-    headers.delete('x-circles-signature');
+    headers.delete('x-kinlines-signature');
     const unsigned = new Request(request.url, { method: 'POST', headers, body: JSON.stringify(exampleReport()) });
     expect((await handleRequest(unsigned, deps())).status).toBe(401);
   });

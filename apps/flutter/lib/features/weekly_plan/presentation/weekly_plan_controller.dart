@@ -1,14 +1,14 @@
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/goals/presentation/goals_controller.dart';
-import 'package:circles/features/interactions/presentation/interactions_controller.dart';
-import 'package:circles/features/people/data/people_providers.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
+import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
+import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'weekly_plan_controller.g.dart';

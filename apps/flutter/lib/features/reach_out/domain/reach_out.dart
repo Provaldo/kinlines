@@ -1,12 +1,12 @@
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/goals/domain/goal_rules.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 
 part 'reach_out.freezed.dart';
 

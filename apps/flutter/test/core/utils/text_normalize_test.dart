@@ -1,5 +1,5 @@
-import 'package:circles/core/utils/text_normalize.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
 
 void main() {
   group('normalizeText (BR-CIRCLE-03, BR-PERSON-03/04)', () {

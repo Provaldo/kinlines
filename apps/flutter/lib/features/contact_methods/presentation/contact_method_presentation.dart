@@ -1,6 +1,6 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_method_rules.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Generic icons only: never an app's logo (F-011 UX).

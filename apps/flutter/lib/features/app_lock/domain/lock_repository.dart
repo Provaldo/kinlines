@@ -1,4 +1,4 @@
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 /// App lock storage (F-012, ADR-0020): settings in `app_settings`; the PIN
 /// hash and wrong-PIN state in secure storage.

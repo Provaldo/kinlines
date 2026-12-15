@@ -1,6 +1,6 @@
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/facts/domain/fact.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

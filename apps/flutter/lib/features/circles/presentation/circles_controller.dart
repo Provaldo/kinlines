@@ -1,8 +1,8 @@
-import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circle_rules.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circle_rules.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'circles_controller.g.dart';

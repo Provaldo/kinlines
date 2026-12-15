@@ -1,8 +1,8 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/reminders/domain/settings_repository.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/utils/day_time.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/reminders/domain/settings_repository.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 /// [SettingsRepository] on the `app_settings` key-value table.
 class DriftSettingsRepository implements SettingsRepository {

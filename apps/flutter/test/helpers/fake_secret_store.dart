@@ -1,4 +1,4 @@
-import 'package:circles/core/platform/secret_store.dart';
+import 'package:kinlines/core/platform/secret_store.dart';
 
 /// In-memory [SecretStore].
 class FakeSecretStore implements SecretStore {

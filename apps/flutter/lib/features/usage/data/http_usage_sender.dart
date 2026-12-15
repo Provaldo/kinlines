@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/install_key.dart';
-import 'package:circles/features/usage/domain/usage_sender.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/install_key.dart';
+import 'package:kinlines/features/usage/domain/usage_sender.dart';
 
 /// The usage server (ADR-0024, services/usage-api). The one address this app
 /// ever connects to.
@@ -53,8 +53,8 @@ class HttpUsageSender implements UsageSender {
         ..contentLength = body.length;
       request.headers
         ..set(HttpHeaders.contentTypeHeader, 'application/json')
-        ..set('x-circles-key', publicKey)
-        ..set('x-circles-signature', signature);
+        ..set('x-kinlines-key', publicKey)
+        ..set('x-kinlines-signature', signature);
       request.add(body);
       final response = await request.close().timeout(_timeout);
       // Only the status matters; the body is never read.

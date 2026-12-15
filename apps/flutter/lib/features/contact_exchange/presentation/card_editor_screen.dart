@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_exchange/domain/card_rules.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_exchange/presentation/my_cards_controller.dart';
-import 'package:circles/features/contact_methods/presentation/contact_methods_editor.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_exchange/domain/card_rules.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_exchange/presentation/my_cards_controller.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_methods_editor.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Add / edit one of my cards (F-015 AC1). Test id: `screen-card-form`.
