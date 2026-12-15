@@ -1,4 +1,4 @@
-package app.circles.circles
+package app.kinlines
 
 import android.content.Context
 import android.content.Intent
@@ -72,7 +72,7 @@ class MainActivity : FlutterFragmentActivity() {
 
         // ADR-0018: the SIM / network country (ISO code only) for phone numbers.
         // No permission needed; no number or carrier name leaves this method.
-        MethodChannel(messenger, "app.circles/device")
+        MethodChannel(messenger, "app.kinlines/device")
             .setMethodCallHandler { call, result ->
                 // ADR-0024: the install key for signing usage reports.
                 if (InstallKey.handle(call.method, call.arguments, result)) return@setMethodCallHandler
@@ -89,7 +89,7 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
 
-        MethodChannel(messenger, "app.circles/files")
+        MethodChannel(messenger, "app.kinlines/files")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "saveAs" -> {
@@ -118,7 +118,7 @@ class MainActivity : FlutterFragmentActivity() {
 
         // ADR-0019 / F-015: .vcf files other apps open with Circles. Only the
         // file's text goes to Dart; nothing is logged or sent anywhere.
-        incoming = MethodChannel(messenger, "app.circles/incoming").also {
+        incoming = MethodChannel(messenger, "app.kinlines/incoming").also {
             it.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "initial" -> {

@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/platform/contacts_source.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/circles/presentation/circles_controller.dart';
-import 'package:circles/features/contacts_import/presentation/contacts_import_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/features/circles/presentation/circles_controller.dart';
+import 'package:kinlines/features/contacts_import/presentation/contacts_import_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Import from phone contacts (F-010). Test id: `screen-import-contacts`.

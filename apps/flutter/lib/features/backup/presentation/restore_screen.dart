@@ -1,13 +1,13 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/features/app_lock/presentation/lock_screen.dart';
-import 'package:circles/features/backup/data/backup_providers.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
-import 'package:circles/features/backup/presentation/backup_flows.dart';
-import 'package:circles/features/backup/presentation/typed_confirm_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/features/app_lock/presentation/lock_screen.dart';
+import 'package:kinlines/features/backup/data/backup_providers.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
+import 'package:kinlines/features/backup/presentation/backup_flows.dart';
+import 'package:kinlines/features/backup/presentation/typed_confirm_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What's in the backup, then Merge (primary) or, deliberately, Replace

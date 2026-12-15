@@ -1,6 +1,6 @@
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circle_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circle_rules.dart';
 
 Circle _circle(String id, {String? name, DefaultCircle? def, int order = 0}) =>
     Circle(

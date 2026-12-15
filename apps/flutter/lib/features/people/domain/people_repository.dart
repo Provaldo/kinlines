@@ -1,4 +1,4 @@
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 /// People storage (F-001). Drafts are validated with `validatePerson`
 /// before calling this.

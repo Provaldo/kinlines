@@ -1,14 +1,14 @@
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
-import 'package:circles/features/goals/presentation/goals_controller.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/quick_actions/domain/quick_action.dart';
-import 'package:circles/features/quick_actions/domain/quick_action_links.dart';
-import 'package:circles/features/quick_actions/domain/quick_action_rules.dart';
-import 'package:circles/features/settings/presentation/phone_region_controller.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_methods_controller.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action_links.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action_rules.dart';
+import 'package:kinlines/features/settings/presentation/phone_region_controller.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 

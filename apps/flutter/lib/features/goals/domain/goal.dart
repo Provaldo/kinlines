@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:circles/features/interactions/domain/interaction.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
 
 part 'goal.freezed.dart';
 

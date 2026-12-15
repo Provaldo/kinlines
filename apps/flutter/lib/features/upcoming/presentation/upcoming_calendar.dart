@@ -1,13 +1,13 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
-import 'package:circles/features/upcoming/domain/upcoming.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_controller.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_row.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up_rules.dart';
+import 'package:kinlines/features/upcoming/domain/upcoming.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_controller.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// BR-UP-03: each kind's dot colour, from the (contrast-checked) accent hues.

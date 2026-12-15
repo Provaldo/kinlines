@@ -1,8 +1,8 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/usage/data/drift_usage_repository.dart';
-import 'package:circles/features/usage/domain/usage.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/usage/data/drift_usage_repository.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
 
 void main() {
   late AppDatabase db;

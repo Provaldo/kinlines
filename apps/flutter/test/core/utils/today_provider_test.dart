@@ -1,7 +1,7 @@
-import 'package:circles/core/utils/clock_provider.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
 
 void main() {
   test('today rolls over at local midnight (open screens stay current)', () {

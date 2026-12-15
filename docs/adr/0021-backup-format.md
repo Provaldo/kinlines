@@ -29,9 +29,9 @@ The database is already SQLCipher through `package:sqlite3` (ADR-0009).
   A backup with a newer schema than the app is refused.
 
 **Saving and opening files**
-1. **Own channel `app.circles/files`**: Android `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` (Storage Access
+1. **Own channel `app.kinlines/files`**: Android `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` (Storage Access
    Framework: Downloads, Drive, any provider, no storage permission), iOS `UIDocumentPickerViewController` (export /
-   import). Small native code, same pattern as `app.circles/incoming` (ADR-0019).
+   import). Small native code, same pattern as `app.kinlines/incoming` (ADR-0019).
 2. `file_picker` package: covers it, but large, many platforms we don't build, and its source must be checked for
    network code; more than we need for two calls.
 3. Share sheet only (`share_plus`, already in use): easy, but no plain "save to Downloads" on Android.
@@ -42,7 +42,7 @@ The database is already SQLCipher through `package:sqlite3` (ADR-0009).
   sheet, and deleted afterwards (and at start-up if left over).
 - Merge / replace run inside **one transaction** on the app database with the backup attached; any error rolls back
   everything (BR-BACKUP-07).
-- Files: **own `app.circles/files` channel** for save / open, plus **`share_plus`** for Share. `.circlesbackup` is
+- Files: **own `app.kinlines/files` channel** for save / open, plus **`share_plus`** for Share. `.circlesbackup` is
   added to the incoming-file intent filters / document types (best effort on Android).
 - Behind interfaces in `core/platform` (`FileSaver`, `FileOpener`) and a `BackupService` in a new
   `features/backup` (export, inspect, merge, replace, delete all), tested on in-memory and temp-file databases.

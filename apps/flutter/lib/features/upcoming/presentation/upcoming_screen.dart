@@ -1,20 +1,20 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_add_sheet.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_calendar.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_controller.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_row.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
-import 'package:circles/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up_rules.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_add_sheet.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_calendar.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_controller.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_row.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/features/weekly_plan/presentation/weekly_plan_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Upcoming tab, "plan ahead" (F-021): a month calendar (default) or a list

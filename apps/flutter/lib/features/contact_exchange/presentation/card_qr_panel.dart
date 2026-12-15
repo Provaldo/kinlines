@@ -1,7 +1,7 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_exchange/data/vcard_codec.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_exchange/data/vcard_codec.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A card's QR code (BR-CARD-02) with a hint, or, when it's too big for a

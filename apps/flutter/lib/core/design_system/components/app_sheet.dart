@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:circles/core/design_system/components/app_button.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
-import 'package:circles/core/l10n/l10n.dart';
+import 'package:kinlines/core/design_system/components/app_button.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Bottom padding for a bottom sheet's content: above the keyboard when it's

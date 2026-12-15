@@ -1,4 +1,4 @@
-import 'package:circles/core/logging/app_logger.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
 import 'package:local_auth/local_auth.dart';
 
 /// Result of a system authentication prompt.

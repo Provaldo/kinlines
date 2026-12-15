@@ -1,7 +1,7 @@
 # ADR-0026 — The app is named Kinlines
 
 - **Status:** Accepted
-- **Date:** 2026-12-13
+- **Date:** 2026-12-13 (amended 2026-12-15: internal names)
 - **Deciders:** Owner
 - **Scope:** Product + Flutter + service
 
@@ -52,17 +52,28 @@ characters) is the owner's wording.
   renaming means recreating it.
 - **Docs:** product docs, README and CLAUDE.md say Kinlines.
 
-**What stays (internal, nobody sees it, and renaming touches every file for no gain):** the Dart package `circles`,
-the repository and folder names, platform channel names (`app.circles/device`, `/files`, `/incoming`), the
-notification channel id, the `X-Circles-*` headers, the database file and its tables. **The circles feature**
-(groups of people) keeps its name: it is a feature, not the brand.
+**Internal names (amended 2026-12-15, owner):** first kept as "circles" because nobody sees them, but the repository
+goes public for job applications and a reader of the code should see one name. Nothing is published, so renaming
+now breaks nothing for users.
+- **Renamed:** the GitHub repository (`Provaldo/kinlines`; GitHub redirects the old URL, so a new repo must never take
+  the name `circles`), the local folder, the Dart package (`kinlines`, `kinlines_widgetbook`), the Android namespace
+  and Kotlin package (`app.kinlines`; widgetbook `app.kinlines.widgetbook`), the platform channels
+  (`app.kinlines/device`, `/files`, `/incoming`), the notification group key, the usage API headers
+  (`X-Kinlines-Key`, `X-Kinlines-Signature`) and the usage API's npm package name.
+- **Headers:** the Worker accepts `X-Kinlines-*` and, as a fallback, `X-Circles-*` from builds made before the
+  rename. Deploy the Worker before installing a build that sends the new names; drop the fallback once no install
+  sends the old ones.
+- **Kept:** the database file `circles.db` and its key names in the keystore (`circles.db.key.*`): renaming them on
+  an existing install would need migration code to find the data again, for a name nobody sees. The D1 database
+  `circles-usage` (see above). Old issue logs keep the names they recorded. **The circles feature** (groups of
+  people) keeps its name: it is a feature, not the brand.
 
 ## Consequences
 - Positive: an original, searchable name with a clear story, a logo idea, free domains; decided before anything is
   published, so nothing breaks for users.
 - Negative / trade-offs: a new package id is a new app on the phone: the owner's test install must be backed up,
-  the new app installed, and the backup restored (the old one then uninstalled). Old and new names coexist inside
-  the code. Pronunciation in Greek ("Κίνλαϊνς") is a little foreign.
+  the new app installed, and the backup restored (the old one then uninstalled). Inside the code only the database file,
+  its key names and the D1 database keep "circles" (amendment above). Pronunciation in Greek ("Κίνλαϊνς") is a little foreign.
 - Follow-ups: a domain only when a website or email needs one (the privacy policy can live on GitHub Pages); EU trademark search on TMview before
   launch (registration optional, later); the rename PR (ids, strings, backup name, docs); rename the Worker and the
   account subdomain, then put the address in the app; the logo (three curved lines); the privacy policy page under

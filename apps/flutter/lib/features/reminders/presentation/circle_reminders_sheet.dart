@@ -1,12 +1,12 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/reminders/domain/reminder_rules.dart';
-import 'package:circles/features/reminders/presentation/reminder_choice.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
+import 'package:kinlines/features/reminders/presentation/reminder_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A circle's reminder rules per kind of date and for follow-ups (F-007,

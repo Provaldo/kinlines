@@ -1,10 +1,10 @@
-import 'package:circles/core/platform/contacts_source.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_method_rules.dart';
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method_rules.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 
 /// What importing one phone contact creates (BR-CONTACT-01).
 typedef ImportedPerson = ({

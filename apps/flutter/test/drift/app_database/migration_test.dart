@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-// dart format width=80
-import 'package:circles/core/database/app_database.dart';
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
+// dart format width=80
+import 'package:kinlines/core/database/app_database.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v10.dart' as v10;

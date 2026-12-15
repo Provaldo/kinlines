@@ -1,8 +1,8 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/features/app_lock/data/drift_lock_repository.dart';
-import 'package:circles/features/app_lock/data/pin_hasher.dart';
-import 'package:circles/features/app_lock/domain/lock_repository.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/features/app_lock/data/drift_lock_repository.dart';
+import 'package:kinlines/features/app_lock/data/pin_hasher.dart';
+import 'package:kinlines/features/app_lock/domain/lock_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'lock_providers.g.dart';

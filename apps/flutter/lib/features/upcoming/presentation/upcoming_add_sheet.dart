@@ -1,10 +1,10 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/dates/presentation/date_presentation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/dates/presentation/date_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Upcoming's "+" (F-021 change 1): what to add (a reconnect or a date of a

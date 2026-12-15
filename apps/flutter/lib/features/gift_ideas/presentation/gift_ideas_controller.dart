@@ -1,11 +1,11 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/gift_ideas/data/drift_gift_ideas_repository.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea_rules.dart';
-import 'package:circles/features/gift_ideas/domain/gift_ideas_repository.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/gift_ideas/data/drift_gift_ideas_repository.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea_rules.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_ideas_repository.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'gift_ideas_controller.g.dart';

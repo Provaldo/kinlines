@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_method_rules.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method_rules.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 
 const maxCardLabelLength = 30;
 const maxCardFieldLength = 80;

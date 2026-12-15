@@ -1,9 +1,9 @@
-import 'package:circles/app/home_shell.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/tour/data/tour_sample.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/app/home_shell.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/tour/data/tour_sample.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/a11y.dart';

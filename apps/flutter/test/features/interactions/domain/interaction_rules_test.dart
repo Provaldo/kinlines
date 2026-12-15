@@ -1,7 +1,7 @@
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/domain/interaction_rules.dart';
-import 'package:circles/features/people/domain/person.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction_rules.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 final _now = DateTime.utc(2027, 3, 10, 12);
 var _seq = 0;

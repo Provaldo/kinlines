@@ -1,7 +1,7 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/backup/data/backup_service.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/backup/data/backup_service.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'backup_providers.g.dart';

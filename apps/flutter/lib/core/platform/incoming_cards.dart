@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:circles/core/logging/app_logger.dart';
 import 'package:flutter/services.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
 
 /// `.vcf` files other apps open with Circles (F-015 AC6, ADR-0019): Android
 /// intent filters and iOS document types, delivered over the
-/// `app.circles/incoming` channel as the file's text.
+/// `app.kinlines/incoming` channel as the file's text.
 abstract interface class IncomingCards {
   /// The file that launched the app, if any (asked once at startup).
   Future<String?> initial();
@@ -23,7 +23,7 @@ class ChannelIncomingCards implements IncomingCards {
     });
   }
 
-  static const _channel = MethodChannel('app.circles/incoming');
+  static const _channel = MethodChannel('app.kinlines/incoming');
   final _received = StreamController<String>.broadcast();
 
   @override

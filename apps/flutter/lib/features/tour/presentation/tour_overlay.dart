@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/tour/presentation/tour_steps.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/tour/presentation/tour_steps.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The tour's top layer (F-014 UX): the page dimmed except a spotlight around

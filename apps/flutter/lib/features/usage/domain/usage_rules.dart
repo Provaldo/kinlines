@@ -1,5 +1,5 @@
-import 'package:circles/features/usage/domain/usage.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
 
 part 'usage_rules.freezed.dart';
 

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 /// BR-LOCK-02: whether the app locks when it comes back to the foreground
 /// after leaving at [leftAt]. A clock that went backwards counts as expired.

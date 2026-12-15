@@ -1,4 +1,4 @@
-import 'package:circles/features/quick_actions/domain/quick_action.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action.dart';
 
 /// Every link format of ADR-0017 in one place: what opens an app, and what
 /// tells whether it's installed. Apps change formats; fix them here.

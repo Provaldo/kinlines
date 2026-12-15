@@ -1,11 +1,11 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/circles/data/drift_circles_repository.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circles_repository.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/circles/data/drift_circles_repository.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circles_repository.dart';
 
 final _now = DateTime.utc(2026, 11, 23, 9);
 var _personSeq = 0;

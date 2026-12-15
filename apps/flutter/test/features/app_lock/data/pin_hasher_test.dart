@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:circles/features/app_lock/data/pin_hasher.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/app_lock/data/pin_hasher.dart';
 
 void main() {
   group('pbkdf2Sha256 (known vectors)', () {

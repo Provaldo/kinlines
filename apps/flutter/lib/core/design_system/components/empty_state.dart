@@ -1,5 +1,5 @@
-import 'package:circles/core/design_system/components/test_id.dart';
-import 'package:circles/core/design_system/tokens/app_tokens.dart';
+import 'package:kinlines/core/design_system/components/test_id.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Empty list / no results. Teaches the next step (principles.md).

@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/contacts_source.dart';
-import 'package:circles/core/utils/text_normalize.dart';
 import 'package:flutter_contacts/flutter_contacts.dart' as fc;
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
 
 /// [ContactsSource] on `flutter_contacts` (ADR-0016). Read-only: no write
 /// API of the package is called.

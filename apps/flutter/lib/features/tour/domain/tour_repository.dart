@@ -1,4 +1,4 @@
-import 'package:circles/features/tour/domain/tour_parts.dart';
+import 'package:kinlines/features/tour/domain/tour_parts.dart';
 
 /// Which parts of the onboarding tour were seen (F-014 change 1,
 /// BR-TOUR-01).

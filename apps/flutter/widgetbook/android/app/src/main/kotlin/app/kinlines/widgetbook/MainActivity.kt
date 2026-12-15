@@ -1,4 +1,4 @@
-package app.circles.circles_widgetbook
+package app.kinlines.widgetbook
 
 import io.flutter.embedding.android.FlutterActivity
 

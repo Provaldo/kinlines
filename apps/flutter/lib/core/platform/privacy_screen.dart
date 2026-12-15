@@ -1,5 +1,5 @@
-import 'package:circles/core/logging/app_logger.dart';
 import 'package:flutter/services.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
 
 /// Hides the app's content in the recent-apps screen (BR-LOCK-07,
 /// ADR-0020). Overridden in tests with a fake.
@@ -13,7 +13,7 @@ abstract interface class PrivacyScreen {
 class ChannelPrivacyScreen implements PrivacyScreen {
   const new();
 
-  static const _channel = MethodChannel('app.circles/device');
+  static const _channel = MethodChannel('app.kinlines/device');
 
   @override
   Future<void> setHidden({required bool hidden}) async {

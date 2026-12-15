@@ -1,11 +1,11 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/follow_ups/data/drift_follow_ups_repository.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
-import 'package:circles/features/follow_ups/domain/follow_ups_repository.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/follow_ups/data/drift_follow_ups_repository.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up_rules.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_ups_repository.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'follow_ups_controller.g.dart';

@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/features/backup/data/backup_providers.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/features/backup/data/backup_providers.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum _Destination { save, share }

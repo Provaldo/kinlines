@@ -1,9 +1,9 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/upcoming/domain/upcoming.dart';
-import 'package:circles/features/upcoming/presentation/upcoming_calendar.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/upcoming/domain/upcoming.dart';
+import 'package:kinlines/features/upcoming/presentation/upcoming_calendar.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

@@ -1,7 +1,7 @@
-import 'package:circles/app/flavor.dart';
-import 'package:circles/core/design_system/design_system.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/app/flavor.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

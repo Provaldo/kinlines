@@ -1,10 +1,10 @@
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
 
 import '../../../helpers/fake_app_lock.dart';
 

@@ -1,5 +1,5 @@
-import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
 
 part 'circle.freezed.dart';
 

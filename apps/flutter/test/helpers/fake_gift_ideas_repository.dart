@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
-import 'package:circles/features/gift_ideas/domain/gift_ideas_repository.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_ideas_repository.dart';
 
 /// In-memory [GiftIdeasRepository] for widget tests.
 class FakeGiftIdeasRepository implements GiftIdeasRepository {

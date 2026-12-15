@@ -1,18 +1,18 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circle_rules.dart';
-import 'package:circles/features/circles/presentation/circle_editor_sheet.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/circles/presentation/circles_controller.dart';
-import 'package:circles/features/circles/presentation/delete_circle_dialog.dart';
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/goals/presentation/goal_editor.dart';
-import 'package:circles/features/goals/presentation/goal_presentation.dart';
-import 'package:circles/features/goals/presentation/goals_controller.dart';
-import 'package:circles/features/reminders/presentation/circle_reminders_sheet.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circle_rules.dart';
+import 'package:kinlines/features/circles/presentation/circle_editor_sheet.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/features/circles/presentation/circles_controller.dart';
+import 'package:kinlines/features/circles/presentation/delete_circle_dialog.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/presentation/goal_editor.dart';
+import 'package:kinlines/features/goals/presentation/goal_presentation.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
+import 'package:kinlines/features/reminders/presentation/circle_reminders_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings → Circles (F-002): list, create, rename, recolor, reorder,

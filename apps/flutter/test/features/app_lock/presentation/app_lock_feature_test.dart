@@ -1,8 +1,8 @@
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

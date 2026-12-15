@@ -1,8 +1,8 @@
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/core/utils/day_time.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

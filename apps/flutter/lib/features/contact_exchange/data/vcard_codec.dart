@@ -1,6 +1,6 @@
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
 import 'package:flutter_contacts/flutter_contacts.dart' as fc;
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
 
 /// [SharedCard] ⇄ vCard 3.0 (ADR-0019, BR-CARD-05), through the pure-Dart
 /// vCard reader / writer of `flutter_contacts` (no permission, no platform

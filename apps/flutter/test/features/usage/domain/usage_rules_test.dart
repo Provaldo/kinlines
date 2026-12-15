@@ -1,6 +1,6 @@
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_rules.dart';
 
 void main() {
   final since = DateTime.utc(2026, 12, 7);

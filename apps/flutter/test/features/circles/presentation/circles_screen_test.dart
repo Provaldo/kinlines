@@ -1,8 +1,8 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circles_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/presentation/circles_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';

@@ -1,7 +1,7 @@
-import 'package:circles/core/utils/text_normalize.dart';
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/utils/text_normalize.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
 
 part 'follow_up_rules.freezed.dart';
 

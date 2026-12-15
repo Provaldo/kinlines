@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_methods_repository.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_methods_repository.dart';
 
 /// In-memory [ContactMethodsRepository]; same ordering as the drift one.
 class FakeContactMethodsRepository implements ContactMethodsRepository {

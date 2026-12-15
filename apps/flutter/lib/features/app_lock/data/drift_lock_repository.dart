@@ -1,8 +1,8 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/platform/secret_store.dart';
-import 'package:circles/features/app_lock/data/pin_hasher.dart';
-import 'package:circles/features/app_lock/domain/lock_repository.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/platform/secret_store.dart';
+import 'package:kinlines/features/app_lock/data/pin_hasher.dart';
+import 'package:kinlines/features/app_lock/domain/lock_repository.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 /// [LockRepository] on `app_settings` + [SecretStore] (ADR-0020).
 class DriftLockRepository implements LockRepository {

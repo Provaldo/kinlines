@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_report.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_report.dart';
 
 /// The report format (docs/engineering/usage-report-format.md): a contract
 /// with the scripts that read reports.

@@ -1,22 +1,22 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/router/app_router.dart';
-import 'package:circles/core/router/route_names.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/follow_ups/presentation/follow_up_presentation.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
-import 'package:circles/features/interactions/presentation/interactions_controller.dart';
-import 'package:circles/features/interactions/presentation/log_interaction_sheet.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
-import 'package:circles/features/quick_actions/domain/quick_action.dart';
-import 'package:circles/features/quick_actions/presentation/quick_action_presentation.dart';
-import 'package:circles/features/quick_actions/presentation/quick_actions_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/router/app_router.dart';
+import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_up_presentation.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/presentation/interaction_presentation.dart';
+import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
+import 'package:kinlines/features/interactions/presentation/log_interaction_sheet.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
+import 'package:kinlines/features/quick_actions/domain/quick_action.dart';
+import 'package:kinlines/features/quick_actions/presentation/quick_action_presentation.dart';
+import 'package:kinlines/features/quick_actions/presentation/quick_actions_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Opens [action] for [person]; says so when no app could open it.

@@ -1,7 +1,7 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
-import 'package:circles/features/app_lock/presentation/lock_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:kinlines/features/app_lock/presentation/lock_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Puts the lock screen over the app (F-012, ADR-0020). Sits in

@@ -1,5 +1,5 @@
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/reminders/domain/reminder_rules.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
 
 /// Thrown when deleting the last remaining circle (BR-CIRCLE-04).
 class LastCircleException implements Exception {

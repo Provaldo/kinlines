@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:circles/core/platform/backup_files.dart';
+import 'package:kinlines/core/platform/backup_files.dart';
 
 /// [BackupFiles] on a temporary folder: records saves and shares, and
 /// "picks" whatever [nextPick] is.

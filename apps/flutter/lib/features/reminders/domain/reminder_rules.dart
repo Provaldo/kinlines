@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/dates/domain/reminder_offset.dart';
 
 part 'reminder_rules.freezed.dart';
 

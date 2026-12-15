@@ -1,5 +1,5 @@
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 /// App settings storage (ADR-0015: encrypted `app_settings` table).
 abstract interface class SettingsRepository {

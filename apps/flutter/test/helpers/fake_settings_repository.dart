@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/reminders/domain/settings_repository.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/reminders/domain/settings_repository.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 class FakeSettingsRepository implements SettingsRepository {
   new([this.settings = const ReminderSettings()]);

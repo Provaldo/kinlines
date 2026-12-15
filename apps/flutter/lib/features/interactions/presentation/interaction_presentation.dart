@@ -1,7 +1,7 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/domain/interaction_rules.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension MediumUi on Medium {

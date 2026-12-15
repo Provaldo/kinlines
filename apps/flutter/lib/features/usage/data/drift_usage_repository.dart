@@ -1,7 +1,7 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/domain/usage_repository.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/domain/usage_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// [UsageRepository] on `usage_counts` and `app_settings` (F-017, ADR-0023).

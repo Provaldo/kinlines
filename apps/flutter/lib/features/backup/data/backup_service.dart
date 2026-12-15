@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/backup_files.dart';
-import 'package:circles/features/backup/data/backup_engine.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
 import 'package:clock/clock.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/backup_files.dart';
+import 'package:kinlines/features/backup/data/backup_engine.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
 import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 

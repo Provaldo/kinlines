@@ -1,21 +1,21 @@
 import 'dart:ui';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/platform/backup_files.dart';
-import 'package:circles/core/platform/card_scanner.dart';
-import 'package:circles/core/platform/contacts_source.dart';
-import 'package:circles/core/platform/flutter_contacts_source.dart';
-import 'package:circles/core/platform/incoming_cards.dart';
-import 'package:circles/core/platform/install_key.dart';
-import 'package:circles/core/platform/launcher.dart';
-import 'package:circles/core/platform/privacy_screen.dart';
-import 'package:circles/core/platform/secret_store.dart';
-import 'package:circles/core/platform/share_plus_sharer.dart';
-import 'package:circles/core/platform/sharer.dart';
-import 'package:circles/core/platform/url_launcher_launcher.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/platform/backup_files.dart';
+import 'package:kinlines/core/platform/card_scanner.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
+import 'package:kinlines/core/platform/flutter_contacts_source.dart';
+import 'package:kinlines/core/platform/incoming_cards.dart';
+import 'package:kinlines/core/platform/install_key.dart';
+import 'package:kinlines/core/platform/launcher.dart';
+import 'package:kinlines/core/platform/privacy_screen.dart';
+import 'package:kinlines/core/platform/secret_store.dart';
+import 'package:kinlines/core/platform/share_plus_sharer.dart';
+import 'package:kinlines/core/platform/sharer.dart';
+import 'package:kinlines/core/platform/url_launcher_launcher.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'platform_providers.g.dart';
@@ -61,7 +61,7 @@ InstallKey installKey(Ref ref) => const ChannelInstallKey();
 SecretStore secretStore(Ref ref) =>
     const SecureStorageSecretStore(FlutterSecureStorage());
 
-const _deviceChannel = MethodChannel('app.circles/device');
+const _deviceChannel = MethodChannel('app.kinlines/device');
 
 /// The SIM / network country on Android (ADR-0018), e.g. `GR`; null on iOS
 /// (no handler) or without a SIM.

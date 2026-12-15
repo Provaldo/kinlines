@@ -1,27 +1,27 @@
 import 'dart:async';
 
-import 'package:circles/app/flavor.dart';
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/router/app_router.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/app_lock/presentation/app_lock_controller.dart';
-import 'package:circles/features/circles/data/circles_providers.dart';
-import 'package:circles/features/dates/presentation/dates_controller.dart';
-import 'package:circles/features/facts/presentation/facts_controller.dart';
-import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/interactions/presentation/interactions_controller.dart';
-import 'package:circles/features/people/data/people_providers.dart';
-import 'package:circles/features/tour/data/tour_platform.dart';
-import 'package:circles/features/tour/data/tour_providers.dart';
-import 'package:circles/features/tour/data/tour_sample.dart';
-import 'package:circles/features/tour/presentation/tour_controller.dart';
-import 'package:circles/features/tour/presentation/tour_overlay.dart';
-import 'package:circles/features/tour/presentation/tour_steps.dart';
-import 'package:circles/features/tour/presentation/tour_target.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/app/flavor.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/router/app_router.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/dates/presentation/dates_controller.dart';
+import 'package:kinlines/features/facts/presentation/facts_controller.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
+import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/tour/data/tour_platform.dart';
+import 'package:kinlines/features/tour/data/tour_providers.dart';
+import 'package:kinlines/features/tour/data/tour_sample.dart';
+import 'package:kinlines/features/tour/presentation/tour_controller.dart';
+import 'package:kinlines/features/tour/presentation/tour_overlay.dart';
+import 'package:kinlines/features/tour/presentation/tour_steps.dart';
+import 'package:kinlines/features/tour/presentation/tour_target.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Runs the onboarding tour over the app (F-014, ADR-0022). Sits in

@@ -1,5 +1,5 @@
-import 'package:circles/core/utils/day_time.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/core/utils/day_time.dart';
 
 part 'follow_up.freezed.dart';
 

@@ -1,11 +1,11 @@
 import 'dart:math';
 
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/app_lock/data/drift_lock_repository.dart';
-import 'package:circles/features/app_lock/data/pin_hasher.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/app_lock/data/drift_lock_repository.dart';
+import 'package:kinlines/features/app_lock/data/pin_hasher.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 import '../../../helpers/fake_secret_store.dart';
 

@@ -1,14 +1,14 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/presentation/circle_presentation.dart';
-import 'package:circles/features/goals/domain/goal.dart';
-import 'package:circles/features/goals/presentation/goal_editor.dart';
-import 'package:circles/features/goals/presentation/goal_presentation.dart';
-import 'package:circles/features/goals/presentation/goals_controller.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/presentation/circle_presentation.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/presentation/goal_editor.dart';
+import 'package:kinlines/features/goals/presentation/goal_presentation.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Contact goal · Follows Friends · 2 per month" + status, on the person page

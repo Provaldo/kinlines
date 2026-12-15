@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
 import 'package:drift/native.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
 
 /// Backups as SQLCipher files (F-013, ADR-0021), on the app's own database
 /// connection: the backup is ATTACHed with a key derived by SQLCipher from

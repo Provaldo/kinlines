@@ -1,4 +1,4 @@
-import 'package:circles/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
 
 /// One-tap ways to reach a person (F-011), in BR-QA-01 base order: call,
 /// SMS, email, then the apps A–Z.

@@ -1,9 +1,9 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_exchange/presentation/incoming_cards_listener.dart';
-import 'package:circles/features/quick_actions/presentation/quick_actions_ui.dart';
-import 'package:circles/features/usage/presentation/usage_listener.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_exchange/presentation/incoming_cards_listener.dart';
+import 'package:kinlines/features/quick_actions/presentation/quick_actions_ui.dart';
+import 'package:kinlines/features/usage/presentation/usage_listener.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Bottom navigation (labels always shown, ADR-0013): Reach out · People ·

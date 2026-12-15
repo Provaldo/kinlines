@@ -1,10 +1,10 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/contact_exchange/data/drift_my_cards_repository.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/contact_exchange/data/drift_my_cards_repository.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
 
 void main() {
   late AppDatabase db;

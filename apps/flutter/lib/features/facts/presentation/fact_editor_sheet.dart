@@ -1,8 +1,8 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/facts/domain/fact.dart';
-import 'package:circles/features/facts/domain/fact_rules.dart';
-import 'package:circles/features/facts/presentation/fact_presentation.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/facts/domain/fact.dart';
+import 'package:kinlines/features/facts/domain/fact_rules.dart';
+import 'package:kinlines/features/facts/presentation/fact_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the fact editor returns.

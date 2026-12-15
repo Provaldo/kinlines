@@ -1,8 +1,8 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/gift_ideas/domain/gift_idea.dart';
-import 'package:circles/features/gift_ideas/domain/gift_ideas_repository.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_idea.dart';
+import 'package:kinlines/features/gift_ideas/domain/gift_ideas_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [GiftIdeasRepository] (F-022).

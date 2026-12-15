@@ -1,12 +1,12 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/dates/data/drift_dates_repository.dart';
-import 'package:circles/features/dates/domain/date_rules.dart';
-import 'package:circles/features/dates/domain/dates_repository.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/dates/data/drift_dates_repository.dart';
+import 'package:kinlines/features/dates/domain/date_rules.dart';
+import 'package:kinlines/features/dates/domain/dates_repository.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'dates_controller.g.dart';

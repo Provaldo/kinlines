@@ -1,6 +1,6 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/dates/domain/reminder_offset.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/dates/domain/reminder_offset.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The label of one reminder: "On the day", "2 hours before", "1 week before".

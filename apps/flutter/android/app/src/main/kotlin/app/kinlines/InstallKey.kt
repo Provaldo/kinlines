@@ -1,4 +1,4 @@
-package app.circles.circles
+package app.kinlines
 
 import android.os.Build
 import android.os.Handler
@@ -71,7 +71,7 @@ object InstallKey {
         if (store.containsAlias(ALIAS)) store.deleteEntry(ALIAS)
     }
 
-    /** Handles installKey* calls on `app.circles/device`; false when [method] isn't one. */
+    /** Handles installKey* calls on `app.kinlines/device`; false when [method] isn't one. */
     fun handle(method: String, arguments: Any?, result: MethodChannel.Result): Boolean {
         if (method != "installKeyPublic" && method != "installKeySign" && method != "installKeyDelete") {
             return false

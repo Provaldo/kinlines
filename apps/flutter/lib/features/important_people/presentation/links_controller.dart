@@ -1,11 +1,11 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/important_people/data/drift_links_repository.dart';
-import 'package:circles/features/important_people/domain/link_rules.dart';
-import 'package:circles/features/important_people/domain/links_repository.dart';
-import 'package:circles/features/important_people/domain/person_link.dart';
-import 'package:circles/features/usage/domain/usage.dart';
-import 'package:circles/features/usage/presentation/usage_controller.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/important_people/data/drift_links_repository.dart';
+import 'package:kinlines/features/important_people/domain/link_rules.dart';
+import 'package:kinlines/features/important_people/domain/links_repository.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
+import 'package:kinlines/features/usage/presentation/usage_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'links_controller.g.dart';

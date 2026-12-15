@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/interactions/domain/interaction.dart';
-import 'package:circles/features/interactions/domain/interaction_rules.dart';
-import 'package:circles/features/interactions/presentation/interaction_presentation.dart';
-import 'package:circles/features/interactions/presentation/interactions_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/interactions/domain/interaction.dart';
+import 'package:kinlines/features/interactions/domain/interaction_rules.dart';
+import 'package:kinlines/features/interactions/presentation/interaction_presentation.dart';
+import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum LogSheetResult { saved, deleted }

@@ -1,15 +1,15 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_exchange/domain/card_rules.dart';
-import 'package:circles/features/contact_exchange/presentation/card_qr_panel.dart';
-import 'package:circles/features/contact_exchange/presentation/my_cards_controller.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/presentation/contact_method_presentation.dart';
-import 'package:circles/features/contact_methods/presentation/contact_methods_controller.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
-import 'package:circles/features/people/presentation/people_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_exchange/domain/card_rules.dart';
+import 'package:kinlines/features/contact_exchange/presentation/card_qr_panel.dart';
+import 'package:kinlines/features/contact_exchange/presentation/my_cards_controller.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_method_presentation.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_methods_controller.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
+import 'package:kinlines/features/people/presentation/people_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Person page → Share contact (F-015 AC4): tick what to share, confirm

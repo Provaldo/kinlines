@@ -1,6 +1,6 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/tour/domain/tour_parts.dart';
-import 'package:circles/features/tour/domain/tour_repository.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/tour/domain/tour_parts.dart';
+import 'package:kinlines/features/tour/domain/tour_repository.dart';
 
 /// [TourRepository] on `app_settings`: `tour_seen` (F-014 change 1), and the
 /// v1 `tour_completed`, read as "all seen" (AC11).

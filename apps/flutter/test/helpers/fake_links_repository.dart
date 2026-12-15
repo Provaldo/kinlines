@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/important_people/domain/link_rules.dart';
-import 'package:circles/features/important_people/domain/links_repository.dart';
-import 'package:circles/features/important_people/domain/person_link.dart';
+import 'package:kinlines/features/important_people/domain/link_rules.dart';
+import 'package:kinlines/features/important_people/domain/links_repository.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 
 import 'fake_people_repository.dart';
 

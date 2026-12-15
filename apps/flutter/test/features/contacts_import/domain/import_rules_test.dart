@@ -1,8 +1,8 @@
-import 'package:circles/core/platform/contacts_source.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contacts_import/domain/import_rules.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contacts_import/domain/import_rules.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 
 void main() {
   const maria = PhoneContact(

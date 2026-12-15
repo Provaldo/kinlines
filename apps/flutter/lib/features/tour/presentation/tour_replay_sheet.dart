@@ -1,8 +1,8 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/tour/domain/tour_parts.dart';
-import 'package:circles/features/tour/presentation/tour_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/tour/domain/tour_parts.dart';
+import 'package:kinlines/features/tour/presentation/tour_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings → Take the tour (F-014 change 1, AC10): the whole tour or one

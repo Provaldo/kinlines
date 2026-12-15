@@ -1,18 +1,18 @@
 import 'dart:io';
 
-import 'package:circles/core/notifications/notification_service.dart';
-import 'package:circles/core/platform/authenticator.dart';
-import 'package:circles/core/platform/backup_files.dart';
-import 'package:circles/core/platform/card_scanner.dart';
-import 'package:circles/core/platform/contacts_source.dart';
-import 'package:circles/core/platform/incoming_cards.dart';
-import 'package:circles/core/platform/launcher.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/core/platform/privacy_screen.dart';
-import 'package:circles/core/platform/secret_store.dart';
-import 'package:circles/core/platform/sharer.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:kinlines/core/notifications/notification_service.dart';
+import 'package:kinlines/core/platform/authenticator.dart';
+import 'package:kinlines/core/platform/backup_files.dart';
+import 'package:kinlines/core/platform/card_scanner.dart';
+import 'package:kinlines/core/platform/contacts_source.dart';
+import 'package:kinlines/core/platform/incoming_cards.dart';
+import 'package:kinlines/core/platform/launcher.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/core/platform/privacy_screen.dart';
+import 'package:kinlines/core/platform/secret_store.dart';
+import 'package:kinlines/core/platform/sharer.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The phone as the tour sees it (ADR-0022): nothing reaches the real phone.

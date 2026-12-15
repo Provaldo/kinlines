@@ -1,4 +1,4 @@
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
 
 /// Contact methods storage (F-010). Drafts are cleaned with `cleanMethods`
 /// and validated with `validateContactMethod` first.

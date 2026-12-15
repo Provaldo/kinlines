@@ -1,9 +1,9 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/important_people/domain/link_rules.dart';
-import 'package:circles/features/important_people/domain/links_repository.dart';
-import 'package:circles/features/important_people/domain/person_link.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/important_people/domain/link_rules.dart';
+import 'package:kinlines/features/important_people/domain/links_repository.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [LinksRepository] (F-003).

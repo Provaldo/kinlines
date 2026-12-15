@@ -1,9 +1,9 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/dates/domain/reminder_offset.dart';
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/dates/domain/reminder_offset.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

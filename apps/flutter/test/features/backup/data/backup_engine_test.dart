@@ -1,13 +1,13 @@
 import 'dart:io';
 
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/backup/data/backup_engine.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
-import 'package:circles/features/usage/data/drift_usage_repository.dart';
-import 'package:circles/features/usage/domain/usage.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/backup/data/backup_engine.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
+import 'package:kinlines/features/usage/data/drift_usage_repository.dart';
+import 'package:kinlines/features/usage/domain/usage.dart';
 
 import '../../../drift/app_database/generated/schema_v10.dart' as v10;
 

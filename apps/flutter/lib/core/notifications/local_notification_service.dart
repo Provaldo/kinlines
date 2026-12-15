@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:circles/core/logging/app_logger.dart';
-import 'package:circles/core/notifications/notification_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:kinlines/core/logging/app_logger.dart';
+import 'package:kinlines/core/notifications/notification_service.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -18,7 +18,7 @@ class LocalNotificationService implements NotificationService {
   final _taps = StreamController<String>.broadcast();
 
   static const _channelId = 'reminders';
-  static const _groupKey = 'app.circles.reminders';
+  static const _groupKey = 'app.kinlines.reminders';
 
   /// Call once before `runApp`. [channelName] / [channelDescription] are the
   /// localized names Android shows in system settings.

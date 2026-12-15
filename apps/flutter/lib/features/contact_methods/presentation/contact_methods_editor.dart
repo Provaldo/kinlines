@@ -1,8 +1,8 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_method_rules.dart';
-import 'package:circles/features/contact_methods/presentation/contact_method_presentation.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method_rules.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_method_presentation.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One editable method in the person form. Owns its text controllers; the

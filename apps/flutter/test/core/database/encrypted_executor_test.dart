@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/database/encrypted_executor.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/database/encrypted_executor.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 

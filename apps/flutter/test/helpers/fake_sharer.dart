@@ -1,4 +1,4 @@
-import 'package:circles/core/platform/sharer.dart';
+import 'package:kinlines/core/platform/sharer.dart';
 
 /// Records what would have been shared (F-015 widget tests).
 class FakeSharer implements Sharer {

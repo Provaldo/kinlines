@@ -1,8 +1,8 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/contact_methods/domain/contact_methods_repository.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_methods_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [ContactMethodsRepository] (F-010).

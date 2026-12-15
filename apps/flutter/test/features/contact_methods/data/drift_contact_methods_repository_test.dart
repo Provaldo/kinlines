@@ -1,12 +1,12 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/circles/data/drift_circles_repository.dart';
-import 'package:circles/features/contact_methods/data/drift_contact_methods_repository.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/people/data/drift_people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/circles/data/drift_circles_repository.dart';
+import 'package:kinlines/features/contact_methods/data/drift_contact_methods_repository.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/people/data/drift_people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 void main() {
   late AppDatabase db;

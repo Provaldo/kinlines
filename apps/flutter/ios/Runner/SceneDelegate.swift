@@ -23,7 +23,7 @@ class SceneDelegate: FlutterSceneDelegate {
   }
 }
 
-/// The `app.circles/incoming` channel (iOS side). Only the file's text goes to
+/// The `app.kinlines/incoming` channel (iOS side). Only the file's text goes to
 /// Dart; nothing is logged or sent anywhere.
 final class IncomingCards {
   static let shared = IncomingCards()
@@ -36,7 +36,7 @@ final class IncomingCards {
   private let maxBytes = 1_000_000
 
   func attach(messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "app.circles/incoming", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "app.kinlines/incoming", binaryMessenger: messenger)
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { return result(nil) }
       if call.method == "initial" {
@@ -66,7 +66,7 @@ final class IncomingCards {
 
 /// F-012 / ADR-0020: covers the window with a plain view when the app is about
 /// to leave the foreground, so the app switcher's snapshot shows no content.
-/// Turned on from Dart over `app.circles/device` (`setHideInRecents`).
+/// Turned on from Dart over `app.kinlines/device` (`setHideInRecents`).
 final class PrivacyCover {
   static let shared = PrivacyCover()
 
@@ -74,7 +74,7 @@ final class PrivacyCover {
   private var cover: UIView?
 
   func attach(messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "app.circles/device", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "app.kinlines/device", binaryMessenger: messenger)
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { return result(nil) }
       switch call.method {
@@ -136,7 +136,7 @@ final class PrivacyCover {
   }
 }
 
-/// F-013 / ADR-0021: the `app.circles/files` channel (iOS side). The system
+/// F-013 / ADR-0021: the `app.kinlines/files` channel (iOS side). The system
 /// document picker saves a backup where the user chooses (Files, iCloud
 /// Drive) or opens one; only that file is copied, nothing is sent anywhere.
 final class BackupFiles: NSObject, UIDocumentPickerDelegate {
@@ -147,7 +147,7 @@ final class BackupFiles: NSObject, UIDocumentPickerDelegate {
   private var saving = false
 
   func attach(messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "app.circles/files", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "app.kinlines/files", binaryMessenger: messenger)
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { return result(nil) }
       let args = call.arguments as? [String: Any]

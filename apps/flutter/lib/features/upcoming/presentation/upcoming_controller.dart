@@ -1,10 +1,10 @@
-import 'package:circles/core/utils/clock_provider.dart';
-import 'package:circles/features/dates/presentation/dates_controller.dart';
-import 'package:circles/features/follow_ups/domain/follow_up_rules.dart';
-import 'package:circles/features/follow_ups/presentation/follow_ups_controller.dart';
-import 'package:circles/features/people/domain/person_rules.dart';
-import 'package:circles/features/reminders/presentation/reminders_controller.dart';
-import 'package:circles/features/upcoming/domain/upcoming.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/dates/presentation/dates_controller.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up_rules.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/people/domain/person_rules.dart';
+import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/upcoming/domain/upcoming.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'upcoming_controller.g.dart';

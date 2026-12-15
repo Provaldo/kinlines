@@ -1,18 +1,18 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/circles/data/drift_circles_repository.dart';
-import 'package:circles/features/dates/data/drift_dates_repository.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/dates/domain/reminder_offset.dart';
-import 'package:circles/features/people/data/drift_people_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/reminders/data/drift_settings_repository.dart';
-import 'package:circles/features/reminders/domain/reminder_rules.dart';
-import 'package:circles/features/reminders/domain/reminders.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/core/utils/day_time.dart';
+import 'package:kinlines/features/circles/data/drift_circles_repository.dart';
+import 'package:kinlines/features/dates/data/drift_dates_repository.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/dates/domain/reminder_offset.dart';
+import 'package:kinlines/features/people/data/drift_people_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/reminders/data/drift_settings_repository.dart';
+import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
+import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 void main() {
   late AppDatabase db;

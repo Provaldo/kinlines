@@ -1,10 +1,10 @@
-import 'package:circles/core/database/app_database.dart';
-import 'package:circles/features/circles/domain/circle.dart';
-import 'package:circles/features/circles/domain/circle_rules.dart';
-import 'package:circles/features/circles/domain/circles_repository.dart';
-import 'package:circles/features/reminders/domain/reminder_rules.dart';
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
+import 'package:kinlines/core/database/app_database.dart';
+import 'package:kinlines/features/circles/domain/circle.dart';
+import 'package:kinlines/features/circles/domain/circle_rules.dart';
+import 'package:kinlines/features/circles/domain/circles_repository.dart';
+import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
 import 'package:uuid/uuid.dart';
 
 /// drift implementation of [CirclesRepository] (F-002).

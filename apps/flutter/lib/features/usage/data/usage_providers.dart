@@ -1,9 +1,9 @@
-import 'package:circles/core/database/database_providers.dart';
-import 'package:circles/core/platform/platform_providers.dart';
-import 'package:circles/features/usage/data/drift_usage_repository.dart';
-import 'package:circles/features/usage/data/http_usage_sender.dart';
-import 'package:circles/features/usage/domain/usage_repository.dart';
-import 'package:circles/features/usage/domain/usage_sender.dart';
+import 'package:kinlines/core/database/database_providers.dart';
+import 'package:kinlines/core/platform/platform_providers.dart';
+import 'package:kinlines/features/usage/data/drift_usage_repository.dart';
+import 'package:kinlines/features/usage/data/http_usage_sender.dart';
+import 'package:kinlines/features/usage/domain/usage_repository.dart';
+import 'package:kinlines/features/usage/domain/usage_sender.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'usage_providers.g.dart';

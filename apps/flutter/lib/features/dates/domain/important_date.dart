@@ -1,5 +1,5 @@
-import 'package:circles/features/dates/domain/reminder_offset.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:kinlines/features/dates/domain/reminder_offset.dart';
 
 part 'important_date.freezed.dart';
 

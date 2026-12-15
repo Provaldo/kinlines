@@ -11,7 +11,7 @@ lib/
 │  ├─ router/                       # go_router config, route names
 │  ├─ database/                     # drift AppDatabase, tables, migrations, encryption key
 │  ├─ notifications/                # NotificationService (interface + impl)
-│  ├─ platform/                     # BackupFiles (channel `app.circles/files` + share_plus) - ADR-0021; Authenticator (local_auth), PrivacyScreen, SecretStore (secure storage) - ADR-0020; ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); Sharer (share_plus), CardScanner (mobile_scanner), IncomingCards (channel `app.circles/incoming`) - ADR-0019; device region (MethodChannel `app.circles/device`, ADR-0018)
+│  ├─ platform/                     # BackupFiles (channel `app.kinlines/files` + share_plus) - ADR-0021; Authenticator (local_auth), PrivacyScreen, SecretStore (secure storage) - ADR-0020; ContactsSource (flutter_contacts, ADR-0016); Launcher (url_launcher, ADR-0017); Sharer (share_plus), CardScanner (mobile_scanner), IncomingCards (channel `app.kinlines/incoming`) - ADR-0019; device region (MethodChannel `app.kinlines/device`, ADR-0018)
 │  ├─ l10n/                         # context.l10n extension + generated localizations (ARB source: /shared/i18n)
 │  ├─ logging/                      # AppLogger
 │  └─ utils/                        # Clock, Result, extensions

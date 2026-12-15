@@ -6,7 +6,7 @@
 > stay close to friends and family, so no relationship fades just because life got busy.
 
 **Status:** in active development, used daily on a real phone (Android). Release preparation (brand, store listing) is
-in progress. The app was called *Circles* until ADR-0026; code, folders and the repository keep that name.
+in progress. The app was called *Circles* until ADR-0026; the circles feature (groups of people) keeps that name.
 
 **Platforms:** Android and iOS from one Flutter codebase. iOS builds run in the cloud (Codemagic).
 

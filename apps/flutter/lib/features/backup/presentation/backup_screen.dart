@@ -1,9 +1,9 @@
-import 'package:circles/core/design_system/design_system.dart';
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/backup/data/backup_providers.dart';
-import 'package:circles/features/backup/presentation/backup_flows.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/design_system.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/backup/data/backup_providers.dart';
+import 'package:kinlines/features/backup/presentation/backup_flows.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Last backup: Nov 25, 2026" / "No backup yet" (F-013).

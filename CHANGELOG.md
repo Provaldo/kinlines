@@ -4,6 +4,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 ### Changed
+- Internal names follow the app name (ADR-0026 amendment): repository `Provaldo/kinlines`, Dart package `kinlines`,
+  Android namespace `app.kinlines`, platform channels `app.kinlines/*`, usage headers `X-Kinlines-*` (the Worker
+  still accepts `X-Circles-*` from older builds). The database file and its key names keep "circles".
 - F-017 change 7 (ADR-0024): **Send** sends the usage report to our own server (`kinlines-usage.provaldo.workers.dev`)
   over HTTPS, signed with this install's key from the Android Keystore / iOS Secure Enclave. Send by email and Share
   another way are gone. Not sent: a message, the answers stay, nothing is retried by itself. The comment stops at

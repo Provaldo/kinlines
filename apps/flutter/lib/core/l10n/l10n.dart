@@ -1,7 +1,7 @@
-import 'package:circles/core/l10n/generated/app_localizations.dart';
+import 'package:kinlines/core/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-export 'package:circles/core/l10n/generated/app_localizations.dart';
+export 'package:kinlines/core/l10n/generated/app_localizations.dart';
 
 /// The delegates every MaterialApp / test / catalog must use.
 ///

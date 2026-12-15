@@ -1,4 +1,4 @@
-import 'package:circles/features/goals/domain/goal.dart';
+import 'package:kinlines/features/goals/domain/goal.dart';
 
 /// Communication goals of circles and people (F-008).
 abstract interface class GoalsRepository {

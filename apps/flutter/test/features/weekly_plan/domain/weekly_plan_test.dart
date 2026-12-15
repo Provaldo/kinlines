@@ -1,10 +1,10 @@
-import 'package:circles/core/utils/day_time.dart';
-import 'package:circles/features/dates/domain/important_date.dart';
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/goals/domain/goal_rules.dart';
-import 'package:circles/features/people/domain/person.dart';
-import 'package:circles/features/weekly_plan/domain/weekly_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/utils/day_time.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/people/domain/person.dart';
+import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 Person _p(String name, {bool favorite = false}) => Person(
   id: name,

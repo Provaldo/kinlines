@@ -1,4 +1,4 @@
-import 'package:circles/features/important_people/domain/person_link.dart';
+import 'package:kinlines/features/important_people/domain/person_link.dart';
 
 /// Important-people storage (F-003). Drafts are validated with
 /// `validateLink` first.

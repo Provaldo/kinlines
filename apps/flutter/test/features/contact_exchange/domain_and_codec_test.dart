@@ -1,9 +1,9 @@
-import 'package:circles/features/contact_exchange/data/vcard_codec.dart';
-import 'package:circles/features/contact_exchange/domain/card_rules.dart';
-import 'package:circles/features/contact_exchange/domain/my_card.dart';
-import 'package:circles/features/contact_methods/domain/contact_method.dart';
-import 'package:circles/features/people/domain/person.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/features/contact_exchange/data/vcard_codec.dart';
+import 'package:kinlines/features/contact_exchange/domain/card_rules.dart';
+import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
+import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 ContactMethodDraft _d(
   ContactKind kind,

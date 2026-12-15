@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/backup/domain/backup_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/backup/domain/backup_rules.dart';
 
 /// ADR-0014: every translation has exactly the template's keys and keeps its
 /// placeholders. CI runs this, so a missing or stray key fails the build.

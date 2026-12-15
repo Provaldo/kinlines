@@ -1,5 +1,5 @@
-import 'package:circles/core/l10n/l10n.dart';
-import 'package:circles/features/app_lock/domain/lock_settings.dart';
+import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/app_lock/domain/lock_settings.dart';
 
 /// "Immediately", "30 seconds", "1 minute", "1 hour" (F-012).
 String lockTimeoutLabel(Duration d, AppLocalizations l10n) {

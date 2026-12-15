@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:circles/features/follow_ups/domain/follow_up.dart';
-import 'package:circles/features/follow_ups/domain/follow_ups_repository.dart';
-import 'package:circles/features/people/domain/person.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
+import 'package:kinlines/features/follow_ups/domain/follow_ups_repository.dart';
+import 'package:kinlines/features/people/domain/person.dart';
 
 import 'fake_people_repository.dart';
 

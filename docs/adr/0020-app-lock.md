@@ -47,7 +47,7 @@ times (BR-LOCK-04).
 - **`local_auth`** for biometrics and for verifying the phone's screen lock ("Forgot PIN", owner 2026-11-25). Source to be checked for network code before it's marked *in use*.
 - **PIN** as a salted PBKDF2-HMAC-SHA256 hash (random 16-byte salt, iteration count stored with the hash, tuned to
   ~250 ms on the Pixel 8 emulator) in `flutter_secure_storage`, using **`crypto`** as a direct dependency.
-- **Recent apps:** option 2, through the existing `app.circles/device` channel (`setHideInRecents(bool)`) and the
+- **Recent apps:** option 2, through the existing `app.kinlines/device` channel (`setHideInRecents(bool)`) and the
   iOS scene delegate.
 - Behind interfaces in `core/platform`: `Authenticator` (biometrics available? authenticate, device credential) and
   `PrivacyScreen` (hide in recents), faked in tests. The lock gate sits above the router so nothing personal is built
