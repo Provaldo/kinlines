@@ -69,6 +69,13 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const Key('goal-circle-acquaintances')),
       200,
+      // The page's list, not the tabs' pager (F-024).
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('screen-contact-goals')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     expect(find.text('1 per quarter'), findsOneWidget); // Business
     // BR-GOAL-07: Family, Romantic and Acquaintances start off.

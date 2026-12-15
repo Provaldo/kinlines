@@ -1,6 +1,6 @@
 # F-024 — Swipe between tabs
 
-- **Status:** Approved (owner 2026-12-15)
+- **Status:** In progress (built; device check open)
 - **Milestone:** M10 (phone polish, [device-polish.md](../../qa/device-polish.md) row 15)
 - **Personas:** P1, P2
 - **Related:** ADR-0027, ADR-0013 (bottom navigation), F-017 (usage counts), F-014 (tour), F-021 (calendar)

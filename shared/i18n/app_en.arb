@@ -4076,6 +4076,10 @@
   "@usageKey_tourReplayed": {
     "description": "Counted feature."
   },
+  "usageKey_tabSwiped": "Swipe between tabs",
+  "@usageKey_tabSwiped": {
+    "description": "Counted feature (F-024): tabs reached by swiping sideways instead of tapping the bar."
+  },
   "usageKey_settingReminders": "Reminders",
   "@usageKey_settingReminders": {
     "description": "Counted setting."

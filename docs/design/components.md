@@ -25,6 +25,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `LetterBar` | A–Z bar on the right of a people list (BR-PERSON-09): tap or drag; the letter shows big next to the finger (`AppSizes.letterBubble`); one "Jump to letter" screen-reader control. Width `AppSizes.letterBar`. Used through `LetteredListView` (People, person picker) | idle, dragging | `letter-bar`, `letter-bar-bubble` | ✅ |
 
 Screens use stable ids too: `screen-reach-out`, `screen-people`, `screen-person-<id>`, `screen-settings`.
+The tabs' pager (F-024) is `swipe-tabs`.
 
 Contact methods (F-010): person page `contact-<methodId>`, `btn-add-contact`; person form rows by position
 `contact-row-<i>`, `field-contact-<i>`, `field-contact-label-<i>` (Other), `contact-label-<i>` → `label-option-<label>`,

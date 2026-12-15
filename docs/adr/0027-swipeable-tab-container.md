@@ -31,5 +31,7 @@ kept alive, and only the current one is shown. Nothing slides.
 - Negative / trade-offs: all four tabs build at startup (People's list, Upcoming's dates) instead of on first visit;
   measure startup on the A55 and drop `preload` for a tab if it costs noticeably. While a swipe is in progress both
   tabs are on screen, so the container must turn off tickers and semantics for the tabs not shown once it settles.
+- Found while building (ISSUE-023): the pager is a scrollable, so "reveal this widget" (`ensureVisible`, a caret,
+  a screen reader's focus) scrolls it too. Only a drag may move it; any other scroll is undone before the frame.
 - Follow-ups: check that preloading does not count tab opens (F-017) or start tour parts (F-014) for tabs the user
   has not visited.

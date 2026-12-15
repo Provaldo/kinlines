@@ -40,6 +40,9 @@ enum UsageKey {
   backupOpened('backup.open', UsageGroup.feature),
   tourReplayed('tour.replay', UsageGroup.feature),
 
+  /// F-024: a tab reached by swiping (also counted as that tab's open).
+  tabSwiped('tab.swipe', UsageGroup.feature),
+
   settingLanguage('setting.language', UsageGroup.setting),
   settingPhoneRegion('setting.phone_region', UsageGroup.setting),
   settingReminders('setting.reminders', UsageGroup.setting),
