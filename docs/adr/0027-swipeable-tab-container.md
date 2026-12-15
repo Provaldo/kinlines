@@ -1,6 +1,6 @@
 # ADR-0027 — Tabs in a swipeable pager
 
-- **Status:** Proposed
+- **Status:** Accepted (owner 2026-12-15)
 - **Date:** 2026-12-15
 - **Deciders:** Owner
 - **Scope:** Product + Flutter

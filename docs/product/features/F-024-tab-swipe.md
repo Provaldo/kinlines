@@ -1,6 +1,6 @@
 # F-024 — Swipe between tabs
 
-- **Status:** Draft
+- **Status:** Approved (owner 2026-12-15)
 - **Milestone:** M10 (phone polish, [device-polish.md](../../qa/device-polish.md) row 15)
 - **Personas:** P1, P2
 - **Related:** ADR-0027, ADR-0013 (bottom navigation), F-017 (usage counts), F-014 (tour), F-021 (calendar)
@@ -66,7 +66,8 @@ None (navigation only; no domain logic).
   between); tapping the current tab returns it to its main page.
 - [ ] AC12 — Given a switch by swipe has completed, then only the shown tab is in the accessibility tree.
 - [ ] AC13 — A switch by swipe counts as opening that tab (F-017), and starts that tab's tour part on a fresh install
-  (F-014), exactly like a tap.
+  (F-014), exactly like a tap. It also counts once as the feature `tab.swipe` (BR-USAGE-01's fixed list), shown on
+  Your usage as "Swipe between tabs"; a tap does not count it.
 - [ ] AC14 — Given the app opened on a tab from outside (a notification, a received card), then that tab shows, and
   swiping works from there.
 
@@ -76,6 +77,6 @@ None (navigation only; no domain logic).
 - Manual QA: emulator + the owner's A55, gesture navigation and 3-button navigation (the system back swipe from the
   screen edge must still go back, not switch tabs); Greek; startup time with all tabs loading (ADR-0027).
 
-## Open questions
-- Count swipes separately in F-017 (a `feature.tab_swipe` key) to learn whether friends use it? Default if not
-  answered: no, a swipe counts as a tab open only.
+## Decisions
+- Swipes are counted separately in F-017 as the feature `tab.swipe`, to learn whether friends use it (owner
+  2026-12-15). The usage server takes any well-formed key, so it needs no change.
