@@ -122,6 +122,9 @@ class _NoBackupFiles implements BackupFiles {
   Future<void> share(File file, String name) async {}
 
   @override
+  Future<void> shareAll(List<SharedFile> files) async {}
+
+  @override
   Future<File?> pick() async => null;
 }
 

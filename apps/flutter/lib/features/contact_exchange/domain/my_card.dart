@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 
 part 'my_card.freezed.dart';
 
@@ -58,6 +59,9 @@ abstract class SharedCard with _$SharedCard {
     /// My card only ("What I do").
     String? note,
     @Default(<ContactMethodDraft>[]) List<ContactMethodDraft> methods,
+
+    /// Export only (F-023): a person's birthday, year optional.
+    StoredDate? birthday,
   }) = _SharedCard;
 
   const new _();

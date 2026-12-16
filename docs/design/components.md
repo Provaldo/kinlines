@@ -22,6 +22,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
 | `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
 | `SectionHeader` | Grouping headers | with action | — | ✅ |
+| `FileReadySheet` | "Your … is ready" bottom sheet: Save to device · Share (· Cancel), for files the app made (backups F-013, exports F-023; ADR-0021) | with / without Cancel | `sheet-<id>-ready`, `btn-<id>-save`, `btn-<id>-share`, `btn-<id>-cancel` | ✅ |
 | `LetterBar` | A–Z bar on the right of a people list (BR-PERSON-09): tap or drag; the letter shows big next to the finger (`AppSizes.letterBubble`); one "Jump to letter" screen-reader control. Width `AppSizes.letterBar`. Used through `LetteredListView` (People, person picker) | idle, dragging | `letter-bar`, `letter-bar-bubble` | ✅ |
 
 Screens use stable ids too: `screen-reach-out`, `screen-people`, `screen-person-<id>`, `screen-settings`.
@@ -79,6 +80,11 @@ Backup (F-013): Settings `settings-backup` > `screen-backup` (`backup-now`, `bac
 `check-restore-usage`, `btn-restore-extras-cancel`, `btn-restore-go`);
 `screen-confirm-replace` / `screen-confirm-delete-all` (`field-confirm-word`, `btn-confirm-action`,
 `btn-confirm-cancel`, `btn-backup-first`, `btn-close`); lock screen's can't-reset dialog `btn-lock-delete-all`.
+
+Export (F-023): `screen-backup` > `settings-export` > `screen-export` (`export-kind-<kind>` with kinds `birthdays`,
+`name-days`, `dates`, `contacts`, `notes`, `interactions`; `export-notes-sensitive`; `export-circle-all`,
+`export-circle-<circleId>`; `btn-export`) > sheet `sheet-export-ready` (`btn-export-save`, `btn-export-share`,
+`btn-export-cancel`).
 
 Onboarding tour (F-014): tip `tour-tip` (`btn-tour-next` — Next / Done, `btn-tour-skip`), `tour-arrow` (present
 when the spotlight found its target); `dialog-tour-skip` (`btn-tour-skip-confirm`, `btn-tour-continue`); Settings

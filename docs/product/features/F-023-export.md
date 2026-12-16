@@ -1,6 +1,7 @@
 # F-023 — Export
 
-- **Status:** Approved (owner, 2026-12-13: decisions and every proposal accepted)
+- **Status:** Done (owner phone check on the A55, 2026-12-16; [qa/F-023.md](../../qa/F-023.md))
+  Approved by the owner 2026-12-13 (decisions and every proposal accepted).
 - **Milestone:** M10
 - **Personas:** P1, P2
 - **Related:** F-013 (backup: files leave the app the same way), F-012 / BR-LOCK-06 (unlock again), F-015
@@ -111,6 +112,24 @@ BR-PERSON-08 (circle chips).
 - E2E (Maestro): `e2e/maestro/export.yaml` (tick Birthdays, one circle, Export, Cancel).
 - Manual QA: `docs/qa/F-023.md`: open the `.ics` in Google Calendar and Samsung Calendar, the `.csv` in Excel and
   Google Sheets, the `.vcf` in Contacts, in English and Greek.
+
+## Implementation notes (2026-12-16)
+- **Calendar:** each event's `UID` is `<date id>@app.kinlines`. A yearly 29 February uses
+  `RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1` ("the last day of February"), which gives 29 February in leap years
+  and 28 February in the others (BR-REM-02); a plain yearly rule would skip non-leap years. Events are
+  `TRANSP:TRANSPARENT`, so a birthday never shows the user as busy.
+- **Titles:** English "Maria's birthday" / "Maria's name day" / "Maria's Anniversary"; Greek puts the kind first
+  ("Γενέθλια: Μαρία") because Greek names change form in the genitive.
+- **Turned-off circles** are marked "(off)" in words on their chip rather than greyed: an unselected chip already
+  looks grey, and colour alone can't carry meaning (ADR-0013).
+- **Circle chips:** from "All circles" a tap picks that one circle; more taps add or remove circles; removing the last
+  one goes back to "All circles".
+- The ready sheet is the backup's, moved into the design system as `FileReadySheet`, with a **Cancel** button for
+  exports. Save to device that the user cancels for every file brings the sheet back, as for backups.
+- **Contacts** reuse "share a person" (BR-CARD-01: apps on the main number get that number) plus `BDAY`
+  (`--MM-DD` without a year).
+- A kind with nothing in it makes no empty file. Files are written to the backup work folder, so the startup
+  clean-up (BR-BACKUP-02) also removes any that are left.
 
 ## Decisions (owner, 2026-12-13)
 All six proposals accepted: contacts as `.vcf`; interactions as `.csv`; "notes" = the Notes field plus facts

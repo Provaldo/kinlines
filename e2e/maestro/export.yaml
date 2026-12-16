@@ -1,0 +1,52 @@
+# F-023 export: tick Birthdays, choose one circle, Export, Cancel.
+# The person is added to the form's default circle, so "Family" has no birthdays.
+appId: app.kinlines.dev
+---
+- launchApp:
+    clearState: true
+- runFlow: subflows/skip_tour.yaml
+- tapOn:
+    id: btn-empty-add-person
+- tapOn:
+    id: field-first-name
+- inputText: "Ann"
+- tapOn:
+    id: btn-save-person
+- tapOn:
+    id: btn-add-date
+- tapOn:
+    id: date-kind-birthday
+- tapOn:
+    id: field-date-month
+- tapOn: "December"
+- tapOn:
+    id: field-date-day
+- inputText: "31"
+- tapOn:
+    id: btn-save-date
+- tapOn:
+    id: tab-settings
+- tapOn:
+    id: settings-backup
+- tapOn:
+    id: settings-export
+- assertVisible:
+    id: screen-export
+- tapOn:
+    id: export-kind-birthdays
+- assertVisible: "1 birthday"
+# AC3: one circle changes the count.
+- tapOn: "Family"
+- assertVisible: "No birthdays"
+- tapOn:
+    id: export-circle-all
+- assertVisible: "1 birthday"
+- tapOn:
+    id: btn-export
+- assertVisible:
+    id: sheet-export-ready
+# AC8: Cancel exports nothing and stays on the screen.
+- tapOn:
+    id: btn-export-cancel
+- assertVisible:
+    id: screen-export

@@ -22,7 +22,7 @@ class DriftFactsRepository implements FactsRepository {
       (_db.select(_facts)
             ..where((f) => f.personId.equals(personId) & f.deletedAt.isNull()))
           .watch()
-          .map((rows) => sortFacts(rows.map(_toDomain)));
+          .map((rows) => sortFacts(rows.map(toDomain)));
 
   @override
   Future<Fact> create(String personId, FactDraft draft) async {
@@ -42,7 +42,7 @@ class DriftFactsRepository implements FactsRepository {
             updatedAt: now,
           ),
         );
-    return _toDomain(row);
+    return toDomain(row);
   }
 
   @override
@@ -70,7 +70,8 @@ class DriftFactsRepository implements FactsRepository {
         changes.copyWith(updatedAt: Value(_now)),
       );
 
-  Fact _toDomain(FactRow r) => Fact(
+  /// Row → entity (also read by the F-023 export).
+  static Fact toDomain(FactRow r) => Fact(
     id: r.id,
     personId: r.personId,
     type: FactType.fromKey(r.type),

@@ -64,6 +64,10 @@ The database is already SQLCipher through `package:sqlite3` (ADR-0009).
 - Interfaces: `BackupFiles` (save / share / pick) in `core/platform`, `BackupEngine` + `BackupService` in
   `features/backup`. No new package.
 - "Open with Circles" for `.circlesbackup`: postponed (no registered MIME type on Android).
+- **F-023 export (2026-12-16):** exports leave the app the same way. `BackupFiles.shareAll` sends several files at
+  once with their types (`text/calendar`, `text/x-vcard`, `text/csv`); Save to device calls `saveAs` once per file.
+  Android's save screen is still asked for `application/octet-stream`, so it keeps the `.ics` / `.vcf` / `.csv`
+  name as given. No native change, no new package.
 
 ## Consequences
 - Positive: no new package; strong, standard encryption; restores reuse the migrations we already test.

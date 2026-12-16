@@ -31,6 +31,7 @@ lib/
    ├─ goals/
    ├─ reach_out/                     # (M5)
    ├─ backup/                        # F-013 BackupEngine (SQLCipher ATTACH: export, merge, replace), BackupService, Backup & data / restore / typed-confirm screens
+   ├─ export/                        # F-023 export: pure encoders (iCalendar, CSV) + selection rules in domain/; ExportReader (rows, reusing the repositories' static `toDomain` mappers) + ExportService (files in the backup work folder) in data/; Export screen
    ├─ app_lock/                      # F-012 lock settings, PIN hash, AppLock controller, AppLockGate (in MaterialApp.router's builder), lock / set-PIN / Security screens
    ├─ usage/                        # F-017 on-device usage counts (ADR-0023): UsageKey list, repository, UsageListener, Your usage
    ├─ tour/                          # F-014 onboarding tour: TourGate (sandbox ProviderContainer + second Router, ADR-0022), sample data, spotlight overlay, steps

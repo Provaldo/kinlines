@@ -28,7 +28,7 @@ class DriftContactMethodsRepository implements ContactMethodsRepository {
                 if (a.isPrimary != b.isPrimary) return a.isPrimary ? -1 : 1;
                 return a.createdAt.compareTo(b.createdAt);
               });
-            return sorted.map(_toDomain).toList();
+            return sorted.map(toDomain).toList();
           });
 
   @override
@@ -37,7 +37,7 @@ class DriftContactMethodsRepository implements ContactMethodsRepository {
     final rows = await (_db.select(_methods).join([
       innerJoin(people, people.id.equalsExp(_methods.personId)),
     ])..where(_methods.deletedAt.isNull() & people.deletedAt.isNull())).get();
-    return [for (final r in rows) _toDomain(r.readTable(_methods))];
+    return [for (final r in rows) toDomain(r.readTable(_methods))];
   }
 
   @override
@@ -91,7 +91,8 @@ class DriftContactMethodsRepository implements ContactMethodsRepository {
         }
       });
 
-  static ContactMethod _toDomain(ContactMethodRow r) => ContactMethod(
+  /// Row → entity (also read by the F-023 export).
+  static ContactMethod toDomain(ContactMethodRow r) => ContactMethod(
     id: r.id,
     personId: r.personId,
     kind: ContactKind.fromKey(r.kind),

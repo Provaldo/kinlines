@@ -13,6 +13,8 @@ import 'package:kinlines/features/circles/data/circles_providers.dart';
 import 'package:kinlines/features/contact_exchange/presentation/my_cards_controller.dart';
 import 'package:kinlines/features/contact_methods/presentation/contact_methods_controller.dart';
 import 'package:kinlines/features/dates/presentation/dates_controller.dart';
+import 'package:kinlines/features/export/data/export_providers.dart';
+import 'package:kinlines/features/export/domain/export_rules.dart';
 import 'package:kinlines/features/facts/presentation/facts_controller.dart';
 import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
 import 'package:kinlines/features/gift_ideas/presentation/gift_ideas_controller.dart';
@@ -88,6 +90,9 @@ Future<void> pumpCirclesApp(
   FakeUsageRepository? usage,
   FakeUsageSender? usageSender,
 
+  /// What Export reads (F-023); empty by default.
+  ExportData? exportData,
+
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
 
@@ -162,6 +167,9 @@ Future<void> pumpCirclesApp(
         usageSenderProvider.overrideWithValue(usageSender ?? FakeUsageSender()),
         usageRepositoryProvider.overrideWithValue(
           usage ?? FakeUsageRepository(),
+        ),
+        exportDataProvider.overrideWith(
+          (ref) async => exportData ?? const ExportData(),
         ),
         ...appLockOverrides(
           repository: lock,

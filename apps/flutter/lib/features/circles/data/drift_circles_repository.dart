@@ -40,7 +40,7 @@ class DriftCirclesRepository implements CirclesRepository {
       (rows) => [
         for (final row in rows)
           CircleWithCount(
-            circle: _toDomain(row.readTable(_circles)),
+            circle: toDomain(row.readTable(_circles)),
             peopleCount: row.read(count) ?? 0,
           ),
       ],
@@ -59,12 +59,12 @@ class DriftCirclesRepository implements CirclesRepository {
                 id: const Uuid().v4(),
                 name: Value(name),
                 colorToken: color.name,
-                sortOrder: nextSortOrder(active.map(_toDomain).toList()),
+                sortOrder: nextSortOrder(active.map(toDomain).toList()),
                 createdAt: now,
                 updatedAt: now,
               ),
             );
-        return _toDomain(row);
+        return toDomain(row);
       });
 
   @override
@@ -86,7 +86,7 @@ class DriftCirclesRepository implements CirclesRepository {
   @override
   Future<void> setOff(String id, {required bool off}) =>
       _db.transaction(() async {
-        final active = (await _activeCircles()).map(_toDomain);
+        final active = (await _activeCircles()).map(toDomain);
         if (off && !canTurnOff(active, id)) throw const LastCircleException();
         await _update(id, CirclesCompanion(offAt: Value(off ? _now : null)));
       });
@@ -107,7 +107,7 @@ class DriftCirclesRepository implements CirclesRepository {
       _db.transaction(() async {
         final active = await _activeCircles();
         if (!canDeleteCircle(activeCircleCount: active.length) ||
-            !canTurnOff(active.map(_toDomain), id)) {
+            !canTurnOff(active.map(toDomain), id)) {
           throw const LastCircleException();
         }
         final members =
@@ -157,7 +157,8 @@ class DriftCirclesRepository implements CirclesRepository {
         changes.copyWith(updatedAt: Value(_now)),
       );
 
-  Circle _toDomain(CircleRow row) => Circle(
+  /// Row → entity (also read by the F-023 export).
+  static Circle toDomain(CircleRow row) => Circle(
     id: row.id,
     name: row.name,
     defaultKey: DefaultCircle.fromKey(row.defaultKey),

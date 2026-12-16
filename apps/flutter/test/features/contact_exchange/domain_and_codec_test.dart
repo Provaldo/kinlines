@@ -3,6 +3,7 @@ import 'package:kinlines/features/contact_exchange/data/vcard_codec.dart';
 import 'package:kinlines/features/contact_exchange/domain/card_rules.dart';
 import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
 import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 import 'package:kinlines/features/people/domain/person.dart';
 
 ContactMethodDraft _d(
@@ -97,6 +98,18 @@ void main() {
       expect(c.fullName, 'John Smith');
       expect(c.methods.single.value, '+44 7700 900123');
       expect(codec.decode('hello'), isEmpty);
+    });
+
+    test('a birthday, with or without the year (F-023 export)', () {
+      final withYear = codec.encode(
+        card.copyWith(birthday: StoredDate.parse('1990-03-14')),
+      );
+      expect(withYear, contains('BDAY:1990-03-14'));
+      final noYear = codec.encode(
+        card.copyWith(birthday: StoredDate.parse('--03-14')),
+      );
+      expect(noYear, contains('BDAY:--03-14'));
+      expect(codec.encode(card), isNot(contains('BDAY')));
     });
 
     test('several cards in one file', () {
