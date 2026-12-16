@@ -1,9 +1,11 @@
 # Kinlines usage API
 
-Receives the F-017 usage reports the app sends when the user taps **Send** (ADR-0024). A Cloudflare Worker with a
-D1 database, on the free plan. **Write-only**: one endpoint, `POST /v1/reports`; nothing can be read back over HTTP.
+Receives the F-017 usage reports and the F-025 crash reports the app sends when the user taps **Send** (ADR-0024,
+ADR-0028). A Cloudflare Worker with a D1 database, on the free plan. **Write-only**: two endpoints,
+`POST /v1/reports` and `POST /v1/crashes`; nothing can be read back over HTTP.
 
-- What a request looks like, the checks and the answers: [usage-report-format](../../docs/engineering/usage-report-format.md)
+- What a request looks like, the checks and the answers: [usage-report-format](../../docs/engineering/usage-report-format.md),
+  [crash-report-format](../../docs/engineering/crash-report-format.md)
 - Why it is built this way: [usage-api-threat-model](../../docs/engineering/usage-api-threat-model.md), ADR-0024, ADR-0025
 - For the account owner (setup, upkeep, what to do when): [OWNER-GUIDE](OWNER-GUIDE.md)
 
@@ -11,7 +13,8 @@ D1 database, on the free plan. **Write-only**: one endpoint, `POST /v1/reports`;
 | Path | What |
 |---|---|
 | `src/handler.ts` | The request, cheapest checks first: path, limiter, headers, size, JSON, format, signature, first-use key, daily cap, store |
-| `src/validate.ts` | Format 1, refuse never repair (T5) |
+| `src/validate.ts` | Usage report format 1, refuse never repair (T5) |
+| `src/crashes.ts` | Crash report format 1 (T22) |
 | `src/comment.ts` | Comment cleaning and flags (T19, T21) |
 | `src/signature.ts` | ECDSA P-256 signatures from the phones (DER) |
 | `src/store.ts` | D1 queries, parameterised; retention |
@@ -43,8 +46,9 @@ Later deploys from CI use a Cloudflare API token limited to this Worker and D1, 
 
 ## What is stored
 `installs`: report id → public key (first use). `reports`: one row per report id and day, the report as received
-with the comment cleaned, the comment's flags, when it arrived. No IP, no headers, no logs of bodies. A daily job
-deletes reports older than 6 months, and installs older than that with no reports left.
+with the comment cleaned, the comment's flags, when it arrived. `crash_reports`: one row per send, the same way
+(at most 5 per install per day). No IP, no headers, no logs of bodies. A daily job deletes usage and crash reports
+older than 6 months, and installs older than that with neither left.
 
 ## Reading the data
 `npx wrangler d1 execute circles-usage --remote --command "SELECT …"` or the D1 console. The insights script comes

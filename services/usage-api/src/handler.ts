@@ -1,6 +1,8 @@
-// POST /v1/reports (usage-report-format.md, "How it is sent"). Cheap checks first.
+// POST /v1/reports (usage-report-format.md, "How it is sent") and POST /v1/crashes
+// (crash-report-format.md). Cheap checks first.
 // Nothing here logs or stores the body, the comment or the IP (T6, T7).
-import { dailyInsertCap, invalidMessage, maxBodyBytes } from './config';
+import { crashesPerInstallPerDay, dailyInsertCap, invalidMessage, maxBodyBytes } from './config';
+import { validateCrashReport } from './crashes';
 import { verifySignature } from './signature';
 import type { Store } from './store';
 import { validateReport } from './validate';
@@ -56,7 +58,8 @@ async function readCapped(request: Request): Promise<Uint8Array | null> {
 
 export async function handleRequest(request: Request, deps: Deps): Promise<Response> {
   const url = new URL(request.url);
-  if (url.pathname !== '/v1/reports') return answer(404, 'not_found');
+  const crashes = url.pathname === '/v1/crashes';
+  if (url.pathname !== '/v1/reports' && !crashes) return answer(404, 'not_found');
   if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, allow: 'POST' } });
 
   if (deps.limiter) {
@@ -82,6 +85,7 @@ export async function handleRequest(request: Request, deps: Deps): Promise<Respo
     return answer(400, 'invalid');
   }
   const now = deps.now?.() ?? new Date();
+  if (crashes) return putCrash(parsed, now, key, signature, body, deps);
   const result = validateReport(parsed, now);
   if (!result.ok) return answer(400, 'invalid');
 
@@ -100,5 +104,34 @@ export async function handleRequest(request: Request, deps: Deps): Promise<Respo
   }
 
   await deps.store.putReport({ report, flags });
+  return answer(201);
+}
+
+/** POST /v1/crashes after the shared checks: validate, verify, trust on first use, caps, insert. */
+async function putCrash(
+  parsed: unknown,
+  now: Date,
+  key: string,
+  signature: string,
+  body: Uint8Array,
+  deps: Deps,
+): Promise<Response> {
+  const result = validateCrashReport(parsed, now);
+  if (!result.ok) return answer(400, 'invalid');
+  if (!(await verifySignature(key, signature, body))) return answer(401, 'bad_signature');
+
+  const { report, flags } = result;
+  const known = await deps.store.installKey(report.report);
+  if (known !== null && known !== key) return answer(401, 'bad_signature');
+  if (
+    (await deps.store.crashesToday()) >= dailyInsertCap ||
+    (await deps.store.crashesToday(report.report)) >= crashesPerInstallPerDay
+  ) {
+    return answer(429, 'rate_limited');
+  }
+  if (known === null && (await deps.store.registerInstall(report.report, key)) !== key) {
+    return answer(401, 'bad_signature'); // another key won a race for this id
+  }
+  await deps.store.putCrash({ report, flags });
   return answer(201);
 }

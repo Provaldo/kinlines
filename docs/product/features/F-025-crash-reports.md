@@ -1,6 +1,6 @@
 # F-025 — Crash reports
 
-- **Status:** Approved (owner, 2026-12-16)
+- **Status:** In progress (approved by the owner 2026-12-16; built, waiting for the phone check)
 - **Milestone:** M9 (release; store readiness checklist)
 - **Personas:** P1 (and the friends test)
 - **Related:** ADR-0028, ADR-0024 (endpoint, install key), F-017 (usage reports, preview), F-012 (lock), F-013
@@ -53,7 +53,7 @@ New, Approved (in `business-rules.md`):
 - [ ] **AC2** — The same error twice gives one entry with count 2; the 21st distinct error drops the oldest; entries
   older than 90 days are gone at start-up. (BR-CRASH-02)
 - [ ] **AC3** — Nothing about problems appears outside Settings → Problem reports, whose row shows how many are
-  stored.
+  stored (in its (i) dialog, like every Settings row's state, polish #16).
 - [ ] **AC4** — See and send opens the preview; a typed comment appears in the exact JSON; Send posts it to `/v1/crashes`, signed; on
   success the entries are removed; on failure they stay and the user is told. (BR-CRASH-03)
 - [ ] **AC5** — Settings → Problem reports shows the count, sends, and deletes. (BR-CRASH-03)
@@ -72,3 +72,18 @@ New, Approved (in `business-rules.md`):
 1. Problems are listed only under Settings → Problem reports (no Reach out card).
 2. The preview has an optional comment, as the usage report.
 3. Limits on the phone: 20 entries, 90 days.
+
+## Implementation notes
+- Domain: `features/crashes/domain/crash_rules.dart` (frame cleaning, type, signature, grouping, limits, report
+  JSON). SDK frames are reduced to the library (`dart:async`) like other packages: only Kinlines frames keep file,
+  line and function.
+- Data: `CrashLog` (the JSON file, written to a temp file then renamed) and `CrashRecorder` (never throws), hooked
+  up in `bootstrap` through `FlutterError.onError`, `PlatformDispatcher.instance.onError` and `runZonedGuarded`
+  before the database opens, so a failure to open it is recorded too. Pruning (90 days) at each start.
+- The OS version comes from the existing `app.kinlines/device` channel (`osVersion`), Android and iOS.
+- Sending: `UsageSender.send(body, kind: ReportKind.crashes)`; `HttpUsageSender` stays the only network class.
+- The usage preview became the shared `ReportPreviewSheet` (components.md); the crash preview adds the comment.
+- Dev builds: Settings → Developer → "Make a test crash" (`btn-dev-test-crash`) throws an uncaught `StateError`.
+- Worker: `src/crashes.ts`, `migrations/0002_crash_reports.sql`, 5 reports per install per day (threat model T22,
+  [crash-report-format](../../engineering/crash-report-format.md)). Needs the migration and a deploy before release
+  (OWNER-GUIDE).

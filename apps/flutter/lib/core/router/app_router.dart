@@ -13,6 +13,7 @@ import 'package:kinlines/features/contact_exchange/presentation/received_card_sc
 import 'package:kinlines/features/contact_exchange/presentation/scan_card_screen.dart';
 import 'package:kinlines/features/contact_exchange/presentation/share_contact_screen.dart';
 import 'package:kinlines/features/contacts_import/presentation/import_contacts_screen.dart';
+import 'package:kinlines/features/crashes/presentation/crashes_screen.dart';
 import 'package:kinlines/features/dates/domain/important_date.dart';
 import 'package:kinlines/features/goals/presentation/contact_goals_screen.dart';
 import 'package:kinlines/features/interactions/presentation/person_picker_screen.dart';
@@ -237,6 +238,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.usage,
                     path: RoutePaths.usage,
                     builder: (context, state) => const UsageScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.crashes,
+                    path: RoutePaths.crashes,
+                    builder: (context, state) => const CrashesScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.security,

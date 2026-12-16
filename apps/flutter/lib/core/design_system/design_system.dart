@@ -21,6 +21,7 @@ export 'components/picker_semantics.dart';
 export 'components/pin_pad.dart';
 export 'components/qr_code.dart';
 export 'components/quick_action_bar.dart';
+export 'components/report_preview_sheet.dart';
 export 'components/section_header.dart';
 export 'components/spoken_text.dart';
 export 'components/status_badge.dart';

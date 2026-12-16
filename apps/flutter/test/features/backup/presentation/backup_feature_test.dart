@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kinlines/core/router/route_names.dart';
 import 'package:kinlines/features/backup/domain/backup_rules.dart';
+import 'package:kinlines/features/crashes/data/crash_log.dart';
+import 'package:kinlines/features/crashes/domain/crash_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/a11y.dart';
@@ -18,8 +20,10 @@ void main() {
   late FakeBackupFiles files;
   late FakeLockRepository lock;
   late FakeAuthenticator auth;
+  CrashLog? crashLog;
 
   setUp(() {
+    crashLog = null;
     service = FakeBackupService();
     files = FakeBackupFiles();
     lock = FakeLockRepository();
@@ -59,6 +63,7 @@ void main() {
       backupFiles: files,
       lock: lock,
       authenticator: auth,
+      crashLog: crashLog,
       initialLocation: RoutePaths.settings,
     );
     if (lock.stored.enabled) await enterPin(tester, '2580');
@@ -360,6 +365,19 @@ void main() {
 
   group('AC11 delete all data', () {
     testWidgets('typed word, then everything is reset', (tester) async {
+      // F-025 AC6: the crash log goes too.
+      final dir = Directory.systemTemp.createTempSync('crash_log');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final crashes = CrashLog(File('${dir.path}/${CrashLog.fileName}'))
+        ..write(
+          recordCrash(
+            const [],
+            type: 'StateError',
+            frames: const [],
+            day: '2026-12-16',
+          ),
+        );
+      crashLog = crashes;
       await openBackupScreen(tester);
       await tapKey(tester, 'backup-delete-all');
       expect(key('screen-confirm-delete-all'), findsOneWidget);
@@ -367,6 +385,7 @@ void main() {
       await tapKey(tester, 'btn-confirm-action');
       expect(service.calls, contains('deleteAll'));
       expect(key('screen-reach-out'), findsOneWidget);
+      expect(crashes.read(), isEmpty);
     });
 
     testWidgets('with the lock on: confirm, then the lock is gone too', (

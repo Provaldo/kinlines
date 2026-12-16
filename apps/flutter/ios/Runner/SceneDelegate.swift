@@ -84,6 +84,9 @@ final class PrivacyCover {
         let name = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
         result("\(name) (\(build))")
+      case "osVersion":
+        // F-025: the OS for crash reports, e.g. "iOS 18.2". No model, no build id.
+        result("iOS \(UIDevice.current.systemVersion)")
       case "setHideInRecents":
         self.enabled = (call.arguments as? Bool) ?? false
         if !self.enabled { self.hide() }

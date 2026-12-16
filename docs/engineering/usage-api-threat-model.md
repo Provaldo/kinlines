@@ -173,6 +173,22 @@ Trust boundaries: phone ↔ internet; Worker ↔ storage; storage ↔ the owner'
   an automatic action; flagged comments (T19) are left out unless the owner adds them. Sending comments to an AI
   service is also data leaving our hands: the privacy policy must say so first.
 
+### Crash reports (F-025, ADR-0028)
+- **T22. A second input: `POST /v1/crashes`.** Same front door as usage reports: HTTPS, per-IP limiter, JSON only,
+  16 KB, signed with the install key (trust on first use, the same `installs` table), status-only answers, no read
+  endpoint, 6-month deletion, nothing logged. Its own strict format 1 ([crash-report-format](crash-report-format.md)),
+  refuse never repair:
+  - **No free text but the comment.** The error *type* must look like a type name; each frame must be a Kinlines
+    file + line + function name in a narrow alphabet, or a bare `package:<name>` / `dart:<lib>`, or `?`. A message,
+    a path from the phone (`file:///…`), a device model or a name in any script is refused (400), so even a
+    changed app can't use the stack fields to carry user text. The OS field is only `Android …` / `iOS …`.
+  - The comment is cleaned and flagged exactly as in T19/T21.
+  - **Caps:** at most 20 problems × 30 frames; 5 crash reports per install per UTC day and 1 000 across all
+    installs (T12, T13). Each send is a new row (no replace: two sends on one day are two different reports).
+  - **On the phone:** the log holds no personal data (BR-CRASH-01) and leaves only by Send on a preview of the exact
+    JSON (BR-CRASH-03), through the same single sender class (T20; `check_rules` still allows one network call
+    site). The log is a plain file outside the database, never in a backup, erased by Delete all data.
+
 ## Options for the app side (Q1)
 | | A. In-app send | B. Hand off to the browser | C. Keep email / share |
 |---|---|---|---|

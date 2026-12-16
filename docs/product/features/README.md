@@ -29,4 +29,4 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-022](F-022-gift-ideas.md) | Gift ideas | Done |
 | [F-023](F-023-export.md) | Export: dates, contacts, notes and interactions, by circle | Done |
 | [F-024](F-024-tab-swipe.md) | Swipe between tabs | Done |
-| [F-025](F-025-crash-reports.md) | Crash reports: kept on the phone, sent only by the user | Approved |
+| [F-025](F-025-crash-reports.md) | Crash reports: kept on the phone, sent only by the user | In progress |

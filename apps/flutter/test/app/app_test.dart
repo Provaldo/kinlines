@@ -4,6 +4,8 @@ import 'package:kinlines/app/app.dart';
 import 'package:kinlines/app/flavor.dart';
 import 'package:kinlines/features/backup/data/backup_providers.dart';
 import 'package:kinlines/features/circles/data/circles_providers.dart';
+import 'package:kinlines/features/crashes/data/crash_log.dart';
+import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:kinlines/features/people/data/people_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +23,7 @@ void main() {
           circlesRepositoryProvider.overrideWithValue(FakeCirclesRepository()),
           peopleRepositoryProvider.overrideWithValue(FakePeopleRepository()),
           backupServiceProvider.overrideWithValue(FakeBackupService()),
+          crashLogProvider.overrideWithValue(const CrashLog.none()),
         ],
         child: const App(),
       ),

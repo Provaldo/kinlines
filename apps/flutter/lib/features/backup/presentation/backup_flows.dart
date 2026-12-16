@@ -14,6 +14,7 @@ import 'package:kinlines/features/backup/domain/backup_rules.dart';
 import 'package:kinlines/features/backup/presentation/backup_password_screen.dart';
 import 'package:kinlines/features/backup/presentation/restore_screen.dart';
 import 'package:kinlines/features/backup/presentation/typed_confirm_screen.dart';
+import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// F-013 AC1 / AC12: asks for the lock, then Back up now.
@@ -79,6 +80,8 @@ Future<bool> startDeleteAll(
   if (!fromLockScreen && !await confirmIdentity(context, ref)) return false;
 
   await ref.read(backupServiceProvider).deleteAll();
+  // BR-CRASH-04: the crash log goes too.
+  ref.read(crashEntriesProvider.notifier).clear();
   await ref.read(appLockProvider.notifier).forgetAll();
   // The app is back to its first screen, empty: that's the confirmation.
   ref.read(appRouterProvider).goNamed(RouteNames.reachOut);

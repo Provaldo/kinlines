@@ -27,6 +27,7 @@ abstract final class RouteNames {
   static const security = 'security';
   static const backup = 'backup';
   static const usage = 'usage';
+  static const crashes = 'crashes';
   static const language = 'language';
 }
 
@@ -77,6 +78,7 @@ abstract final class RoutePaths {
   static const security = 'security';
   static const backup = 'backup';
   static const usage = 'usage';
+  static const crashes = 'crashes';
   static const language = 'language';
 }
 

@@ -80,6 +80,8 @@ class MainActivity : FlutterFragmentActivity() {
                     "simCountry" -> result.success(simCountry())
                     // F-017: the installed version, e.g. "0.1.0 (1)".
                     "appVersion" -> result.success(appVersion())
+                    // F-025: the OS for crash reports, e.g. "Android 16 (API 36)". No model, no build id.
+                    "osVersion" -> result.success("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
                     // ADR-0020 / F-012: hide the content in recent apps.
                     "setHideInRecents" -> {
                         setHideInRecents(call.arguments == true)

@@ -67,7 +67,7 @@ void main() {
   HttpUsageSender sender({Duration timeout = const Duration(seconds: 5)}) =>
       HttpUsageSender(
         key: key,
-        endpoint: Uri.http('127.0.0.1:${server.port}', '/v1/reports'),
+        endpoint: Uri.http('127.0.0.1:${server.port}'),
         timeout: timeout,
       );
 
@@ -76,8 +76,22 @@ void main() {
   test('production sends only to the usage server, over HTTPS', () {
     expect(usageEndpoint.scheme, 'https');
     expect(usageEndpoint.host, 'kinlines-usage.provaldo.workers.dev');
-    expect(usageEndpoint.path, '/v1/reports');
+    expect(ReportKind.usage.path, '/v1/reports');
+    expect(ReportKind.crashes.path, '/v1/crashes');
   });
+
+  test(
+    'F-025: a crash report goes to /v1/crashes, signed the same way',
+    () async {
+      expect(
+        await sender().send(body, kind: ReportKind.crashes),
+        UsageSendResult.sent,
+      );
+      final r = requests.single;
+      expect(r.path, '/v1/crashes');
+      expect(r.headers.value('x-kinlines-signature'), 'SIG${body.length}');
+    },
+  );
 
   test(
     'AC18 one POST with the exact bytes, the key and the signature',
@@ -122,7 +136,7 @@ void main() {
     await server.close(force: true);
     final offline = HttpUsageSender(
       key: key,
-      endpoint: Uri.http('127.0.0.1:$port', '/v1/reports'),
+      endpoint: Uri.http('127.0.0.1:$port'),
       timeout: const Duration(seconds: 2),
     );
     expect(await offline.send(body), UsageSendResult.offline);

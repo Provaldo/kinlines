@@ -4584,5 +4584,62 @@
   "export_colNotes": "Notes",
   "@export_colNotes": {
     "description": "CSV column header, and the type of a person's Notes row (F-023)."
+  },
+  "settings_crashes": "Problem reports",
+  "@settings_crashes": {
+    "description": "Settings row (F-025)."
+  },
+  "settings_crashesInfo": "Errors Kinlines ran into on this phone: the kind of error and where in the app's code. Nothing is sent unless you send it.",
+  "@settings_crashesInfo": {
+    "description": "Settings row info (F-025)."
+  },
+  "crashes_count": "{count, plural, =0{No problems recorded} =1{1 problem recorded} other{{count} problems recorded}}",
+  "@crashes_count": {
+    "description": "How many problems are stored (F-025).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crashes_title": "Problem reports",
+  "@crashes_title": {
+    "description": "Screen title (F-025)."
+  },
+  "crashes_body": "When something goes wrong, Kinlines notes the kind of error and where in its code it happened. Sending these helps fix it. They never include your people, notes or anything you typed.",
+  "@crashes_body": {
+    "description": "Problem reports explanation (F-025, BR-CRASH-01)."
+  },
+  "crashes_review": "See and send",
+  "@crashes_review": {
+    "description": "Button: open the preview (F-025)."
+  },
+  "crashes_delete": "Delete",
+  "@crashes_delete": {
+    "description": "Button: delete the stored problems (F-025)."
+  },
+  "crashes_deleteTitle": "Delete the problem reports?",
+  "@crashes_deleteTitle": {
+    "description": "Confirm dialog title (F-025)."
+  },
+  "crashes_deleted": "Problem reports deleted",
+  "@crashes_deleted": {
+    "description": "Snackbar (F-025)."
+  },
+  "crashes_previewNote": "This sends the kind of each error and where in Kinlines' code it happened, how often, the app version and your Android or iOS version. It never includes your people, notes or anything you typed, except the comment you write here.",
+  "@crashes_previewNote": {
+    "description": "Preview note (F-025, BR-CRASH-03)."
+  },
+  "crashes_comment": "What were you doing? (optional)",
+  "@crashes_comment": {
+    "description": "Comment field label on the preview (F-025)."
+  },
+  "crashes_sent": "Thanks, the report was sent",
+  "@crashes_sent": {
+    "description": "Snackbar (F-025)."
+  },
+  "dev_testCrash": "Make a test crash",
+  "@dev_testCrash": {
+    "description": "Dev build only: records a test error (F-025 QA)."
   }
 }

@@ -6,12 +6,9 @@ import 'package:kinlines/core/logging/app_logger.dart';
 import 'package:kinlines/core/platform/install_key.dart';
 import 'package:kinlines/features/usage/domain/usage_sender.dart';
 
-/// The usage server (ADR-0024, services/usage-api). The one address this app
-/// ever connects to.
-final usageEndpoint = Uri.https(
-  'kinlines-usage.provaldo.workers.dev',
-  '/v1/reports',
-);
+/// The usage server (ADR-0024, services/usage-api). The one host this app
+/// ever connects to; [ReportKind] picks the path.
+final usageEndpoint = Uri.https('kinlines-usage.provaldo.workers.dev');
 
 /// The only class in the app that opens a network connection (ADR-0024,
 /// threat model T20; tool/check_rules.dart enforces it). One POST to one
@@ -22,14 +19,19 @@ class HttpUsageSender implements UsageSender {
     required this._key,
     Uri? endpoint,
     this._timeout = const Duration(seconds: 20),
-  }) : _endpoint = endpoint ?? usageEndpoint;
+  }) : _server = endpoint ?? usageEndpoint;
 
   final InstallKey _key;
-  final Uri _endpoint;
+
+  /// Scheme, host and port; the path comes from the [ReportKind].
+  final Uri _server;
   final Duration _timeout;
 
   @override
-  Future<UsageSendResult> send(Uint8List body) async {
+  Future<UsageSendResult> send(
+    Uint8List body, {
+    ReportKind kind = ReportKind.usage,
+  }) async {
     final String publicKey;
     final String signature;
     try {
@@ -46,7 +48,9 @@ class HttpUsageSender implements UsageSender {
       ..userAgent = null
       ..autoUncompress = false;
     try {
-      final request = await client.postUrl(_endpoint).timeout(_timeout);
+      final request = await client
+          .postUrl(_server.replace(path: kind.path))
+          .timeout(_timeout);
       request
         ..followRedirects = false
         ..persistentConnection = false

@@ -36,3 +36,12 @@ export const feedbackRatings = ['useful', 'notSure', 'notUseful', 'notTried'] as
 
 /** The joke for hand-made invalid requests; the app never sends one (T19). */
 export const invalidMessage = "Please don't do that. You know what you did. :)";
+
+/** Most problems in one crash report (BR-CRASH-02: the phone keeps at most 20). */
+export const maxCrashProblems = 20;
+
+/** Most frames per problem (crash-report-format.md). */
+export const maxCrashFrames = 30;
+
+/** Crash reports accepted per install per UTC day (T22): a phone has no reason to send more. */
+export const crashesPerInstallPerDay = 5;
