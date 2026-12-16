@@ -39,4 +39,4 @@ Production with a staged rollout (10% → 50% → 100%).
 - [ ] Screenshots (phone, light/dark), feature graphic, icon, store copy
 - [ ] Data export + delete-all-data available
 - [ ] Release signing keys stored securely (never in git); Play App Signing enabled
-- [ ] Crash reporting configured (opt-in, no PII)
+- [ ] Crash reporting configured (opt-in, no PII): ADR-0028 / F-025, on-device log sent by the user (owner, 2026-12-16)
