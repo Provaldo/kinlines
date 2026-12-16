@@ -25,10 +25,10 @@ that file, release builds are signed with the debug key (fine for `flutter run -
 One-time setup (owner, on this PC):
 1. Create the keystore **outside the repo** (asks for a password and your name; use a password manager):
    ```
-   "C:\Program Files\Android\Android Studio\jbr\bin\keytool" -genkeypair -v -storetype PKCS12 ^
-     -keystore %USERPROFILE%\.android-keys\kinlines-upload.p12 -alias upload -keyalg RSA -keysize 4096 -validity 10000
+   mkdir $env:USERPROFILE\.android-keys
+   & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -storetype PKCS12 -keystore $env:USERPROFILE\.android-keys\kinlines-upload.p12 -alias upload -keyalg RSA -keysize 4096 -validity 10000
    ```
-   (create `%USERPROFILE%\.android-keys` first). With PKCS12 the key password is the store password.
+   (PowerShell). With PKCS12 the key password is the store password.
 2. Create `apps/flutter/android/key.properties`:
    ```
    storeFile=C:/Users/<you>/.android-keys/kinlines-upload.p12
