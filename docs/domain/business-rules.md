@@ -368,3 +368,17 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-USAGE-06** (Approved, F-017): The invitation card shows on Reach out from 60 days after `usage_since`, only while
   counting is on. Review opens Your usage; Not now hides it for 30 days; Don't ask again hides it
   for good. A card only, never a notification. Sharing from Your usage also hides it for good.
+
+## Crash reports
+- **BR-CRASH-01** (Approved, F-025, ADR-0028): A Dart error is recorded on the phone as its type, its stack frames
+  (frames outside `package:kinlines` and `dart:` reduced to the package name), the app version, build and flavor, and
+  the OS and its version. The error message is never kept (it can hold user text); no device model, locale, time
+  zone or database ids.
+- **BR-CRASH-02** (Approved, F-025): Errors with the same signature (type + top 5 app frames) are one entry with a
+  count and the first and last local day seen. At most 20 entries (the oldest goes first); entries not seen for 90
+  days are dropped at start-up.
+- **BR-CRASH-03** (Approved, F-025): Problems are listed only under Settings → Problem reports. Nothing leaves the
+  phone except when the user taps Send on the preview, which shows the exact data (as BR-USAGE-03), including an
+  optional comment of the user's own (at most 2 000 characters, not stored). Sent entries are removed; a failed
+  send keeps them and says so.
+- **BR-CRASH-04** (Approved, F-025): The crash log is never in a backup and is erased by Delete all data.
