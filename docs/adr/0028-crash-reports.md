@@ -1,6 +1,6 @@
 # ADR-0028 — Crash reports kept on the phone, sent only by the user
 
-- **Status:** Proposed (direction chosen by the owner 2026-12-16: option B; details below to approve)
+- **Status:** Accepted (owner, 2026-12-16)
 - **Date:** 2026-12-16
 - **Deciders:** Owner
 - **Scope:** Product + Flutter + service

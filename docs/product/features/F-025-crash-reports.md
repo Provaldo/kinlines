@@ -1,6 +1,6 @@
 # F-025 — Crash reports
 
-- **Status:** Draft
+- **Status:** Approved (owner, 2026-12-16)
 - **Milestone:** M9 (release; store readiness checklist)
 - **Personas:** P1 (and the friends test)
 - **Related:** ADR-0028, ADR-0024 (endpoint, install key), F-017 (usage reports, preview), F-012 (lock), F-013
@@ -38,7 +38,7 @@ No database change: entries live in `crash_log.json` in the app's private suppor
 backups; erased by Delete all data. The comment is not stored: it lives on the preview until sent.
 
 ## Business rules
-New, Draft (in `business-rules.md` once approved):
+New, Approved (in `business-rules.md`):
 - **BR-CRASH-01**: what is recorded and what never is (type + frames, app/OS version; never the message or user
   data).
 - **BR-CRASH-02**: grouping by signature, count, first/last day; at most 20 entries, 90 days.
