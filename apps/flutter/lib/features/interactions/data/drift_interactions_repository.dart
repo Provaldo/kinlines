@@ -22,7 +22,7 @@ class DriftInteractionsRepository implements InteractionsRepository {
       (_db.select(_items)
             ..where((i) => i.personId.equals(personId) & i.deletedAt.isNull()))
           .watch()
-          .map((rows) => sortTimeline(rows.map(_toDomain)));
+          .map((rows) => sortTimeline(rows.map(toDomain)));
 
   @override
   Stream<Map<String, DateTime>> watchLastContacted() {
@@ -69,7 +69,7 @@ class DriftInteractionsRepository implements InteractionsRepository {
             updatedAt: now,
           ),
         );
-    return _toDomain(row);
+    return toDomain(row);
   }
 
   @override
@@ -96,7 +96,8 @@ class DriftInteractionsRepository implements InteractionsRepository {
         changes.copyWith(updatedAt: Value(_now)),
       );
 
-  Interaction _toDomain(InteractionRow r) => Interaction(
+  /// Row → entity (also read by the F-023 export).
+  static Interaction toDomain(InteractionRow r) => Interaction(
     id: r.id,
     personId: r.personId,
     medium: Medium.fromKey(r.medium),

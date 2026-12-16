@@ -9,8 +9,6 @@ import 'package:kinlines/features/backup/data/backup_providers.dart';
 import 'package:kinlines/features/backup/domain/backup_rules.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum _Destination { save, share }
-
 /// Back up now (F-013 AC1): choose a password, create the backup, then save
 /// or share it. Pops `true` once it was saved or shared.
 /// Test ids: `screen-backup-password`, `field-backup-password`,
@@ -69,21 +67,27 @@ class _BackupPasswordScreenState extends ConsumerState<BackupPasswordScreen> {
     final name = file.uri.pathSegments.last;
     while (true) {
       if (!mounted) return;
-      final choice = await showModalBottomSheet<_Destination>(
-        context: context,
-        builder: (_) => const _ReadySheet(),
+      final choice = await FileReadySheet.show(
+        context,
+        FileReadySheet(
+          id: 'backup',
+          title: l10n.backup_readyTitle,
+          help: l10n.backup_readyHelp,
+          saveLabel: l10n.backup_saveToDevice,
+          shareLabel: l10n.backup_share,
+        ),
       );
       switch (choice) {
         case null:
           await service.discard(file);
           return;
-        case _Destination.save:
+        case FileDestination.save:
           if (await files.saveAs(file, name)) {
             await service.recordBackup(file);
             navigator.pop(true);
             return;
           }
-        case _Destination.share:
+        case FileDestination.share:
           await files.share(file, name);
           await service.recordBackup(file);
           navigator.pop(true);
@@ -152,52 +156,6 @@ class _BackupPasswordScreenState extends ConsumerState<BackupPasswordScreen> {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ReadySheet extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return TestId(
-      'sheet-backup-ready',
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.backup_readyTitle,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(l10n.backup_readyHelp),
-              const SizedBox(height: AppSpacing.lg),
-              AppButton(
-                testId: 'btn-backup-save',
-                label: l10n.backup_saveToDevice,
-                icon: Icons.save_alt_rounded,
-                expand: true,
-                onPressed: () => Navigator.of(context).pop(_Destination.save),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppButton(
-                testId: 'btn-backup-share',
-                label: l10n.backup_share,
-                icon: Icons.share_outlined,
-                variant: AppButtonVariant.secondary,
-                expand: true,
-                onPressed: () => Navigator.of(context).pop(_Destination.share),
-              ),
-            ],
           ),
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter_contacts/flutter_contacts.dart' as fc;
 import 'package:kinlines/features/contact_exchange/domain/my_card.dart';
 import 'package:kinlines/features/contact_methods/domain/contact_method.dart';
+import 'package:kinlines/features/dates/domain/important_date.dart';
 
 /// [SharedCard] ⇄ vCard 3.0 (ADR-0019, BR-CARD-05), through the pure-Dart
 /// vCard reader / writer of `flutter_contacts` (no permission, no platform
@@ -67,6 +68,15 @@ class VCardCodec {
             ),
       ],
       notes: [if (card.note != null) fc.Note(note: card.note!)],
+      events: [
+        if (card.birthday case final StoredDate b)
+          fc.Event(
+            year: b.year,
+            month: b.month,
+            day: b.day,
+            label: const fc.Label(fc.EventLabel.birthday),
+          ),
+      ],
     );
     return fc.FlutterContacts.vCard.export(contact);
   }

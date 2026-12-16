@@ -12,6 +12,7 @@ export 'components/app_text_field.dart';
 export 'components/circle_chip.dart';
 export 'components/empty_state.dart';
 export 'components/fact_card.dart';
+export 'components/file_ready_sheet.dart';
 export 'components/interaction_item.dart';
 export 'components/letter_bar.dart';
 export 'components/person_avatar.dart';

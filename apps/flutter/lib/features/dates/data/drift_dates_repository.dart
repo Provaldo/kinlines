@@ -24,7 +24,7 @@ class DriftDatesRepository implements DatesRepository {
             ..where((d) => d.personId.equals(personId) & d.deletedAt.isNull()))
           .watch()
           .map(
-            (rows) => rows.map(_toDomain).toList()
+            (rows) => rows.map(toDomain).toList()
               ..sort(
                 (a, b) => (a.date.month * 100 + a.date.day).compareTo(
                   b.date.month * 100 + b.date.day,
@@ -46,7 +46,7 @@ class DriftDatesRepository implements DatesRepository {
     return query.watch().map(
       (rows) => [
         for (final r in rows)
-          (_toDomain(r.readTable(_dates)), _person(r.readTable(people))),
+          (toDomain(r.readTable(_dates)), _person(r.readTable(people))),
       ],
     );
   }
@@ -69,7 +69,7 @@ class DriftDatesRepository implements DatesRepository {
             updatedAt: now,
           ),
         );
-    return _toDomain(row);
+    return toDomain(row);
   }
 
   @override
@@ -97,7 +97,8 @@ class DriftDatesRepository implements DatesRepository {
         changes.copyWith(updatedAt: Value(_now)),
       );
 
-  ImportantDate _toDomain(ImportantDateRow r) => ImportantDate(
+  /// Row → entity (also read by the F-023 export).
+  static ImportantDate toDomain(ImportantDateRow r) => ImportantDate(
     id: r.id,
     personId: r.personId,
     kind: DateKind.fromKey(r.kind),

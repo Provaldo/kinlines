@@ -4379,5 +4379,210 @@
   "preview_showData": "Show the exact data",
   "@preview_showData": {
     "description": "Preview: expands the exact JSON that is sent (BR-USAGE-03)."
+  },
+  "backup_export": "Export",
+  "@backup_export": {
+    "description": "Backup & data row (F-023)."
+  },
+  "backup_exportHelp": "Dates, contacts, notes or interactions as files other apps open",
+  "@backup_exportHelp": {
+    "description": "Backup & data row subtitle (F-023)."
+  },
+  "export_title": "Export",
+  "@export_title": {
+    "description": "Export screen title (F-023)."
+  },
+  "export_what": "What to export",
+  "@export_what": {
+    "description": "Export section header (F-023)."
+  },
+  "export_kindBirthdays": "Birthdays",
+  "@export_kindBirthdays": {
+    "description": "Export checkbox (F-023)."
+  },
+  "export_kindNameDays": "Name days",
+  "@export_kindNameDays": {
+    "description": "Export checkbox (F-023)."
+  },
+  "export_kindOtherDates": "Important dates",
+  "@export_kindOtherDates": {
+    "description": "Export checkbox: every date kind but birthdays and name days (F-023)."
+  },
+  "export_kindContacts": "Contacts",
+  "@export_kindContacts": {
+    "description": "Export checkbox (F-023)."
+  },
+  "export_kindNotes": "Notes",
+  "@export_kindNotes": {
+    "description": "Export checkbox: Notes field plus facts (F-023)."
+  },
+  "export_kindInteractions": "Interactions",
+  "@export_kindInteractions": {
+    "description": "Export checkbox (F-023)."
+  },
+  "export_countBirthdays": "{count, plural, =0{No birthdays} =1{1 birthday} other{{count} birthdays}}",
+  "@export_countBirthdays": {
+    "description": "Count under the checkbox (F-023).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "export_countNameDays": "{count, plural, =0{No name days} =1{1 name day} other{{count} name days}}",
+  "@export_countNameDays": {
+    "description": "Count under the checkbox (F-023).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "export_countDates": "{count, plural, =0{No dates} =1{1 date} other{{count} dates}}",
+  "@export_countDates": {
+    "description": "Count under the checkbox (F-023).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "export_countPeople": "{count, plural, =0{No people} =1{1 person} other{{count} people}}",
+  "@export_countPeople": {
+    "description": "Count under the checkbox (F-023).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "export_countNotes": "{count, plural, =0{No notes or facts} =1{1 note or fact} other{{count} notes and facts}}",
+  "@export_countNotes": {
+    "description": "Count under the checkbox: Notes fields plus facts (F-023).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "export_countInteractions": "{count, plural, =0{No interactions} =1{1 interaction} other{{count} interactions}}",
+  "@export_countInteractions": {
+    "description": "Count under the checkbox (F-023).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "export_includeSensitive": "Include sensitive facts",
+  "@export_includeSensitive": {
+    "description": "Export: switch under Notes (F-023)."
+  },
+  "export_circles": "Circles",
+  "@export_circles": {
+    "description": "Export section header (F-023)."
+  },
+  "export_allCircles": "All circles",
+  "@export_allCircles": {
+    "description": "Export circle chip (F-023)."
+  },
+  "export_circleOff": "{name} (off)",
+  "@export_circleOff": {
+    "description": "Export chip of a turned-off circle (F-023).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "export_notEncrypted": "These files are not encrypted. Anyone with the file can read it.",
+  "@export_notEncrypted": {
+    "description": "Export warning (F-023, BR-EXPORT-04)."
+  },
+  "export_action": "Export",
+  "@export_action": {
+    "description": "Export primary button (F-023)."
+  },
+  "export_readyTitle": "Your export is ready",
+  "@export_readyTitle": {
+    "description": "Sheet title (F-023)."
+  },
+  "export_readyHelp": "Open the files in Calendar, Contacts or a spreadsheet app.",
+  "@export_readyHelp": {
+    "description": "Sheet text (F-023)."
+  },
+  "export_done": "Export done",
+  "@export_done": {
+    "description": "Snackbar after saving or sharing (F-023)."
+  },
+  "export_failed": "Couldn't export. Try again.",
+  "@export_failed": {
+    "description": "Snackbar (F-023)."
+  },
+  "export_eventBirthday": "{name}'s birthday",
+  "@export_eventBirthday": {
+    "description": "Calendar event title (F-023, BR-EXPORT-02).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "export_eventNameDay": "{name}'s name day",
+  "@export_eventNameDay": {
+    "description": "Calendar event title (F-023, BR-EXPORT-02).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "export_eventOther": "{name}'s {label}",
+  "@export_eventOther": {
+    "description": "Calendar event title of other dates; label = Anniversary or the user's label (F-023).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "export_colPerson": "Person",
+  "@export_colPerson": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colCircle": "Circle",
+  "@export_colCircle": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colType": "Type",
+  "@export_colType": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colTitle": "Title",
+  "@export_colTitle": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colText": "Text",
+  "@export_colText": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colDate": "Date",
+  "@export_colDate": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colHow": "How",
+  "@export_colHow": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colWho": "Who reached out",
+  "@export_colWho": {
+    "description": "CSV column header (F-023)."
+  },
+  "export_colNotes": "Notes",
+  "@export_colNotes": {
+    "description": "CSV column header, and the type of a person's Notes row (F-023)."
   }
 }

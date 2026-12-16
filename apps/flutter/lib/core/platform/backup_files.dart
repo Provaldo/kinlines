@@ -19,9 +19,17 @@ abstract interface class BackupFiles {
   /// The share sheet (e.g. email it to myself).
   Future<void> share(File file, String name);
 
+  /// The share sheet with several files at once (F-023 export), each with
+  /// its type so Calendar or Contacts can open it.
+  Future<void> shareAll(List<SharedFile> files);
+
   /// The system file picker; a private copy of the picked file, or null.
   Future<File?> pick();
 }
+
+/// A file for [BackupFiles.shareAll]: where it is, the name it travels
+/// under and its type (`text/calendar`, …).
+typedef SharedFile = ({File file, String name, String mimeType});
 
 /// Android: `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT` in
 /// `MainActivity.kt`; iOS: `UIDocumentPickerViewController` in
@@ -64,6 +72,22 @@ class ChannelBackupFiles implements BackupFiles {
       );
     } on Object catch (e) {
       AppLogger.error('files: sharing a backup failed', error: e);
+    }
+  }
+
+  @override
+  Future<void> shareAll(List<SharedFile> files) async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            for (final f in files) XFile(f.file.path, mimeType: f.mimeType),
+          ],
+          fileNameOverrides: [for (final f in files) f.name],
+        ),
+      );
+    } on Object catch (e) {
+      AppLogger.error('files: sharing an export failed', error: e);
     }
   }
 

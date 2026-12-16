@@ -47,7 +47,7 @@ class DriftPeopleRepository implements PeopleRepository {
         }
         return where;
       });
-    return query.watch().map((rows) => sortPeople(rows.map(_toDomain)));
+    return query.watch().map((rows) => sortPeople(rows.map(toDomain)));
   }
 
   @override
@@ -55,7 +55,7 @@ class DriftPeopleRepository implements PeopleRepository {
       (_db.select(_people)
             ..where((p) => p.id.equals(id) & p.deletedAt.isNull()))
           .watchSingleOrNull()
-          .map((row) => row == null ? null : _toDomain(row));
+          .map((row) => row == null ? null : toDomain(row));
 
   @override
   Stream<Set<String>> watchLinkedPhoneContactIds() =>
@@ -98,7 +98,7 @@ class DriftPeopleRepository implements PeopleRepository {
             updatedAt: now,
           ),
         );
-    return _toDomain(row);
+    return toDomain(row);
   }
 
   @override
@@ -167,7 +167,8 @@ class DriftPeopleRepository implements PeopleRepository {
   static String _escapeLike(String s) =>
       s.replaceAllMapped(RegExp(r'[\\%_]'), (m) => '\\${m[0]}');
 
-  Person _toDomain(PersonRow r) => Person(
+  /// Row → entity (also read by the F-023 export).
+  static Person toDomain(PersonRow r) => Person(
     id: r.id,
     circleId: r.circleId,
     firstName: r.firstName,

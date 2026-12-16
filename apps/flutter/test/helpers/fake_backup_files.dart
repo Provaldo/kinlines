@@ -13,6 +13,12 @@ class FakeBackupFiles implements BackupFiles {
   final saved = <File>[];
   final shared = <File>[];
 
+  /// The types [shareAll] sent, in order.
+  final sharedTypes = <String>[];
+
+  /// The names [saveAs] was asked for, in order.
+  final savedNames = <String>[];
+
   /// What the "save file" screen answers.
   bool saveSucceeds = true;
 
@@ -27,6 +33,7 @@ class FakeBackupFiles implements BackupFiles {
 
   @override
   Future<bool> saveAs(File file, String name) async {
+    savedNames.add(name);
     if (!saveSucceeds) return false;
     saved.add(file.copySync('${dir.path}/saved-${saved.length}-$name'));
     return true;
@@ -35,6 +42,16 @@ class FakeBackupFiles implements BackupFiles {
   @override
   Future<void> share(File file, String name) async {
     shared.add(file.copySync('${dir.path}/shared-${shared.length}-$name'));
+  }
+
+  @override
+  Future<void> shareAll(List<SharedFile> files) async {
+    for (final f in files) {
+      shared.add(
+        f.file.copySync('${dir.path}/shared-${shared.length}-${f.name}'),
+      );
+    }
+    sharedTypes.addAll([for (final f in files) f.mimeType]);
   }
 
   @override
