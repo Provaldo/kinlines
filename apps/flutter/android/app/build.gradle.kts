@@ -1,8 +1,21 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Release signing (docs/engineering/release-process.md): the Play upload key is read from
+// android/key.properties, which is git-ignored and points at a keystore kept outside the repo.
+// Without it, release builds fall back to the debug key so `flutter run --release` still works;
+// such builds must never be uploaded to a store.
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) FileInputStream(file).use { load(it) }
+}
+val hasUploadKey = keyProperties.getProperty("storeFile") != null
 
 android {
     namespace = "app.kinlines"
@@ -19,8 +32,7 @@ android {
     }
 
     defaultConfig {
-        // Placeholder ID; the final one is chosen with the app name before the first store upload
-        // (docs/engineering/environments.md).
+        // ADR-0026; can never change after the first store release (environments.md).
         applicationId = "app.kinlines"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -53,11 +65,25 @@ android {
         }
     }
 
+    signingConfigs {
+        if (hasUploadKey) {
+            create("upload") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasUploadKey) {
+                signingConfigs.getByName("upload")
+            } else {
+                logger.warn("key.properties not found: release build signed with the DEBUG key (not for a store).")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
