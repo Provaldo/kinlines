@@ -40,7 +40,8 @@ the likely bugs.
   may be the thing failing, and the log must survive it. It holds no personal data, so it needs no encryption. It
   is never in a backup and is erased by Delete all data.
 - **Builds are not obfuscated:** the source is public, and plain frames need no symbol files to read.
-- **Sending:** only when the user taps Send on a preview showing the exact JSON (as BR-USAGE-03). Same sender class,
+- **Sending:** only from Settings → Problem reports, when the user taps Send on a preview showing the exact JSON
+  (as BR-USAGE-03), with an optional comment of the user's own (at most 2 000 characters). Same sender class,
   same signing key and Worker; a new `POST /v1/crashes` endpoint with strict validation, the same rate limits and
   the same 6-month deletion. Sent entries are removed from the phone.
 - **Threat model:** the endpoint is added to usage-api-threat-model.md before it is built (new input, same

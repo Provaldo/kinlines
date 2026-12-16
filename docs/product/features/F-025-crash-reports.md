@@ -13,30 +13,29 @@ decide whether anything about that leaves my phone, and to see exactly what it i
 ## Scope
 **In:**
 - The app records Dart errors on the phone (type + stack frames, never the message; ADR-0028).
-- After a recorded error, the next time the app opens: a card on Reach out, "Kinlines ran into a problem" with
-  **See and send** · **Not now** (`card-crash`, `btn-crash-review`, `btn-crash-dismiss`).
 - **Settings → Problem reports** (`settings-crashes`, `screen-crashes`): how many problems are stored, **See and
   send**, **Delete** (`btn-crashes-review`, `btn-crashes-delete`). "No problems recorded" when empty.
-- **Preview** (`screen-crash-preview`): what it is for, then the exact JSON (collapsed, "Show the exact data", as
-  F-017), **Send** (`btn-crash-send`). Sent entries are removed; a failed send says so and keeps them.
+- **Preview** (`screen-crash-preview`): what it is for, an optional comment ("What were you doing?",
+  `field-crash-comment`, at most 2 000 characters, as F-017), then the exact JSON including the comment (collapsed,
+  "Show the exact data", as F-017), **Send** (`btn-crash-send`). Sent entries are removed; a failed send says so and keeps them.
 - Worker: `POST /v1/crashes` (ADR-0028), format in `docs/engineering/crash-report-format.md`.
 
 **Out:**
 - Sending without the user's tap, or an "always send" setting (could follow if the owner wants it).
 - Native crashes and ANRs (Android vitals, Xcode Organizer).
 - Error messages, screenshots, logs, anything from the database.
-- A comment field (the usage report has one; crash reports could get one later).
+- Telling the user about a problem anywhere else (no card, banner or notification; owner, 2026-12-16).
 
 ## UX
-- The card appears on Reach out above the list, once per new problem; **Not now** hides it until another problem
-  is recorded. It never appears during the tour or while the lock is shown.
+- Problems are only listed under **Settings → Problem reports** (owner, 2026-12-16); the row's subtitle says how
+  many are stored ("2 problems recorded" / "No problems recorded").
 - The preview says, in plain words: "This sends the kind of error and where in Kinlines' code it happened, the app
-  version and your Android/iOS version. It never includes your people, notes or anything you typed." (en + el)
+  version and your Android/iOS version. It never includes your people, notes or anything you typed, except the comment you write here." (en + el)
 - Send → snackbar "Thanks, the report was sent"; failure → "Couldn't send. Try again later."
 
 ## Data
 No database change: entries live in `crash_log.json` in the app's private support folder (ADR-0028). Not in
-backups; erased by Delete all data. The "card dismissed" marker is in the same file.
+backups; erased by Delete all data. The comment is not stored: it lives on the preview until sent.
 
 ## Business rules
 New, Draft (in `business-rules.md` once approved):
@@ -44,7 +43,8 @@ New, Draft (in `business-rules.md` once approved):
   data).
 - **BR-CRASH-02**: grouping by signature, count, first/last day; at most 20 entries, 90 days.
 - **BR-CRASH-03**: nothing leaves the phone except when the user taps Send on the preview, which shows the exact
-  data (same as BR-USAGE-03); sent entries are removed.
+  data (same as BR-USAGE-03), including the optional comment (the user's own text, at most 2 000 characters);
+  sent entries are removed.
 - **BR-CRASH-04**: the log is not in backups and is erased by Delete all data.
 
 ## Acceptance criteria
@@ -52,23 +52,23 @@ New, Draft (in `business-rules.md` once approved):
   (BR-CRASH-01)
 - [ ] **AC2** — The same error twice gives one entry with count 2; the 21st distinct error drops the oldest; entries
   older than 90 days are gone at start-up. (BR-CRASH-02)
-- [ ] **AC3** — After a recorded error, the Reach out card shows once; Not now hides it until a new error.
-- [ ] **AC4** — See and send opens the preview with the exact JSON; Send posts it to `/v1/crashes`, signed; on
+- [ ] **AC3** — Nothing about problems appears outside Settings → Problem reports, whose row shows how many are
+  stored.
+- [ ] **AC4** — See and send opens the preview; a typed comment appears in the exact JSON; Send posts it to `/v1/crashes`, signed; on
   success the entries are removed; on failure they stay and the user is told. (BR-CRASH-03)
 - [ ] **AC5** — Settings → Problem reports shows the count, sends, and deletes. (BR-CRASH-03)
 - [ ] **AC6** — Delete all data erases the log; a backup never contains it. (BR-CRASH-04)
 - [ ] **AC7** — The Worker accepts a valid signed report, rejects bad format / signature / sizes, rate-limits, and
   deletes reports after 6 months (Vitest).
-- [ ] **AC8** — Card, settings page and preview meet ADR-0013 in light/dark, en/el, 200 % text.
+- [ ] **AC8** — The settings page and preview meet ADR-0013 in light/dark, en/el, 200 % text.
 
 ## Test plan
 - Unit: frame cleaning (app frames kept, others reduced), signature, grouping, limits, JSON format.
-- Widget: card, settings page, preview (fake sender), Delete all data.
+- Widget: settings page, preview with comment (fake sender), Delete all data.
 - Service: Vitest for `/v1/crashes`.
 - Manual QA: `docs/qa/F-025.md`: a debug-only "Make a test crash" in the dev flavor, send from the A55, check D1.
 
-## Open questions
-1. **How the user hears about it:** the Reach out card on next start (proposed), or only Settings → Problem
-   reports?
-2. **An optional comment** ("what were you doing?") on the preview, as in the usage report?
-3. **Retention on the phone:** 20 entries / 90 days OK?
+## Decisions (owner, 2026-12-16)
+1. Problems are listed only under Settings → Problem reports (no Reach out card).
+2. The preview has an optional comment, as the usage report.
+3. Limits on the phone: 20 entries, 90 days.
