@@ -34,6 +34,10 @@ the likely bugs.
   file, line, function; frames outside `package:kinlines` and `dart:` reduced to the package name), app version,
   build, flavor, OS and OS version. The error **message is never kept**: messages can hold user text (a
   `FormatException` repeats its input). No device model, no locale, no time zone, no ids from the database.
+  Keeping the message and showing it on the preview was considered (owner, 2026-12-16) and dropped: messages can
+  carry names and notes (drift's `SqliteException` lists the values of the failing statement), so the log would
+  need the encrypted database instead of a plain file, plus a way to leave messages out and server-side handling
+  of personal data. Not worth it for v1.
 - **Grouping:** one entry per signature (type + top 5 app frames), with a count and first/last day seen. At most 20
   entries; entries older than 90 days are dropped.
 - **Where:** a small JSON file in the app's private support folder, **not** the encrypted database: the database
