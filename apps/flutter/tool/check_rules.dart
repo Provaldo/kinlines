@@ -161,6 +161,18 @@ int _checkNetworkBlocks() {
         r'runtime\.backends\.TransportBackendDiscovery"\s+tools:node="remove"',
   };
   var violations = 0;
+  // ISSUE-024: no Auto Backup / device transfer of the encrypted data.
+  for (final attribute in const [
+    'android:allowBackup="false"',
+    'android:dataExtractionRules="@xml/data_extraction_rules"',
+  ]) {
+    if (!manifest.contains(attribute)) {
+      violations++;
+      print(
+        '$path: [no-auto-backup] <application> needs $attribute (ISSUE-024).',
+      );
+    }
+  }
   for (final entry in blocks.entries) {
     if (!RegExp(entry.value).hasMatch(manifest)) {
       violations++;

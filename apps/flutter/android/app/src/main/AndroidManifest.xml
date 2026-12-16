@@ -11,7 +11,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Contacts import (F-010, ADR-0016): read-only; WRITE_CONTACTS is never requested. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- ISSUE-024: no Android Auto Backup or device-to-device copy (allowBackup up to Android 11,
+         dataExtractionRules from 12). Checked by tool/check_rules.dart. -->
     <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

@@ -19,7 +19,7 @@ The app holds sensitive data about the user **and about third parties** who neve
 | Threat | Mitigation |
 |---|---|
 | Lost/stolen unlocked phone | App lock, hidden recents preview |
-| Device backup extraction | Encrypted DB; key in hardware-backed keystore |
+| Device backup extraction | Encrypted DB; key in hardware-backed keystore; Android Auto Backup and device transfer off (ISSUE-024): moving phones uses Kinlines' own backup |
 | Backup file found / leaked | Encrypted with the user's password (SQLCipher KDF); password never stored |
 | Wrong backup restored over real data | Merge by default; Replace only after typing a confirmation word (BR-BACKUP-04) |
 | PIN guessing | Growing waits after 5 wrong tries, kept across restarts (BR-LOCK-04) |
