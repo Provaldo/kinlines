@@ -1,6 +1,6 @@
 # F-023 — Export
 
-- **Status:** In progress (built 2026-12-16; phone checks in [qa/F-023.md](../../qa/F-023.md) open)
+- **Status:** Done (owner phone check on the A55, 2026-12-16; [qa/F-023.md](../../qa/F-023.md))
   Approved by the owner 2026-12-13 (decisions and every proposal accepted).
 - **Milestone:** M10
 - **Personas:** P1, P2
