@@ -1,6 +1,6 @@
 # F-025 — Crash reports
 
-- **Status:** In progress (approved by the owner 2026-12-16; built, waiting for the phone check)
+- **Status:** Done (owner A55 check 2026-12-17, `docs/qa/F-025.md`)
 - **Milestone:** M9 (release; store readiness checklist)
 - **Personas:** P1 (and the friends test)
 - **Related:** ADR-0028, ADR-0024 (endpoint, install key), F-017 (usage reports, preview), F-012 (lock), F-013
@@ -48,19 +48,19 @@ New, Approved (in `business-rules.md`):
 - **BR-CRASH-04**: the log is not in backups and is erased by Delete all data.
 
 ## Acceptance criteria
-- [ ] **AC1** — Given a Dart error, the log has one entry with its type and frames, and no message text.
+- [x] **AC1** — Given a Dart error, the log has one entry with its type and frames, and no message text.
   (BR-CRASH-01)
-- [ ] **AC2** — The same error twice gives one entry with count 2; the 21st distinct error drops the oldest; entries
+- [x] **AC2** — The same error twice gives one entry with count 2; the 21st distinct error drops the oldest; entries
   older than 90 days are gone at start-up. (BR-CRASH-02)
-- [ ] **AC3** — Nothing about problems appears outside Settings → Problem reports, whose row shows how many are
+- [x] **AC3** — Nothing about problems appears outside Settings → Problem reports, whose row shows how many are
   stored (in its (i) dialog, like every Settings row's state, polish #16).
-- [ ] **AC4** — See and send opens the preview; a typed comment appears in the exact JSON; Send posts it to `/v1/crashes`, signed; on
+- [x] **AC4** — See and send opens the preview; a typed comment appears in the exact JSON; Send posts it to `/v1/crashes`, signed; on
   success the entries are removed; on failure they stay and the user is told. (BR-CRASH-03)
-- [ ] **AC5** — Settings → Problem reports shows the count, sends, and deletes. (BR-CRASH-03)
-- [ ] **AC6** — Delete all data erases the log; a backup never contains it. (BR-CRASH-04)
-- [ ] **AC7** — The Worker accepts a valid signed report, rejects bad format / signature / sizes, rate-limits, and
+- [x] **AC5** — Settings → Problem reports shows the count, sends, and deletes. (BR-CRASH-03)
+- [x] **AC6** — Delete all data erases the log; a backup never contains it. (BR-CRASH-04)
+- [x] **AC7** — The Worker accepts a valid signed report, rejects bad format / signature / sizes, rate-limits, and
   deletes reports after 6 months (Vitest).
-- [ ] **AC8** — The settings page and preview meet ADR-0013 in light/dark, en/el, 200 % text.
+- [x] **AC8** — The settings page and preview meet ADR-0013 in light/dark, en/el, 200 % text.
 
 ## Test plan
 - Unit: frame cleaning (app frames kept, others reduced), signature, grouping, limits, JSON format.
