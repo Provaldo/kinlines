@@ -101,10 +101,15 @@ Kinlines is made by an independent developer. Questions or ideas: provaldo.code@
 ## Graphics (Play)
 | Asset | Size | Status |
 |---|---|---|
-| App icon | 512 × 512 PNG, 32-bit, no transparency needed | from `shared/brand/kinlines-icon.svg` |
-| Feature graphic | 1024 × 500 PNG/JPEG, no transparency | to make: logo + "Keep your lifelines strong." |
-| Phone screenshots | 2–8, 9:16, at least 1080 × 1920 for promotion | to make (the README ones are 1080 × 2400, too tall for Play, and predate the rename) |
+| App icon | 512 × 512 PNG, 32-bit, no transparency needed | ✅ `shared/brand/store/play-icon-512.png` |
+| Feature graphic | 1024 × 500 PNG/JPEG, no transparency | ✅ `shared/brand/store/play-feature-graphic.png` |
+| Phone screenshots | 2–8, 9:16, at least 1080 × 1920 for promotion | ✅ `shared/brand/store/screenshots/en/` (8), `el/` (7), 1080 × 1920 |
 
-Screenshots plan (en, then el): Reach out with reasons · a person (notes, dates, gift ideas) · Upcoming calendar ·
-Plan your week · My card / QR exchange · Privacy (app lock + backup) · Greek, dark. Sample data from the tour
-(fictional people), never real contacts.
+Screenshots, in upload order: 01 Reach out · 02 a person · 03 People · 04 Upcoming calendar · 05 Plan your week ·
+06 My card / QR (English only) · 07 Security (app lock) · 08 Upcoming in dark mode. Upload `en/` to the en-US
+listing and `el/` to el-GR.
+
+How they were made (to redo them after UI changes): dev build on the Pixel 8 emulator, `adb shell wm size 1080x1920`,
+demo-mode status bar (9:41, full battery, Wi-Fi), Settings → Developer → *Add screenshot sample* on a fresh install
+(invented people, fake numbers; app language chosen first, so the Greek run gets Greek people), then
+`adb exec-out screencap -p`. Never real contacts.
