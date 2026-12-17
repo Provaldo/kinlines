@@ -175,7 +175,7 @@ class _Card extends ConsumerWidget {
           ),
           GoalReason(:final status) => (
             null,
-            context.statusText(status)!,
+            context.statusDetail(status) ?? '',
             badgeOf(status),
           ),
         },

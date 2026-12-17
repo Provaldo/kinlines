@@ -67,8 +67,11 @@ class PersonReasonLine extends StatelessWidget {
         children: [
           if (badge != null) ...[
             badge!,
-            const SizedBox(width: AppSpacing.sm),
-            Flexible(child: Text(label, style: text.bodySmall)),
+            // Empty: the badge says it all (e.g. "Due today").
+            if (label.isNotEmpty) ...[
+              const SizedBox(width: AppSpacing.sm),
+              Flexible(child: Text(label, style: text.bodySmall)),
+            ],
           ] else ...[
             Icon(icon, size: AppSizes.iconSm),
             const SizedBox(width: AppSpacing.sm),

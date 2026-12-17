@@ -39,7 +39,7 @@ class ContactGoalRow extends ConsumerWidget {
             GoalSource.none => l10n.goal_none,
           };
     final badge = badgeOf(s.status);
-    final statusText = context.statusText(s.status);
+    final statusText = context.statusDetail(s.status);
 
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -72,19 +72,21 @@ class ContactGoalRow extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   Text(line, style: Theme.of(context).textTheme.bodyMedium),
-                  if (badge != null && statusText != null) ...[
+                  if (badge != null) ...[
                     const SizedBox(height: AppSpacing.xxs),
                     Row(
                       children: [
                         StatusBadge(badge),
-                        const SizedBox(width: AppSpacing.sm),
-                        Flexible(
-                          child: Text(
-                            statusText,
-                            key: const Key('person-goal-status'),
-                            style: Theme.of(context).textTheme.bodySmall,
+                        if (statusText != null) ...[
+                          const SizedBox(width: AppSpacing.sm),
+                          Flexible(
+                            child: Text(
+                              statusText,
+                              key: const Key('person-goal-status'),
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ],

@@ -4658,5 +4658,14 @@
         "type": "String"
       }
     }
+  },
+  "status_overdueFor": "{days, plural, =1{for 1 day} other{for {days} days}}",
+  "@status_overdueFor": {
+    "description": "Next to the Waiting badge: how long (no repeat of the word Waiting).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }
