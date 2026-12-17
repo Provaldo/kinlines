@@ -214,8 +214,8 @@ the user can get wrong, nothing extra to host. Its one real risk is T15, so the 
 one send-only class with one address, which is easy to show and audit in place of "no `INTERNET`".
 
 ## Privacy and legal
-- The privacy policy (M9) must say: what a report contains, that it goes to Cloudflare (US company, EU data
-  centres not guaranteed on the free plan), that the IP is seen but not stored, how long reports are kept, and how
+- The privacy policy (M9) must say: what a report contains, that it goes to Cloudflare (US company; the D1 database has EU jurisdiction, checked
+  2026-12-17), that the IP is seen but not stored, how long reports are kept, and how
   to ask for a report to be deleted (by report id, shown on the preview).
 - Legal basis: consent (the user taps Send after seeing the data). The wording on the screens changes: "your
   address shows as the sender" goes away; "anonymous" still needs care because of the report id (keep "nothing about

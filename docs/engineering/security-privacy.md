@@ -33,4 +33,6 @@ The app holds sensitive data about the user **and about third parties** who neve
 ## Compliance notes
 GDPR: the user is the data controller for their own notes (household exemption for personal use). As the app
 publisher we process only usage reports the user chose to send (ADR-0024): counts, answers, a comment, a random id;
-kept 6 months; the privacy policy (M9) says so. Revisit with legal care before adding sync.
+kept 6 months; and crash reports the user chose to send (ADR-0028). The privacy policy says so:
+`site/privacy/index.html` (en) and `site/el/privacy/index.html` (el), at https://provaldo.github.io/kinlines/privacy/.
+A change to what is sent or kept updates both pages (new date) in the same PR. Revisit with legal care before adding sync.
