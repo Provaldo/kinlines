@@ -9,6 +9,8 @@ import 'package:kinlines/features/facts/domain/facts_repository.dart';
 import 'package:kinlines/features/follow_ups/domain/follow_up.dart';
 import 'package:kinlines/features/follow_ups/domain/follow_ups_repository.dart';
 import 'package:kinlines/features/gift_ideas/domain/gift_ideas_repository.dart';
+import 'package:kinlines/features/goals/domain/goal_rules.dart';
+import 'package:kinlines/features/goals/domain/goals_repository.dart';
 import 'package:kinlines/features/interactions/domain/interaction.dart';
 import 'package:kinlines/features/interactions/domain/interactions_repository.dart';
 import 'package:kinlines/features/people/domain/people_repository.dart';
@@ -25,6 +27,7 @@ class ScreenshotRepositories {
     required this.followUps,
     required this.giftIdeas,
     required this.contactMethods,
+    required this.goals,
   });
 
   final CirclesRepository circles;
@@ -35,6 +38,7 @@ class ScreenshotRepositories {
   final FollowUpsRepository followUps;
   final GiftIdeasRepository giftIdeas;
   final ContactMethodsRepository contactMethods;
+  final GoalsRepository goals;
 }
 
 /// One invented person for the store screenshots (M9, store-listing.md).
@@ -155,6 +159,16 @@ Future<int> seedScreenshotSample(
       if (s.whatsapp)
         ContactMethodDraft(kind: ContactKind.whatsapp, value: phone),
     ]);
+    // Call and message as their preferred ways, so the cards show the
+    // quick action buttons (F-008, F-011).
+    if (s.whatsapp) {
+      if (defaultGoals[s.circle] case final goal?) {
+        await repos.goals.setPersonGoal(
+          person.id,
+          goal.copyWith(preferredMedia: const [Medium.call, Medium.message]),
+        );
+      }
+    }
   }
   return samples.length;
 }

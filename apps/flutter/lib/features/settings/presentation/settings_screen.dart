@@ -18,6 +18,7 @@ import 'package:kinlines/features/dates/presentation/dates_controller.dart';
 import 'package:kinlines/features/facts/presentation/facts_controller.dart';
 import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
 import 'package:kinlines/features/gift_ideas/presentation/gift_ideas_controller.dart';
+import 'package:kinlines/features/goals/presentation/goals_controller.dart';
 import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
 import 'package:kinlines/features/people/data/fake_people_seed.dart';
 import 'package:kinlines/features/people/data/people_providers.dart';
@@ -239,6 +240,7 @@ class SettingsScreen extends ConsumerWidget {
         followUps: ref.read(followUpsRepositoryProvider),
         giftIdeas: ref.read(giftIdeasRepositoryProvider),
         contactMethods: ref.read(contactMethodsRepositoryProvider),
+        goals: ref.read(goalsRepositoryProvider),
       ),
       now: ref.read(clockProvider).now(),
       greek: greek,
