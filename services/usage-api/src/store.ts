@@ -1,9 +1,15 @@
 // Storage behind an interface, so the handler is tested without D1. Parameterised queries only (T5).
 import type { CommentFlag } from './comment';
+import type { CrashReport } from './crashes';
 import type { Report } from './validate';
 
 export interface ReportRow {
   report: Report;
+  flags: CommentFlag[];
+}
+
+export interface CrashRow {
+  report: CrashReport;
   flags: CommentFlag[];
 }
 
@@ -18,6 +24,10 @@ export interface Store {
   rowsToday(): Promise<number>;
   /** Insert, or replace the same (report, until). */
   putReport(row: ReportRow): Promise<void>;
+  /** F-025: crash reports received since 00:00 UTC today, all installs or one. */
+  crashesToday(report?: string): Promise<number>;
+  /** F-025: always a new row (each send is its own report). */
+  putCrash(row: CrashRow): Promise<void>;
   /** Retention (Q4): rows older than 6 months, then installs with no rows left. */
   deleteExpired(): Promise<void>;
 }
@@ -60,11 +70,32 @@ export class D1Store implements Store {
       .run();
   }
 
+  async crashesToday(report?: string): Promise<number> {
+    const sql = "SELECT COUNT(*) AS n FROM crash_reports WHERE received_at >= date('now')";
+    const row = await (report === undefined
+      ? this.db.prepare(sql)
+      : this.db.prepare(`${sql} AND report = ?`).bind(report)
+    ).first<{ n: number }>();
+    return row?.n ?? 0;
+  }
+
+  async putCrash({ report, flags }: CrashRow): Promise<void> {
+    await this.db
+      .prepare(
+        `INSERT INTO crash_reports (report, sent, app, flavor, platform, os, body, flags)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(report.report, report.sent, report.app, report.flavor, report.platform, report.os, JSON.stringify(report), flags.join(','))
+      .run();
+  }
+
   async deleteExpired(): Promise<void> {
     await this.db.batch([
       this.db.prepare("DELETE FROM reports WHERE received_at < datetime('now', '-6 months')"),
+      this.db.prepare("DELETE FROM crash_reports WHERE received_at < datetime('now', '-6 months')"),
       this.db.prepare(
-        "DELETE FROM installs WHERE created_at < datetime('now', '-6 months') AND report NOT IN (SELECT report FROM reports)",
+        `DELETE FROM installs WHERE created_at < datetime('now', '-6 months')
+           AND report NOT IN (SELECT report FROM reports) AND report NOT IN (SELECT report FROM crash_reports)`,
       ),
     ]);
   }

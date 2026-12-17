@@ -12,6 +12,8 @@ import 'package:kinlines/core/platform/platform_providers.dart';
 import 'package:kinlines/core/platform/privacy_screen.dart';
 import 'package:kinlines/core/platform/secret_store.dart';
 import 'package:kinlines/core/platform/sharer.dart';
+import 'package:kinlines/features/crashes/data/crash_log.dart';
+import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +31,7 @@ List<Override> tourPlatformOverrides() => [
   privacyScreenProvider.overrideWithValue(const _NoPrivacyScreen()),
   secretStoreProvider.overrideWithValue(_MemorySecretStore()),
   notificationServiceProvider.overrideWithValue(const _NoNotifications()),
+  crashLogProvider.overrideWithValue(const CrashLog.none()),
 ];
 
 class _NoLauncher implements Launcher {

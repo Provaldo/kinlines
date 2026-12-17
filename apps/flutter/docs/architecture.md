@@ -31,6 +31,7 @@ lib/
    ├─ goals/
    ├─ reach_out/                     # (M5)
    ├─ backup/                        # F-013 BackupEngine (SQLCipher ATTACH: export, merge, replace), BackupService, Backup & data / restore / typed-confirm screens
+   ├─ crashes/                       # F-025 crash reports (ADR-0028): frame cleaning, grouping, limits, report JSON in domain/; CrashLog (JSON file in the support folder, sync IO) + CrashRecorder (hooked up in bootstrap) in data/; Problem reports screen
    ├─ export/                        # F-023 export: pure encoders (iCalendar, CSV) + selection rules in domain/; ExportReader (rows, reusing the repositories' static `toDomain` mappers) + ExportService (files in the backup work folder) in data/; Export screen
    ├─ app_lock/                      # F-012 lock settings, PIN hash, AppLock controller, AppLockGate (in MaterialApp.router's builder), lock / set-PIN / Security screens
    ├─ usage/                        # F-017 on-device usage counts (ADR-0023): UsageKey list, repository, UsageListener, Your usage

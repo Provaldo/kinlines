@@ -1,4 +1,4 @@
-// Circles usage API (ADR-0024): receives usage reports, nothing else. No read endpoint (T10).
+// Kinlines usage API (ADR-0024, ADR-0028): receives usage and crash reports, nothing else. No read endpoint (T10).
 import { handleRequest, type Limiter } from './handler';
 import { D1Store } from './store';
 

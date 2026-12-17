@@ -77,12 +77,23 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
       ),
     );
     final sender = ref.read(usageSenderProvider);
+    final l10n = context.l10n;
     final sent = await showGuardedSheet<bool>(
       context: context,
-      builder: (_) => _PreviewSheet(
+      builder: (_) => ReportPreviewSheet(
+        id: 'usage',
+        texts: ReportPreviewTexts(
+          title: l10n.preview_title,
+          notes: [l10n.preview_note, l10n.usage_countsOnly],
+          showData: l10n.preview_showData,
+          notSent: l10n.preview_notSent,
+          send: l10n.preview_send,
+          sending: l10n.preview_sending,
+          cancel: l10n.common_cancel,
+        ),
         summary: summary,
-        data: data,
-        send: () async =>
+        data: (_) => data,
+        send: (data) async =>
             await sender.send(utf8.encode(data)) == UsageSendResult.sent,
       ),
     );
@@ -638,144 +649,6 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
               variant: AppButtonVariant.text,
               expand: true,
               onPressed: () => Navigator.of(context).pop(false),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// BR-USAGE-03, F-017 change 7: a readable summary, the exact data that is
-/// sent, then Send / Cancel. Send stays here while sending; it closes the
-/// sheet (true) only when the report was stored, else says so and lets the
-/// user try again. Nothing is retried by itself.
-class _PreviewSheet extends StatefulWidget {
-  const new({required this.summary, required this.data, required this.send});
-
-  /// In the app's language, for the user.
-  final String summary;
-
-  /// Exactly what is sent.
-  final String data;
-
-  /// Sends [data]; true when the server stored it.
-  final Future<bool> Function() send;
-
-  @override
-  State<_PreviewSheet> createState() => _PreviewSheetState();
-}
-
-class _PreviewSheetState extends State<_PreviewSheet> {
-  var _sending = false;
-  var _failed = false;
-
-  Future<void> _send() async {
-    setState(() {
-      _sending = true;
-      _failed = false;
-    });
-    final sent = await widget.send();
-    if (!mounted) return;
-    if (sent) {
-      Navigator.of(context).pop(true);
-      return;
-    }
-    setState(() {
-      _sending = false;
-      _failed = true;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final muted = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    return TestId(
-      'sheet-usage-preview',
-      child: SingleChildScrollView(
-        padding: sheetInsets(context) + const EdgeInsets.all(AppSpacing.xl),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                l10n.preview_title,
-                style: theme.textTheme.titleLarge,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(l10n.preview_note, style: muted),
-            const SizedBox(height: AppSpacing.xs),
-            Text(l10n.usage_countsOnly, style: muted),
-            const SizedBox(height: AppSpacing.lg),
-            AppCard(
-              testId: 'usage-preview-text',
-              child: SelectableText(widget.summary),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            TestId(
-              'usage-preview-data',
-              child: ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text(l10n.preview_showData),
-                children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: SelectableText(
-                      widget.data,
-                      key: const Key('usage-preview-json'),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            if (_failed) ...[
-              Semantics(
-                liveRegion: true,
-                child: Row(
-                  key: const Key('usage-not-sent'),
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.cloud_off_rounded,
-                      color: theme.colorScheme.error,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        l10n.preview_notSent,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-            ],
-            AppButton(
-              testId: 'btn-usage-send',
-              label: l10n.preview_send,
-              semanticLabel: _sending ? l10n.preview_sending : null,
-              icon: Icons.send_rounded,
-              isLoading: _sending,
-              expand: true,
-              onPressed: _send,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            AppButton(
-              testId: 'btn-usage-send-cancel',
-              label: l10n.common_cancel,
-              variant: AppButtonVariant.text,
-              expand: true,
-              onPressed: _sending ? null : () => Navigator.of(context).pop(),
             ),
           ],
         ),

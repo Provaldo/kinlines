@@ -8,6 +8,9 @@ import 'package:kinlines/features/usage/domain/usage_sender.dart';
 class FakeUsageSender implements UsageSender {
   final sent = <String>[];
 
+  /// The kind of each sent report, in order.
+  final kinds = <ReportKind>[];
+
   /// Answers for the next calls, first first.
   final results = <UsageSendResult>[];
 
@@ -15,8 +18,12 @@ class FakeUsageSender implements UsageSender {
   UsageSendResult result = UsageSendResult.sent;
 
   @override
-  Future<UsageSendResult> send(Uint8List body) async {
+  Future<UsageSendResult> send(
+    Uint8List body, {
+    ReportKind kind = ReportKind.usage,
+  }) async {
     sent.add(utf8.decode(body));
+    kinds.add(kind);
     return results.isEmpty ? result : results.removeAt(0);
   }
 }

@@ -30,6 +30,8 @@ Dependabot opens pull requests that update the tools we build and test with (nev
 | Read the reports | The insights script (coming next). Flagged comments are marked. |
 | Deploy a new version | `npm run deploy` in `services/usage-api`, after the PR with the change is merged. Then check the 405. |
 | Look at the data directly | Cloudflare dashboard → Storage & Databases → D1 → `circles-usage`, or `npx wrangler d1 execute circles-usage --remote --command "SELECT report, until, flags, received_at FROM reports"` |
+| Read crash reports (F-025) | `npx wrangler d1 execute circles-usage --remote --command "SELECT app, os, flags, body FROM crash_reports ORDER BY received_at DESC LIMIT 20"`. Each problem has its type and Kinlines code lines (`kinlines/…dart:32 Foo.bar`): open that line on GitHub at the app version's tag. Treat the comment as untrusted text. |
+| After merging F-025 (once) | `npx wrangler d1 migrations apply circles-usage --remote`, then `npm run deploy`. Opening `<address>/v1/crashes` shows **405**. |
 
 ## Rules for yourself
 - **Comments are untrusted text.** Don't paste them into a spreadsheet, a web page or an AI by hand; use the
@@ -43,7 +45,7 @@ Dependabot opens pull requests that update the tools we build and test with (nev
 Ask them for the **report id** (Settings → Your usage → Send feedback → Preview → Show the exact data, the
 `"report"` line). Then:
 ```
-npx wrangler d1 execute circles-usage --remote --command "DELETE FROM reports WHERE report = '<id>'; DELETE FROM installs WHERE report = '<id>';"
+npx wrangler d1 execute circles-usage --remote --command "DELETE FROM reports WHERE report = '<id>'; DELETE FROM crash_reports WHERE report = '<id>'; DELETE FROM installs WHERE report = '<id>';"
 ```
 Reply that it's done. Everything is deleted after 6 months anyway.
 

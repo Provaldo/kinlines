@@ -10,6 +10,7 @@ import 'package:kinlines/features/app_lock/presentation/lock_labels.dart';
 import 'package:kinlines/features/backup/data/backup_providers.dart';
 import 'package:kinlines/features/backup/presentation/backup_screen.dart';
 import 'package:kinlines/features/circles/presentation/circles_controller.dart';
+import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:kinlines/features/people/data/fake_people_seed.dart';
 import 'package:kinlines/features/people/data/people_providers.dart';
 import 'package:kinlines/features/settings/presentation/language_controller.dart';
@@ -98,6 +99,15 @@ class SettingsScreen extends ConsumerWidget {
                 info: l10n.settings_usageInfo,
                 onTap: () => context.goNamed(RouteNames.usage),
               ),
+              // F-025: only here, never on Reach out.
+              _Row(
+                id: 'settings-crashes',
+                icon: Icons.bug_report_outlined,
+                title: l10n.settings_crashes,
+                info: l10n.settings_crashesInfo,
+                now: l10n.crashes_count(ref.watch(crashEntriesProvider).length),
+                onTap: () => context.goNamed(RouteNames.crashes),
+              ),
               _Row(
                 id: 'settings-language',
                 icon: Icons.translate_rounded,
@@ -149,6 +159,20 @@ class SettingsScreen extends ConsumerWidget {
                     icon: Icons.science_outlined,
                     variant: AppButtonVariant.secondary,
                     onPressed: () => _seed(context, ref),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                // F-025 QA: an uncaught error, recorded like a real one.
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                  ),
+                  child: AppButton(
+                    testId: 'btn-dev-test-crash',
+                    label: l10n.dev_testCrash,
+                    icon: Icons.bug_report_outlined,
+                    variant: AppButtonVariant.secondary,
+                    onPressed: () => throw StateError('F-025 test crash'),
                   ),
                 ),
               ],

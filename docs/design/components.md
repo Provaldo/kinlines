@@ -22,6 +22,7 @@ names and the same **test identifiers** (used by widget tests and Maestro). Add 
 | `AppCard` | Surface container; selectable option card with accent outline | plain, tappable, selected | `card-<name>` | ✅ |
 | `AppFilterChip` | Neutral single-select filter (All, Favorites, Archived) | selected, unselected, icon | `filter-<name>` | ✅ |
 | `SectionHeader` | Grouping headers | with action | — | ✅ |
+| `ReportPreviewSheet` | "Before you send": notes, an optional summary and comment, the exact data (collapsed), Send / Cancel; stays open while sending and says when it couldn't (usage F-017, crash reports F-025; BR-USAGE-03, BR-CRASH-03) | with / without summary, with / without comment; sending, not sent | `sheet-<id>-preview`, `<id>-preview-text`, `field-<id>-comment`, `<id>-preview-data` (`<id>-preview-json`), `<id>-not-sent`, `btn-<id>-send`, `btn-<id>-send-cancel` | ✅ |
 | `FileReadySheet` | "Your … is ready" bottom sheet: Save to device · Share (· Cancel), for files the app made (backups F-013, exports F-023; ADR-0021) | with / without Cancel | `sheet-<id>-ready`, `btn-<id>-save`, `btn-<id>-share`, `btn-<id>-cancel` | ✅ |
 | `LetterBar` | A–Z bar on the right of a people list (BR-PERSON-09): tap or drag; the letter shows big next to the finger (`AppSizes.letterBubble`); one "Jump to letter" screen-reader control. Width `AppSizes.letterBar`. Used through `LetteredListView` (People, person picker) | idle, dragging | `letter-bar`, `letter-bar-bubble` | ✅ |
 

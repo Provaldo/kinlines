@@ -1,5 +1,5 @@
 import type { CommentFlag } from '../src/comment';
-import type { ReportRow, Store } from '../src/store';
+import type { CrashRow, ReportRow, Store } from '../src/store';
 import type { Report } from '../src/validate';
 
 /** The example from usage-report-format.md: the contract both sides follow. */
@@ -61,10 +61,10 @@ export async function makeInstallKey() {
 export async function signedRequest(
   report: unknown,
   key: { publicKey: string; sign(body: Uint8Array): Promise<string> },
-  init: { headers?: Record<string, string>; body?: Uint8Array } = {},
+  init: { headers?: Record<string, string>; body?: Uint8Array; path?: string } = {},
 ): Promise<Request> {
   const body = init.body ?? new TextEncoder().encode(JSON.stringify(report));
-  return new Request('https://usage.example/v1/reports', {
+  return new Request(`https://usage.example${init.path ?? '/v1/reports'}`, {
     method: 'POST',
     body,
     headers: {
@@ -97,5 +97,43 @@ export class MemoryStore implements Store {
   async putReport({ report, flags }: ReportRow) {
     this.rows.set(`${report.report}/${report.until}`, { report, flags, today: true });
   }
+  crashes: CrashRow[] = [];
+  async crashesToday(report?: string) {
+    return this.crashes.filter((c) => report === undefined || c.report.report === report).length;
+  }
+  async putCrash(row: CrashRow) {
+    this.crashes.push(row);
+  }
   async deleteExpired() {}
+}
+
+/** The example from crash-report-format.md. */
+export function exampleCrashReport(): Record<string, unknown> {
+  return {
+    format: 1,
+    report: '3f6d2c1e-8a4b-4f0e-9a51-2b7d8c9e0f12',
+    app: '0.1.0 (1)',
+    flavor: 'prod',
+    platform: 'android',
+    os: 'Android 16 (API 36)',
+    sent: '2026-12-16',
+    problems: [
+      {
+        type: 'StateError',
+        count: 2,
+        first: '2026-12-10',
+        last: '2026-12-12',
+        app: '0.1.0 (1)',
+        frames: [
+          'kinlines/features/dates/domain/important_date.dart:32 StoredDate.parse',
+          'kinlines/features/dates/data/drift_dates_repository.dart:104 DriftDatesRepository.toDomain',
+          'dart:_internal',
+          'dart:async',
+          'package:flutter',
+          '?',
+        ],
+      },
+    ],
+    comment: 'I was adding a birthday',
+  };
 }

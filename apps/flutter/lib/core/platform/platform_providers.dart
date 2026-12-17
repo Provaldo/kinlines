@@ -80,13 +80,19 @@ Future<String?> readSimCountry() async {
 /// and in the shared summary); null when it can't be read. Overridden in
 /// tests.
 @Riverpod(keepAlive: true)
-Future<String?> appVersion(Ref ref) async {
+Future<String?> appVersion(Ref ref) => _deviceString('appVersion');
+
+/// F-025: "Android 16 (API 36)" / "iOS 18.2", or null in tests.
+@Riverpod(keepAlive: true)
+Future<String?> osVersion(Ref ref) => _deviceString('osVersion');
+
+Future<String?> _deviceString(String method) async {
   try {
-    return await _deviceChannel.invokeMethod<String>('appVersion');
+    return await _deviceChannel.invokeMethod<String>(method);
   } on MissingPluginException {
     return null;
   } on PlatformException catch (e) {
-    AppLogger.error('device: app version lookup failed', error: e);
+    AppLogger.error('device: $method lookup failed', error: e);
     return null;
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +14,8 @@ import 'package:kinlines/features/backup/data/backup_providers.dart';
 import 'package:kinlines/features/circles/data/circles_providers.dart';
 import 'package:kinlines/features/contact_exchange/presentation/my_cards_controller.dart';
 import 'package:kinlines/features/contact_methods/presentation/contact_methods_controller.dart';
+import 'package:kinlines/features/crashes/data/crash_log.dart';
+import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:kinlines/features/dates/presentation/dates_controller.dart';
 import 'package:kinlines/features/export/data/export_providers.dart';
 import 'package:kinlines/features/export/domain/export_rules.dart';
@@ -93,6 +97,9 @@ Future<void> pumpCirclesApp(
   /// What Export reads (F-023); empty by default.
   ExportData? exportData,
 
+  /// The crash log (F-025); an empty one in a temporary folder by default.
+  CrashLog? crashLog,
+
   /// Pins "now" (AC12: dates use the injected clock).
   DateTime? now,
 
@@ -168,6 +175,7 @@ Future<void> pumpCirclesApp(
         usageRepositoryProvider.overrideWithValue(
           usage ?? FakeUsageRepository(),
         ),
+        crashLogProvider.overrideWithValue(crashLog ?? _tempCrashLog()),
         exportDataProvider.overrideWith(
           (ref) async => exportData ?? const ExportData(),
         ),
@@ -186,4 +194,11 @@ Future<void> pumpCirclesApp(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// An empty crash log, removed after the test (F-025).
+CrashLog _tempCrashLog() {
+  final dir = Directory.systemTemp.createTempSync('crash_log');
+  addTearDown(() => dir.deleteSync(recursive: true));
+  return CrashLog(File('${dir.path}/${CrashLog.fileName}'));
 }
