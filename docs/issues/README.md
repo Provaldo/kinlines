@@ -28,3 +28,4 @@ Create from [`_template.md`](_template.md) (or `/log-issue`). Claude checks this
 | [ISSUE-021](ISSUE-021-emulator-network-for-traffic-checks.md) | Emulator network checks: DNS drops out (WARP), `-tcpdump` misses app traffic, low-memory kills | tooling / emulator | Resolved |
 | [ISSUE-022](ISSUE-022-wrangler-dev-leftover-processes-windows.md) | `wrangler dev` hangs after "Ready" on Windows: leftover `workerd` / `node` processes hold the port and local D1 | tooling / usage-api | Resolved |
 | [ISSUE-023](ISSUE-023-ensure-visible-scrolls-the-tab-pager.md) | "Reveal this widget" (`ensureVisible`, caret, screen reader) scrolled the tab pager and switched tabs | ui / flutter | Resolved |
+| [ISSUE-024](ISSUE-024-android-auto-backup-copies-encrypted-db.md) | Android Auto Backup could copy the encrypted database to a new phone without its key | android / db / security | Resolved |
