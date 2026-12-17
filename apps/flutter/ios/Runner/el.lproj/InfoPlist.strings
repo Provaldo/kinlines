@@ -1,0 +1,4 @@
+/* Permission texts shown by iOS (Greek). Keep in step with Info.plist and en.lproj. */
+"NSCameraUsageDescription" = "Το Kinlines χρησιμοποιεί την κάμερα μόνο για να σαρώσει τον κωδικό QR μιας κάρτας επαφής. Τίποτα δεν καταγράφεται ούτε ανεβαίνει.";
+"NSContactsUsageDescription" = "Το Kinlines αντιγράφει τις επαφές που διαλέγεις (ονόματα, αριθμούς, email, γενέθλια) στον κρυπτογραφημένο χώρο του σε αυτό το κινητό. Τίποτα δεν ανεβαίνει.";
+"NSFaceIDUsageDescription" = "Το Kinlines μπορεί να χρησιμοποιεί το Face ID για να ξεκλειδώνει την εφαρμογή, αν ενεργοποιήσεις το κλείδωμα.";
