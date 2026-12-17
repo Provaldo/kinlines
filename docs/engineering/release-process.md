@@ -69,4 +69,4 @@ Production with a staged rollout (10% → 50% → 100%).
 - [ ] Data export + delete-all-data available
 - [ ] Release signing keys stored securely (never in git); Play App Signing enabled (Gradle reads `key.properties`
   since 2026-12-16; the owner creates the upload key, see Android release signing)
-- [ ] Crash reporting configured (opt-in, no PII): ADR-0028 / F-025, on-device log sent by the user (owner, 2026-12-16)
+- [x] Crash reporting configured (opt-in, no PII): ADR-0028 / F-025, on-device log sent by the user (owner, 2026-12-16)
