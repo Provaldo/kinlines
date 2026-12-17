@@ -1,6 +1,6 @@
 # Store listing (M9)
 
-- **Status:** Draft (texts for the owner's review). Title and short description: owner, ADR-0026.
+- **Status:** Approved (owner, 2026-12-17). Title and short description: owner, ADR-0026.
 - **Related:** [positioning](positioning.md), ADR-0026 (name), [privacy policy](https://provaldo.github.io/kinlines/privacy/),
   [store-privacy-answers](../engineering/store-privacy-answers.md), [release-process](../engineering/release-process.md)
 
