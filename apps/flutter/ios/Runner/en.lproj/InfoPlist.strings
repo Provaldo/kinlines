@@ -1,0 +1,4 @@
+/* Permission texts shown by iOS (English). Keep in step with Info.plist and el.lproj. */
+"NSCameraUsageDescription" = "Kinlines uses the camera only to scan a contact card's QR code. Nothing is recorded or uploaded.";
+"NSContactsUsageDescription" = "Kinlines copies the contacts you pick (names, numbers, emails, birthdays) into its encrypted storage on this phone. Nothing is uploaded.";
+"NSFaceIDUsageDescription" = "Kinlines can use Face ID to unlock the app, if you turn on the app lock.";

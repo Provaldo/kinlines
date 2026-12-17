@@ -27,3 +27,42 @@ workflows:
     artifacts:
       - build/ios/iphoneos/*.app
       - /tmp/xcodebuild_logs/*.log
+
+  ios-testflight:
+    name: iOS release → TestFlight
+    # Signed prod build, uploaded to TestFlight (release-process.md, "iOS on Codemagic").
+    # Needs (owner, once): the App Store Connect API key added in Codemagic as the integration named below, and the
+    # app app.kinlines created in App Store Connect. Codemagic fetches or creates the distribution certificate and
+    # App Store profile with that key. Started by hand: Start new build → ios-testflight → main.
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: kinlines-asc
+    environment:
+      flutter: 3.50.1 # keep in step with .github/workflows/ci.yml
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.kinlines
+    working_directory: apps/flutter
+    scripts:
+      - name: Dependencies and generated code
+        script: |
+          flutter pub get
+          flutter gen-l10n
+          dart run build_runner build --delete-conflicting-outputs
+      - name: Signing profiles
+        script: xcode-project use-profiles
+      - name: Build IPA (prod)
+        # Version name from pubspec.yaml; build number from Codemagic's counter, so every upload is higher.
+        script: |
+          flutter build ipa --release -t lib/main_prod.dart \
+            --build-number=$((100 + BUILD_NUMBER)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
