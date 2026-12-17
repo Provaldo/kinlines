@@ -22,6 +22,8 @@ All generated; edit `generate.mjs`, never the outputs.
 - `kinlines-adaptive-foreground.svg`, `kinlines-adaptive-monochrome.svg`: Android 8+ adaptive layers (108 dp; the
   tile drawn over the middle 76 dp) and the Android 13 themed-icon layer.
 - `kinlines-mark-light.svg`: the mark alone for light backgrounds.
+- `store/play-icon-512.png` (square, opaque; Play rounds it) and `store/play-feature-graphic.png` (1024 × 500: the
+  mark, "Kinlines" and the tagline in Manrope, the app's font): Play listing graphics (store-listing.md).
 
 ## Regenerating
 ```

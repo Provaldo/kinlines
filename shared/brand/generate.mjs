@@ -6,7 +6,7 @@
 // PNGs are rendered by headless Chrome (or Edge) from the SVGs and encoded here, so no image
 // package is needed. iOS icons are written as opaque RGB (the App Store refuses alpha).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -150,8 +150,25 @@ for (const [name, svg] of Object.entries(svgs)) writeFileSync(join(here, name), 
 console.log(`SVGs: ${Object.keys(svgs).length} written to shared/brand`);
 if (process.argv.includes('--svg-only')) process.exit(0);
 
+// ---- Store graphics (M9, docs/product/store-listing.md) ---------------------------------------
+// Rendered to PNG only (the feature graphic embeds the app's font, Manrope, OFL).
+const manrope = readFileSync(join(app, 'assets/fonts/manrope/Manrope-Variable.ttf')).toString('base64');
+const W = 1024, H = 500;
+/** Play feature graphic: the mark on the left, name and tagline on the right. */
+function featureGraphicSvg() {
+  const s = 0.98;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${mistDef}`
+    + `<clipPath id="fg"><rect width="${W}" height="${H}"/></clipPath>`
+    + `<style>@font-face{font-family:Manrope;src:url(data:font/ttf;base64,${manrope}) format('truetype');font-weight:200 800;}</style></defs>`
+    + `<rect width="${W}" height="${H}" fill="${palette.dark.bg}"/>`
+    + `<g clip-path="url(#fg)"><g transform="translate(20 -2) scale(${s})">${mark('dark')}</g></g>`
+    + `<text x="545" y="236" font-family="Manrope" font-weight="800" font-size="96" fill="#FFFFFF" letter-spacing="-1">Kinlines</text>`
+    + `<text x="549" y="296" font-family="Manrope" font-weight="500" font-size="34" fill="#C9C6E8">Keep your lifelines strong.</text>`
+    + `</svg>`;
+}
+
 // ---- PNG rendering ----------------------------------------------------------------------------
-const jobs = []; // { out, svg, size, opaque }
+const jobs = []; // { out, svg, size | w + h, opaque }
 const androidRes = (flavor) => join(app, `android/app/src/${flavor}/res`);
 const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 for (const [d, m] of Object.entries(densities)) {
@@ -167,6 +184,10 @@ for (const [pt, scales] of ios) for (const s of scales) {
   jobs.push({ out: join(iosDir, `Icon-App-${pt}x${pt}@${s}x.png`), svg: svgs['kinlines-icon.svg'], size: Math.round(pt * s), opaque: true });
 }
 jobs.push({ out: join(here, 'kinlines-icon-1024.png'), svg: svgs['kinlines-icon-rounded.svg'], size: 1024 });
+// Play: a square opaque 512 icon (Play rounds it) and the 1024 x 500 feature graphic.
+jobs.push({ out: join(here, 'store/play-icon-512.png'), svg: svgs['kinlines-icon.svg'], size: 512, opaque: true });
+jobs.push({ out: join(here, 'store/play-feature-graphic.png'), svg: featureGraphicSvg(), w: W, h: H, opaque: true });
+for (const j of jobs) { j.w ??= j.size; j.h ??= j.size; }
 
 function findBrowser() {
   const c = [
@@ -184,16 +205,16 @@ function findBrowser() {
 
 const work = mkdtempSync(join(tmpdir(), 'kinlines-icons-'));
 const page = `<!doctype html><meta charset="utf-8"><body><pre id="out"></pre><script>
-const jobs = ${JSON.stringify(jobs.map((j) => ({ svg: j.svg, size: j.size })))};
+const jobs = ${JSON.stringify(jobs.map((j) => ({ svg: j.svg, w: j.w, h: j.h })))};
 (async () => {
   const res = [];
   for (const j of jobs) {
     const img = new Image();
     img.src = URL.createObjectURL(new Blob([j.svg], { type: 'image/svg+xml' }));
     await img.decode();
-    const c = document.createElement('canvas'); c.width = c.height = j.size;
-    const x = c.getContext('2d'); x.drawImage(img, 0, 0, j.size, j.size);
-    const px = x.getImageData(0, 0, j.size, j.size).data;
+    const c = document.createElement('canvas'); c.width = j.w; c.height = j.h;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, j.w, j.h);
+    const px = x.getImageData(0, 0, j.w, j.h).data;
     let bin = ''; for (let i = 0; i < px.length; i += 0x8000) bin += String.fromCharCode.apply(null, px.subarray(i, i + 0x8000));
     res.push(btoa(bin));
   }
@@ -219,22 +240,22 @@ function chunk(type, data) {
   const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
   return Buffer.concat([len, td, crc]);
 }
-function png(rgba, size, opaque) {
+function png(rgba, w, h, opaque) {
   const ch = opaque ? 3 : 4;
-  const raw = Buffer.alloc(size * (size * ch + 1));
-  for (let y = 0; y < size; y++) {
-    const row = y * (size * ch + 1);
+  const raw = Buffer.alloc(h * (w * ch + 1));
+  for (let y = 0; y < h; y++) {
+    const row = y * (w * ch + 1);
     raw[row] = 0;
-    for (let x = 0; x < size; x++) for (let c = 0; c < ch; c++) raw[row + 1 + x * ch + c] = rgba[(y * size + x) * 4 + c];
+    for (let x = 0; x < w; x++) for (let c = 0; c < ch; c++) raw[row + 1 + x * ch + c] = rgba[(y * w + x) * 4 + c];
   }
   const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(size, 0); ihdr.writeUInt32BE(size, 4);
+  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4);
   ihdr[8] = 8; ihdr[9] = opaque ? 2 : 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
 jobs.forEach((j, n) => {
   mkdirSync(dirname(j.out), { recursive: true });
-  writeFileSync(j.out, png(Buffer.from(pixels[n], 'base64'), j.size, !!j.opaque));
+  writeFileSync(j.out, png(Buffer.from(pixels[n], 'base64'), j.w, j.h, !!j.opaque));
 });
-console.log(`PNGs: ${jobs.length} written (Android main + dev, iOS AppIcon, shared/brand/kinlines-icon-1024.png)`);
+console.log(`PNGs: ${jobs.length} written (Android main + dev, iOS AppIcon, shared/brand/kinlines-icon-1024.png, shared/brand/store)`);
