@@ -125,7 +125,12 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: card, matching: find.text('Waiting · 3 days')),
+      find.descendant(of: card, matching: find.text('for 3 days')),
+      findsOneWidget,
+    );
+    // The badge says Waiting; the text doesn't repeat it (polish).
+    expect(
+      find.descendant(of: card, matching: find.textContaining('Waiting')),
       findsOneWidget,
     );
   });
