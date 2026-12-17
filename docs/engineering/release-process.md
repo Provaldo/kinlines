@@ -49,7 +49,7 @@ Pipelines live in `/codemagic.yaml` (ADR-0005).
 | Workflow | Needs | What it does |
 |---|---|---|
 | `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point, **started by hand** (Start new build → `main`) when a change touches native iOS code and before each TestFlight upload. Proves the Swift glue, plugins and the SQLCipher hook compile. First green run: 2026-11-25. Codemagic reports the result to GitHub (GitHub App). |
-| `ios-testflight` | Apple Developer Program, the app in App Store Connect, the App Store Connect API key in Codemagic (integration `kinlines-asc`) | Signed prod build (`lib/main_prod.dart`, bundle ID `app.kinlines`) → TestFlight. Started by hand. Build number = 100 + Codemagic's build counter. |
+| `ios-testflight` | Apple Developer Program, the app in App Store Connect, the App Store Connect API key in Codemagic (integration `circles-asc`) | Signed prod build (`lib/main_prod.dart`, bundle ID `app.kinlines`) → TestFlight. Started by hand. Build number = 100 + Codemagic's build counter. |
 
 One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/kinlines` repository (named `circles` until 2026-12-15) (grant the
 Codemagic GitHub App access to it) → Codemagic finds `codemagic.yaml` → **Start new build** → workflow
@@ -68,10 +68,10 @@ Integrations → Codemagic API) and give it to the session as the environment va
 4. **API key**: App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys → +,
    name `Codemagic`, access **App Manager**. Download the `.p8` (only once possible) and note the **Issuer ID** and
    **Key ID**. Keep the `.p8` out of git, next to the Android upload key.
-5. **Codemagic** → Team settings → Integrations → Developer Portal → Connect: name **`kinlines-asc`** (as in
+5. **Codemagic** → Team settings → Integrations → Developer Portal → Connect: name **`circles-asc`** (as in
    `codemagic.yaml`), Issuer ID, Key ID, `.p8`.
 6. **Codemagic** → Team settings → codemagic.yaml settings → Code signing identities:
-   iOS certificates → Generate certificate (Apple Distribution, via `kinlines-asc`; download and keep its password
+   iOS certificates → Generate certificate (Apple Distribution, via `circles-asc`; download and keep its password
    safe), then iOS provisioning profiles → Fetch profiles, or create an App Store profile for `app.kinlines` with that
    certificate in the Apple portal first.
 7. Run `ios-testflight` on `main`. After about 10–20 minutes Apple processes the build; it then appears in

@@ -37,7 +37,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
-      app_store_connect: kinlines-asc
+      app_store_connect: circles-asc
     environment:
       flutter: 3.50.1 # keep in step with .github/workflows/ci.yml
       xcode: latest
