@@ -1,0 +1,110 @@
+# Store listing (M9)
+
+- **Status:** Approved (owner, 2026-12-17). Title and short description: owner, ADR-0026.
+- **Related:** [positioning](positioning.md), ADR-0026 (name), [privacy policy](https://provaldo.github.io/kinlines/privacy/),
+  [store-privacy-answers](../engineering/store-privacy-answers.md), [release-process](../engineering/release-process.md)
+
+Store copy follows the app's voice: warm, plain, informal "you" (Greek: singular, like the app). Legal pages are the
+exception (formal Greek). No claims the app can't back: name days are a kind of date the user adds (no built-in calendar of names), no "no internet" (it can send a report when the user taps
+Send), no AI (not built), no "best/#1" (Play policy).
+
+## Text
+| Field (limit) | English | Greek |
+|---|---|---|
+| App name / title (30) | Kinlines: Keep in touch | Kinlines: Κράτα επαφές |
+| Short description (80) | Keep in touch and remember what matters to your people. Private, on your phone. | Κράτα επαφή με τους ανθρώπους σου, θυμήσου ό,τι μετράει. Μόνο στο κινητό σου. |
+
+### Full description, English (≤ 4000)
+```
+Kinlines helps you stay close to the people who matter: remember the little things about them, know when it's a good moment to reach out, and never miss the dates that count.
+
+It's not a contact manager and it doesn't score your friendships. It helps you pay attention.
+
+REACH OUT
+• Your home screen shows who to get in touch with today, and why: a birthday, a name day, a reconnect you planned, or simply that it's been a while.
+• Call, message or open WhatsApp, Viber, Signal and more in one tap, and note how it went if you like.
+
+REMEMBER THE LITTLE THINGS
+• Keep notes and details about each person: their partner's name, the job interview next week, the book they recommended.
+• Birthdays, name days, anniversaries and your own dates, with reminders at the time you choose.
+• Gift ideas for each person, ready when the birthday comes.
+• Plan your week: every Sunday, pick a few people to reach out to.
+
+YOUR PEOPLE, YOUR WAY
+• Group people into circles (family, close friends, work…) and set how often you'd like to be in touch, gently.
+• Import people from your phone's contacts, or exchange contact cards with a QR code.
+• Calendar and list views of everything coming up.
+
+PRIVATE BY DESIGN
+• No account, no ads, no tracking.
+• Everything you write stays on your phone, in an encrypted database.
+• Optional app lock with fingerprint, face or PIN.
+• Encrypted backups that you save where you want, and export to your calendar, contacts or a spreadsheet.
+• If you choose to send us usage feedback or a problem report, you see the exact data first, and it never includes your people or notes.
+
+IN ENGLISH AND GREEK
+Fully translated into Greek. Name days have their own place, next to birthdays.
+
+Kinlines is made by an independent developer. Questions or ideas: provaldo.code@gmail.com
+```
+
+### Full description, Greek (≤ 4000)
+```
+Το Kinlines σε βοηθά να μένεις κοντά στους ανθρώπους που μετράνε: να θυμάσαι τα μικρά πράγματα γι' αυτούς, να ξέρεις πότε είναι καλή στιγμή να τους μιλήσεις και να μη χάνεις τις ημερομηνίες που έχουν σημασία.
+
+Δεν είναι απλώς μια λίστα επαφών και δεν βαθμολογεί τις φιλίες σου. Σε βοηθά να δίνεις προσοχή.
+
+ΕΠΑΝΑΣΥΝΔΕΣΗ
+• Η αρχική οθόνη σου δείχνει σε ποιον να μιλήσεις σήμερα και γιατί: γενέθλια, ονομαστική γιορτή, μια επανασύνδεση που σχεδίασες ή απλώς ότι πέρασε καιρός.
+• Τηλεφώνησε, στείλε μήνυμα ή άνοιξε WhatsApp, Viber, Signal και άλλα με ένα πάτημα, και σημείωσε πώς πήγε, αν θέλεις.
+
+ΘΥΜΗΣΟΥ ΤΑ ΜΙΚΡΑ ΠΡΑΓΜΑΤΑ
+• Κράτα σημειώσεις και πληροφορίες για τον καθένα: το όνομα του συντρόφου του, τη συνέντευξη της επόμενης εβδομάδας, το βιβλίο που σου πρότεινε.
+• Γενέθλια, ονομαστικές γιορτές, επέτειοι και δικές σου ημερομηνίες, με υπενθυμίσεις την ώρα που θέλεις.
+• Ιδέες για δώρα για τον καθένα, έτοιμες όταν έρθουν τα γενέθλια.
+• Σχεδίασε την εβδομάδα σου: κάθε Κυριακή, διάλεξε μερικά άτομα να τους μιλήσεις.
+
+ΟΙ ΑΝΘΡΩΠΟΙ ΣΟΥ, ΜΕ ΤΟΝ ΤΡΟΠΟ ΣΟΥ
+• Οργάνωσε τα άτομα σε κύκλους (οικογένεια, κολλητοί, δουλειά…) και όρισε πόσο συχνά θέλεις να τα λες, χωρίς πίεση.
+• Φέρε άτομα από τις επαφές του κινητού ή ανταλλάξτε κάρτες επαφής με κωδικό QR.
+• Ημερολόγιο και λίστα με ό,τι έρχεται.
+
+ΙΔΙΩΤΙΚΟ ΑΠΟ ΤΗ ΣΧΕΔΙΑΣΗ
+• Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς παρακολούθηση.
+• Ό,τι γράφεις μένει στο κινητό σου, σε κρυπτογραφημένη βάση δεδομένων.
+• Προαιρετικό κλείδωμα με δακτυλικό αποτύπωμα, πρόσωπο ή PIN.
+• Κρυπτογραφημένα αντίγραφα ασφαλείας που αποθηκεύεις όπου θέλεις, και εξαγωγή στο ημερολόγιο, στις επαφές ή σε υπολογιστικό φύλλο.
+• Αν επιλέξεις να μας στείλεις σχόλια ή αναφορά προβλήματος, βλέπεις πρώτα τα ακριβή δεδομένα, και δεν περιέχουν ποτέ τα άτομα ή τις σημειώσεις σου.
+
+ΣΤΑ ΕΛΛΗΝΙΚΑ ΚΑΙ ΣΤΑ ΑΓΓΛΙΚΑ
+Πλήρως μεταφρασμένο στα ελληνικά. Οι ονομαστικές γιορτές έχουν τη δική τους θέση, δίπλα στα γενέθλια.
+
+Το Kinlines το φτιάχνει ανεξάρτητος προγραμματιστής. Ερωτήσεις ή ιδέες: provaldo.code@gmail.com
+```
+
+## Store settings
+| Field | Value |
+|---|---|
+| App or game | App |
+| Free or paid | Free (can't become paid later) |
+| Category | **Lifestyle** (alternative: Social; not Productivity, which reads as a business CRM) |
+| Tags (pick up to 5 in Play) | the closest offered to: reminders, birthdays, contacts, personal organizer, notes |
+| Contact email | provaldo.code@gmail.com |
+| Website | https://provaldo.github.io/kinlines/ |
+| Privacy policy | https://provaldo.github.io/kinlines/privacy/ |
+| Ads | No |
+| Content rating questionnaire | Category "All other app types"; no violence, sexuality, language, drugs, gambling; users can't interact or share content with each other in the app; no location sharing; no purchases → expected rating: Everyone / PEGI 3 |
+| Target audience | 18+ (and not "appeals to children"): avoids the Families policy; the policy says not for under 13 |
+| News app / government / financial / health | No |
+| Data safety | [store-privacy-answers](../engineering/store-privacy-answers.md) |
+
+## Graphics (Play)
+| Asset | Size | Status |
+|---|---|---|
+| App icon | 512 × 512 PNG, 32-bit, no transparency needed | from `shared/brand/kinlines-icon.svg` |
+| Feature graphic | 1024 × 500 PNG/JPEG, no transparency | to make: logo + "Keep your lifelines strong." |
+| Phone screenshots | 2–8, 9:16, at least 1080 × 1920 for promotion | to make (the README ones are 1080 × 2400, too tall for Play, and predate the rename) |
+
+Screenshots plan (en, then el): Reach out with reasons · a person (notes, dates, gift ideas) · Upcoming calendar ·
+Plan your week · My card / QR exchange · Privacy (app lock + backup) · Greek, dark. Sample data from the tour
+(fictional people), never real contacts.

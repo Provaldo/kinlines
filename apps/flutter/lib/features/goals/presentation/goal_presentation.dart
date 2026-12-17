@@ -35,6 +35,15 @@ extension GoalTextsX on BuildContext {
     Overdue(:final days) => l10n.status_overdueDays(days),
     NoGoal() => null,
   };
+
+  /// The text next to a status badge ([badgeOf]), without repeating the
+  /// badge: "Due in 3 days", nothing for "Due today", "for 11 days" after
+  /// "Waiting". Null when the badge says it all or there is no goal.
+  String? statusDetail(ContactStatus s) => switch (s) {
+    OnTrack(:final dueIn) || DueSoon(:final dueIn) => l10n.status_dueIn(dueIn),
+    DueToday() || NoGoal() => null,
+    Overdue(:final days) => l10n.status_overdueFor(days),
+  };
 }
 
 /// The design-system badge for a status (null: no badge).

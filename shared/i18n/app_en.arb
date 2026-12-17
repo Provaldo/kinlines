@@ -4659,8 +4659,19 @@
       }
     }
   },
+<<<<<<< HEAD
   "dev_screenshotSample": "Add screenshot sample",
   "@dev_screenshotSample": {
     "description": "Dev build only: adds invented people for store screenshots (M9)."
+=======
+  "status_overdueFor": "{days, plural, =1{for 1 day} other{for {days} days}}",
+  "@status_overdueFor": {
+    "description": "Next to the Waiting badge: how long (no repeat of the word Waiting).",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+>>>>>>> origin/main
   }
 }
