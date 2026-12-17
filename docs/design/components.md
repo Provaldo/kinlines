@@ -144,6 +144,9 @@ Settings → Circles row: goal line `circle-goal-<id>` ("Goal: 1 per week" / "No
 chips carry their count: "Friends (20)" (BR-PERSON-08).
 
 ## Your usage (F-017)
+Settings tile `settings-privacy` opens the privacy policy in the browser (app language; a snackbar with the address if no
+browser opens). M9.
+
 Settings tile `settings-usage` → `screen-usage`: switch `switch-usage`; closed sections (`ExpansionTile`, a one-line
 summary under the title) `section-usage-days` (rows `usage-week-<n>`), `section-usage-tabs`, `section-usage-features`,
 `section-usage-settings` (rows `usage-item-<key>`, e.g. `usage-item-tab.people`); `btn-usage-reset` with
