@@ -77,9 +77,12 @@ Integrations → Codemagic API) and give it to the session as the environment va
 7. Run `ios-testflight` on `main`. After about 10–20 minutes Apple processes the build; it then appears in
    App Store Connect → TestFlight. Add yourself as an internal tester and install with the TestFlight app.
 
-Export compliance: Apple asks about encryption for every build. Kinlines uses HTTPS and encrypts its own local data
-(SQLCipher); the answer is decided by the owner in App Store Connect (and can then be fixed in `Info.plist` with
-`ITSAppUsesNonExemptEncryption`).
+Export compliance: `Info.plist` sets `ITSAppUsesNonExemptEncryption` to `false`, so App Store Connect does not ask
+for each build. The answer is "None of the algorithms mentioned above": on iOS, SQLCipher is built against Apple's
+CommonCrypto (checked in the built `sqlcipher.framework`: `CCCryptor*`, `CCKeyDerivationPBKDF`), so the app uses only
+the operating system's encryption. The PIN is a PBKDF2 hash, the usage reports use HTTPS and an install-key signature
+(authentication, not confidentiality), and secrets live in the Keychain. No French declaration is needed. Recheck this
+if the app adds its own encryption code (for example, encrypted backup files) or a SQLCipher build with OpenSSL.
 
 ## Promotion
 Internal (owner) → Closed testing (friends; Google Play requires 12 testers for 14 days for new personal accounts) →
