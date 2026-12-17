@@ -62,7 +62,8 @@ Internal (owner) → Closed testing (friends; Google Play requires 12 testers fo
 Production with a staged rollout (10% → 50% → 100%).
 
 ## Store readiness checklist (M9)
-- [ ] Privacy policy URL (hosted page) and in-app link
+- [ ] Privacy policy URL (hosted page) and in-app link: `site/` → https://provaldo.github.io/kinlines/privacy/ (en) and
+  `/el/privacy/` (el), published by `.github/workflows/pages.yml`; in-app link still to do
 - [ ] Google Play Data Safety form; Apple privacy "nutrition labels"
 - [ ] Permission rationales (contacts, notifications) in-app and in the iOS `Info.plist` strings
 - [ ] Screenshots (phone, light/dark), feature graphic, icon, store copy
