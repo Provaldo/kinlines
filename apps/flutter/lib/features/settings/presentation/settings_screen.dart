@@ -5,14 +5,23 @@ import 'package:kinlines/core/design_system/design_system.dart';
 import 'package:kinlines/core/l10n/l10n.dart';
 import 'package:kinlines/core/platform/platform_providers.dart';
 import 'package:kinlines/core/router/route_names.dart';
+import 'package:kinlines/core/utils/clock_provider.dart';
 import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart';
 import 'package:kinlines/features/app_lock/presentation/lock_labels.dart';
 import 'package:kinlines/features/backup/data/backup_providers.dart';
 import 'package:kinlines/features/backup/presentation/backup_screen.dart';
+import 'package:kinlines/features/circles/data/circles_providers.dart';
 import 'package:kinlines/features/circles/presentation/circles_controller.dart';
+import 'package:kinlines/features/contact_methods/presentation/contact_methods_controller.dart';
 import 'package:kinlines/features/crashes/data/crash_providers.dart';
+import 'package:kinlines/features/dates/presentation/dates_controller.dart';
+import 'package:kinlines/features/facts/presentation/facts_controller.dart';
+import 'package:kinlines/features/follow_ups/presentation/follow_ups_controller.dart';
+import 'package:kinlines/features/gift_ideas/presentation/gift_ideas_controller.dart';
+import 'package:kinlines/features/interactions/presentation/interactions_controller.dart';
 import 'package:kinlines/features/people/data/fake_people_seed.dart';
 import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/settings/data/screenshot_sample.dart';
 import 'package:kinlines/features/settings/domain/privacy_policy.dart';
 import 'package:kinlines/features/settings/presentation/language_controller.dart';
 import 'package:kinlines/features/settings/presentation/language_screen.dart';
@@ -171,6 +180,20 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
+                // M9: invented people for the store screenshots.
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg,
+                  ),
+                  child: AppButton(
+                    testId: 'btn-dev-screenshot-sample',
+                    label: l10n.dev_screenshotSample,
+                    icon: Icons.photo_camera_outlined,
+                    variant: AppButtonVariant.secondary,
+                    onPressed: () => _screenshotSample(context, ref),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
                 // F-025 QA: an uncaught error, recorded like a real one.
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -200,6 +223,27 @@ class SettingsScreen extends ConsumerWidget {
     messenger.showSnackBar(
       appSnackBar(message: l10n.settings_privacyNotOpened(uri.toString())),
     );
+  }
+
+  Future<void> _screenshotSample(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final greek = Localizations.localeOf(context).languageCode == 'el';
+    final count = await seedScreenshotSample(
+      ScreenshotRepositories(
+        circles: ref.read(circlesRepositoryProvider),
+        people: ref.read(peopleRepositoryProvider),
+        facts: ref.read(factsRepositoryProvider),
+        dates: ref.read(datesRepositoryProvider),
+        interactions: ref.read(interactionsRepositoryProvider),
+        followUps: ref.read(followUpsRepositoryProvider),
+        giftIdeas: ref.read(giftIdeasRepositoryProvider),
+        contactMethods: ref.read(contactMethodsRepositoryProvider),
+      ),
+      now: ref.read(clockProvider).now(),
+      greek: greek,
+    );
+    messenger.showSnackBar(appSnackBar(message: l10n.dev_seeded(count)));
   }
 
   Future<void> _seed(BuildContext context, WidgetRef ref) async {

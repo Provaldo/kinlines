@@ -4658,5 +4658,9 @@
         "type": "String"
       }
     }
+  },
+  "dev_screenshotSample": "Add screenshot sample",
+  "@dev_screenshotSample": {
+    "description": "Dev build only: adds invented people for store screenshots (M9)."
   }
 }
