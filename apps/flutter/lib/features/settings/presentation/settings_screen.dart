@@ -13,6 +13,7 @@ import 'package:kinlines/features/circles/presentation/circles_controller.dart';
 import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:kinlines/features/people/data/fake_people_seed.dart';
 import 'package:kinlines/features/people/data/people_providers.dart';
+import 'package:kinlines/features/settings/domain/privacy_policy.dart';
 import 'package:kinlines/features/settings/presentation/language_controller.dart';
 import 'package:kinlines/features/settings/presentation/language_screen.dart';
 import 'package:kinlines/features/settings/presentation/phone_region_controller.dart';
@@ -140,6 +141,14 @@ class SettingsScreen extends ConsumerWidget {
                 info: l10n.settings_tourSubtitle,
                 onTap: () => showTourReplay(context),
               ),
+              // M9: the privacy policy, in the browser.
+              _Row(
+                id: 'settings-privacy',
+                icon: Icons.privacy_tip_outlined,
+                title: l10n.settings_privacy,
+                info: l10n.settings_privacyInfo,
+                onTap: () => _openPrivacyPolicy(context, ref),
+              ),
               // Dev build only (environments.md): generated test data.
               if (isDev) ...[
                 const Divider(),
@@ -180,6 +189,16 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> _openPrivacyPolicy(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final uri = privacyPolicyUri(Localizations.localeOf(context).languageCode);
+    if (await ref.read(launcherProvider).open(uri)) return;
+    messenger.showSnackBar(
+      appSnackBar(message: l10n.settings_privacyNotOpened(uri.toString())),
     );
   }
 

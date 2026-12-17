@@ -4641,5 +4641,22 @@
   "dev_testCrash": "Make a test crash",
   "@dev_testCrash": {
     "description": "Dev build only: records a test error (F-025 QA)."
+  },
+  "settings_privacy": "Privacy policy",
+  "@settings_privacy": {
+    "description": "Settings row: opens the privacy policy in the browser (M9)."
+  },
+  "settings_privacyInfo": "What Kinlines keeps on your phone, and what it sends only if you choose to. Opens in your browser.",
+  "@settings_privacyInfo": {
+    "description": "Info for the privacy policy row (M9)."
+  },
+  "settings_privacyNotOpened": "Couldn't open a browser. The policy is at {url}",
+  "@settings_privacyNotOpened": {
+    "description": "Snackbar when no browser opened the privacy policy (M9).",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
   }
 }
