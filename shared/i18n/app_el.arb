@@ -939,9 +939,6 @@
   "settings_privacy": "Πολιτική απορρήτου",
   "settings_privacyInfo": "Τι κρατά το Kinlines στο κινητό σου και τι στέλνει μόνο αν το επιλέξεις. Ανοίγει στο πρόγραμμα περιήγησης.",
   "settings_privacyNotOpened": "Δεν ήταν δυνατό να ανοίξει πρόγραμμα περιήγησης. Η πολιτική βρίσκεται στο {url}",
-<<<<<<< HEAD
-  "dev_screenshotSample": "Δείγμα για στιγμιότυπα"
-=======
+  "dev_screenshotSample": "Δείγμα για στιγμιότυπα",
   "status_overdueFor": "{days, plural, =1{εδώ και 1 μέρα} other{εδώ και {days} μέρες}}"
->>>>>>> origin/main
 }
