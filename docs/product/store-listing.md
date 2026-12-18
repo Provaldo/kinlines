@@ -113,3 +113,14 @@ How they were made (to redo them after UI changes): dev build on the Pixel 8 emu
 demo-mode status bar (9:41, full battery, Wi-Fi), Settings → Developer → *Add screenshot sample* on a fresh install
 (invented people, fake numbers; app language chosen first, so the Greek run gets Greek people), then
 `adb exec-out screencap -p`. Never real contacts.
+
+## Graphics (App Store)
+| Asset | Size | Status |
+|---|---|---|
+| App icon | 1024 × 1024, no transparency | ✅ comes from the build (`ios/Runner/Assets.xcassets/AppIcon.appiconset`) |
+| iPhone screenshots | 1–10 at 6.9" (1320 × 2868); Apple scales them down for smaller iPhones | ✅ `shared/brand/store/screenshots/ios/en/` (7), `ios/el/` (7), 1320 × 2868, from the `ios-screenshots` workflow (2026-12-18) |
+| iPad screenshots | not needed: iPhone only at launch (release-process.md) | — |
+
+Same order and names as Play, without 06 (My card): 01 Reach out · 02 a person · 03 People · 04 Upcoming · 05 Plan
+your week · 07 Security · 08 Upcoming in dark mode, in English and Greek. How: Codemagic → Start new build →
+`ios-screenshots`; the PNGs are the build's artifacts. Flows: `e2e/maestro/store_screenshots/`. Invented people only.

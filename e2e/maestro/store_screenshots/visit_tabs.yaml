@@ -1,0 +1,16 @@
+# Open every tab once and skip its tour part, ending on Reach out.
+appId: ${APP_ID}
+---
+- runFlow: skip_tour.yaml
+- tapOn:
+    id: tab-people
+- runFlow: skip_tour.yaml
+- tapOn:
+    id: tab-upcoming
+- runFlow: skip_tour.yaml
+- tapOn:
+    id: tab-settings
+- runFlow: skip_tour.yaml
+- tapOn:
+    id: tab-reach-out
+- runFlow: skip_tour.yaml

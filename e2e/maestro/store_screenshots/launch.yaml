@@ -1,0 +1,9 @@
+# (Re)start the app, keeping its data, and wait until it shows the tabs or the tour: a debug build on the
+# simulator takes a while to start, and the screen is blank until then.
+appId: ${APP_ID}
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "tab-reach-out|btn-tour-skip"
+    timeout: 60000

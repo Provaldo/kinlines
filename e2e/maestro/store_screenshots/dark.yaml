@@ -1,0 +1,9 @@
+# 08 Upcoming in dark mode (the workflow switches the simulator's appearance first).
+appId: ${APP_ID}
+---
+- runFlow: launch.yaml
+- tapOn:
+    id: tab-upcoming
+- runFlow: skip_tour.yaml
+- waitForAnimationToEnd
+- takeScreenshot: 08-dark-upcoming
