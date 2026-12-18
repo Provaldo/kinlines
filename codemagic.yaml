@@ -91,10 +91,21 @@ workflows:
       - name: Start the iPhone simulator
         script: |
           set -euo pipefail
-          DEVICE_TYPE=$(xcrun simctl list devicetypes | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/.*\((com\.apple[^)]+)\).*/\1/')
-          RUNTIME=$(xcrun simctl list runtimes | grep -E "^iOS" | tail -1 | sed -E 's/.* - (com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+).*/\1/')
-          echo "Device: $DEVICE_TYPE, runtime: $RUNTIME"
-          UDID=$(xcrun simctl create kinlines-shots "$DEVICE_TYPE" "$RUNTIME")
+          # The newest installed "iPhone NN Pro Max" (6.9", 1320 × 2868) on the newest iOS runtime.
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          best = None
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if ".iOS-" not in runtime:
+                  continue
+              for d in devices:
+                  m = re.fullmatch(r"iPhone (\d+) Pro Max", d["name"])
+                  if m:
+                      key = (int(m.group(1)), runtime)
+                      if best is None or key > best[0]:
+                          best = (key, d["udid"], d["name"], runtime)
+          print(best[1]); print(best[2], best[3], file=sys.stderr)
+          ')
           echo "SIM_UDID=$UDID" >> $CM_ENV
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
