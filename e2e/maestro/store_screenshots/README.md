@@ -9,4 +9,5 @@ then `light.yaml` (01–05); then the workflow switches the simulator to dark mo
 for `security.yaml` (07, last, because it turns the app lock on). Names match the Play screenshots in
 `shared/brand/store/screenshots/`; 06 (My card) is Play only.
 
-Variables: `APP_ID` (`app.kinlines` on iOS, which has no flavors), `APP_LANG`, `OUT` (folder for the PNGs).
+Variables: `APP_ID` (`app.kinlines` on iOS, which has no flavors), `APP_LANG`. Screenshots go to Maestro's `--test-output-dir`; the workflow copies them to
+`build/store_screenshots/<lang>/`.

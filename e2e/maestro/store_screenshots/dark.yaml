@@ -6,4 +6,4 @@ appId: ${APP_ID}
     id: tab-upcoming
 - runFlow: skip_tour.yaml
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/08-dark-upcoming
+- takeScreenshot: 08-dark-upcoming

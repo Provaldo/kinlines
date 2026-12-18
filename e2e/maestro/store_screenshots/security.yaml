@@ -18,4 +18,4 @@ appId: ${APP_ID}
 - runFlow: pin.yaml
 - runFlow: skip_tour.yaml
 - waitForAnimationToEnd
-- takeScreenshot: ${OUT}/07-security
+- takeScreenshot: 07-security

@@ -129,12 +129,15 @@ workflows:
             xcrun simctl keychain "$SIM_UDID" reset
             xcrun simctl install "$SIM_UDID" build/ios/iphonesimulator/Runner.app
             xcrun simctl ui "$SIM_UDID" appearance light
-            run() { maestro --device "$SIM_UDID" test -e APP_ID=app.kinlines -e APP_LANG=$L -e OUT="$OUT" "$FLOWS/$1"; }
+            # takeScreenshot writes into the run's output folder; collect the PNGs from there afterwards.
+            run() { maestro --device "$SIM_UDID" test -e APP_ID=app.kinlines -e APP_LANG=$L --test-output-dir "$OUT/raw" "$FLOWS/$1"; }
             run main.yaml
             xcrun simctl ui "$SIM_UDID" appearance dark
             run dark.yaml
             xcrun simctl ui "$SIM_UDID" appearance light
             run security.yaml
+            find "$OUT/raw" -name "0[0-9]-*.png" -exec cp {} "$OUT/" \;
+            rm -rf "$OUT/raw"
           done
           ls -R "$CM_BUILD_DIR/apps/flutter/build/store_screenshots"
     artifacts:
