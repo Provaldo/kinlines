@@ -51,6 +51,11 @@ Pipelines live in `/codemagic.yaml` (ADR-0005).
 | `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point, **started by hand** (Start new build → `main`) when a change touches native iOS code and before each TestFlight upload. Proves the Swift glue, plugins and the SQLCipher hook compile. First green run: 2026-11-25. Codemagic reports the result to GitHub (GitHub App). |
 | `ios-testflight` | Apple Developer Program, the app in App Store Connect, the App Store Connect API key in Codemagic (integration `circles-asc`) | Signed prod build (`lib/main_prod.dart`, bundle ID `app.kinlines`) → TestFlight. Started by hand. Build number = 100 + Codemagic's build counter. |
 
+Devices: **iPhone only** (owner, 2026-12-18): `TARGETED_DEVICE_FAMILY = 1` in the Xcode project, no iPad
+orientations in `Info.plist`. iPads can still install the app and run it in iPhone mode, and the App Store needs no
+iPad screenshots. Native iPad support means setting the family back to `1,2`, checking the layouts on a 13" iPad
+and adding iPad screenshots.
+
 One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/kinlines` repository (named `circles` until 2026-12-15) (grant the
 Codemagic GitHub App access to it) → Codemagic finds `codemagic.yaml` → **Start new build** → workflow
 `ios-compile`, branch `main`. Free plan: 500 macOS M2 minutes a month; one compile build takes roughly 10–20.
