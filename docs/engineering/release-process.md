@@ -50,6 +50,7 @@ Pipelines live in `/codemagic.yaml` (ADR-0005).
 |---|---|---|
 | `ios-compile` | a Codemagic account with the repo connected | Unsigned debug build of the dev entry point, **started by hand** (Start new build → `main`) when a change touches native iOS code and before each TestFlight upload. Proves the Swift glue, plugins and the SQLCipher hook compile. First green run: 2026-11-25. Codemagic reports the result to GitHub (GitHub App). |
 | `ios-testflight` | Apple Developer Program, the app in App Store Connect, the App Store Connect API key in Codemagic (integration `circles-asc`) | Signed prod build (`lib/main_prod.dart`, bundle ID `app.kinlines`) → TestFlight. Started by hand. Build number = 100 + Codemagic's build counter. |
+| `ios-screenshots` | nothing beyond `ios-compile` | Dev debug build on the iPhone Pro Max simulator (`--dart-define=STORE_SCREENSHOTS=true` hides the DEBUG ribbon), Maestro flows in `e2e/maestro/store_screenshots/` → App Store screenshots in English and Greek as artifacts. Started by hand. |
 
 One-time setup (owner): sign up at codemagic.io with GitHub → add the `Provaldo/kinlines` repository (named `circles` until 2026-12-15) (grant the
 Codemagic GitHub App access to it) → Codemagic finds `codemagic.yaml` → **Start new build** → workflow

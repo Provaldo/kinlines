@@ -1,0 +1,30 @@
+# Fresh install → app language → invented sample people (dev Settings → Developer → Add screenshot sample).
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- runFlow: visit_tabs.yaml
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-language
+    direction: UP
+- tapOn:
+    id: settings-language
+- tapOn:
+    id: language-${APP_LANG}
+# Restart instead of Back (iOS has no back key); the data stays.
+- launchApp
+- runFlow: visit_tabs.yaml
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: btn-dev-screenshot-sample
+- tapOn:
+    id: btn-dev-screenshot-sample
+- waitForAnimationToEnd:
+    timeout: 5000
+- launchApp
+- runFlow: visit_tabs.yaml

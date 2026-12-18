@@ -66,3 +66,65 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  ios-screenshots:
+    name: iOS App Store screenshots (simulator)
+    # App Store screenshots without an iPhone: a dev debug build (the simulator has no release mode) on the newest
+    # iPhone Pro Max simulator (6.9", 1320 × 2868), invented sample people, English then Greek.
+    # Flows and order: e2e/maestro/store_screenshots/README.md. Started by hand; the PNGs are the artifacts.
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: 3.50.1 # keep in step with .github/workflows/ci.yml
+      xcode: latest
+    working_directory: apps/flutter
+    scripts:
+      - name: Dependencies and generated code
+        script: |
+          flutter pub get
+          flutter gen-l10n
+          dart run build_runner build --delete-conflicting-outputs
+      - name: Install Maestro
+        script: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "PATH=$PATH:$HOME/.maestro/bin" >> $CM_ENV
+      - name: Start the iPhone simulator
+        script: |
+          set -euo pipefail
+          DEVICE_TYPE=$(xcrun simctl list devicetypes | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/.*\((com\.apple[^)]+)\).*/\1/')
+          RUNTIME=$(xcrun simctl list runtimes | grep -E "^iOS" | tail -1 | sed -E 's/.* - (com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+).*/\1/')
+          echo "Device: $DEVICE_TYPE, runtime: $RUNTIME"
+          UDID=$(xcrun simctl create kinlines-shots "$DEVICE_TYPE" "$RUNTIME")
+          echo "SIM_UDID=$UDID" >> $CM_ENV
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          # The App Store status bar: 9:41, full battery, full signal.
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+      - name: Build for the simulator
+        script: |
+          flutter build ios --simulator --debug -t lib/main_dev.dart --dart-define=STORE_SCREENSHOTS=true
+      - name: Screenshots (en, el)
+        script: |
+          set -euo pipefail
+          FLOWS=$CM_BUILD_DIR/e2e/maestro/store_screenshots
+          for L in en el; do
+            OUT=$CM_BUILD_DIR/apps/flutter/build/store_screenshots/$L
+            mkdir -p "$OUT"
+            # A clean start for each language: the app lock and the database key live in the keychain.
+            xcrun simctl uninstall "$SIM_UDID" app.kinlines || true
+            xcrun simctl keychain "$SIM_UDID" reset
+            xcrun simctl install "$SIM_UDID" build/ios/iphonesimulator/Runner.app
+            xcrun simctl ui "$SIM_UDID" appearance light
+            run() { maestro --device "$SIM_UDID" test -e APP_ID=app.kinlines -e APP_LANG=$L -e OUT="$OUT" "$FLOWS/$1"; }
+            run setup.yaml
+            run light.yaml
+            xcrun simctl ui "$SIM_UDID" appearance dark
+            run dark.yaml
+            xcrun simctl ui "$SIM_UDID" appearance light
+            run security.yaml
+          done
+          ls -R "$CM_BUILD_DIR/apps/flutter/build/store_screenshots"
+    artifacts:
+      - build/store_screenshots/**/*.png
+      - /Users/builder/.maestro/tests/**/*

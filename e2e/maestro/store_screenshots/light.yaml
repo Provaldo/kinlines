@@ -1,0 +1,30 @@
+# 01 Reach out · 02 a person · 03 People · 04 Upcoming · 05 Plan your week.
+appId: ${APP_ID}
+---
+- tapOn:
+    id: tab-reach-out
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/01-reach-out
+# The first person card (ids are reach-out-<uuid>).
+- tapOn:
+    id: "reach-out-[0-9a-f]{8}-[0-9a-f-]+"
+    index: 0
+- runFlow: skip_tour.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/02-person
+- launchApp
+- tapOn:
+    id: tab-people
+- runFlow: skip_tour.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/03-people
+- tapOn:
+    id: tab-upcoming
+- runFlow: skip_tour.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/04-upcoming
+- tapOn:
+    id: btn-upcoming-plan
+- runFlow: skip_tour.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/05-plan

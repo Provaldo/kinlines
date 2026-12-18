@@ -1,0 +1,21 @@
+# 07 Security: privacy cover and app lock on, with an invented PIN. Last, because the lock then asks for the PIN.
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn:
+    id: tab-settings
+- scrollUntilVisible:
+    element:
+      id: settings-security
+    direction: UP
+- tapOn:
+    id: settings-security
+- tapOn:
+    id: switch-hide-recents
+- tapOn:
+    id: switch-app-lock
+- runFlow: pin.yaml
+- runFlow: pin.yaml
+- runFlow: skip_tour.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/07-security

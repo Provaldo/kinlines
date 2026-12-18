@@ -1,0 +1,12 @@
+# Skip the tour part on screen, if one is showing (F-014).
+appId: ${APP_ID}
+---
+- runFlow:
+    when:
+      visible:
+        id: btn-tour-skip
+    commands:
+      - tapOn:
+          id: btn-tour-skip
+      - tapOn:
+          id: btn-tour-skip-confirm
