@@ -1,7 +1,7 @@
 # 07 Security: privacy cover and app lock on, with an invented PIN. Last, because the lock then asks for the PIN.
 appId: ${APP_ID}
 ---
-- launchApp
+- runFlow: launch.yaml
 - tapOn:
     id: tab-settings
 - scrollUntilVisible:

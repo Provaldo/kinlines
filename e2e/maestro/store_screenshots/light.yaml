@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - runFlow: skip_tour.yaml
 - waitForAnimationToEnd
 - takeScreenshot: ${OUT}/02-person
-- launchApp
+- runFlow: launch.yaml
 - tapOn:
     id: tab-people
 - runFlow: skip_tour.yaml

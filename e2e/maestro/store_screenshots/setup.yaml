@@ -3,6 +3,10 @@ appId: ${APP_ID}
 ---
 - launchApp:
     clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab-reach-out|btn-tour-skip"
+    timeout: 60000
 - runFlow: visit_tabs.yaml
 - tapOn:
     id: tab-settings
@@ -15,7 +19,7 @@ appId: ${APP_ID}
 - tapOn:
     id: language-${APP_LANG}
 # Restart instead of Back (iOS has no back key); the data stays.
-- launchApp
+- runFlow: launch.yaml
 - runFlow: visit_tabs.yaml
 - tapOn:
     id: tab-settings
@@ -26,5 +30,5 @@ appId: ${APP_ID}
     id: btn-dev-screenshot-sample
 - waitForAnimationToEnd:
     timeout: 5000
-- launchApp
+- runFlow: launch.yaml
 - runFlow: visit_tabs.yaml
