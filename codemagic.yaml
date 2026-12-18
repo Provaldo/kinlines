@@ -119,6 +119,8 @@ workflows:
         script: |
           set -euo pipefail
           FLOWS=$CM_BUILD_DIR/e2e/maestro/store_screenshots
+          # Starting Maestro's iOS driver can take minutes on a fresh simulator.
+          export MAESTRO_DRIVER_STARTUP_TIMEOUT=180000
           for L in en el; do
             OUT=$CM_BUILD_DIR/apps/flutter/build/store_screenshots/$L
             mkdir -p "$OUT"
@@ -128,8 +130,7 @@ workflows:
             xcrun simctl install "$SIM_UDID" build/ios/iphonesimulator/Runner.app
             xcrun simctl ui "$SIM_UDID" appearance light
             run() { maestro --device "$SIM_UDID" test -e APP_ID=app.kinlines -e APP_LANG=$L -e OUT="$OUT" "$FLOWS/$1"; }
-            run setup.yaml
-            run light.yaml
+            run main.yaml
             xcrun simctl ui "$SIM_UDID" appearance dark
             run dark.yaml
             xcrun simctl ui "$SIM_UDID" appearance light
