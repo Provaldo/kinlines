@@ -111,7 +111,7 @@ workflows:
           xcrun simctl bootstatus "$UDID" -b
           # The App Store status bar: 9:41, full battery, full signal.
           xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-            --cellularMode active --cellularBars 4 --batteryState discharged --batteryLevel 100
+            --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
       - name: Build for the simulator
         script: |
           flutter build ios --simulator --debug -t lib/main_dev.dart --dart-define=STORE_SCREENSHOTS=true
