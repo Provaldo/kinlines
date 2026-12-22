@@ -2,8 +2,8 @@
   "en": {
     "01-reach-out": {
       "title": [
-        "Stay close to",
-        "your people"
+        "Keep in touch",
+        "with your people"
       ],
       "subtitle": [
         "See who to reach out to today."
@@ -21,8 +21,8 @@
     },
     "03-people": {
       "title": [
-        "Everyone who",
-        "counts"
+        "The people who",
+        "matter most"
       ],
       "subtitle": [
         "Friends, family and everyone in between."
@@ -48,12 +48,13 @@
     },
     "07-security": {
       "title": [
-        "Private",
-        "by design"
+        "Protect your",
+        "private",
+        "information"
       ],
       "subtitle": [
         "Everything stays on your phone,",
-        "behind your PIN."
+        "secured with a PIN lock."
       ]
     },
     "08-dark-upcoming": {
@@ -62,15 +63,16 @@
         "the eyes"
       ],
       "subtitle": [
-        "Dark mode, day or night."
+        "Dark or light theme."
       ]
     }
   },
   "el": {
     "01-reach-out": {
       "title": [
-        "Μείνε κοντά",
-        "στους δικούς σου"
+        "Κράτα επαφές με",
+        "τους δικούς σου",
+        "ανθρώπους"
       ],
       "subtitle": [
         "Δες σε ποιον να μιλήσεις σήμερα."
@@ -88,8 +90,9 @@
     },
     "03-people": {
       "title": [
-        "Όλοι όσοι",
-        "μετράνε"
+        "Όλα τα",
+        "σημαντικά άτομα",
+        "της ζωής σου"
       ],
       "subtitle": [
         "Φίλοι, οικογένεια και όλοι οι άλλοι."
