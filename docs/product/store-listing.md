@@ -120,6 +120,7 @@ demo-mode status bar (9:41, full battery, Wi-Fi), Settings → Developer → *Ad
 | App icon | 1024 × 1024, no transparency | ✅ comes from the build (`ios/Runner/Assets.xcassets/AppIcon.appiconset`) |
 | iPhone screenshots | 1–10 at 6.3" (1206 × 2622), the size App Store Connect asks for (2026-12-22); Apple scales them for other iPhones. iPhone Duo slot optional for now | ✅ `shared/brand/store/screenshots/ios/<lang>/framed/` (upload these), made from the raw captures beside them |
 | iPad screenshots | not needed: iPhone only at launch (release-process.md) | — |
+| Header + search results | optional; one universal 16:9 asset, 5244 × 2950 PNG, no alpha; key art inside the safe area (1402 × 962 at 1921, 660) | ✅ `shared/brand/store/appstore-universal-5244x2950.png` (mark, name, tagline; English), from `generate.mjs` (2026-12-22). Upload as Header and tick "Use header asset in search results" |
 
 Same order and names as Play, without 06 (My card): 01 Reach out · 02 a person · 03 People · 04 Upcoming · 05 Plan
 your week · 07 Security · 08 Upcoming in dark mode, in English and Greek. How: Codemagic → Start new build →

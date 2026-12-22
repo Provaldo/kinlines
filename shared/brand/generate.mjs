@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { deflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
@@ -167,6 +167,36 @@ function featureGraphicSvg() {
     + `</svg>`;
 }
 
+/**
+ * App Store creative asset, universal 16:9 (5244 x 2950): the product page header and, with "Use header asset in
+ * search results", the search result too. Apple crops it per device, so the mark, name and tagline stay inside the art
+ * safe area (1402 x 962 at 1921, 660); outside it only atmosphere: brand glows and the threads, large and faint.
+ */
+const UW = 5244, UH = 2950;
+function appStoreUniversalSvg() {
+  const safe = { x: 1921, y: 660, w: 1402, h: 962 };
+  const cx = safe.x + safe.w / 2;
+  const ms = 1.12; // the mark, 512 units -> ~573 px
+  const glow = (id, c, o) => `<radialGradient id="${id}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${UW} ${UH}" width="${UW}" height="${UH}"><defs>${mistDef}`
+    + glow('gP', palette.dark.c[0], 0.30) + glow('gB', palette.dark.c[1], 0.26) + glow('gR', palette.dark.c[2], 0.16) + glow('gM', palette.dark.mist, 0.30)
+    + `<clipPath id="ua"><rect width="${UW}" height="${UH}"/></clipPath>`
+    + `<style>@font-face{font-family:Manrope;src:url(data:font/ttf;base64,${manrope}) format('truetype');font-weight:200 800;}</style></defs>`
+    + `<rect width="${UW}" height="${UH}" fill="${palette.dark.bg}"/>`
+    + `<g clip-path="url(#ua)">`
+    + `<circle cx="${UW * 0.18}" cy="${UH * 0.30}" r="1900" fill="url(#gP)"/>`
+    + `<circle cx="${UW * 0.84}" cy="${UH * 0.62}" r="2000" fill="url(#gB)"/>`
+    + `<circle cx="${UW * 0.55}" cy="${UH * 1.05}" r="1500" fill="url(#gR)"/>`
+    + `<circle cx="${cx}" cy="${safe.y + 330}" r="900" fill="url(#gM)"/>`
+    // The threads again, eight times larger and faint, rising from below the safe area across the canvas.
+    + `<g opacity="0.10" transform="translate(${cx} ${UH * 0.62}) scale(8) translate(-256 -330)">${mark('dark')}</g>`
+    + `</g>`
+    + `<g transform="translate(${cx} ${safe.y + 6}) scale(${ms}) translate(-256 0)">${mark('dark')}</g>`
+    + `<text x="${cx}" y="${safe.y + 780}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="168" fill="#FFFFFF" letter-spacing="-2">Kinlines</text>`
+    + `<text x="${cx}" y="${safe.y + 900}" text-anchor="middle" font-family="Manrope" font-weight="500" font-size="64" fill="#C9C6E8">Keep your lifelines strong.</text>`
+    + `</svg>`;
+}
+
 // ---- PNG rendering ----------------------------------------------------------------------------
 const jobs = []; // { out, svg, size | w + h, opaque }
 const androidRes = (flavor) => join(app, `android/app/src/${flavor}/res`);
@@ -258,4 +288,50 @@ jobs.forEach((j, n) => {
   mkdirSync(dirname(j.out), { recursive: true });
   writeFileSync(j.out, png(Buffer.from(pixels[n], 'base64'), j.w, j.h, !!j.opaque));
 });
-console.log(`PNGs: ${jobs.length} written (Android main + dev, iOS AppIcon, shared/brand/kinlines-icon-1024.png, shared/brand/store)`);
+// Large store art is too big to pass back through the page as pixels, so Chrome screenshots it and the alpha channel
+// is dropped here (the App Store refuses alpha).
+const bigJobs = [
+  // App Store: the universal creative asset (product page header + search results).
+  { out: join(here, 'store/appstore-universal-5244x2950.png'), svg: appStoreUniversalSvg(), w: UW, h: UH },
+];
+function decodePng(buf) {
+  let p = 8, w = 0, h = 0, type = 0; const idat = [];
+  while (p < buf.length) {
+    const len = buf.readUInt32BE(p), t = buf.toString('ascii', p + 4, p + 8), d = buf.subarray(p + 8, p + 8 + len);
+    if (t === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); type = d[9]; if (d[8] !== 8 || d[12] !== 0) throw new Error('Unsupported PNG'); }
+    if (t === 'IDAT') idat.push(d);
+    p += 12 + len;
+  }
+  const bpp = type === 6 ? 4 : type === 2 ? 3 : 0;
+  if (!bpp) throw new Error(`Unsupported PNG colour type ${type}`);
+  const raw = inflateSync(Buffer.concat(idat)), stride = w * bpp, out = Buffer.alloc(w * h * 4), prev = Buffer.alloc(stride), cur = Buffer.alloc(stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], row = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let i = 0; i < stride; i++) {
+      const a = i >= bpp ? cur[i - bpp] : 0, b = prev[i], c = i >= bpp ? prev[i - bpp] : 0;
+      let v = row[i];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+      else if (f === 4) { const q = a + b - c, pa = Math.abs(q - a), pb = Math.abs(q - b), pc = Math.abs(q - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      cur[i] = v & 255;
+    }
+    for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) out[(y * w + x) * 4 + c] = c < bpp ? cur[x * bpp + c] : 255;
+    cur.copy(prev);
+  }
+  return { w, h, rgba: out };
+}
+for (const j of bigJobs) {
+  writeFileSync(join(work, 'big.svg'), j.svg);
+  writeFileSync(join(work, 'big.html'), `<!doctype html><style>html,body{margin:0;overflow:hidden}</style><img src="big.svg" width="${j.w}" height="${j.h}">`);
+  const shot = join(work, 'big.png');
+  execFileSync(findBrowser(), [
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--hide-scrollbars',
+    `--user-data-dir=${join(work, 'profile')}`, '--force-device-scale-factor=1', `--window-size=${j.w},${j.h}`,
+    '--virtual-time-budget=20000', `--screenshot=${shot}`, pathToFileURL(join(work, 'big.html')).href,
+  ], { stdio: 'ignore' });
+  const img = decodePng(readFileSync(shot));
+  if (img.w !== j.w || img.h !== j.h) throw new Error(`Screenshot is ${img.w} x ${img.h}, expected ${j.w} x ${j.h}`);
+  mkdirSync(dirname(j.out), { recursive: true });
+  writeFileSync(j.out, png(img.rgba, j.w, j.h, true));
+}
+
+console.log(`PNGs: ${jobs.length + bigJobs.length} written (Android main + dev, iOS AppIcon, shared/brand/kinlines-icon-1024.png, shared/brand/store)`);

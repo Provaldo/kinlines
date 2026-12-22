@@ -24,6 +24,8 @@ All generated; edit `generate.mjs`, never the outputs.
 - `kinlines-mark-light.svg`: the mark alone for light backgrounds.
 - `store/play-icon-512.png` (square, opaque; Play rounds it) and `store/play-feature-graphic.png` (1024 × 500: the
   mark, "Kinlines" and the tagline in Manrope, the app's font): Play listing graphics (store-listing.md).
+- `store/appstore-universal-5244x2950.png`: the App Store header and search result art (one universal 16:9 asset;
+  the mark, name and tagline inside Apple's safe area, faint threads and glows around it). Large, so Chrome screenshots it.
 - `store/frame.mjs` + `store/captions.json`: the App Store images (`store/screenshots/ios/<lang>/framed/`), each
   simulator capture in a phone frame under a headline; run `node shared/brand/store/frame.mjs` (store-listing.md).
 
