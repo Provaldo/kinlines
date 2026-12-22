@@ -1,0 +1,137 @@
+{
+  "en": {
+    "01-reach-out": {
+      "title": [
+        "Stay close to",
+        "your people"
+      ],
+      "subtitle": [
+        "See who to reach out to today."
+      ]
+    },
+    "02-person": {
+      "title": [
+        "Remember",
+        "what matters"
+      ],
+      "subtitle": [
+        "Birthdays, notes and the little things,",
+        "all in one place."
+      ]
+    },
+    "03-people": {
+      "title": [
+        "Everyone who",
+        "counts"
+      ],
+      "subtitle": [
+        "Friends, family and everyone in between."
+      ]
+    },
+    "04-upcoming": {
+      "title": [
+        "Never miss",
+        "a birthday"
+      ],
+      "subtitle": [
+        "Birthdays and name days, ahead of time."
+      ]
+    },
+    "05-plan": {
+      "title": [
+        "Plan your",
+        "week"
+      ],
+      "subtitle": [
+        "Pick who to catch up with this week."
+      ]
+    },
+    "07-security": {
+      "title": [
+        "Private",
+        "by design"
+      ],
+      "subtitle": [
+        "Everything stays on your phone,",
+        "behind your PIN."
+      ]
+    },
+    "08-dark-upcoming": {
+      "title": [
+        "Easy on",
+        "the eyes"
+      ],
+      "subtitle": [
+        "Dark mode, day or night."
+      ]
+    }
+  },
+  "el": {
+    "01-reach-out": {
+      "title": [
+        "Μείνε κοντά",
+        "στους δικούς σου"
+      ],
+      "subtitle": [
+        "Δες σε ποιον να μιλήσεις σήμερα."
+      ]
+    },
+    "02-person": {
+      "title": [
+        "Θυμήσου ό,τι",
+        "μετράει"
+      ],
+      "subtitle": [
+        "Γενέθλια, σημειώσεις και τα μικρά,",
+        "όλα σε ένα μέρος."
+      ]
+    },
+    "03-people": {
+      "title": [
+        "Όλοι όσοι",
+        "μετράνε"
+      ],
+      "subtitle": [
+        "Φίλοι, οικογένεια και όλοι οι άλλοι."
+      ]
+    },
+    "04-upcoming": {
+      "title": [
+        "Δεν ξεχνάς",
+        "κανένα γενέθλιο"
+      ],
+      "subtitle": [
+        "Γενέθλια και γιορτές, έγκαιρα."
+      ]
+    },
+    "05-plan": {
+      "title": [
+        "Σχεδίασε",
+        "την εβδομάδα σου"
+      ],
+      "subtitle": [
+        "Διάλεξε με ποιους θα τα πεις",
+        "αυτή την εβδομάδα."
+      ]
+    },
+    "07-security": {
+      "title": [
+        "Ιδιωτικό",
+        "από τη φύση του"
+      ],
+      "subtitle": [
+        "Όλα μένουν στο κινητό σου,",
+        "πίσω από το PIN σου."
+      ]
+    },
+    "08-dark-upcoming": {
+      "title": [
+        "Ξεκούραστο",
+        "για τα μάτια"
+      ],
+      "subtitle": [
+        "Σκοτεινό θέμα, μέρα ή νύχτα."
+      ]
+    }
+  }
+}

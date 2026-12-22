@@ -118,9 +118,14 @@ demo-mode status bar (9:41, full battery, Wi-Fi), Settings → Developer → *Ad
 | Asset | Size | Status |
 |---|---|---|
 | App icon | 1024 × 1024, no transparency | ✅ comes from the build (`ios/Runner/Assets.xcassets/AppIcon.appiconset`) |
-| iPhone screenshots | 1–10 at 6.9" (1320 × 2868); Apple scales them down for smaller iPhones | ✅ `shared/brand/store/screenshots/ios/en/` (7), `ios/el/` (7), 1320 × 2868, from the `ios-screenshots` workflow (2026-12-18) |
+| iPhone screenshots | 1–10 at 6.3" (1206 × 2622), the size App Store Connect asks for (2026-12-22); Apple scales them for other iPhones. iPhone Duo slot optional for now | ✅ `shared/brand/store/screenshots/ios/<lang>/framed/` (upload these), made from the raw captures beside them |
 | iPad screenshots | not needed: iPhone only at launch (release-process.md) | — |
 
 Same order and names as Play, without 06 (My card): 01 Reach out · 02 a person · 03 People · 04 Upcoming · 05 Plan
 your week · 07 Security · 08 Upcoming in dark mode, in English and Greek. How: Codemagic → Start new build →
 `ios-screenshots`; the PNGs are the build's artifacts. Flows: `e2e/maestro/store_screenshots/`. Invented people only.
+
+The upload images are framed (owner, 2026-12-22): headline and subtitle on a soft brand background, the real screen in
+a phone frame running off the bottom edge. Headlines are in `shared/brand/store/captions.json` (short phrases that add
+to the screen, no prices or calls to action, per Apple's asset best practices). After new captures, copy the PNGs into
+`ios/<lang>/` and run `node shared/brand/store/frame.mjs` (headless Chrome or Edge, nothing to install).

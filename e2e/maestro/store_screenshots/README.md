@@ -11,3 +11,6 @@ for `security.yaml` (07, last, because it turns the app lock on). Names match th
 
 Variables: `APP_ID` (`app.kinlines` on iOS, which has no flavors), `APP_LANG`. Screenshots go to Maestro's `--test-output-dir`; the workflow copies them to
 `build/store_screenshots/<lang>/`.
+
+These are raw captures (iPhone Pro simulator, 1206 × 2622). The images for App Store Connect add a headline and a
+phone frame: `node shared/brand/store/frame.mjs` (see `docs/product/store-listing.md`).
