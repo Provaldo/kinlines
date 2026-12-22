@@ -42,6 +42,8 @@ extension UsageLabels on BuildContext {
       UsageKey.settingCircles => l10n.settings_circles,
       UsageKey.settingContactGoals => l10n.settings_goals,
       UsageKey.settingUpcomingView => l10n.usageKey_settingUpcomingView,
+      UsageKey.settingAppearance => l10n.settings_appearance,
+      UsageKey.settingColorTheme => l10n.appearance_colorsTitle,
     };
   }
 

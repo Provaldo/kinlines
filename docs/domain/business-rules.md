@@ -348,14 +348,16 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 ## Usage and feedback
 - **BR-USAGE-01** (Approved, F-017, ADR-0023): Only counts are stored: per local day, how many times each key from a fixed
   list happened (app opened, a tab shown, a feature used, a setting changed). Never names, notes, dates, numbers,
-  setting values or any other content.
+  setting values or any other content. The one exception, sent only in the report: the chosen appearance and colour
+  theme (BR-THEME-03, owner 2026-12-22).
 - **BR-USAGE-02** (Approved, F-017): A day counts as "used" when the app came to the foreground that day. Weeks are
   counted from `usage_since` (week 1 = its first 7 days). The tour's sample pages count nothing.
 - **BR-USAGE-03** (Approved, F-017, ADR-0024): Nothing leaves the phone except when the user taps Send on the
   preview, which shows the exact data; the app then sends that report once, over HTTPS, to the usage server, signed
   with this install's key. Nothing is sent in the background or retried by itself. The report (JSON, format in
   `engineering/usage-report-format.md`) is built from the counts, sizes (numbers of people, circles, open
-  follow-ups), the version, a random report id and the user's own answers; the comment is the user's own text
+  follow-ups), the version, a random report id, the chosen appearance and colour theme (format 2, F-026) and the
+  user's own answers; the comment is the user's own text
   (at most 2 000 characters). Feedback answers are cleared after a successful send and kept if it fails. A report
   needs an answer for every part ("Not sure" and "Haven't tried it" count); the comment stays optional (owner,
   2026-12-06).
@@ -368,6 +370,16 @@ Status: **Draft** rules are proposals until the related feature spec is approved
 - **BR-USAGE-06** (Approved, F-017): The invitation card shows on Reach out from 60 days after `usage_since`, only while
   counting is on. Review opens Your usage; Not now hides it for 30 days; Don't ask again hides it
   for good. A card only, never a notification. Sharing from Your usage also hides it for good.
+
+## Appearance and themes
+- **BR-THEME-01** (Approved, F-026): Appearance is Light, Dark or System (default); System follows the phone's setting live.
+- **BR-THEME-02** (Approved, F-026, ADR-0029): A colour theme sets the surfaces, text, outlines, the brand colours
+  (primary, its container, the gradient) and the bottom bar. Circle, status and error colours keep their hue in every
+  theme; a theme may use its own deeper or lighter shade of them. Every theme's light and dark variants meet
+  ADR-0013's contrast pairs, those colours on its surfaces included.
+- **BR-THEME-03** (Approved, F-026): Changing either counts once under settings changed (`setting.appearance`,
+  `setting.color_theme`); picking the current one again counts nothing. The usage report also carries the two current
+  choices (`prefs`, format 2) and no other setting value (BR-USAGE-01).
 
 ## Crash reports
 - **BR-CRASH-01** (Approved, F-025, ADR-0028): A Dart error is recorded on the phone as its type, its stack frames

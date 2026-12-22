@@ -4671,5 +4671,93 @@
         "type": "int"
       }
     }
+  },
+  "settings_appearance": "Appearance",
+  "@settings_appearance": {
+    "description": "Settings row and screen title: light / dark and the colour theme. (F-026)"
+  },
+  "settings_appearanceInfo": "Light or dark, and the app's colours. The app icon stays the same.",
+  "@settings_appearanceInfo": {
+    "description": "Text of the (i) dialog on the Appearance row. (F-026)"
+  },
+  "appearance_summary": "{mode} · {colors}",
+  "@appearance_summary": {
+    "description": "Appearance row summary: the light / dark choice and the colour theme, e.g. \"System · Sand\". (F-026)",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "colors": {
+        "type": "String"
+      }
+    }
+  },
+  "appearance_modeTitle": "Light or dark",
+  "@appearance_modeTitle": {
+    "description": "Appearance screen: heading of the light / dark / system choice. (F-026)"
+  },
+  "appearance_light": "Light",
+  "@appearance_light": {
+    "description": "Appearance: always light. (F-026)"
+  },
+  "appearance_dark": "Dark",
+  "@appearance_dark": {
+    "description": "Appearance: always dark. (F-026)"
+  },
+  "appearance_system": "System",
+  "@appearance_system": {
+    "description": "Appearance: follow the phone's light / dark setting (owner chose this word, 2026-12-22). (F-026)"
+  },
+  "appearance_systemHint": "System follows your phone's setting.",
+  "@appearance_systemHint": {
+    "description": "Under the light / dark choice. (F-026)"
+  },
+  "appearance_colorsTitle": "Colours",
+  "@appearance_colorsTitle": {
+    "description": "Appearance screen: heading of the colour themes; also the name of this setting in Your usage. (F-026)"
+  },
+  "appearance_colorsHint": "The app icon stays the same.",
+  "@appearance_colorsHint": {
+    "description": "Under the colour themes. (F-026)"
+  },
+  "colorTheme_periwinkle": "Periwinkle",
+  "@colorTheme_periwinkle": {
+    "description": "Colour theme name: today's blue-violet (the default). Working name. (F-026)"
+  },
+  "colorTheme_sand": "Sand",
+  "@colorTheme_sand": {
+    "description": "Colour theme name: beige with caramel. Working name. (F-026)"
+  },
+  "colorTheme_sky": "Sky",
+  "@colorTheme_sky": {
+    "description": "Colour theme name: light blue. Working name. (F-026)"
+  },
+  "colorTheme_cocoa": "Cocoa",
+  "@colorTheme_cocoa": {
+    "description": "Colour theme name: brown. Working name. (F-026)"
+  },
+  "colorTheme_sage": "Sage",
+  "@colorTheme_sage": {
+    "description": "Colour theme name: soft green. Working name. (F-026)"
+  },
+  "colorTheme_rose": "Rose",
+  "@colorTheme_rose": {
+    "description": "Colour theme name: pink. Working name. (F-026)"
+  },
+  "colorTheme_night": "Night",
+  "@colorTheme_night": {
+    "description": "Colour theme name: the logo's purple on near-black. Working name. (F-026)"
+  },
+  "summary_appearance": "Appearance: {mode} · Colours: {colors}",
+  "@summary_appearance": {
+    "description": "Readable usage summary: the chosen light / dark option and colour theme, also sent in the report (F-026).",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "colors": {
+        "type": "String"
+      }
+    }
   }
 }

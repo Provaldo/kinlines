@@ -2,6 +2,7 @@ import 'package:kinlines/core/database/app_database.dart';
 import 'package:kinlines/core/utils/day_time.dart';
 import 'package:kinlines/features/reminders/domain/reminders.dart';
 import 'package:kinlines/features/reminders/domain/settings_repository.dart';
+import 'package:kinlines/features/settings/domain/appearance.dart';
 import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 /// [SettingsRepository] on the `app_settings` key-value table.
@@ -17,6 +18,8 @@ class DriftSettingsRepository implements SettingsRepository {
   static const _region = 'phone_region';
   static const _language = 'app_language';
   static const _upcomingView = 'upcoming_view';
+  static const _themeMode = 'theme_mode';
+  static const _colorTheme = 'color_theme';
   static const _planEnabled = 'weekly_plan_enabled';
   static const _planDay = 'weekly_plan_day';
   static const _planTime = 'weekly_plan_time';
@@ -156,4 +159,33 @@ class DriftSettingsRepository implements SettingsRepository {
       AppSettingsCompanion.insert(key: _summary, value: '${s.reachOutSummary}'),
     ]);
   });
+
+  @override
+  Stream<AppearanceSettings> watchAppearance() =>
+      (_db.select(_db.appSettings)
+            ..where((s) => s.key.isIn([_themeMode, _colorTheme])))
+          .watch()
+          .map((rows) {
+            final values = {for (final r in rows) r.key: r.value};
+            return (
+              mode: AppearanceMode.parse(values[_themeMode]),
+              colorTheme: values[_colorTheme],
+            );
+          });
+
+  @override
+  Future<void> saveAppearanceMode(AppearanceMode mode) =>
+      _saveOrRemove(_themeMode, mode.stored);
+
+  @override
+  Future<void> saveColorTheme(String? themeId) =>
+      _saveOrRemove(_colorTheme, themeId);
+
+  Future<void> _saveOrRemove(String key, String? value) => value == null
+      ? (_db.delete(_db.appSettings)..where((s) => s.key.equals(key))).go()
+      : _db
+            .into(_db.appSettings)
+            .insertOnConflictUpdate(
+              AppSettingsCompanion.insert(key: key, value: value),
+            );
 }

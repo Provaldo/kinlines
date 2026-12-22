@@ -34,6 +34,9 @@ export const feedbackParts = [
 ] as const;
 export const feedbackRatings = ['useful', 'notSure', 'notUseful', 'notTried'] as const;
 
+/** Format 2 (F-026): the light / dark choice in `prefs.appearance`. */
+export const appearances = ['system', 'light', 'dark'] as const;
+
 /** The joke for hand-made invalid requests; the app never sends one (T19). */
 export const invalidMessage = "Please don't do that. You know what you did. :)";
 

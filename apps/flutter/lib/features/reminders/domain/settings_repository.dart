@@ -1,4 +1,5 @@
 import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/settings/domain/appearance.dart';
 import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 /// App settings storage (ADR-0015: encrypted `app_settings` table).
@@ -32,4 +33,13 @@ abstract interface class SettingsRepository {
   Stream<bool> watchUpcomingCalendar();
 
   Future<void> saveUpcomingCalendar({required bool calendar});
+
+  /// Settings → Appearance (F-026): light / dark / system and the colour
+  /// theme. Reactive.
+  Stream<AppearanceSettings> watchAppearance();
+
+  Future<void> saveAppearanceMode(AppearanceMode mode);
+
+  /// [themeId] is the theme's token key; null = the default theme.
+  Future<void> saveColorTheme(String? themeId);
 }

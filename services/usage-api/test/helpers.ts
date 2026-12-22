@@ -5,7 +5,7 @@ import type { Report } from '../src/validate';
 /** The example from usage-report-format.md: the contract both sides follow. */
 export function exampleReport(): Record<string, unknown> {
   return {
-    format: 1,
+    format: 2,
     report: '3f6d2c1e-8a4b-4f0e-9a51-2b7d8c9e0f12',
     app: '0.1.0 (1)',
     platform: 'android',
@@ -19,6 +19,7 @@ export function exampleReport(): Record<string, unknown> {
     ],
     settings: { 'setting.language': 1 },
     feedback: { reachOut: 'useful', giftIdeas: 'notTried' },
+    prefs: { appearance: 'system', colors: 'sand' },
     comment: 'More reminders please',
   };
 }

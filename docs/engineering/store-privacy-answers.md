@@ -18,6 +18,7 @@ after seeing the exact data, to our own server (Cloudflare is our service provid
 | App version, Android / iOS version | ✔ (app, platform) | ✔ | App info and performance → Diagnostics |
 | Random report id (per install) + the install key's public half | ✔ | ✔ | Device or other IDs |
 | App language | ✔ | | (part of App interactions; not a separate type) |
+| Chosen appearance (system / light / dark) and colour theme (F-026) | ✔ | | (part of App interactions; not a separate type) |
 
 **Not collected** (stays on the phone, never sent): contacts, people, notes, dates, photos/camera, location, messages,
 the user's own cards, backups and exports (the user saves or shares them; Kinlines doesn't send them). The IP address

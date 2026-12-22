@@ -29,6 +29,7 @@ abstract final class RouteNames {
   static const usage = 'usage';
   static const crashes = 'crashes';
   static const language = 'language';
+  static const appearance = 'appearance';
 }
 
 abstract final class RoutePaths {
@@ -80,6 +81,7 @@ abstract final class RoutePaths {
   static const usage = 'usage';
   static const crashes = 'crashes';
   static const language = 'language';
+  static const appearance = 'appearance';
 }
 
 /// A day as a `YYYY-MM-DD` query parameter (e.g. `?day=` for

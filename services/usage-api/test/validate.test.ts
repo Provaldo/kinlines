@@ -10,9 +10,20 @@ function withChange(change: (r: Record<string, any>) => void): Record<string, un
 
 const valid = (r: unknown) => validateReport(r, exampleNow).ok;
 
-describe('format 1 (usage-report-format.md, T5)', () => {
+describe('format 1 and 2 (usage-report-format.md, T5)', () => {
   it('accepts the documented example', () => {
     expect(valid(exampleReport())).toBe(true);
+  });
+
+  it('accepts format 1 from older apps: no prefs', () => {
+    expect(valid(withChange((r) => { r.format = 1; delete r.prefs; }))).toBe(true);
+  });
+
+  it('accepts every appearance and any short theme key (F-026)', () => {
+    for (const appearance of ['system', 'light', 'dark']) {
+      expect(valid(withChange((r) => { r.prefs = { appearance, colors: 'night' }; }))).toBe(true);
+    }
+    expect(valid(withChange((r) => { r.prefs.colors = 'periwinkle'; }))).toBe(true);
   });
 
   it('accepts a report before counting started: no since, no weeks, no app version, no comment', () => {
@@ -37,7 +48,16 @@ describe('format 1 (usage-report-format.md, T5)', () => {
     ['not an object', (r) => Object.keys(r).forEach((k) => delete r[k])],
     ['unknown top-level field', (r) => { r.extra = 1; }],
     ['missing field', (r) => { delete r.sizes; }],
-    ['other format', (r) => { r.format = 2; }],
+    ['other format', (r) => { r.format = 3; }],
+    ['format 2 without prefs', (r) => { delete r.prefs; }],
+    ['format 1 with prefs', (r) => { r.format = 1; }],
+    ['prefs extra key', (r) => { r.prefs.language = 'el'; }],
+    ['prefs missing colors', (r) => { delete r.prefs.colors; }],
+    ['unknown appearance', (r) => { r.prefs.appearance = 'auto'; }],
+    ['colors with markup', (r) => { r.prefs.colors = '<b>sand</b>'; }],
+    ['colors in capitals', (r) => { r.prefs.colors = 'Sand'; }],
+    ['colors too long', (r) => { r.prefs.colors = 'a'.repeat(21); }],
+    ['prefs not an object', (r) => { r.prefs = 'dark'; }],
     ['report not a UUID', (r) => { r.report = 'abc'; }],
     ['report in capitals', (r) => { r.report = String(r.report).toUpperCase(); }],
     ['app with markup', (r) => { r.app = '<b>1</b>'; }],

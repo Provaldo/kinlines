@@ -5,11 +5,20 @@ import 'package:material_ui/material_ui.dart';
 /// Material 3 theme built only from tokens (ADR-0010). Dark is designed
 /// first; light uses the same structure (docs/design/reference-app.md).
 abstract final class AppTheme {
-  static ThemeData dark() =>
-      _build(Brightness.dark, AppThemeTokens.dark, AppThemeTokens.light);
+  /// [theme] is the colour theme picked in Settings → Appearance (F-026).
+  static ThemeData dark([AppColorTheme theme = AppColorTheme.periwinkle]) =>
+      _build(
+        Brightness.dark,
+        AppThemeTokens.of(theme, Brightness.dark),
+        AppThemeTokens.of(theme, Brightness.light),
+      );
 
-  static ThemeData light() =>
-      _build(Brightness.light, AppThemeTokens.light, AppThemeTokens.dark);
+  static ThemeData light([AppColorTheme theme = AppColorTheme.periwinkle]) =>
+      _build(
+        Brightness.light,
+        AppThemeTokens.of(theme, Brightness.light),
+        AppThemeTokens.of(theme, Brightness.dark),
+      );
 
   static ThemeData _build(
     Brightness brightness,
@@ -141,12 +150,20 @@ abstract final class AppTheme {
           width: AppSizes.outlineSelected,
         ),
       ),
+      // F-026: its own roles, so a colour theme can colour the bar.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: c.surfaceRaised,
-        indicatorColor: c.primaryContainer,
+        backgroundColor: c.navBar,
+        indicatorColor: c.navIndicator,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStatePropertyAll(
-          AppTypography.labelMedium.copyWith(color: c.onSurface),
+          AppTypography.labelMedium.copyWith(color: c.onNavBar),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? c.onNavIndicator
+                : c.onNavBar,
+          ),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(

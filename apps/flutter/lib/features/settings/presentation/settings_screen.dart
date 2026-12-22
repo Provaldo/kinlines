@@ -24,6 +24,8 @@ import 'package:kinlines/features/people/data/fake_people_seed.dart';
 import 'package:kinlines/features/people/data/people_providers.dart';
 import 'package:kinlines/features/settings/data/screenshot_sample.dart';
 import 'package:kinlines/features/settings/domain/privacy_policy.dart';
+import 'package:kinlines/features/settings/presentation/appearance_controller.dart';
+import 'package:kinlines/features/settings/presentation/appearance_screen.dart';
 import 'package:kinlines/features/settings/presentation/language_controller.dart';
 import 'package:kinlines/features/settings/presentation/language_screen.dart';
 import 'package:kinlines/features/settings/presentation/phone_region_controller.dart';
@@ -129,6 +131,19 @@ class SettingsScreen extends ConsumerWidget {
                   ref.watch(languageSettingProvider).value,
                 ),
                 onTap: () => context.goNamed(RouteNames.language),
+              ),
+              // F-026: right after Language (owner, 2026-12-22).
+              _Row(
+                id: 'settings-appearance',
+                icon: Icons.palette_outlined,
+                title: l10n.settings_appearance,
+                info: l10n.settings_appearanceInfo,
+                now: appearanceLabel(
+                  l10n,
+                  ref.watch(currentAppearanceProvider).mode,
+                  ref.watch(appColorThemeProvider),
+                ),
+                onTap: () => context.goNamed(RouteNames.appearance),
               ),
               _Row(
                 id: 'settings-phone-region',

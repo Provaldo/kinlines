@@ -200,6 +200,7 @@ void main() {
     expect(text, isNot(contains('Gift ideas: Not sure')));
     expect(text, isNot(contains('Not used yet')));
     expect(text, contains('Comment: More reminders please'));
+    expect(text, contains('Appearance: System · Colours: Periwinkle'));
     expect(text, isNot(contains('Ann')));
     expect(text, isNot(contains('Bob')));
     expect(
@@ -208,7 +209,9 @@ void main() {
     );
     final data = await exactData(tester);
     final report = parse(data);
-    expect(report['format'], 1);
+    expect(report['format'], 2);
+    // F-026 AC5b: the current choices, readable and in the data.
+    expect(report['prefs'], {'appearance': 'system', 'colors': 'periwinkle'});
     expect(report['report'], 'report-1');
     expect(report['app'], '1.2.3 (45)');
     expect(report['sizes'], {'people': 2, 'circles': 7, 'openReconnects': 0});

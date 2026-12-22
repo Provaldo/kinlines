@@ -84,6 +84,13 @@ String _generate(Map<String, dynamic> t) {
   _themedClass(b, 'AppStatusColors', _group(t, 'status'));
   _accents(b, _group(t, 'accent'));
   _gradients(b, _group(t, 'gradient'));
+  _colorThemes(
+    b,
+    _group(t, 'color'),
+    _group(t, 'status'),
+    _group(t, 'accent'),
+    _group(t, 'theme'),
+  );
   _dimensions(b, 'AppSpacing', _group(t, 'spacing'));
   _dimensions(b, 'AppRadius', _group(t, 'radius'));
   _dimensions(b, 'AppSizes', _group(t, 'size'));
@@ -209,6 +216,149 @@ void _gradients(StringBuffer b, Map<String, dynamic> group) {
       ..writeln('    colors: [${colors.join(', ')}],')
       ..writeln('    stops: [${positions.join(', ')}],')
       ..writeln('  );');
+  }
+  b
+    ..writeln('}')
+    ..writeln();
+}
+
+/// F-026, ADR-0029: an enum of the colour themes and, per theme, the base
+/// `color`, `status` and `accent` tokens with the theme's overrides, plus its
+/// gradient (`gradient.brand` when it has none).
+void _colorThemes(
+  StringBuffer b,
+  Map<String, dynamic> base,
+  Map<String, dynamic> status,
+  Map<String, dynamic> accents,
+  Map<String, dynamic> themes,
+) {
+  final ids = themes.keys.toList();
+  b
+    ..writeln(
+      '/// Colour themes (F-026). Stored by name, so names never change.',
+    )
+    ..writeln('enum AppColorTheme { ${ids.join(', ')} }')
+    ..writeln()
+    ..writeln(
+      '/// One colour theme: its colors in light and dark, its shades of',
+    )
+    ..writeln('/// the status and circle colors, and its gradient.')
+    ..writeln('@immutable')
+    ..writeln('class AppThemePalette {')
+    ..writeln('  const new({')
+    ..writeln('    required this.light,')
+    ..writeln('    required this.dark,')
+    ..writeln('    required this.lightStatus,')
+    ..writeln('    required this.darkStatus,')
+    ..writeln('    required this.lightAccents,')
+    ..writeln('    required this.darkAccents,')
+    ..writeln('    required this.gradient,')
+    ..writeln('  });')
+    ..writeln()
+    ..writeln('  final AppColors light;')
+    ..writeln('  final AppColors dark;')
+    ..writeln('  final AppStatusColors lightStatus;')
+    ..writeln('  final AppStatusColors darkStatus;')
+    ..writeln('  final AppAccentColors lightAccents;')
+    ..writeln('  final AppAccentColors darkAccents;')
+    ..writeln()
+    ..writeln('  /// The main call-to-action gradient in this theme.')
+    ..writeln('  final LinearGradient gradient;')
+    ..writeln()
+    ..writeln(
+      '  static AppThemePalette of(AppColorTheme theme) => switch (theme) {',
+    )
+    ..writeAll(ids.map((id) => '    AppColorTheme.$id => $id,\n'))
+    ..writeln('  };');
+  Map<String, dynamic> overridesOf(Object? group, String mode, String what) {
+    final m = Map<String, dynamic>.from((group as Map?)?[mode] as Map? ?? {});
+    return m;
+  }
+
+  void check(String where, Iterable<String> keys, Map<String, dynamic> known) {
+    final unknown = keys.where((k) => !known.containsKey(k));
+    if (unknown.isNotEmpty) throw StateError('$where: unknown keys $unknown');
+  }
+
+  for (final id in ids) {
+    final theme = Map<String, dynamic>.from(themes[id] as Map);
+    b
+      ..writeln()
+      ..write(_doc(theme))
+      ..writeln('  static const $id = AppThemePalette(');
+    for (final mode in ['light', 'dark']) {
+      final overrides = Map<String, dynamic>.from(theme[mode] as Map? ?? {});
+      final colors = Map<String, dynamic>.from(base[mode] as Map);
+      check('theme.$id.$mode', overrides.keys, colors);
+      if (overrides.isEmpty) {
+        b.writeln('    $mode: AppColors.$mode,');
+      } else {
+        colors.addAll(overrides);
+        b
+          ..writeln('    $mode: AppColors(')
+          ..writeAll(
+            colors.entries.map((e) => '      ${e.key}: ${_color(e.value)},\n'),
+          )
+          ..writeln('    ),');
+      }
+    }
+    for (final mode in ['light', 'dark']) {
+      final field = '${mode}Status';
+      final overrides = overridesOf(theme['status'], mode, 'status');
+      final values = Map<String, dynamic>.from(status[mode] as Map);
+      check('theme.$id.status.$mode', overrides.keys, values);
+      if (overrides.isEmpty) {
+        b.writeln('    $field: AppStatusColors.$mode,');
+      } else {
+        values.addAll(overrides);
+        b
+          ..writeln('    $field: AppStatusColors(')
+          ..writeAll(
+            values.entries.map((e) => '      ${e.key}: ${_color(e.value)},\n'),
+          )
+          ..writeln('    ),');
+      }
+    }
+    for (final mode in ['light', 'dark']) {
+      final field = '${mode}Accents';
+      final overrides = overridesOf(theme['accent'], mode, 'accent');
+      final hues = Map<String, dynamic>.from(accents[mode] as Map);
+      check('theme.$id.accent.$mode', overrides.keys, hues);
+      if (overrides.isEmpty) {
+        b.writeln('    $field: AppAccentColors.$mode,');
+        continue;
+      }
+      b.writeln('    $field: AppAccentColors(');
+      for (final MapEntry(key: hue, :value) in hues.entries) {
+        final v = Map<String, dynamic>.from(value as Map)
+          ..addAll(Map<String, dynamic>.from(overrides[hue] as Map? ?? {}));
+        b
+          ..writeln('      $hue: AppAccent(')
+          ..writeAll(
+            [
+              'accent',
+              'container',
+              'onContainer',
+            ].map((f) => '        $f: ${_color(v[f])},\n'),
+          )
+          ..writeln('      ),');
+      }
+      b.writeln('    ),');
+    }
+    final gradient = theme['gradient'] as Map?;
+    if (gradient == null) {
+      b.writeln('    gradient: AppGradients.brand,');
+    } else {
+      final stops = (gradient[r'$value'] as List).cast<Map<String, dynamic>>();
+      final colors = stops.map((s) => _color({r'$value': s['color']}));
+      final positions = stops.map((s) => _num(s['position'] as num));
+      b
+        ..writeln('    gradient: LinearGradient(')
+        ..writeln('      colors: [${colors.join(', ')}],')
+        ..writeln('      stops: [${positions.join(', ')}],')
+        ..writeln('    ),');
+    }
+    b.writeln('  );');
   }
   b
     ..writeln('}')

@@ -71,7 +71,7 @@ describe('POST /v1/reports (usage-report-format.md, AC18, AC21, AC23)', () => {
 
   it('answers invalid reports with 400 and the joke, and stores nothing', async () => {
     const store = new MemoryStore();
-    const response = await handleRequest(await signedRequest({ ...exampleReport(), format: 2 }, await makeInstallKey()), deps(store));
+    const response = await handleRequest(await signedRequest({ ...exampleReport(), format: 3 }, await makeInstallKey()), deps(store));
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ code: 'invalid', message: invalidMessage });
     expect(store.installs.size + store.rows.size).toBe(0);

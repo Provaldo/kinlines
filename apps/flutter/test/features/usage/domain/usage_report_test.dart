@@ -27,9 +27,10 @@ void main() {
     sizes: (people: 45, circles: 7, followUps: 6),
     feedback: feedback,
     comment: comment,
+    prefs: (appearance: 'dark', colors: 'sand'),
   );
 
-  test('format 1: every field, stable English keys', () {
+  test('format 2: every field, stable English keys (F-026: prefs)', () {
     final r = report(
       counts: [
         c(0, UsageKey.appOpened, 3),
@@ -46,7 +47,7 @@ void main() {
       comment: '  More reminders  ',
     );
     expect(r, {
-      'format': 1,
+      'format': 2,
       'report': 'r-1',
       'app': '0.1.0 (1)',
       'platform': 'android',
@@ -69,6 +70,8 @@ void main() {
         },
       ],
       'settings': {'setting.language': 1},
+      // BR-THEME-03: the two current choices, no other setting value.
+      'prefs': {'appearance': 'dark', 'colors': 'sand'},
       'feedback': {'reachOut': 'useful', 'giftIdeas': 'notTried'},
       'comment': 'More reminders',
     });
@@ -89,7 +92,7 @@ void main() {
   test('the JSON: what is shown is what is sent', () {
     final json = usageReportJson(report());
     expect(jsonDecode(json), report());
-    expect(json, startsWith('{\n  "format": 1,'));
+    expect(json, startsWith('{\n  "format": 2,'));
   });
 
   test('the comment is cut at 2000 code points, emoji counted as one each', () {
@@ -103,6 +106,7 @@ void main() {
       sizes: (people: 0, circles: 0, followUps: 0),
       feedback: const {},
       comment: '😀' * 2100,
+      prefs: (appearance: 'system', colors: 'periwinkle'),
     );
     expect((long['comment']! as String).runes, hasLength(2000));
   });

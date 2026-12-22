@@ -28,6 +28,7 @@ that file; the tests check keys and placeholders, not wording.
 
 ## Checklist
 - [ ] Owner read-through of every screen in Greek (Settings → Language → Ελληνικά)
+- [ ] F-026 colour theme names (working: Μωβ-μπλε, Άμμος, Ουρανός, Φασκόμηλο, Ροζ, Κακάο, Νύχτα) and the Appearance screen
 - [ ] Notifications in Greek (birthday, follow-up, daily summary) and the channel name in Android settings
 - [ ] Dates in Greek (Upcoming, person page, backup date): month and weekday names, order
 - [ ] Search finds Greek names with and without accents (BR-PERSON-03)

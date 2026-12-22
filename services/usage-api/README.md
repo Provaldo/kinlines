@@ -13,7 +13,7 @@ ADR-0028). A Cloudflare Worker with a D1 database, on the free plan. **Write-onl
 | Path | What |
 |---|---|
 | `src/handler.ts` | The request, cheapest checks first: path, limiter, headers, size, JSON, format, signature, first-use key, daily cap, store |
-| `src/validate.ts` | Usage report format 1, refuse never repair (T5) |
+| `src/validate.ts` | Usage report formats 1 and 2 (F-026 `prefs`), refuse never repair (T5) |
 | `src/crashes.ts` | Crash report format 1 (T22) |
 | `src/comment.ts` | Comment cleaning and flags (T19, T21) |
 | `src/signature.ts` | ECDSA P-256 signatures from the phones (DER) |
