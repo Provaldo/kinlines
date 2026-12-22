@@ -1,0 +1,5 @@
+# Setup, then the light screenshots, in one Maestro run (each run has to start its iOS driver, which is slow).
+appId: ${APP_ID}
+---
+- runFlow: setup.yaml
+- runFlow: light.yaml

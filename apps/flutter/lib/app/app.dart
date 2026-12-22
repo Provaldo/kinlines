@@ -18,6 +18,9 @@ import 'package:kinlines/features/tour/presentation/tour_controller.dart';
 import 'package:kinlines/features/tour/presentation/tour_gate.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Set only by the `ios-screenshots` Codemagic workflow.
+const _storeScreenshots = bool.fromEnvironment('STORE_SCREENSHOTS');
+
 class App extends ConsumerStatefulWidget {
   const new({super.key});
 
@@ -82,7 +85,10 @@ class _AppState extends ConsumerState<App> {
       onGenerateTitle: (context) => context.l10n.app_title,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      debugShowCheckedModeBanner: flavor == Flavor.dev,
+      // The App Store screenshots come from a dev debug build on the iOS
+      // simulator (no release mode there), built with
+      // --dart-define=STORE_SCREENSHOTS=true to hide the DEBUG ribbon.
+      debugShowCheckedModeBanner: flavor == Flavor.dev && !_storeScreenshots,
       // ADR-0014: the language picked in Settings, else the phone's.
       locale: ref.watch(appLocaleSettingProvider),
       localizationsDelegates: appLocalizationsDelegates,
