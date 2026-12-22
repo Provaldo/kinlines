@@ -23,6 +23,7 @@ import 'package:kinlines/features/people/presentation/person_form_screen.dart';
 import 'package:kinlines/features/people/presentation/person_screen.dart';
 import 'package:kinlines/features/reach_out/presentation/reach_out_screen.dart';
 import 'package:kinlines/features/reminders/presentation/reminder_settings_screen.dart';
+import 'package:kinlines/features/settings/presentation/appearance_screen.dart';
 import 'package:kinlines/features/settings/presentation/language_screen.dart';
 import 'package:kinlines/features/settings/presentation/phone_region_screen.dart';
 import 'package:kinlines/features/settings/presentation/settings_screen.dart';
@@ -253,6 +254,11 @@ GoRouter appRouter(Ref ref) {
                     name: RouteNames.language,
                     path: RoutePaths.language,
                     builder: (context, state) => const LanguageScreen(),
+                  ),
+                  GoRoute(
+                    name: RouteNames.appearance,
+                    path: RoutePaths.appearance,
+                    builder: (context, state) => const AppearanceScreen(),
                   ),
                   GoRoute(
                     name: RouteNames.phoneRegion,

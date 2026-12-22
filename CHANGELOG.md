@@ -3,6 +3,10 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versioning: SemVer.
 
 ## [Unreleased]
+### Added
+- F-026: Settings → **Appearance**: Light / Dark / System and seven colour themes (Periwinkle, Sand, Sky, Sage, Rose,
+  Cocoa, Night) with their own page, card, text and bottom-bar colours (ADR-0029). Both choices are counted as
+  settings changed and sent in the usage report as `prefs` (format 2); the usage server accepts formats 1 and 2.
 ### Changed
 - Internal names follow the app name (ADR-0026 amendment): repository `Provaldo/kinlines`, Dart package `kinlines`,
   Android namespace `app.kinlines`, platform channels `app.kinlines/*`, usage headers `X-Kinlines-*` (the Worker

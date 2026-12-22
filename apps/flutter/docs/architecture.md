@@ -70,7 +70,9 @@ design-system error/empty widgets.
 
 ## Design system (ADR-0010)
 `shared/design-tokens/tokens.json` → `dart run tool/generate_tokens.dart` → `lib/core/design_system/tokens/app_tokens.dart`
-(committed; CI fails if stale) → `AppTheme.light()/dark()` (Material 3 `ThemeData` + `AppThemeTokens` extension) →
+(committed; CI fails if stale) → `AppTheme.light(theme)/dark(theme)` for an `AppColorTheme` (Material 3 `ThemeData` +
+`AppThemeTokens.of(theme, brightness)` extension, ADR-0029; the theme and `ThemeMode` come from
+`appearance_controller.dart`, read at start-up in `bootstrap()`) →
 components in `components/` → features. Feature code imports `core/design_system/design_system.dart` only.
 
 ## Cross-feature use

@@ -12,6 +12,7 @@ import 'package:kinlines/features/people/domain/person.dart';
 import 'package:kinlines/features/reminders/data/drift_settings_repository.dart';
 import 'package:kinlines/features/reminders/domain/reminder_rules.dart';
 import 'package:kinlines/features/reminders/domain/reminders.dart';
+import 'package:kinlines/features/settings/domain/appearance.dart';
 import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 void main() {
@@ -20,6 +21,40 @@ void main() {
   tearDown(() => db.close());
 
   group('settings (app_settings table)', () {
+    test('F-026: appearance defaults, saves and removes its keys', () async {
+      final repo = DriftSettingsRepository(db);
+      expect(await repo.watchAppearance().first, defaultAppearance);
+
+      await repo.saveAppearanceMode(AppearanceMode.dark);
+      await repo.saveColorTheme('sand');
+      expect(await repo.watchAppearance().first, (
+        mode: AppearanceMode.dark,
+        colorTheme: 'sand',
+      ));
+      final keys = await db.select(db.appSettings).get();
+      expect({
+        for (final r in keys) r.key: r.value,
+      }, containsPair('theme_mode', 'dark'));
+
+      // System and the default theme remove the keys (absent = default).
+      await repo.saveAppearanceMode(AppearanceMode.system);
+      await repo.saveColorTheme(null);
+      expect(await repo.watchAppearance().first, defaultAppearance);
+      final left = (await db.select(db.appSettings).get()).map((r) => r.key);
+      expect(left, isNot(contains('theme_mode')));
+      expect(left, isNot(contains('color_theme')));
+    });
+
+    test('F-026: an unknown stored mode reads as System', () async {
+      await db
+          .into(db.appSettings)
+          .insert(
+            AppSettingsCompanion.insert(key: 'theme_mode', value: 'sepia'),
+          );
+      final repo = DriftSettingsRepository(db);
+      expect((await repo.watchAppearance().first).mode, AppearanceMode.system);
+    });
+
     test('defaults: on, 09:00, permission not asked', () async {
       final repo = DriftSettingsRepository(db);
       expect(

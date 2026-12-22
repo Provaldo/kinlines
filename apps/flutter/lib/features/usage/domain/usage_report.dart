@@ -5,15 +5,17 @@ import 'package:kinlines/features/usage/domain/usage_rules.dart';
 
 /// Version of the report's JSON (docs/engineering/usage-report-format.md).
 /// Bump it with any change to the shape, and update the doc.
-const usageReportFormat = 1;
+/// 2: `prefs` (F-026).
+const usageReportFormat = 2;
 
 String _day(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-'
     '${d.month.toString().padLeft(2, '0')}-'
     '${d.day.toString().padLeft(2, '0')}';
 
-/// BR-USAGE-03: the report, built only from counts, sizes, the version and
-/// the user's own answers. Keys are the stored [UsageKey.key]s and enum
+/// BR-USAGE-03: the report, built only from counts, sizes, the version,
+/// the chosen appearance and colour theme (BR-THEME-03) and the user's own
+/// answers. Keys are the stored [UsageKey.key]s and enum
 /// names: stable and in English whatever the app language. Only what was
 /// used is listed; "never used" follows from the fixed list of keys.
 Map<String, Object?> usageReport({
@@ -26,6 +28,9 @@ Map<String, Object?> usageReport({
   required ({int people, int circles, int followUps}) sizes,
   required Map<FeedbackPart, FeedbackRating> feedback,
   required String comment,
+
+  /// F-026: `system` / `light` / `dark` and the colour theme's token key.
+  required ({String appearance, String colors}) prefs,
 }) {
   final since = state.since;
   final weeks = <Map<String, Object?>>[];
@@ -77,6 +82,7 @@ Map<String, Object?> usageReport({
     },
     'weeks': weeks,
     'settings': {for (final k in UsageKey.values) k.key: ?settings[k.key]},
+    'prefs': {'appearance': prefs.appearance, 'colors': prefs.colors},
     'feedback': {
       for (final part in FeedbackPart.values)
         if (feedback[part] case final rating?) part.name: rating.name,

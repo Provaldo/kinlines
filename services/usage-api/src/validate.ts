@@ -1,7 +1,8 @@
-// Format 1 validation (usage-report-format.md, threat model T5). Refuse, never repair:
+// Format 1 and 2 validation (usage-report-format.md, threat model T5). Refuse, never repair:
 // the only change made is cleaning the comment (T19).
 import { cleanComment, commentFlags, type CommentFlag } from './comment';
 import {
+  appearances,
   earliestSince,
   feedbackParts,
   feedbackRatings,
@@ -19,7 +20,7 @@ export interface Week {
 }
 
 export interface Report {
-  format: 1;
+  format: 1 | 2;
   report: string;
   app: string | null;
   platform: 'android' | 'ios';
@@ -30,6 +31,8 @@ export interface Report {
   weeks: Week[];
   settings: Record<string, number>;
   feedback: Record<string, string>;
+  /** Format 2 (F-026): the chosen appearance and colour theme. */
+  prefs?: { appearance: string; colors: string };
   comment?: string;
 }
 
@@ -42,10 +45,12 @@ const appVersion = /^[0-9A-Za-z.+\- ()]{1,32}$/u;
 const language = /^[a-z]{2,3}(-[A-Z]{2})?$/u;
 const usageKey = /^[a-z_]+(\.[a-z_]+)*$/u;
 const isoDay = /^\d{4}-\d{2}-\d{2}$/u;
+/** A colour theme's token key: a short lowercase word. Not a fixed list, so a new theme needs no server release. */
+const colorTheme = /^[a-z]{1,20}$/u;
 
 const topLevel = new Set([
   'format', 'report', 'app', 'platform', 'lang', 'since', 'until',
-  'sizes', 'weeks', 'settings', 'feedback', 'comment',
+  'sizes', 'weeks', 'settings', 'feedback', 'prefs', 'comment',
 ]);
 
 class Invalid extends Error {}
@@ -91,9 +96,14 @@ function countMap(v: unknown, where: string, settings: boolean): Record<string, 
 function check(input: unknown, today: number): { report: Report; flags: CommentFlag[] } {
   if (!isObject(input)) fail('not an object');
   for (const k of Object.keys(input)) if (!topLevel.has(k)) fail(`unknown field ${k}`);
-  for (const k of topLevel) if (k !== 'comment' && !Object.hasOwn(input, k)) fail(`missing ${k}`);
-
-  if (input.format !== 1) fail('format');
+  if (input.format !== 1 && input.format !== 2) fail('format');
+  // `prefs` is format 2's only addition: required there, refused in format 1.
+  for (const k of topLevel) {
+    if (k === 'comment') continue;
+    const required = k !== 'prefs' || input.format === 2;
+    if (required && !Object.hasOwn(input, k)) fail(`missing ${k}`);
+    if (!required && Object.hasOwn(input, k)) fail(`unknown field ${k}`);
+  }
   if (typeof input.report !== 'string' || !uuid.test(input.report)) fail('report');
   if (input.app !== null && (typeof input.app !== 'string' || !appVersion.test(input.app))) fail('app');
   if (input.platform !== 'android' && input.platform !== 'ios') fail('platform');
@@ -133,6 +143,13 @@ function check(input: unknown, today: number): { report: Report; flags: CommentF
     if (!(feedbackRatings as readonly unknown[]).includes(rating)) fail('feedback: rating');
   }
 
+  if (input.format === 2) {
+    if (!isObject(input.prefs)) fail('prefs');
+    exactKeys(input.prefs, ['appearance', 'colors'], 'prefs');
+    if (!(appearances as readonly unknown[]).includes(input.prefs.appearance)) fail('prefs.appearance');
+    if (typeof input.prefs.colors !== 'string' || !colorTheme.test(input.prefs.colors)) fail('prefs.colors');
+  }
+
   const report = { ...input } as unknown as Report;
   let flags: CommentFlag[] = [];
   if (Object.hasOwn(input, 'comment')) {
@@ -148,7 +165,7 @@ function check(input: unknown, today: number): { report: Report; flags: CommentF
   return { report, flags };
 }
 
-/** Validates a parsed report against format 1. `now` decides how far `until` may be in the future. */
+/** Validates a parsed report against format 1 or 2. `now` decides how far `until` may be in the future. */
 export function validateReport(input: unknown, now: Date): Validation {
   try {
     const today = Math.floor(now.getTime() / 86_400_000);

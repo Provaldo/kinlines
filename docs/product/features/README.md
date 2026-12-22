@@ -30,3 +30,4 @@ Code is written only against `Approved` specs. If implementation reveals the spe
 | [F-023](F-023-export.md) | Export: dates, contacts, notes and interactions, by circle | Done |
 | [F-024](F-024-tab-swipe.md) | Swipe between tabs | Done |
 | [F-025](F-025-crash-reports.md) | Crash reports: kept on the phone, sent only by the user | Done |
+| [F-026](F-026-appearance-and-themes.md) | Appearance (light / dark / system) and colour themes | Built; phone QA (AC8) and Greek names open |

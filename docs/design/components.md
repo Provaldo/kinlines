@@ -38,7 +38,8 @@ Import (F-010): `screen-import-contacts`, `menu-import-contacts` (People +), `em
 `import-circle` → `import-circle-<circleId>`, `btn-import`, `empty-contacts`, `empty-import-search`; Add person form
 `btn-import-from-phone`; person menu `menu-update-from-phone`. Settings: `settings-phone-region` →
 `screen-phone-region`, `region-auto`, `region-<ISO>` (ADR-0018). Settings: `settings-language` →
-`screen-language`, `language-system`, `language-<code>` (ADR-0014).
+`screen-language`, `language-system`, `language-<code>` (ADR-0014). Settings: `settings-appearance` →
+`screen-appearance`, `appearance-mode-system|light|dark`, `color-theme-<id>` (F-026).
 
 Quick actions (F-011): person page `qa-<kind>` (`call`, `sms`, `email`, `whatsapp`, `viber`, `signal`, `telegram`,
 `instagram`, `messenger`, `facebook`, `linkedin`); Reach out card `qa-<kind>-<personId>`, ⋮ `reach-out-menu-<personId>` → `btn-reach-out-more-<personId>` (polish #29);

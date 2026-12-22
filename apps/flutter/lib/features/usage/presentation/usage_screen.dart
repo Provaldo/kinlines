@@ -8,6 +8,7 @@ import 'package:kinlines/core/design_system/design_system.dart';
 import 'package:kinlines/core/l10n/l10n.dart';
 import 'package:kinlines/core/platform/platform_providers.dart';
 import 'package:kinlines/core/utils/clock_provider.dart';
+import 'package:kinlines/features/settings/presentation/appearance_controller.dart';
 import 'package:kinlines/features/usage/data/usage_providers.dart';
 import 'package:kinlines/features/usage/domain/usage.dart';
 import 'package:kinlines/features/usage/domain/usage_report.dart';
@@ -59,6 +60,10 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
       sizes: sizes,
       feedback: _feedback,
       comment: _comment.text,
+      appearance: (
+        ref.read(currentAppearanceProvider).mode,
+        ref.read(appColorThemeProvider),
+      ),
     );
     final reportId = await ref.read(usageRepositoryProvider).reportId();
     if (!mounted) return;
@@ -74,6 +79,10 @@ class _UsageScreenState extends ConsumerState<UsageScreen> {
         sizes: sizes,
         feedback: _feedback,
         comment: _comment.text,
+        prefs: (
+          appearance: ref.read(currentAppearanceProvider).mode.name,
+          colors: ref.read(appColorThemeProvider).name,
+        ),
       ),
     );
     final sender = ref.read(usageSenderProvider);

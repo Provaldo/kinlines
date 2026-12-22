@@ -30,6 +30,10 @@ class AppColors {
     required this.onGradient,
     required this.scrim,
     required this.tourScrim,
+    required this.navBar,
+    required this.onNavBar,
+    required this.navIndicator,
+    required this.onNavIndicator,
   });
 
   /// Page background. Near-black with a blue-violet tint, never pure black.
@@ -73,6 +77,18 @@ class AppColors {
   /// Dims the page around the onboarding tour spotlight (F-014): black at 60%. #RRGGBBAA.
   final Color tourScrim;
 
+  /// Bottom navigation bar (F-026: a theme may colour it).
+  final Color navBar;
+
+  /// Tab labels and unselected icons on navBar.
+  final Color onNavBar;
+
+  /// The pill behind the selected tab's icon. >= 3:1 on navBar.
+  final Color navIndicator;
+
+  /// The selected tab's icon on navIndicator.
+  final Color onNavIndicator;
+
   static const dark = AppColors(
     background: Color(0xFF12131C),
     surface: Color(0xFF1B1D2A),
@@ -93,6 +109,10 @@ class AppColors {
     onGradient: Color(0xFFFFFFFF),
     scrim: Color(0xFF000000),
     tourScrim: Color(0x99000000),
+    navBar: Color(0xFF252838),
+    onNavBar: Color(0xFFEEF0FA),
+    navIndicator: Color(0xFF2E3A7A),
+    onNavIndicator: Color(0xFFDDE2FF),
   );
 
   static const light = AppColors(
@@ -115,6 +135,10 @@ class AppColors {
     onGradient: Color(0xFFFFFFFF),
     scrim: Color(0xFF000000),
     tourScrim: Color(0x99000000),
+    navBar: Color(0xFFEEF0F8),
+    onNavBar: Color(0xFF161827),
+    navIndicator: Color(0xFFDFE4FF),
+    onNavIndicator: Color(0xFF0F1A66),
   );
 
   AppColors lerp(AppColors other, double t) => AppColors(
@@ -141,6 +165,10 @@ class AppColors {
     onGradient: Color.lerp(onGradient, other.onGradient, t)!,
     scrim: Color.lerp(scrim, other.scrim, t)!,
     tourScrim: Color.lerp(tourScrim, other.tourScrim, t)!,
+    navBar: Color.lerp(navBar, other.navBar, t)!,
+    onNavBar: Color.lerp(onNavBar, other.onNavBar, t)!,
+    navIndicator: Color.lerp(navIndicator, other.navIndicator, t)!,
+    onNavIndicator: Color.lerp(onNavIndicator, other.onNavIndicator, t)!,
   );
 }
 
@@ -343,6 +371,703 @@ abstract final class AppGradients {
   static const brand = LinearGradient(
     colors: [Color(0xFF6D52E0), Color(0xFF3566DB)],
     stops: [0, 1],
+  );
+}
+
+/// Colour themes (F-026). Stored by name, so names never change.
+enum AppColorTheme { periwinkle, sand, sky, sage, rose, cocoa, night }
+
+/// One colour theme: its colors in light and dark, its shades of
+/// the status and circle colors, and its gradient.
+@immutable
+class AppThemePalette {
+  const new({
+    required this.light,
+    required this.dark,
+    required this.lightStatus,
+    required this.darkStatus,
+    required this.lightAccents,
+    required this.darkAccents,
+    required this.gradient,
+  });
+
+  final AppColors light;
+  final AppColors dark;
+  final AppStatusColors lightStatus;
+  final AppStatusColors darkStatus;
+  final AppAccentColors lightAccents;
+  final AppAccentColors darkAccents;
+
+  /// The main call-to-action gradient in this theme.
+  final LinearGradient gradient;
+
+  static AppThemePalette of(AppColorTheme theme) => switch (theme) {
+    AppColorTheme.periwinkle => periwinkle,
+    AppColorTheme.sand => sand,
+    AppColorTheme.sky => sky,
+    AppColorTheme.sage => sage,
+    AppColorTheme.rose => rose,
+    AppColorTheme.cocoa => cocoa,
+    AppColorTheme.night => night,
+  };
+
+  /// Today's colours (the default).
+  static const periwinkle = AppThemePalette(
+    light: AppColors.light,
+    dark: AppColors.dark,
+    lightStatus: AppStatusColors.light,
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors.light,
+    darkAccents: AppAccentColors.dark,
+    gradient: AppGradients.brand,
+  );
+
+  /// Strong beige paper with brown ink
+  static const sand = AppThemePalette(
+    light: AppColors(
+      background: Color(0xFFE6D2B0),
+      surface: Color(0xFFF4E8D3),
+      surfaceRaised: Color(0xFFDCC59D),
+      surfaceHighest: Color(0xFFD1B88C),
+      onSurface: Color(0xFF2A1D0E),
+      onSurfaceMuted: Color(0xFF5C4527),
+      outline: Color(0xFF7A6040),
+      outlineSubtle: Color(0xFFCDB590),
+      primary: Color(0xFF6A3C11),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFFE2B886),
+      onPrimaryContainer: Color(0xFF3A1E04),
+      error: Color(0xFFB11919),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFDAD6),
+      onErrorContainer: Color(0xFF410002),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF6A3C11),
+      onNavBar: Color(0xFFF4E8D3),
+      navIndicator: Color(0xFFE2B886),
+      onNavIndicator: Color(0xFF3A1E04),
+    ),
+    dark: AppColors(
+      background: Color(0xFF241A10),
+      surface: Color(0xFF33261A),
+      surfaceRaised: Color(0xFF3F3022),
+      surfaceHighest: Color(0xFF4B3A2A),
+      onSurface: Color(0xFFF5E9D6),
+      onSurfaceMuted: Color(0xFFCDB898),
+      outline: Color(0xFF9A8466),
+      outlineSubtle: Color(0xFF4B3A2A),
+      primary: Color(0xFFE9B776),
+      onPrimary: Color(0xFF3A2208),
+      primaryContainer: Color(0xFF6B4721),
+      onPrimaryContainer: Color(0xFFFBE6C8),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF93000A),
+      onErrorContainer: Color(0xFFFFDAD6),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF6B4721),
+      onNavBar: Color(0xFFFBE6C8),
+      navIndicator: Color(0xFFE9B776),
+      onNavIndicator: Color(0xFF3A2208),
+    ),
+    lightStatus: AppStatusColors(
+      onTrack: Color(0xFF166647),
+      dueSoon: Color(0xFF755200),
+      due: Color(0xFF3147D2),
+      overdue: Color(0xFF993B31),
+    ),
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors(
+      rose: AppAccent(
+        accent: Color(0xFFA22F4B),
+        container: Color(0xFFFCE3EA),
+        onContainer: Color(0xFFA82C4B),
+      ),
+      orange: AppAccent(
+        accent: Color(0xFF914315),
+        container: Color(0xFFFDE7D8),
+        onContainer: Color(0xFF9A4512),
+      ),
+      amber: AppAccent(
+        accent: Color(0xFF755200),
+        container: Color(0xFFFBEFCF),
+        onContainer: Color(0xFF7A5500),
+      ),
+      mint: AppAccent(
+        accent: Color(0xFF166647),
+        container: Color(0xFFDCF5EA),
+        onContainer: Color(0xFF166A49),
+      ),
+      teal: AppAccent(
+        accent: Color(0xFF0C6469),
+        container: Color(0xFFD9F4F5),
+        onContainer: Color(0xFF0D6A6F),
+      ),
+      sky: AppAccent(
+        accent: Color(0xFF1A5C94),
+        container: Color(0xFFDDEEFC),
+        onContainer: Color(0xFF1A5F99),
+      ),
+      violet: AppAccent(
+        accent: Color(0xFF593AD3),
+        container: Color(0xFFEAE4FF),
+        onContainer: Color(0xFF5A3FC4),
+      ),
+      magenta: AppAccent(
+        accent: Color(0xFF8F358A),
+        container: Color(0xFFF8E1F6),
+        onContainer: Color(0xFF8C3087),
+      ),
+    ),
+    darkAccents: AppAccentColors.dark,
+    gradient: LinearGradient(
+      colors: [Color(0xFF8A5220), Color(0xFF6E3F12)],
+      stops: [0, 1],
+    ),
+  );
+
+  /// Clear light blue with navy ink
+  static const sky = AppThemePalette(
+    light: AppColors(
+      background: Color(0xFFC9E2F8),
+      surface: Color(0xFFE9F4FE),
+      surfaceRaised: Color(0xFFB8D7F2),
+      surfaceHighest: Color(0xFFA9CDEC),
+      onSurface: Color(0xFF0A1D30),
+      onSurfaceMuted: Color(0xFF2F4A63),
+      outline: Color(0xFF4F6E8A),
+      outlineSubtle: Color(0xFFA9CDEC),
+      primary: Color(0xFF0A4A85),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFF8EC3F0),
+      onPrimaryContainer: Color(0xFF04243F),
+      error: Color(0xFFBA1A1A),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFDAD6),
+      onErrorContainer: Color(0xFF410002),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF0A4A85),
+      onNavBar: Color(0xFFE9F4FE),
+      navIndicator: Color(0xFF8EC3F0),
+      onNavIndicator: Color(0xFF04243F),
+    ),
+    dark: AppColors(
+      background: Color(0xFF0B2038),
+      surface: Color(0xFF12304F),
+      surfaceRaised: Color(0xFF1A3C60),
+      surfaceHighest: Color(0xFF234A73),
+      onSurface: Color(0xFFE6F2FF),
+      onSurfaceMuted: Color(0xFFA9C6E3),
+      outline: Color(0xFF6F92B5),
+      outlineSubtle: Color(0xFF234A73),
+      primary: Color(0xFF8CCBFF),
+      onPrimary: Color(0xFF04233F),
+      primaryContainer: Color(0xFF1E5A91),
+      onPrimaryContainer: Color(0xFFDDF0FF),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF93000A),
+      onErrorContainer: Color(0xFFFFDAD6),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF1E5A91),
+      onNavBar: Color(0xFFDDF0FF),
+      navIndicator: Color(0xFF8CCBFF),
+      onNavIndicator: Color(0xFF04233F),
+    ),
+    lightStatus: AppStatusColors(
+      onTrack: Color(0xFF186E4C),
+      dueSoon: Color(0xFF805900),
+      due: Color(0xFF3E52D5),
+      overdue: Color(0xFFA54035),
+    ),
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors(
+      rose: AppAccent(
+        accent: Color(0xFFAE3251),
+        container: Color(0xFFFCE3EA),
+        onContainer: Color(0xFFA82C4B),
+      ),
+      orange: AppAccent(
+        accent: Color(0xFF9A4716),
+        container: Color(0xFFFDE7D8),
+        onContainer: Color(0xFF9A4512),
+      ),
+      amber: AppAccent(
+        accent: Color(0xFF805900),
+        container: Color(0xFFFBEFCF),
+        onContainer: Color(0xFF7A5500),
+      ),
+      mint: AppAccent(
+        accent: Color(0xFF186E4C),
+        container: Color(0xFFDCF5EA),
+        onContainer: Color(0xFF166A49),
+      ),
+      teal: AppAccent(
+        accent: Color(0xFF0D696E),
+        container: Color(0xFFD9F4F5),
+        onContainer: Color(0xFF0D6A6F),
+      ),
+      sky: AppAccent(
+        accent: Color(0xFF1C64A1),
+        container: Color(0xFFDDEEFC),
+        onContainer: Color(0xFF1A5F99),
+      ),
+      violet: AppAccent(
+        accent: Color(0xFF6447D6),
+        container: Color(0xFFEAE4FF),
+        onContainer: Color(0xFF5A3FC4),
+      ),
+      magenta: AppAccent(
+        accent: Color(0xFF9B3995),
+        container: Color(0xFFF8E1F6),
+        onContainer: Color(0xFF8C3087),
+      ),
+    ),
+    darkAccents: AppAccentColors.dark,
+    gradient: LinearGradient(
+      colors: [Color(0xFF1666AD), Color(0xFF0A4A85)],
+      stops: [0, 1],
+    ),
+  );
+
+  /// Green like a garden, forest ink
+  static const sage = AppThemePalette(
+    light: AppColors(
+      background: Color(0xFFCFE2CF),
+      surface: Color(0xFFEBF4EA),
+      surfaceRaised: Color(0xFFBED6BE),
+      surfaceHighest: Color(0xFFAFCBAF),
+      onSurface: Color(0xFF0F2116),
+      onSurfaceMuted: Color(0xFF304A38),
+      outline: Color(0xFF4E6B57),
+      outlineSubtle: Color(0xFFAFCBAF),
+      primary: Color(0xFF1D5634),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFF93C7A3),
+      onPrimaryContainer: Color(0xFF062A14),
+      error: Color(0xFFBA1A1A),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFDAD6),
+      onErrorContainer: Color(0xFF410002),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF1D5634),
+      onNavBar: Color(0xFFEBF4EA),
+      navIndicator: Color(0xFF93C7A3),
+      onNavIndicator: Color(0xFF062A14),
+    ),
+    dark: AppColors(
+      background: Color(0xFF0F2418),
+      surface: Color(0xFF173322),
+      surfaceRaised: Color(0xFF1F402C),
+      surfaceHighest: Color(0xFF284E37),
+      onSurface: Color(0xFFE3F3E7),
+      onSurfaceMuted: Color(0xFFA5C7AF),
+      outline: Color(0xFF6F9A7C),
+      outlineSubtle: Color(0xFF284E37),
+      primary: Color(0xFF8FD8A9),
+      onPrimary: Color(0xFF06301A),
+      primaryContainer: Color(0xFF2A6A43),
+      onPrimaryContainer: Color(0xFFD6F5E1),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF93000A),
+      onErrorContainer: Color(0xFFFFDAD6),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF2A6A43),
+      onNavBar: Color(0xFFD6F5E1),
+      navIndicator: Color(0xFF8FD8A9),
+      onNavIndicator: Color(0xFF06301A),
+    ),
+    lightStatus: AppStatusColors(
+      onTrack: Color(0xFF176A4A),
+      dueSoon: Color(0xFF805900),
+      due: Color(0xFF3A4FD4),
+      overdue: Color(0xFFA13E34),
+    ),
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors(
+      rose: AppAccent(
+        accent: Color(0xFFAA314F),
+        container: Color(0xFFFCE3EA),
+        onContainer: Color(0xFFA82C4B),
+      ),
+      orange: AppAccent(
+        accent: Color(0xFF9A4716),
+        container: Color(0xFFFDE7D8),
+        onContainer: Color(0xFF9A4512),
+      ),
+      amber: AppAccent(
+        accent: Color(0xFF805900),
+        container: Color(0xFFFBEFCF),
+        onContainer: Color(0xFF7A5500),
+      ),
+      mint: AppAccent(
+        accent: Color(0xFF176A4A),
+        container: Color(0xFFDCF5EA),
+        onContainer: Color(0xFF166A49),
+      ),
+      teal: AppAccent(
+        accent: Color(0xFF0D696E),
+        container: Color(0xFFD9F4F5),
+        onContainer: Color(0xFF0D6A6F),
+      ),
+      sky: AppAccent(
+        accent: Color(0xFF1B619C),
+        container: Color(0xFFDDEEFC),
+        onContainer: Color(0xFF1A5F99),
+      ),
+      violet: AppAccent(
+        accent: Color(0xFF6042D5),
+        container: Color(0xFFEAE4FF),
+        onContainer: Color(0xFF5A3FC4),
+      ),
+      magenta: AppAccent(
+        accent: Color(0xFF973891),
+        container: Color(0xFFF8E1F6),
+        onContainer: Color(0xFF8C3087),
+      ),
+    ),
+    darkAccents: AppAccentColors.dark,
+    gradient: LinearGradient(
+      colors: [Color(0xFF2A7046), Color(0xFF1D5634)],
+      stops: [0, 1],
+    ),
+  );
+
+  /// Pink with wine-red ink
+  static const rose = AppThemePalette(
+    light: AppColors(
+      background: Color(0xFFF3CFD8),
+      surface: Color(0xFFFCEBEF),
+      surfaceRaised: Color(0xFFEBBCC8),
+      surfaceHighest: Color(0xFFE2ABBA),
+      onSurface: Color(0xFF2E0E18),
+      onSurfaceMuted: Color(0xFF5C2E3C),
+      outline: Color(0xFF84505F),
+      outlineSubtle: Color(0xFFE2ABBA),
+      primary: Color(0xFF85173A),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFFEE9DB3),
+      onPrimaryContainer: Color(0xFF43061A),
+      error: Color(0xFFB61919),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFDAD6),
+      onErrorContainer: Color(0xFF410002),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF85173A),
+      onNavBar: Color(0xFFFCEBEF),
+      navIndicator: Color(0xFFEE9DB3),
+      onNavIndicator: Color(0xFF43061A),
+    ),
+    dark: AppColors(
+      background: Color(0xFF2A0F1C),
+      surface: Color(0xFF3A1728),
+      surfaceRaised: Color(0xFF481E33),
+      surfaceHighest: Color(0xFF56263F),
+      onSurface: Color(0xFFFCE8EE),
+      onSurfaceMuted: Color(0xFFDDB1C0),
+      outline: Color(0xFFA87588),
+      outlineSubtle: Color(0xFF56263F),
+      primary: Color(0xFFFFA3C0),
+      onPrimary: Color(0xFF4A0A22),
+      primaryContainer: Color(0xFF7A2448),
+      onPrimaryContainer: Color(0xFFFFDCE7),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF93000A),
+      onErrorContainer: Color(0xFFFFDAD6),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF7A2448),
+      onNavBar: Color(0xFFFFDCE7),
+      navIndicator: Color(0xFFFFA3C0),
+      onNavIndicator: Color(0xFF4A0A22),
+    ),
+    lightStatus: AppStatusColors(
+      onTrack: Color(0xFF176A4A),
+      dueSoon: Color(0xFF7B5600),
+      due: Color(0xFF354BD3),
+      overdue: Color(0xFF9D3D32),
+    ),
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors(
+      rose: AppAccent(
+        accent: Color(0xFFA6304D),
+        container: Color(0xFFFCE3EA),
+        onContainer: Color(0xFFA82C4B),
+      ),
+      orange: AppAccent(
+        accent: Color(0xFF964516),
+        container: Color(0xFFFDE7D8),
+        onContainer: Color(0xFF9A4512),
+      ),
+      amber: AppAccent(
+        accent: Color(0xFF7B5600),
+        container: Color(0xFFFBEFCF),
+        onContainer: Color(0xFF7A5500),
+      ),
+      mint: AppAccent(
+        accent: Color(0xFF176A4A),
+        container: Color(0xFFDCF5EA),
+        onContainer: Color(0xFF166A49),
+      ),
+      teal: AppAccent(
+        accent: Color(0xFF0C6469),
+        container: Color(0xFFD9F4F5),
+        onContainer: Color(0xFF0D6A6F),
+      ),
+      sky: AppAccent(
+        accent: Color(0xFF1A5F98),
+        container: Color(0xFFDDEEFC),
+        onContainer: Color(0xFF1A5F99),
+      ),
+      violet: AppAccent(
+        accent: Color(0xFF5D3ED4),
+        container: Color(0xFFEAE4FF),
+        onContainer: Color(0xFF5A3FC4),
+      ),
+      magenta: AppAccent(
+        accent: Color(0xFF93368E),
+        container: Color(0xFFF8E1F6),
+        onContainer: Color(0xFF8C3087),
+      ),
+    ),
+    darkAccents: AppAccentColors.dark,
+    gradient: LinearGradient(
+      colors: [Color(0xFFA8204B), Color(0xFF85173A)],
+      stops: [0, 1],
+    ),
+  );
+
+  /// Latte by day, espresso by night
+  static const cocoa = AppThemePalette(
+    light: AppColors(
+      background: Color(0xFFD8C1AA),
+      surface: Color(0xFFEBDCCC),
+      surfaceRaised: Color(0xFFCDB396),
+      surfaceHighest: Color(0xFFC1A586),
+      onSurface: Color(0xFF24150B),
+      onSurfaceMuted: Color(0xFF4E3523),
+      outline: Color(0xFF6E5039),
+      outlineSubtle: Color(0xFFC1A586),
+      primary: Color(0xFF4E2810),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFFB98B62),
+      onPrimaryContainer: Color(0xFF2A1405),
+      error: Color(0xFF9F1616),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFDAD6),
+      onErrorContainer: Color(0xFF410002),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF4E2810),
+      onNavBar: Color(0xFFEBDCCC),
+      navIndicator: Color(0xFFB98B62),
+      onNavIndicator: Color(0xFF2A1405),
+    ),
+    dark: AppColors(
+      background: Color(0xFF1E130C),
+      surface: Color(0xFF2C1C12),
+      surfaceRaised: Color(0xFF382519),
+      surfaceHighest: Color(0xFF452F20),
+      onSurface: Color(0xFFF3E4D6),
+      onSurfaceMuted: Color(0xFFCBB09A),
+      outline: Color(0xFF957A64),
+      outlineSubtle: Color(0xFF452F20),
+      primary: Color(0xFFE0A57A),
+      onPrimary: Color(0xFF3A1C08),
+      primaryContainer: Color(0xFF6A4024),
+      onPrimaryContainer: Color(0xFFF8DDC6),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF93000A),
+      onErrorContainer: Color(0xFFFFDAD6),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF6A4024),
+      onNavBar: Color(0xFFF8DDC6),
+      navIndicator: Color(0xFFE0A57A),
+      onNavIndicator: Color(0xFF3A1C08),
+    ),
+    lightStatus: AppStatusColors(
+      onTrack: Color(0xFF14593E),
+      dueSoon: Color(0xFF6B4B00),
+      due: Color(0xFF2B3FC5),
+      overdue: Color(0xFF8A352C),
+    ),
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors(
+      rose: AppAccent(
+        accent: Color(0xFF8F2942),
+        container: Color(0xFFFCE3EA),
+        onContainer: Color(0xFFA82C4B),
+      ),
+      orange: AppAccent(
+        accent: Color(0xFF7F3A12),
+        container: Color(0xFFFDE7D8),
+        onContainer: Color(0xFF9A4512),
+      ),
+      amber: AppAccent(
+        accent: Color(0xFF6B4B00),
+        container: Color(0xFFFBEFCF),
+        onContainer: Color(0xFF7A5500),
+      ),
+      mint: AppAccent(
+        accent: Color(0xFF14593E),
+        container: Color(0xFFDCF5EA),
+        onContainer: Color(0xFF166A49),
+      ),
+      teal: AppAccent(
+        accent: Color(0xFF0B575B),
+        container: Color(0xFFD9F4F5),
+        onContainer: Color(0xFF0D6A6F),
+      ),
+      sky: AppAccent(
+        accent: Color(0xFF175182),
+        container: Color(0xFFDDEEFC),
+        onContainer: Color(0xFF1A5F99),
+      ),
+      violet: AppAccent(
+        accent: Color(0xFF4F2ED0),
+        container: Color(0xFFEAE4FF),
+        onContainer: Color(0xFF5A3FC4),
+      ),
+      magenta: AppAccent(
+        accent: Color(0xFF7D2E78),
+        container: Color(0xFFF8E1F6),
+        onContainer: Color(0xFF8C3087),
+      ),
+    ),
+    darkAccents: AppAccentColors.dark,
+    gradient: LinearGradient(
+      colors: [Color(0xFF6B3A1C), Color(0xFF4E2810)],
+      stops: [0, 1],
+    ),
+  );
+
+  /// The logo's purple: lilac by day, deep violet by night
+  static const night = AppThemePalette(
+    light: AppColors(
+      background: Color(0xFFDDD3F5),
+      surface: Color(0xFFF2EDFD),
+      surfaceRaised: Color(0xFFCFC2EF),
+      surfaceHighest: Color(0xFFC2B3E8),
+      onSurface: Color(0xFF1A1030),
+      onSurfaceMuted: Color(0xFF3F3263),
+      outline: Color(0xFF615383),
+      outlineSubtle: Color(0xFFC2B3E8),
+      primary: Color(0xFF5313B8),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFFB59AF0),
+      onPrimaryContainer: Color(0xFF22074F),
+      error: Color(0xFFB61919),
+      onError: Color(0xFFFFFFFF),
+      errorContainer: Color(0xFFFFDAD6),
+      onErrorContainer: Color(0xFF410002),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF5313B8),
+      onNavBar: Color(0xFFF2EDFD),
+      navIndicator: Color(0xFFB59AF0),
+      onNavIndicator: Color(0xFF22074F),
+    ),
+    dark: AppColors(
+      background: Color(0xFF170D2B),
+      surface: Color(0xFF221540),
+      surfaceRaised: Color(0xFF2C1C51),
+      surfaceHighest: Color(0xFF372463),
+      onSurface: Color(0xFFF0EAFF),
+      onSurfaceMuted: Color(0xFFBDAEE6),
+      outline: Color(0xFF8676B8),
+      outlineSubtle: Color(0xFF372463),
+      primary: Color(0xFFC6A4FF),
+      onPrimary: Color(0xFF2A0866),
+      primaryContainer: Color(0xFF4F2C9A),
+      onPrimaryContainer: Color(0xFFEDE3FF),
+      error: Color(0xFFFFB4AB),
+      onError: Color(0xFF690005),
+      errorContainer: Color(0xFF93000A),
+      onErrorContainer: Color(0xFFFFDAD6),
+      onGradient: Color(0xFFFFFFFF),
+      scrim: Color(0xFF000000),
+      tourScrim: Color(0x99000000),
+      navBar: Color(0xFF4F2C9A),
+      onNavBar: Color(0xFFEDE3FF),
+      navIndicator: Color(0xFFC6A4FF),
+      onNavIndicator: Color(0xFF2A0866),
+    ),
+    lightStatus: AppStatusColors(
+      onTrack: Color(0xFF176A4A),
+      dueSoon: Color(0xFF7B5600),
+      due: Color(0xFF354BD3),
+      overdue: Color(0xFF9D3D32),
+    ),
+    darkStatus: AppStatusColors.dark,
+    lightAccents: AppAccentColors(
+      rose: AppAccent(
+        accent: Color(0xFFA6304D),
+        container: Color(0xFFFCE3EA),
+        onContainer: Color(0xFFA82C4B),
+      ),
+      orange: AppAccent(
+        accent: Color(0xFF964516),
+        container: Color(0xFFFDE7D8),
+        onContainer: Color(0xFF9A4512),
+      ),
+      amber: AppAccent(
+        accent: Color(0xFF7B5600),
+        container: Color(0xFFFBEFCF),
+        onContainer: Color(0xFF7A5500),
+      ),
+      mint: AppAccent(
+        accent: Color(0xFF176A4A),
+        container: Color(0xFFDCF5EA),
+        onContainer: Color(0xFF166A49),
+      ),
+      teal: AppAccent(
+        accent: Color(0xFF0C6469),
+        container: Color(0xFFD9F4F5),
+        onContainer: Color(0xFF0D6A6F),
+      ),
+      sky: AppAccent(
+        accent: Color(0xFF1A5F98),
+        container: Color(0xFFDDEEFC),
+        onContainer: Color(0xFF1A5F99),
+      ),
+      violet: AppAccent(
+        accent: Color(0xFF5D3ED4),
+        container: Color(0xFFEAE4FF),
+        onContainer: Color(0xFF5A3FC4),
+      ),
+      magenta: AppAccent(
+        accent: Color(0xFF93368E),
+        container: Color(0xFFF8E1F6),
+        onContainer: Color(0xFF8C3087),
+      ),
+    ),
+    darkAccents: AppAccentColors.dark,
+    gradient: LinearGradient(
+      colors: [Color(0xFF6E24D9), Color(0xFF5313B8)],
+      stops: [0, 1],
+    ),
   );
 }
 

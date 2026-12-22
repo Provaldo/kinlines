@@ -18,6 +18,7 @@ import 'package:kinlines/features/crashes/data/crash_log.dart';
 import 'package:kinlines/features/crashes/data/crash_providers.dart';
 import 'package:kinlines/features/reminders/data/drift_settings_repository.dart';
 import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/settings/presentation/appearance_controller.dart';
 import 'package:kinlines/features/settings/presentation/language_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -80,7 +81,10 @@ Future<void> _start(Flavor flavor, CrashLog log, CrashRecorder recorder) async {
   AppLogger.info('bootstrap: database ready (flavor=${flavor.name})');
 
   // ADR-0014: the picked language, so the first frame is already in it.
-  final language = await DriftSettingsRepository(db).watchLanguage().first;
+  final settings = DriftSettingsRepository(db);
+  final language = await settings.watchLanguage().first;
+  // F-026: the picked theme, so the first frame is already in it.
+  final appearance = await settings.watchAppearance().first;
 
   final notifications = LocalNotificationService();
   final l10n = lookupAppLocalizations(appLocale(language));
@@ -95,6 +99,7 @@ Future<void> _start(Flavor flavor, CrashLog log, CrashRecorder recorder) async {
       appDatabaseProvider.overrideWithValue(db),
       notificationServiceProvider.overrideWithValue(notifications),
       initialLanguageProvider.overrideWithValue(language),
+      initialAppearanceProvider.overrideWithValue(appearance),
       crashLogProvider.overrideWithValue(log),
     ],
   );

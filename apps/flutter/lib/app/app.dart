@@ -13,6 +13,7 @@ import 'package:kinlines/features/app_lock/presentation/app_lock_controller.dart
 import 'package:kinlines/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:kinlines/features/backup/data/backup_providers.dart';
 import 'package:kinlines/features/reminders/presentation/reminders_controller.dart';
+import 'package:kinlines/features/settings/presentation/appearance_controller.dart';
 import 'package:kinlines/features/settings/presentation/language_controller.dart';
 import 'package:kinlines/features/tour/presentation/tour_controller.dart';
 import 'package:kinlines/features/tour/presentation/tour_gate.dart';
@@ -71,6 +72,7 @@ class _AppState extends ConsumerState<App> {
         }
       });
     final flavor = ref.watch(flavorProvider);
+    final colorTheme = ref.watch(appColorThemeProvider);
 
     return MaterialApp.router(
       routerDelegate: router.routerDelegate,
@@ -83,8 +85,10 @@ class _AppState extends ConsumerState<App> {
           AppLockGate(child: TourGate(child: child ?? const SizedBox())),
       scrollBehavior: const AppScrollBehavior(),
       onGenerateTitle: (context) => context.l10n.app_title,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      // F-026: the colour theme and light / dark / system from Settings.
+      theme: AppTheme.light(colorTheme),
+      darkTheme: AppTheme.dark(colorTheme),
+      themeMode: ref.watch(appThemeModeProvider),
       // The App Store screenshots come from a dev debug build on the iOS
       // simulator (no release mode there), built with
       // --dart-define=STORE_SCREENSHOTS=true to hide the DEBUG ribbon.

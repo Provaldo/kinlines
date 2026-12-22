@@ -49,7 +49,11 @@ enum UsageKey {
   settingWeeklyPlan('setting.weekly_plan', UsageGroup.setting),
   settingCircles('setting.circles', UsageGroup.setting),
   settingContactGoals('setting.contact_goals', UsageGroup.setting),
-  settingUpcomingView('setting.upcoming_view', UsageGroup.setting);
+  settingUpcomingView('setting.upcoming_view', UsageGroup.setting),
+
+  /// F-026: light / dark / system, and the colour theme.
+  settingAppearance('setting.appearance', UsageGroup.setting),
+  settingColorTheme('setting.color_theme', UsageGroup.setting);
 
   new(this.key, this.group);
 

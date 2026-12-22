@@ -1,5 +1,8 @@
 import 'package:intl/intl.dart';
+import 'package:kinlines/core/design_system/tokens/app_tokens.dart';
 import 'package:kinlines/core/l10n/l10n.dart';
+import 'package:kinlines/features/settings/domain/appearance.dart';
+import 'package:kinlines/features/settings/presentation/appearance_screen.dart';
 import 'package:kinlines/features/usage/domain/usage.dart';
 import 'package:kinlines/features/usage/domain/usage_rules.dart';
 import 'package:kinlines/features/usage/presentation/usage_controller.dart';
@@ -17,6 +20,9 @@ String usageSummaryText(
   required UsageSizes sizes,
   required Map<FeedbackPart, FeedbackRating> feedback,
   required String comment,
+
+  /// F-026: the chosen appearance and colour theme (also in the report).
+  required (AppearanceMode, AppColorTheme) appearance,
 }) {
   final l10n = context.l10n;
   final locale = Localizations.localeOf(context);
@@ -50,6 +56,10 @@ String usageSummaryText(
     l10n.summary_tabs(counted(mostUsed(counts, UsageGroup.tab))),
     l10n.summary_features(counted(mostUsed(counts, UsageGroup.feature))),
     l10n.summary_settings(counted(mostUsed(counts, UsageGroup.setting))),
+    l10n.summary_appearance(
+      appearanceModeName(l10n, appearance.$1),
+      colorThemeName(l10n, appearance.$2),
+    ),
     l10n.summary_feedback(
       list([
         for (final part in FeedbackPart.values)

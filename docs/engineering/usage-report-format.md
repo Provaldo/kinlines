@@ -18,7 +18,7 @@ test (`test/features/usage/domain/usage_report_test.dart`).
   | Status | Body `code` | Meaning | App shows |
   |---|---|---|---|
   | 201 | — | Stored (or replaced the same `report` + `until`) | Thank you |
-  | 400 | `invalid` | Not format 1, a field out of range, unknown top-level field | Couldn't send |
+  | 400 | `invalid` | Not format 1 or 2, a field out of range, unknown top-level field | Couldn't send |
   | 401 | `bad_signature` | Signature doesn't match the body, or the key isn't the one registered for this id | Couldn't send |
   | 413 | `too_large` | Body over 16 KB | Couldn't send |
   | 429 | `rate_limited` | Too many reports from this connection, or the daily cap is reached | Couldn't send |
@@ -26,10 +26,10 @@ test (`test/features/usage/domain/usage_report_test.dart`).
 - Email (`[Circles usage] v1` subject, BEGIN / END marker lines) was the transport before change 7; readers of old
   emailed reports can still find the JSON between the markers.
 
-## JSON, format 1
+## JSON, format 2 (F-026; format 1 is the same without `prefs`)
 | Field | Type | Meaning |
 |---|---|---|
-| `format` | int | `1`. Bumped with any change to this table. |
+| `format` | int | `2` (format 1 from apps before F-026: no `prefs`). Bumped with any change to this table. |
 | `report` | string | Random UUID made once per install, linked to nothing (`usage_report_id`): drop duplicates, follow one install over weeks. Cleared by Delete all data. |
 | `app` | string \| null | Installed version, e.g. `0.1.0 (1)`. |
 | `platform` | string | `android` or `ios`. |
@@ -39,6 +39,7 @@ test (`test/features/usage/domain/usage_report_test.dart`).
 | `sizes` | object | `people` (not archived), `circles` (on), `openReconnects`: numbers only. |
 | `weeks` | array | One object per week from `since`, oldest first: `w` (1…), `days` (days the app was opened), `of` (days in that week so far, ≤ 7), `counts` (key → count, only keys used that week; tabs and features, no settings). |
 | `settings` | object | Setting key → times changed over the whole period (never the value). Only settings changed. |
+| `prefs` | object | Format 2 only, required: `appearance` (`system`, `light`, `dark`) and `colors` (the colour theme's id, e.g. `periwinkle`, `sand`), as chosen when the report was made (F-026, BR-THEME-03). `system` is sent as is: never the phone's own setting. |
 | `feedback` | object | Part → rating. Since F-017 change 3 every part is answered; readers still accept missing parts (older apps sent only those answered). Parts: `reachOut`, `people`, `person`, `upcoming`, `weeklyPlan`, `giftIdeas`, `contactGoals`, `myCard`. Ratings: `useful`, `notSure`, `notUseful`, `notTried`. |
 | `comment` | string | The user's own words; left out when empty. |
 
@@ -50,7 +51,7 @@ ignore keys they don't know).
 ## Example
 ```json
 {
-  "format": 1,
+  "format": 2,
   "report": "3f6d2c1e-8a4b-4f0e-9a51-2b7d8c9e0f12",
   "app": "0.1.0 (1)",
   "platform": "android",
@@ -64,12 +65,13 @@ ignore keys they don't know).
   ],
   "settings": { "setting.language": 1 },
   "feedback": { "reachOut": "useful", "giftIdeas": "notTried" },
+  "prefs": { "appearance": "system", "colors": "sand" },
   "comment": "More reminders please"
 }
 ```
 
 ## Validation and storage (the server)
-Format 1 only; `report` a UUID; `since` / `until` real dates, `since` ≤ `until`; `weeks` in order with
+Format 1 or 2 (`prefs` required in 2 and refused in 1; `appearance` from the list, `colors` a lowercase word of at most 20 letters, no other field: a new theme needs no server release); `report` a UUID; `since` / `until` real dates, `since` ≤ `until`; `weeks` in order with
 `0 ≤ days ≤ of ≤ 7`; keys match `^[a-z_]+(\.[a-z_]+)*$`; counts are whole numbers from 0 to 10 000; ratings and
 parts from the lists above; `comment` at most 2 000 characters. Anything else is refused, never repaired. Stored
 as received, one row per (`report`, `until`), without the IP; each row is deleted 6 months after it arrived.

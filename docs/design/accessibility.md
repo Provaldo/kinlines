@@ -11,6 +11,7 @@ Target: **WCAG 2.2 AA** on both platforms.
 - Respects "reduce motion".
 
 Enforcement: [ADR-0013](../adr/0013-accessibility.md) (token contrast tests, guideline matchers in widget tests, 2× text goldens).
+The token contrast test runs every colour theme (F-026, ADR-0029) in light and dark, so a new theme can't ship below these ratios.
 
 ## Automated sweep (M9)
 `apps/flutter/test/a11y/a11y_sweep_test.dart` opens every main page with sample data, in English and Greek, light and

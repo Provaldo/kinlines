@@ -165,13 +165,15 @@ class _GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tokens.colors;
+    final tokens = context.tokens;
+    final c = tokens.colors;
     return Opacity(
       opacity: dimmed ? _disabledOpacity : 1,
       child: DecoratedBox(
-        decoration: const ShapeDecoration(
-          gradient: AppGradients.brand,
-          shape: StadiumBorder(),
+        // F-026: the gradient follows the colour theme.
+        decoration: ShapeDecoration(
+          gradient: tokens.gradient,
+          shape: const StadiumBorder(),
         ),
         child: FilledButton(
           onPressed: onPressed,

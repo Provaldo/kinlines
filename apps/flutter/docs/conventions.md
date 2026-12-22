@@ -30,7 +30,8 @@
 
 ## Design tokens
 - Theme-dependent values: `context.tokens.colors / .status / .accents.of(hue)` or `Theme.of(context)`.
-- Theme-independent values: `AppSpacing`, `AppRadius`, `AppSizes`, `AppDurations`, `AppGradients`, `AppTypography` (static).
+- Theme-independent values: `AppSpacing`, `AppRadius`, `AppSizes`, `AppDurations`, `AppTypography` (static). The brand
+  gradient follows the colour theme: `context.tokens.gradient` (ADR-0029), not `AppGradients.brand`.
 - Never edit `app_tokens.dart`; change `shared/design-tokens/tokens.json` and regenerate. Contrast is tested.
 - Components take a `testId` and wrap themselves in `TestId` (Key + semantics identifier).
 - Design-system widgets never import feature code: features map their domain types to design-system enums

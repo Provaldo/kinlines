@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:kinlines/features/reminders/domain/reminders.dart';
 import 'package:kinlines/features/reminders/domain/settings_repository.dart';
+import 'package:kinlines/features/settings/domain/appearance.dart';
 import 'package:kinlines/features/weekly_plan/domain/weekly_plan.dart';
 
 class FakeSettingsRepository implements SettingsRepository {
@@ -90,6 +91,29 @@ class FakeSettingsRepository implements SettingsRepository {
   @override
   Future<void> saveReminderSettings(ReminderSettings s) async {
     settings = s;
+    _changes.add(null);
+  }
+
+  /// Settings → Appearance (F-026).
+  AppearanceSettings appearance = defaultAppearance;
+
+  @override
+  Stream<AppearanceSettings> watchAppearance() async* {
+    yield appearance;
+    await for (final _ in _changes.stream) {
+      yield appearance;
+    }
+  }
+
+  @override
+  Future<void> saveAppearanceMode(AppearanceMode mode) async {
+    appearance = (mode: mode, colorTheme: appearance.colorTheme);
+    _changes.add(null);
+  }
+
+  @override
+  Future<void> saveColorTheme(String? themeId) async {
+    appearance = (mode: appearance.mode, colorTheme: themeId);
     _changes.add(null);
   }
 }

@@ -56,7 +56,8 @@ can help without giving up my privacy.
 - Sending anything without the user tapping Send, analytics services, crash reporting.
 - Time spent per screen, taps, scrolls, or anything finer than "how many times per day".
 - Counting while the onboarding tour runs (it uses sample data; tour replays are counted once as "tour part replayed").
-- Themes (device-polish #22): when they exist, the chosen theme becomes a counted setting.
+- Themes (device-polish #22): built in F-026; the chosen appearance and colour theme are counted settings and go
+  in the report as `prefs` (format 2).
 
 ## UX
 - Settings: new tile **Your usage and feedback** ("Only on this phone") after Backup & data.
