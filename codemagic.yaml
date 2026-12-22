@@ -70,7 +70,7 @@ workflows:
   ios-screenshots:
     name: iOS App Store screenshots (simulator)
     # App Store screenshots without an iPhone: a dev debug build (the simulator has no release mode) on the newest
-    # iPhone Pro Max simulator (6.9", 1320 × 2868), invented sample people, English then Greek.
+    # iPhone Pro simulator (6.3", 1206 × 2622, the size App Store Connect asks for), invented sample people, English then Greek.
     # Flows and order: e2e/maestro/store_screenshots/README.md. Started by hand; the PNGs are the artifacts.
     instance_type: mac_mini_m2
     max_build_duration: 60
@@ -91,7 +91,7 @@ workflows:
       - name: Start the iPhone simulator
         script: |
           set -euo pipefail
-          # The newest installed "iPhone NN Pro Max" (6.9", 1320 × 2868) on the newest iOS runtime.
+          # The newest installed "iPhone NN Pro" (6.3", 1206 × 2622) on the newest iOS runtime.
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, re, sys
           best = None
@@ -99,7 +99,7 @@ workflows:
               if ".iOS-" not in runtime:
                   continue
               for d in devices:
-                  m = re.fullmatch(r"iPhone (\d+) Pro Max", d["name"])
+                  m = re.fullmatch(r"iPhone (\d+) Pro", d["name"])
                   if m:
                       key = (int(m.group(1)), runtime)
                       if best is None or key > best[0]:
@@ -111,7 +111,7 @@ workflows:
           xcrun simctl bootstatus "$UDID" -b
           # The App Store status bar: 9:41, full battery, full signal.
           xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+            --cellularMode active --cellularBars 4 --batteryState discharged --batteryLevel 100
       - name: Build for the simulator
         script: |
           flutter build ios --simulator --debug -t lib/main_dev.dart --dart-define=STORE_SCREENSHOTS=true
