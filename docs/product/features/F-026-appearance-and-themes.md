@@ -1,7 +1,7 @@
 # F-026 — Appearance and colour themes
 
-- **Status:** Built 2026-12-22 (owner tried three rounds on the A55 and kept round 3 with the coloured bottom bar;
-  Greek theme names to be reviewed)
+- **Status:** Done (owner phone check on the A55, 2026-12-27; built 2026-12-22, round 3 with the coloured bottom bar
+  kept; shipped in 0.2.0). Greek theme names go to the Greek wording round of a later version.
 - **Milestone:** M10 (phone polish pass, [device-polish #22](../../qa/device-polish.md))
 - **Personas:** P1, P3, the owner (which themes people prefer)
 - **Related:** ADR-0010 (tokens), ADR-0013 (contrast), ADR-0029 (colour themes in the tokens), ADR-0014, ADR-0015
@@ -98,7 +98,7 @@ BR-THEME-01 … BR-THEME-03; BR-USAGE-01 and BR-USAGE-03 amended.
   (BR-BACKUP-05, unchanged code path).
 - [x] **AC7** — The Appearance screen meets the a11y guidelines in every theme, light and dark; Greek at 200% text
   without errors.
-- [ ] **AC8** — On the A55: every theme in light and dark, System following the phone, restart in the chosen theme,
+- [x] **AC8** — On the A55: every theme in light and dark, System following the phone, restart in the chosen theme,
   TalkBack (docs/qa/F-026.md).
 
 ## Test plan
@@ -115,4 +115,5 @@ BR-THEME-01 … BR-THEME-03; BR-USAGE-01 and BR-USAGE-03 amended.
 - Appearance row right after Language; the option is labelled **System**.
 
 ## Open questions
-- Greek theme names (working: Μωβ-μπλε, Άμμος, Ουρανός, Φασκόμηλο, Ροζ, Κακάο, Νύχτα): owner review.
+- Greek theme names (working: Μωβ-μπλε, Άμμος, Ουρανός, Φασκόμηλο, Ροζ, Κακάο, Νύχτα): owner review, with the Greek
+  wording round that follows user feedback (docs/qa/greek.md).
