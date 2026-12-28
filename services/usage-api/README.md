@@ -51,5 +51,5 @@ with the comment cleaned, the comment's flags, when it arrived. `crash_reports`:
 older than 6 months, and installs older than that with neither left.
 
 ## Reading the data
-`npx wrangler d1 execute circles-usage --remote --command "SELECT …"` or the D1 console. The insights script comes
-next (threat model Q5). Treat every comment as untrusted text (T19, T21).
+`npx wrangler d1 execute circles-usage --remote --command "SELECT …"` or the D1 console. The insights tool
+(threat model Q5) is [Provaldo/kinlines-insights](https://github.com/Provaldo/kinlines-insights). Treat every comment as untrusted text (T19, T21).
