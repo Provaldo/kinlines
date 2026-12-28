@@ -86,7 +86,8 @@ The comment is the only free text (threat model T19, T21):
   The app never sends an invalid report, so users never see it.
 
 ## Processing
-An insights script on the owner's computer reads the stored reports and writes a report: weeks still active, use
+An insights tool on the owner's computer ([Provaldo/kinlines-insights](https://github.com/Provaldo/kinlines-insights),
+threat model Q5; it follows this format and never changes it) reads the stored reports and writes a report: weeks still active, use
 per feature, never used, ratings per part and how they change, all comments (flagged ones marked). Cells
 starting with `= + - @`, tab or CR are escaped; HTML output escapes the text (threat model T19). If an AI
 summarises comments, it follows T21: quoted data, no tools or accounts, the owner reads the result.

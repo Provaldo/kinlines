@@ -238,6 +238,10 @@ one send-only class with one address, which is easy to show and audit in place o
 - **Q5 — An insights script first**: pulls D1 and writes a report (weeks still active, used / never used per
   feature, ratings per part and how they change, all comments). A private dashboard later only if needed. Its
   output follows T19 and stays on the owner's computer.
+  Built as a separate public repo, [Provaldo/kinlines-insights](https://github.com/Provaldo/kinlines-insights)
+  (2026-12-28): a local Spring Boot + PostgreSQL tool that reads D1 with a read-only token, keeps the 6-month
+  deletion and deletion by report id for its copy, and holds only synthetic data. Its own threat note
+  (`docs/threat-model.md` there) extends this document.
 - **Privacy policy** on GitHub Pages (as for the owner's other app). The Circles repo is private, and Pages on
   the free plan needs a public repo, so it goes in a small separate public repo (e.g. `circles-privacy`).
 
